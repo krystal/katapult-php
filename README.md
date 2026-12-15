@@ -19,6 +19,18 @@ Versions 3 and up follow semantic versioning. Versions 3 to 5 require PHP 8.1, a
 
 Please refer to `composer.json` for any specific language requirements for your version.
 
+The client is generated from the Katapult 3.29.0 API specs.
+
+### Upgrading from v5 to v6
+
+Version 6 is generated with jane-php 8, which changes the client API:
+
+* PHP 8.4 or later is required.
+* Models have public properties instead of getters and setters, so `$response->getZone()->getPermalink()` becomes `$response->zone->permalink`. Some model classes are renamed or merged.
+* `ClientFactory::setHttpClient()` takes a Symfony `HttpClientInterface` instead of a PSR-18 client.
+* API errors throw exceptions that implement `ApiException` instead of php-http's `ClientErrorException`.
+* Most GET calls are lazy. See [Usage](#usage) for where their errors are thrown.
+
 ## Installation
 
 You can install the package via Composer:
