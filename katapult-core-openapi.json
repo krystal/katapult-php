@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.0",
   "info": {
-    "x-katapult-version": "3.26.1",
+    "x-katapult-version": "3.29.0",
     "version": "1.0.0",
     "title": "Krystal Cloud Core API",
     "description": "Welcome to the documentation for the Krystal Cloud Core API"
@@ -27967,15 +27967,15 @@
           },
           "all_buckets_read": {
             "type": "boolean",
-            "description": "Some S3 clients require this permission to successfully connect to your account."
+            "description": "Some S3 clients require this permission to successfully connect to your account. Defaults to true when creating a key."
           },
           "all_objects_read": {
             "type": "boolean",
-            "description": "Global read access for objects in all buckets"
+            "description": "Global read access for objects in all buckets. Defaults to false when creating a key."
           },
           "all_objects_write": {
             "type": "boolean",
-            "description": "Global write access to create and delete objects in all buckets"
+            "description": "Global write access to create and delete objects in all buckets. Defaults to false when creating a key."
           }
         },
         "required": [

@@ -28,19 +28,19 @@ class ObjectStorageAccessKeyArguments extends \ArrayObject
      */
     protected $name;
     /**
-     * Some S3 clients require this permission to successfully connect to your account.
+     * Some S3 clients require this permission to successfully connect to your account. Defaults to true when creating a key.
      *
      * @var bool
      */
     protected $allBucketsRead;
     /**
-     * Global read access for objects in all buckets.
+     * Global read access for objects in all buckets. Defaults to false when creating a key.
      *
      * @var bool
      */
     protected $allObjectsRead;
     /**
-     * Global write access to create and delete objects in all buckets.
+     * Global write access to create and delete objects in all buckets. Defaults to false when creating a key.
      *
      * @var bool
      */
@@ -66,7 +66,7 @@ class ObjectStorageAccessKeyArguments extends \ArrayObject
     }
 
     /**
-     * Some S3 clients require this permission to successfully connect to your account.
+     * Some S3 clients require this permission to successfully connect to your account. Defaults to true when creating a key.
      */
     public function getAllBucketsRead(): bool
     {
@@ -74,7 +74,7 @@ class ObjectStorageAccessKeyArguments extends \ArrayObject
     }
 
     /**
-     * Some S3 clients require this permission to successfully connect to your account.
+     * Some S3 clients require this permission to successfully connect to your account. Defaults to true when creating a key.
      */
     public function setAllBucketsRead(bool $allBucketsRead): self
     {
@@ -85,7 +85,7 @@ class ObjectStorageAccessKeyArguments extends \ArrayObject
     }
 
     /**
-     * Global read access for objects in all buckets.
+     * Global read access for objects in all buckets. Defaults to false when creating a key.
      */
     public function getAllObjectsRead(): bool
     {
@@ -93,7 +93,7 @@ class ObjectStorageAccessKeyArguments extends \ArrayObject
     }
 
     /**
-     * Global read access for objects in all buckets.
+     * Global read access for objects in all buckets. Defaults to false when creating a key.
      */
     public function setAllObjectsRead(bool $allObjectsRead): self
     {
@@ -104,7 +104,7 @@ class ObjectStorageAccessKeyArguments extends \ArrayObject
     }
 
     /**
-     * Global write access to create and delete objects in all buckets.
+     * Global write access to create and delete objects in all buckets. Defaults to false when creating a key.
      */
     public function getAllObjectsWrite(): bool
     {
@@ -112,7 +112,7 @@ class ObjectStorageAccessKeyArguments extends \ArrayObject
     }
 
     /**
-     * Global write access to create and delete objects in all buckets.
+     * Global write access to create and delete objects in all buckets. Defaults to false when creating a key.
      */
     public function setAllObjectsWrite(bool $allObjectsWrite): self
     {

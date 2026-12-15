@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.0",
   "info": {
-    "x-katapult-version": "3.26.1",
+    "x-katapult-version": "3.29.0",
     "version": "1.0.0",
     "title": "Krystal Cloud Public API",
     "description": "Welcome to the documentation for the Krystal Cloud Public API"
