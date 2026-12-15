@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationUsersWithAccessGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OrganizationsOrganizationUsersWithAccessGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * @var list<GetOrganizationUsersWithAccess200ResponseUsers>
      */
-    protected $users;
+    public array $users;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * @return list<GetOrganizationUsersWithAccess200ResponseUsers>
-     */
-    public function getUsers(): array
-    {
-        return $this->users;
-    }
-
-    /**
-     * @param list<GetOrganizationUsersWithAccess200ResponseUsers> $users
-     */
-    public function setUsers(array $users): self
-    {
-        $this->initialized['users'] = true;
-        $this->users = $users;
-
-        return $this;
+        return ['pagination' => 'pagination', 'users' => 'users'];
     }
 }

@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetDiskPartVirtualMachine extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GetDiskPartVirtualMachine implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $fqdn;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $fqdn;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getFqdn(): string
-    {
-        return $this->fqdn;
-    }
-
-    public function setFqdn(string $fqdn): self
-    {
-        $this->initialized['fqdn'] = true;
-        $this->fqdn = $fqdn;
-
-        return $this;
+        return ['id' => 'id', 'fqdn' => 'fqdn'];
     }
 }

@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ContainerRegistryRegionsGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class ContainerRegistryRegionsGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The available container registry regions.
      *
      * @var list<GetContainerRegistryRegions200ResponseRegions>
      */
-    protected $regions;
+    public array $regions;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The available container registry regions.
-     *
-     * @return list<GetContainerRegistryRegions200ResponseRegions>
-     */
-    public function getRegions(): array
-    {
-        return $this->regions;
-    }
-
-    /**
-     * The available container registry regions.
-     *
-     * @param list<GetContainerRegistryRegions200ResponseRegions> $regions
-     */
-    public function setRegions(array $regions): self
-    {
-        $this->initialized['regions'] = true;
-        $this->regions = $regions;
-
-        return $this;
+        return ['pagination' => 'pagination', 'regions' => 'regions'];
     }
 }

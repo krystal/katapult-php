@@ -10,89 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Public\Model;
 
-class GetPricingPrices200ResponsePrices extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Public\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Public\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $resource;
-    /**
-     * @var string
-     */
-    protected $category;
-    /**
-     * @var string
-     */
-    protected $description;
+class GetPricingPrices200ResponsePrices implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $resource;
+    public string $category;
+    public string $description;
     /**
      * @var list<PriceVariant>
      */
-    protected $variants;
+    public array $variants;
 
-    public function getResource(): string
+    public function definedProperties(): array
     {
-        return $this->resource;
-    }
-
-    public function setResource(string $resource): self
-    {
-        $this->initialized['resource'] = true;
-        $this->resource = $resource;
-
-        return $this;
-    }
-
-    public function getCategory(): string
-    {
-        return $this->category;
-    }
-
-    public function setCategory(string $category): self
-    {
-        $this->initialized['category'] = true;
-        $this->category = $category;
-
-        return $this;
-    }
-
-    public function getDescription(): string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(string $description): self
-    {
-        $this->initialized['description'] = true;
-        $this->description = $description;
-
-        return $this;
-    }
-
-    /**
-     * @return list<PriceVariant>
-     */
-    public function getVariants(): array
-    {
-        return $this->variants;
-    }
-
-    /**
-     * @param list<PriceVariant> $variants
-     */
-    public function setVariants(array $variants): self
-    {
-        $this->initialized['variants'] = true;
-        $this->variants = $variants;
-
-        return $this;
+        return ['resource' => 'resource', 'category' => 'category', 'description' => 'description', 'variants' => 'variants'];
     }
 }

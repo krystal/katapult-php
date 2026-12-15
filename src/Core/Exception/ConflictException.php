@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Exception;
 
-class ConflictException extends \RuntimeException implements ClientException
+abstract class ConflictException extends \RuntimeException implements ClientException, WithResponseInterface
 {
     public function __construct(string $message)
     {

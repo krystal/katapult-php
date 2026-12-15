@@ -10,83 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DeleteDiskPartVirtualMachineDisk extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DeleteDiskPartVirtualMachineDisk implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public DeleteDiskPartVirtualMachine $virtualMachine;
+    public bool $attachOnBoot;
+    public bool $boot;
+    public string $state;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var DeleteDiskPartVirtualMachine
-     */
-    protected $virtualMachine;
-    /**
-     * @var bool
-     */
-    protected $attachOnBoot;
-    /**
-     * @var bool
-     */
-    protected $boot;
-    /**
-     * @var string
-     */
-    protected $state;
-
-    public function getVirtualMachine(): DeleteDiskPartVirtualMachine
-    {
-        return $this->virtualMachine;
-    }
-
-    public function setVirtualMachine(DeleteDiskPartVirtualMachine $virtualMachine): self
-    {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
-    }
-
-    public function getAttachOnBoot(): bool
-    {
-        return $this->attachOnBoot;
-    }
-
-    public function setAttachOnBoot(bool $attachOnBoot): self
-    {
-        $this->initialized['attachOnBoot'] = true;
-        $this->attachOnBoot = $attachOnBoot;
-
-        return $this;
-    }
-
-    public function getBoot(): bool
-    {
-        return $this->boot;
-    }
-
-    public function setBoot(bool $boot): self
-    {
-        $this->initialized['boot'] = true;
-        $this->boot = $boot;
-
-        return $this;
-    }
-
-    public function getState(): string
-    {
-        return $this->state;
-    }
-
-    public function setState(string $state): self
-    {
-        $this->initialized['state'] = true;
-        $this->state = $state;
-
-        return $this;
+        return ['virtualMachine' => 'virtual_machine', 'attachOnBoot' => 'attach_on_boot', 'boot' => 'boot', 'state' => 'state'];
     }
 }

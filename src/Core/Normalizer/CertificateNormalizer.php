@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,363 +20,191 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class CertificateNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class CertificateNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\Certificate::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\Certificate::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\Certificate();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('additional_names', $data)) {
-                $values = [];
-                foreach ($data['additional_names'] as $value) {
-                    $values[] = $value;
-                }
-                $object->setAdditionalNames($values);
-                unset($data['additional_names']);
-            }
-            if (\array_key_exists('issuer', $data)) {
-                $object->setIssuer($data['issuer']);
-                unset($data['issuer']);
-            }
-            if (\array_key_exists('state', $data)) {
-                $object->setState($data['state']);
-                unset($data['state']);
-            }
-            if (\array_key_exists('created_at', $data)) {
-                $object->setCreatedAt($data['created_at']);
-                unset($data['created_at']);
-            }
-            if (\array_key_exists('expires_at', $data) && $data['expires_at'] !== null) {
-                $object->setExpiresAt($data['expires_at']);
-                unset($data['expires_at']);
-            } elseif (\array_key_exists('expires_at', $data) && $data['expires_at'] === null) {
-                $object->setExpiresAt(null);
-            }
-            if (\array_key_exists('last_issued_at', $data) && $data['last_issued_at'] !== null) {
-                $object->setLastIssuedAt($data['last_issued_at']);
-                unset($data['last_issued_at']);
-            } elseif (\array_key_exists('last_issued_at', $data) && $data['last_issued_at'] === null) {
-                $object->setLastIssuedAt(null);
-            }
-            if (\array_key_exists('issue_error', $data) && $data['issue_error'] !== null) {
-                $object->setIssueError($data['issue_error']);
-                unset($data['issue_error']);
-            } elseif (\array_key_exists('issue_error', $data) && $data['issue_error'] === null) {
-                $object->setIssueError(null);
-            }
-            if (\array_key_exists('authorization_method', $data) && $data['authorization_method'] !== null) {
-                $object->setAuthorizationMethod($data['authorization_method']);
-                unset($data['authorization_method']);
-            } elseif (\array_key_exists('authorization_method', $data) && $data['authorization_method'] === null) {
-                $object->setAuthorizationMethod(null);
-            }
-            if (\array_key_exists('certificate_api_url', $data) && $data['certificate_api_url'] !== null) {
-                $object->setCertificateApiUrl($data['certificate_api_url']);
-                unset($data['certificate_api_url']);
-            } elseif (\array_key_exists('certificate_api_url', $data) && $data['certificate_api_url'] === null) {
-                $object->setCertificateApiUrl(null);
-            }
-            if (\array_key_exists('certificate', $data) && $data['certificate'] !== null) {
-                $object->setCertificate($data['certificate']);
-                unset($data['certificate']);
-            } elseif (\array_key_exists('certificate', $data) && $data['certificate'] === null) {
-                $object->setCertificate(null);
-            }
-            if (\array_key_exists('chain', $data) && $data['chain'] !== null) {
-                $object->setChain($data['chain']);
-                unset($data['chain']);
-            } elseif (\array_key_exists('chain', $data) && $data['chain'] === null) {
-                $object->setChain(null);
-            }
-            if (\array_key_exists('private_key', $data) && $data['private_key'] !== null) {
-                $object->setPrivateKey($data['private_key']);
-                unset($data['private_key']);
-            } elseif (\array_key_exists('private_key', $data) && $data['private_key'] === null) {
-                $object->setPrivateKey(null);
-            }
-            foreach ($data as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('additionalNames') && null !== $object->getAdditionalNames()) {
-                $values = [];
-                foreach ($object->getAdditionalNames() as $value) {
-                    $values[] = $value;
-                }
-                $data['additional_names'] = $values;
-            }
-            if ($object->isInitialized('issuer') && null !== $object->getIssuer()) {
-                $data['issuer'] = $object->getIssuer();
-            }
-            if ($object->isInitialized('state') && null !== $object->getState()) {
-                $data['state'] = $object->getState();
-            }
-            if ($object->isInitialized('createdAt') && null !== $object->getCreatedAt()) {
-                $data['created_at'] = $object->getCreatedAt();
-            }
-            if ($object->isInitialized('expiresAt') && null !== $object->getExpiresAt()) {
-                $data['expires_at'] = $object->getExpiresAt();
-            }
-            if ($object->isInitialized('lastIssuedAt') && null !== $object->getLastIssuedAt()) {
-                $data['last_issued_at'] = $object->getLastIssuedAt();
-            }
-            if ($object->isInitialized('issueError') && null !== $object->getIssueError()) {
-                $data['issue_error'] = $object->getIssueError();
-            }
-            if ($object->isInitialized('authorizationMethod') && null !== $object->getAuthorizationMethod()) {
-                $data['authorization_method'] = $object->getAuthorizationMethod();
-            }
-            if ($object->isInitialized('certificateApiUrl') && null !== $object->getCertificateApiUrl()) {
-                $data['certificate_api_url'] = $object->getCertificateApiUrl();
-            }
-            if ($object->isInitialized('certificate') && null !== $object->getCertificate()) {
-                $data['certificate'] = $object->getCertificate();
-            }
-            if ($object->isInitialized('chain') && null !== $object->getChain()) {
-                $data['chain'] = $object->getChain();
-            }
-            if ($object->isInitialized('privateKey') && null !== $object->getPrivateKey()) {
-                $data['private_key'] = $object->getPrivateKey();
-            }
-            foreach ($object as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\Certificate::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\Certificate::class;
     }
-} else {
-    class CertificateNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\Certificate::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\Certificate::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\Certificate::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\Certificate();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\Certificate();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\Certificate::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
+            unset($data['id']);
+        }
+        if (\array_key_exists('name', $data)) {
+            $object->name = $data['name'];
+            unset($data['name']);
+        }
+        if (\array_key_exists('additional_names', $data)) {
+            $values = [];
+            foreach ($data['additional_names'] as $value) {
+                $values[] = $value;
             }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
+            $object->additionalNames = $values;
+            unset($data['additional_names']);
+        }
+        if (\array_key_exists('issuer', $data)) {
+            $object->issuer = $data['issuer'];
+            unset($data['issuer']);
+        }
+        if (\array_key_exists('state', $data)) {
+            $object->state = $data['state'];
+            unset($data['state']);
+        }
+        if (\array_key_exists('created_at', $data)) {
+            $object->createdAt = $data['created_at'];
+            unset($data['created_at']);
+        }
+        if (\array_key_exists('expires_at', $data) && $data['expires_at'] !== null) {
+            $object->expiresAt = $data['expires_at'];
+            unset($data['expires_at']);
+        } elseif (\array_key_exists('expires_at', $data)) {
+            $object->expiresAt = null;
+            unset($data['expires_at']);
+        }
+        if (\array_key_exists('last_issued_at', $data) && $data['last_issued_at'] !== null) {
+            $object->lastIssuedAt = $data['last_issued_at'];
+            unset($data['last_issued_at']);
+        } elseif (\array_key_exists('last_issued_at', $data)) {
+            $object->lastIssuedAt = null;
+            unset($data['last_issued_at']);
+        }
+        if (\array_key_exists('issue_error', $data) && $data['issue_error'] !== null) {
+            $object->issueError = $data['issue_error'];
+            unset($data['issue_error']);
+        } elseif (\array_key_exists('issue_error', $data)) {
+            $object->issueError = null;
+            unset($data['issue_error']);
+        }
+        if (\array_key_exists('authorization_method', $data) && $data['authorization_method'] !== null) {
+            $object->authorizationMethod = $data['authorization_method'];
+            unset($data['authorization_method']);
+        } elseif (\array_key_exists('authorization_method', $data)) {
+            $object->authorizationMethod = null;
+            unset($data['authorization_method']);
+        }
+        if (\array_key_exists('certificate_api_url', $data) && $data['certificate_api_url'] !== null) {
+            $object->certificateApiUrl = $data['certificate_api_url'];
+            unset($data['certificate_api_url']);
+        } elseif (\array_key_exists('certificate_api_url', $data)) {
+            $object->certificateApiUrl = null;
+            unset($data['certificate_api_url']);
+        }
+        if (\array_key_exists('certificate', $data) && $data['certificate'] !== null) {
+            $object->certificate = $data['certificate'];
+            unset($data['certificate']);
+        } elseif (\array_key_exists('certificate', $data)) {
+            $object->certificate = null;
+            unset($data['certificate']);
+        }
+        if (\array_key_exists('chain', $data) && $data['chain'] !== null) {
+            $object->chain = $data['chain'];
+            unset($data['chain']);
+        } elseif (\array_key_exists('chain', $data)) {
+            $object->chain = null;
+            unset($data['chain']);
+        }
+        if (\array_key_exists('private_key', $data) && $data['private_key'] !== null) {
+            $object->privateKey = $data['private_key'];
+            unset($data['private_key']);
+        } elseif (\array_key_exists('private_key', $data)) {
+            $object->privateKey = null;
+            unset($data['private_key']);
+        }
+        foreach ($data as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_1;
             }
-            if (\array_key_exists('additional_names', $data)) {
-                $values = [];
-                foreach ($data['additional_names'] as $value) {
-                    $values[] = $value;
-                }
-                $object->setAdditionalNames($values);
-                unset($data['additional_names']);
-            }
-            if (\array_key_exists('issuer', $data)) {
-                $object->setIssuer($data['issuer']);
-                unset($data['issuer']);
-            }
-            if (\array_key_exists('state', $data)) {
-                $object->setState($data['state']);
-                unset($data['state']);
-            }
-            if (\array_key_exists('created_at', $data)) {
-                $object->setCreatedAt($data['created_at']);
-                unset($data['created_at']);
-            }
-            if (\array_key_exists('expires_at', $data) && $data['expires_at'] !== null) {
-                $object->setExpiresAt($data['expires_at']);
-                unset($data['expires_at']);
-            } elseif (\array_key_exists('expires_at', $data) && $data['expires_at'] === null) {
-                $object->setExpiresAt(null);
-            }
-            if (\array_key_exists('last_issued_at', $data) && $data['last_issued_at'] !== null) {
-                $object->setLastIssuedAt($data['last_issued_at']);
-                unset($data['last_issued_at']);
-            } elseif (\array_key_exists('last_issued_at', $data) && $data['last_issued_at'] === null) {
-                $object->setLastIssuedAt(null);
-            }
-            if (\array_key_exists('issue_error', $data) && $data['issue_error'] !== null) {
-                $object->setIssueError($data['issue_error']);
-                unset($data['issue_error']);
-            } elseif (\array_key_exists('issue_error', $data) && $data['issue_error'] === null) {
-                $object->setIssueError(null);
-            }
-            if (\array_key_exists('authorization_method', $data) && $data['authorization_method'] !== null) {
-                $object->setAuthorizationMethod($data['authorization_method']);
-                unset($data['authorization_method']);
-            } elseif (\array_key_exists('authorization_method', $data) && $data['authorization_method'] === null) {
-                $object->setAuthorizationMethod(null);
-            }
-            if (\array_key_exists('certificate_api_url', $data) && $data['certificate_api_url'] !== null) {
-                $object->setCertificateApiUrl($data['certificate_api_url']);
-                unset($data['certificate_api_url']);
-            } elseif (\array_key_exists('certificate_api_url', $data) && $data['certificate_api_url'] === null) {
-                $object->setCertificateApiUrl(null);
-            }
-            if (\array_key_exists('certificate', $data) && $data['certificate'] !== null) {
-                $object->setCertificate($data['certificate']);
-                unset($data['certificate']);
-            } elseif (\array_key_exists('certificate', $data) && $data['certificate'] === null) {
-                $object->setCertificate(null);
-            }
-            if (\array_key_exists('chain', $data) && $data['chain'] !== null) {
-                $object->setChain($data['chain']);
-                unset($data['chain']);
-            } elseif (\array_key_exists('chain', $data) && $data['chain'] === null) {
-                $object->setChain(null);
-            }
-            if (\array_key_exists('private_key', $data) && $data['private_key'] !== null) {
-                $object->setPrivateKey($data['private_key']);
-                unset($data['private_key']);
-            } elseif (\array_key_exists('private_key', $data) && $data['private_key'] === null) {
-                $object->setPrivateKey(null);
-            }
-            foreach ($data as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('additionalNames') && null !== $object->getAdditionalNames()) {
-                $values = [];
-                foreach ($object->getAdditionalNames() as $value) {
-                    $values[] = $value;
-                }
-                $data['additional_names'] = $values;
-            }
-            if ($object->isInitialized('issuer') && null !== $object->getIssuer()) {
-                $data['issuer'] = $object->getIssuer();
-            }
-            if ($object->isInitialized('state') && null !== $object->getState()) {
-                $data['state'] = $object->getState();
-            }
-            if ($object->isInitialized('createdAt') && null !== $object->getCreatedAt()) {
-                $data['created_at'] = $object->getCreatedAt();
-            }
-            if ($object->isInitialized('expiresAt') && null !== $object->getExpiresAt()) {
-                $data['expires_at'] = $object->getExpiresAt();
-            }
-            if ($object->isInitialized('lastIssuedAt') && null !== $object->getLastIssuedAt()) {
-                $data['last_issued_at'] = $object->getLastIssuedAt();
-            }
-            if ($object->isInitialized('issueError') && null !== $object->getIssueError()) {
-                $data['issue_error'] = $object->getIssueError();
-            }
-            if ($object->isInitialized('authorizationMethod') && null !== $object->getAuthorizationMethod()) {
-                $data['authorization_method'] = $object->getAuthorizationMethod();
-            }
-            if ($object->isInitialized('certificateApiUrl') && null !== $object->getCertificateApiUrl()) {
-                $data['certificate_api_url'] = $object->getCertificateApiUrl();
-            }
-            if ($object->isInitialized('certificate') && null !== $object->getCertificate()) {
-                $data['certificate'] = $object->getCertificate();
-            }
-            if ($object->isInitialized('chain') && null !== $object->getChain()) {
-                $data['chain'] = $object->getChain();
-            }
-            if ($object->isInitialized('privateKey') && null !== $object->getPrivateKey()) {
-                $data['private_key'] = $object->getPrivateKey();
-            }
-            foreach ($object as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
+            $dataArray['id'] = $data->id;
+        }
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['name'] = $data->name;
+        }
+        if (array_key_exists('additionalNames', get_object_vars($data)) && null !== ($data->additionalNames ?? null)) {
+            $values = [];
+            foreach ($data->additionalNames as $value) {
+                $values[] = $value;
+            }
+            $dataArray['additional_names'] = $values;
+        }
+        if (array_key_exists('issuer', get_object_vars($data)) && null !== ($data->issuer ?? null)) {
+            $dataArray['issuer'] = $data->issuer;
+        }
+        if (array_key_exists('state', get_object_vars($data)) && null !== ($data->state ?? null)) {
+            $dataArray['state'] = $data->state;
+        }
+        if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
+            $dataArray['created_at'] = $data->createdAt;
+        }
+        if (array_key_exists('expiresAt', get_object_vars($data)) && null !== ($data->expiresAt ?? null)) {
+            $dataArray['expires_at'] = $data->expiresAt;
+        }
+        if (array_key_exists('lastIssuedAt', get_object_vars($data)) && null !== ($data->lastIssuedAt ?? null)) {
+            $dataArray['last_issued_at'] = $data->lastIssuedAt;
+        }
+        if (array_key_exists('issueError', get_object_vars($data)) && null !== ($data->issueError ?? null)) {
+            $dataArray['issue_error'] = $data->issueError;
+        }
+        if (array_key_exists('authorizationMethod', get_object_vars($data)) && null !== ($data->authorizationMethod ?? null)) {
+            $dataArray['authorization_method'] = $data->authorizationMethod;
+        }
+        if (array_key_exists('certificateApiUrl', get_object_vars($data)) && null !== ($data->certificateApiUrl ?? null)) {
+            $dataArray['certificate_api_url'] = $data->certificateApiUrl;
+        }
+        if (array_key_exists('certificate', get_object_vars($data)) && null !== ($data->certificate ?? null)) {
+            $dataArray['certificate'] = $data->certificate;
+        }
+        if (array_key_exists('chain', get_object_vars($data)) && null !== ($data->chain ?? null)) {
+            $dataArray['chain'] = $data->chain;
+        }
+        if (array_key_exists('privateKey', get_object_vars($data)) && null !== ($data->privateKey ?? null)) {
+            $dataArray['private_key'] = $data->privateKey;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_1;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\Certificate::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\Certificate::class => false];
     }
 }

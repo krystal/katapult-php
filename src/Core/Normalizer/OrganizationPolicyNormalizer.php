@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,399 +20,227 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class OrganizationPolicyNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class OrganizationPolicyNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\OrganizationPolicy::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationPolicy::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\OrganizationPolicy();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('maximum_uninvoiced_balance', $data)) {
-                $object->setMaximumUninvoicedBalance($this->denormalizer->denormalize($data['maximum_uninvoiced_balance'], \KatapultAPI\Core\Model\DecimalOrUnlimited::class, 'json', $context));
-                unset($data['maximum_uninvoiced_balance']);
-            }
-            if (\array_key_exists('maximum_credit_balance', $data)) {
-                $object->setMaximumCreditBalance($this->denormalizer->denormalize($data['maximum_credit_balance'], \KatapultAPI\Core\Model\DecimalOrUnlimited::class, 'json', $context));
-                unset($data['maximum_credit_balance']);
-            }
-            if (\array_key_exists('maximum_debt_on_resource_creation', $data)) {
-                $object->setMaximumDebtOnResourceCreation($this->denormalizer->denormalize($data['maximum_debt_on_resource_creation'], \KatapultAPI\Core\Model\DecimalOrUnlimited::class, 'json', $context));
-                unset($data['maximum_debt_on_resource_creation']);
-            }
-            if (\array_key_exists('maximum_virtual_machines', $data)) {
-                $object->setMaximumVirtualMachines($this->denormalizer->denormalize($data['maximum_virtual_machines'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_virtual_machines']);
-            }
-            if (\array_key_exists('maximum_virtual_machine_memory', $data)) {
-                $object->setMaximumVirtualMachineMemory($this->denormalizer->denormalize($data['maximum_virtual_machine_memory'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_virtual_machine_memory']);
-            }
-            if (\array_key_exists('maximum_disk_space', $data)) {
-                $object->setMaximumDiskSpace($this->denormalizer->denormalize($data['maximum_disk_space'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_disk_space']);
-            }
-            if (\array_key_exists('maximum_managed_organizations', $data)) {
-                $object->setMaximumManagedOrganizations($this->denormalizer->denormalize($data['maximum_managed_organizations'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_managed_organizations']);
-            }
-            if (\array_key_exists('maximum_unallocated_ip_addresses', $data)) {
-                $object->setMaximumUnallocatedIpAddresses($this->denormalizer->denormalize($data['maximum_unallocated_ip_addresses'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_unallocated_ip_addresses']);
-            }
-            if (\array_key_exists('maximum_security_groups', $data)) {
-                $object->setMaximumSecurityGroups($this->denormalizer->denormalize($data['maximum_security_groups'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_security_groups']);
-            }
-            if (\array_key_exists('maximum_virtual_networks', $data)) {
-                $object->setMaximumVirtualNetworks($this->denormalizer->denormalize($data['maximum_virtual_networks'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_virtual_networks']);
-            }
-            if (\array_key_exists('maximum_load_balancers', $data)) {
-                $object->setMaximumLoadBalancers($this->denormalizer->denormalize($data['maximum_load_balancers'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_load_balancers']);
-            }
-            if (\array_key_exists('maximum_dns_zones', $data)) {
-                $object->setMaximumDnsZones($this->denormalizer->denormalize($data['maximum_dns_zones'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_dns_zones']);
-            }
-            if (\array_key_exists('maximum_certificates', $data)) {
-                $object->setMaximumCertificates($this->denormalizer->denormalize($data['maximum_certificates'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_certificates']);
-            }
-            if (\array_key_exists('maximum_file_storage_volumes', $data)) {
-                $object->setMaximumFileStorageVolumes($this->denormalizer->denormalize($data['maximum_file_storage_volumes'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_file_storage_volumes']);
-            }
-            if (\array_key_exists('maximum_isos', $data)) {
-                $object->setMaximumIsos($this->denormalizer->denormalize($data['maximum_isos'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_isos']);
-            }
-            if (\array_key_exists('maximum_disk_size', $data)) {
-                $object->setMaximumDiskSize($this->denormalizer->denormalize($data['maximum_disk_size'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_disk_size']);
-            }
-            if (\array_key_exists('minimum_disk_size', $data)) {
-                $object->setMinimumDiskSize($this->denormalizer->denormalize($data['minimum_disk_size'], \KatapultAPI\Core\Model\IntegerValue::class, 'json', $context));
-                unset($data['minimum_disk_size']);
-            }
-            if (\array_key_exists('flexible_virtual_machine_resources', $data)) {
-                $object->setFlexibleVirtualMachineResources($data['flexible_virtual_machine_resources']);
-                unset($data['flexible_virtual_machine_resources']);
-            }
-            if (\array_key_exists('allow_suspension', $data)) {
-                $object->setAllowSuspension($data['allow_suspension']);
-                unset($data['allow_suspension']);
-            }
-            if (\array_key_exists('allow_restricted_traffic_types', $data)) {
-                $object->setAllowRestrictedTrafficTypes($data['allow_restricted_traffic_types']);
-                unset($data['allow_restricted_traffic_types']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('maximumUninvoicedBalance') && null !== $object->getMaximumUninvoicedBalance()) {
-                $data['maximum_uninvoiced_balance'] = $this->normalizer->normalize($object->getMaximumUninvoicedBalance(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumCreditBalance') && null !== $object->getMaximumCreditBalance()) {
-                $data['maximum_credit_balance'] = $this->normalizer->normalize($object->getMaximumCreditBalance(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumDebtOnResourceCreation') && null !== $object->getMaximumDebtOnResourceCreation()) {
-                $data['maximum_debt_on_resource_creation'] = $this->normalizer->normalize($object->getMaximumDebtOnResourceCreation(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumVirtualMachines') && null !== $object->getMaximumVirtualMachines()) {
-                $data['maximum_virtual_machines'] = $this->normalizer->normalize($object->getMaximumVirtualMachines(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumVirtualMachineMemory') && null !== $object->getMaximumVirtualMachineMemory()) {
-                $data['maximum_virtual_machine_memory'] = $this->normalizer->normalize($object->getMaximumVirtualMachineMemory(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumDiskSpace') && null !== $object->getMaximumDiskSpace()) {
-                $data['maximum_disk_space'] = $this->normalizer->normalize($object->getMaximumDiskSpace(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumManagedOrganizations') && null !== $object->getMaximumManagedOrganizations()) {
-                $data['maximum_managed_organizations'] = $this->normalizer->normalize($object->getMaximumManagedOrganizations(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumUnallocatedIpAddresses') && null !== $object->getMaximumUnallocatedIpAddresses()) {
-                $data['maximum_unallocated_ip_addresses'] = $this->normalizer->normalize($object->getMaximumUnallocatedIpAddresses(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumSecurityGroups') && null !== $object->getMaximumSecurityGroups()) {
-                $data['maximum_security_groups'] = $this->normalizer->normalize($object->getMaximumSecurityGroups(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumVirtualNetworks') && null !== $object->getMaximumVirtualNetworks()) {
-                $data['maximum_virtual_networks'] = $this->normalizer->normalize($object->getMaximumVirtualNetworks(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumLoadBalancers') && null !== $object->getMaximumLoadBalancers()) {
-                $data['maximum_load_balancers'] = $this->normalizer->normalize($object->getMaximumLoadBalancers(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumDnsZones') && null !== $object->getMaximumDnsZones()) {
-                $data['maximum_dns_zones'] = $this->normalizer->normalize($object->getMaximumDnsZones(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumCertificates') && null !== $object->getMaximumCertificates()) {
-                $data['maximum_certificates'] = $this->normalizer->normalize($object->getMaximumCertificates(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumFileStorageVolumes') && null !== $object->getMaximumFileStorageVolumes()) {
-                $data['maximum_file_storage_volumes'] = $this->normalizer->normalize($object->getMaximumFileStorageVolumes(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumIsos') && null !== $object->getMaximumIsos()) {
-                $data['maximum_isos'] = $this->normalizer->normalize($object->getMaximumIsos(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumDiskSize') && null !== $object->getMaximumDiskSize()) {
-                $data['maximum_disk_size'] = $this->normalizer->normalize($object->getMaximumDiskSize(), 'json', $context);
-            }
-            if ($object->isInitialized('minimumDiskSize') && null !== $object->getMinimumDiskSize()) {
-                $data['minimum_disk_size'] = $this->normalizer->normalize($object->getMinimumDiskSize(), 'json', $context);
-            }
-            if ($object->isInitialized('flexibleVirtualMachineResources') && null !== $object->getFlexibleVirtualMachineResources()) {
-                $data['flexible_virtual_machine_resources'] = $object->getFlexibleVirtualMachineResources();
-            }
-            if ($object->isInitialized('allowSuspension') && null !== $object->getAllowSuspension()) {
-                $data['allow_suspension'] = $object->getAllowSuspension();
-            }
-            if ($object->isInitialized('allowRestrictedTrafficTypes') && null !== $object->getAllowRestrictedTrafficTypes()) {
-                $data['allow_restricted_traffic_types'] = $object->getAllowRestrictedTrafficTypes();
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\OrganizationPolicy::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\OrganizationPolicy::class;
     }
-} else {
-    class OrganizationPolicyNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationPolicy::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\OrganizationPolicy::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationPolicy::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\OrganizationPolicy();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\OrganizationPolicy();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('maximum_uninvoiced_balance', $data)) {
-                $object->setMaximumUninvoicedBalance($this->denormalizer->denormalize($data['maximum_uninvoiced_balance'], \KatapultAPI\Core\Model\DecimalOrUnlimited::class, 'json', $context));
-                unset($data['maximum_uninvoiced_balance']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\OrganizationPolicy::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('flexible_virtual_machine_resources', $data) && \is_int($data['flexible_virtual_machine_resources'])) {
+            $data['flexible_virtual_machine_resources'] = (bool) $data['flexible_virtual_machine_resources'];
+        }
+        if (\array_key_exists('allow_suspension', $data) && \is_int($data['allow_suspension'])) {
+            $data['allow_suspension'] = (bool) $data['allow_suspension'];
+        }
+        if (\array_key_exists('allow_restricted_traffic_types', $data) && \is_int($data['allow_restricted_traffic_types'])) {
+            $data['allow_restricted_traffic_types'] = (bool) $data['allow_restricted_traffic_types'];
+        }
+        if (\array_key_exists('maximum_uninvoiced_balance', $data)) {
+            $object->maximumUninvoicedBalance = $this->denormalizer->denormalize($data['maximum_uninvoiced_balance'], \KatapultAPI\Core\Model\DecimalOrUnlimited::class, 'json', $context);
+            unset($data['maximum_uninvoiced_balance']);
+        }
+        if (\array_key_exists('maximum_credit_balance', $data)) {
+            $object->maximumCreditBalance = $this->denormalizer->denormalize($data['maximum_credit_balance'], \KatapultAPI\Core\Model\DecimalOrUnlimited::class, 'json', $context);
+            unset($data['maximum_credit_balance']);
+        }
+        if (\array_key_exists('maximum_debt_on_resource_creation', $data)) {
+            $object->maximumDebtOnResourceCreation = $this->denormalizer->denormalize($data['maximum_debt_on_resource_creation'], \KatapultAPI\Core\Model\DecimalOrUnlimited::class, 'json', $context);
+            unset($data['maximum_debt_on_resource_creation']);
+        }
+        if (\array_key_exists('maximum_virtual_machines', $data)) {
+            $object->maximumVirtualMachines = $this->denormalizer->denormalize($data['maximum_virtual_machines'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context);
+            unset($data['maximum_virtual_machines']);
+        }
+        if (\array_key_exists('maximum_virtual_machine_memory', $data)) {
+            $object->maximumVirtualMachineMemory = $this->denormalizer->denormalize($data['maximum_virtual_machine_memory'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context);
+            unset($data['maximum_virtual_machine_memory']);
+        }
+        if (\array_key_exists('maximum_disk_space', $data)) {
+            $object->maximumDiskSpace = $this->denormalizer->denormalize($data['maximum_disk_space'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context);
+            unset($data['maximum_disk_space']);
+        }
+        if (\array_key_exists('maximum_managed_organizations', $data)) {
+            $object->maximumManagedOrganizations = $this->denormalizer->denormalize($data['maximum_managed_organizations'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context);
+            unset($data['maximum_managed_organizations']);
+        }
+        if (\array_key_exists('maximum_unallocated_ip_addresses', $data)) {
+            $object->maximumUnallocatedIpAddresses = $this->denormalizer->denormalize($data['maximum_unallocated_ip_addresses'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context);
+            unset($data['maximum_unallocated_ip_addresses']);
+        }
+        if (\array_key_exists('maximum_security_groups', $data)) {
+            $object->maximumSecurityGroups = $this->denormalizer->denormalize($data['maximum_security_groups'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context);
+            unset($data['maximum_security_groups']);
+        }
+        if (\array_key_exists('maximum_virtual_networks', $data)) {
+            $object->maximumVirtualNetworks = $this->denormalizer->denormalize($data['maximum_virtual_networks'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context);
+            unset($data['maximum_virtual_networks']);
+        }
+        if (\array_key_exists('maximum_load_balancers', $data)) {
+            $object->maximumLoadBalancers = $this->denormalizer->denormalize($data['maximum_load_balancers'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context);
+            unset($data['maximum_load_balancers']);
+        }
+        if (\array_key_exists('maximum_dns_zones', $data)) {
+            $object->maximumDnsZones = $this->denormalizer->denormalize($data['maximum_dns_zones'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context);
+            unset($data['maximum_dns_zones']);
+        }
+        if (\array_key_exists('maximum_certificates', $data)) {
+            $object->maximumCertificates = $this->denormalizer->denormalize($data['maximum_certificates'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context);
+            unset($data['maximum_certificates']);
+        }
+        if (\array_key_exists('maximum_file_storage_volumes', $data)) {
+            $object->maximumFileStorageVolumes = $this->denormalizer->denormalize($data['maximum_file_storage_volumes'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context);
+            unset($data['maximum_file_storage_volumes']);
+        }
+        if (\array_key_exists('maximum_isos', $data)) {
+            $object->maximumIsos = $this->denormalizer->denormalize($data['maximum_isos'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context);
+            unset($data['maximum_isos']);
+        }
+        if (\array_key_exists('maximum_disk_size', $data)) {
+            $object->maximumDiskSize = $this->denormalizer->denormalize($data['maximum_disk_size'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context);
+            unset($data['maximum_disk_size']);
+        }
+        if (\array_key_exists('minimum_disk_size', $data)) {
+            $object->minimumDiskSize = $this->denormalizer->denormalize($data['minimum_disk_size'], \KatapultAPI\Core\Model\IntegerValue::class, 'json', $context);
+            unset($data['minimum_disk_size']);
+        }
+        if (\array_key_exists('flexible_virtual_machine_resources', $data)) {
+            $object->flexibleVirtualMachineResources = $data['flexible_virtual_machine_resources'];
+            unset($data['flexible_virtual_machine_resources']);
+        }
+        if (\array_key_exists('allow_suspension', $data)) {
+            $object->allowSuspension = $data['allow_suspension'];
+            unset($data['allow_suspension']);
+        }
+        if (\array_key_exists('allow_restricted_traffic_types', $data)) {
+            $object->allowRestrictedTrafficTypes = $data['allow_restricted_traffic_types'];
+            unset($data['allow_restricted_traffic_types']);
+        }
+        foreach ($data as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value;
             }
-            if (\array_key_exists('maximum_credit_balance', $data)) {
-                $object->setMaximumCreditBalance($this->denormalizer->denormalize($data['maximum_credit_balance'], \KatapultAPI\Core\Model\DecimalOrUnlimited::class, 'json', $context));
-                unset($data['maximum_credit_balance']);
-            }
-            if (\array_key_exists('maximum_debt_on_resource_creation', $data)) {
-                $object->setMaximumDebtOnResourceCreation($this->denormalizer->denormalize($data['maximum_debt_on_resource_creation'], \KatapultAPI\Core\Model\DecimalOrUnlimited::class, 'json', $context));
-                unset($data['maximum_debt_on_resource_creation']);
-            }
-            if (\array_key_exists('maximum_virtual_machines', $data)) {
-                $object->setMaximumVirtualMachines($this->denormalizer->denormalize($data['maximum_virtual_machines'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_virtual_machines']);
-            }
-            if (\array_key_exists('maximum_virtual_machine_memory', $data)) {
-                $object->setMaximumVirtualMachineMemory($this->denormalizer->denormalize($data['maximum_virtual_machine_memory'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_virtual_machine_memory']);
-            }
-            if (\array_key_exists('maximum_disk_space', $data)) {
-                $object->setMaximumDiskSpace($this->denormalizer->denormalize($data['maximum_disk_space'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_disk_space']);
-            }
-            if (\array_key_exists('maximum_managed_organizations', $data)) {
-                $object->setMaximumManagedOrganizations($this->denormalizer->denormalize($data['maximum_managed_organizations'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_managed_organizations']);
-            }
-            if (\array_key_exists('maximum_unallocated_ip_addresses', $data)) {
-                $object->setMaximumUnallocatedIpAddresses($this->denormalizer->denormalize($data['maximum_unallocated_ip_addresses'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_unallocated_ip_addresses']);
-            }
-            if (\array_key_exists('maximum_security_groups', $data)) {
-                $object->setMaximumSecurityGroups($this->denormalizer->denormalize($data['maximum_security_groups'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_security_groups']);
-            }
-            if (\array_key_exists('maximum_virtual_networks', $data)) {
-                $object->setMaximumVirtualNetworks($this->denormalizer->denormalize($data['maximum_virtual_networks'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_virtual_networks']);
-            }
-            if (\array_key_exists('maximum_load_balancers', $data)) {
-                $object->setMaximumLoadBalancers($this->denormalizer->denormalize($data['maximum_load_balancers'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_load_balancers']);
-            }
-            if (\array_key_exists('maximum_dns_zones', $data)) {
-                $object->setMaximumDnsZones($this->denormalizer->denormalize($data['maximum_dns_zones'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_dns_zones']);
-            }
-            if (\array_key_exists('maximum_certificates', $data)) {
-                $object->setMaximumCertificates($this->denormalizer->denormalize($data['maximum_certificates'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_certificates']);
-            }
-            if (\array_key_exists('maximum_file_storage_volumes', $data)) {
-                $object->setMaximumFileStorageVolumes($this->denormalizer->denormalize($data['maximum_file_storage_volumes'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_file_storage_volumes']);
-            }
-            if (\array_key_exists('maximum_isos', $data)) {
-                $object->setMaximumIsos($this->denormalizer->denormalize($data['maximum_isos'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_isos']);
-            }
-            if (\array_key_exists('maximum_disk_size', $data)) {
-                $object->setMaximumDiskSize($this->denormalizer->denormalize($data['maximum_disk_size'], \KatapultAPI\Core\Model\IntegerOrUnlimited::class, 'json', $context));
-                unset($data['maximum_disk_size']);
-            }
-            if (\array_key_exists('minimum_disk_size', $data)) {
-                $object->setMinimumDiskSize($this->denormalizer->denormalize($data['minimum_disk_size'], \KatapultAPI\Core\Model\IntegerValue::class, 'json', $context));
-                unset($data['minimum_disk_size']);
-            }
-            if (\array_key_exists('flexible_virtual_machine_resources', $data)) {
-                $object->setFlexibleVirtualMachineResources($data['flexible_virtual_machine_resources']);
-                unset($data['flexible_virtual_machine_resources']);
-            }
-            if (\array_key_exists('allow_suspension', $data)) {
-                $object->setAllowSuspension($data['allow_suspension']);
-                unset($data['allow_suspension']);
-            }
-            if (\array_key_exists('allow_restricted_traffic_types', $data)) {
-                $object->setAllowRestrictedTrafficTypes($data['allow_restricted_traffic_types']);
-                unset($data['allow_restricted_traffic_types']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('maximumUninvoicedBalance') && null !== $object->getMaximumUninvoicedBalance()) {
-                $data['maximum_uninvoiced_balance'] = $this->normalizer->normalize($object->getMaximumUninvoicedBalance(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumCreditBalance') && null !== $object->getMaximumCreditBalance()) {
-                $data['maximum_credit_balance'] = $this->normalizer->normalize($object->getMaximumCreditBalance(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumDebtOnResourceCreation') && null !== $object->getMaximumDebtOnResourceCreation()) {
-                $data['maximum_debt_on_resource_creation'] = $this->normalizer->normalize($object->getMaximumDebtOnResourceCreation(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumVirtualMachines') && null !== $object->getMaximumVirtualMachines()) {
-                $data['maximum_virtual_machines'] = $this->normalizer->normalize($object->getMaximumVirtualMachines(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumVirtualMachineMemory') && null !== $object->getMaximumVirtualMachineMemory()) {
-                $data['maximum_virtual_machine_memory'] = $this->normalizer->normalize($object->getMaximumVirtualMachineMemory(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumDiskSpace') && null !== $object->getMaximumDiskSpace()) {
-                $data['maximum_disk_space'] = $this->normalizer->normalize($object->getMaximumDiskSpace(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumManagedOrganizations') && null !== $object->getMaximumManagedOrganizations()) {
-                $data['maximum_managed_organizations'] = $this->normalizer->normalize($object->getMaximumManagedOrganizations(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumUnallocatedIpAddresses') && null !== $object->getMaximumUnallocatedIpAddresses()) {
-                $data['maximum_unallocated_ip_addresses'] = $this->normalizer->normalize($object->getMaximumUnallocatedIpAddresses(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumSecurityGroups') && null !== $object->getMaximumSecurityGroups()) {
-                $data['maximum_security_groups'] = $this->normalizer->normalize($object->getMaximumSecurityGroups(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumVirtualNetworks') && null !== $object->getMaximumVirtualNetworks()) {
-                $data['maximum_virtual_networks'] = $this->normalizer->normalize($object->getMaximumVirtualNetworks(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumLoadBalancers') && null !== $object->getMaximumLoadBalancers()) {
-                $data['maximum_load_balancers'] = $this->normalizer->normalize($object->getMaximumLoadBalancers(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumDnsZones') && null !== $object->getMaximumDnsZones()) {
-                $data['maximum_dns_zones'] = $this->normalizer->normalize($object->getMaximumDnsZones(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumCertificates') && null !== $object->getMaximumCertificates()) {
-                $data['maximum_certificates'] = $this->normalizer->normalize($object->getMaximumCertificates(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumFileStorageVolumes') && null !== $object->getMaximumFileStorageVolumes()) {
-                $data['maximum_file_storage_volumes'] = $this->normalizer->normalize($object->getMaximumFileStorageVolumes(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumIsos') && null !== $object->getMaximumIsos()) {
-                $data['maximum_isos'] = $this->normalizer->normalize($object->getMaximumIsos(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumDiskSize') && null !== $object->getMaximumDiskSize()) {
-                $data['maximum_disk_size'] = $this->normalizer->normalize($object->getMaximumDiskSize(), 'json', $context);
-            }
-            if ($object->isInitialized('minimumDiskSize') && null !== $object->getMinimumDiskSize()) {
-                $data['minimum_disk_size'] = $this->normalizer->normalize($object->getMinimumDiskSize(), 'json', $context);
-            }
-            if ($object->isInitialized('flexibleVirtualMachineResources') && null !== $object->getFlexibleVirtualMachineResources()) {
-                $data['flexible_virtual_machine_resources'] = $object->getFlexibleVirtualMachineResources();
-            }
-            if ($object->isInitialized('allowSuspension') && null !== $object->getAllowSuspension()) {
-                $data['allow_suspension'] = $object->getAllowSuspension();
-            }
-            if ($object->isInitialized('allowRestrictedTrafficTypes') && null !== $object->getAllowRestrictedTrafficTypes()) {
-                $data['allow_restricted_traffic_types'] = $object->getAllowRestrictedTrafficTypes();
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('maximumUninvoicedBalance', get_object_vars($data)) && null !== ($data->maximumUninvoicedBalance ?? null)) {
+            $normalized = $this->normalizer->normalize($data->maximumUninvoicedBalance, 'json', $context);
+            $dataArray['maximum_uninvoiced_balance'] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+        }
+        if (array_key_exists('maximumCreditBalance', get_object_vars($data)) && null !== ($data->maximumCreditBalance ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->maximumCreditBalance, 'json', $context);
+            $dataArray['maximum_credit_balance'] = \is_iterable($normalized_1) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        if (array_key_exists('maximumDebtOnResourceCreation', get_object_vars($data)) && null !== ($data->maximumDebtOnResourceCreation ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->maximumDebtOnResourceCreation, 'json', $context);
+            $dataArray['maximum_debt_on_resource_creation'] = \is_iterable($normalized_2) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        if (array_key_exists('maximumVirtualMachines', get_object_vars($data)) && null !== ($data->maximumVirtualMachines ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->maximumVirtualMachines, 'json', $context);
+            $dataArray['maximum_virtual_machines'] = \is_iterable($normalized_3) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        if (array_key_exists('maximumVirtualMachineMemory', get_object_vars($data)) && null !== ($data->maximumVirtualMachineMemory ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->maximumVirtualMachineMemory, 'json', $context);
+            $dataArray['maximum_virtual_machine_memory'] = \is_iterable($normalized_4) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_4) : $normalized_4;
+        }
+        if (array_key_exists('maximumDiskSpace', get_object_vars($data)) && null !== ($data->maximumDiskSpace ?? null)) {
+            $normalized_5 = $this->normalizer->normalize($data->maximumDiskSpace, 'json', $context);
+            $dataArray['maximum_disk_space'] = \is_iterable($normalized_5) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_5) : $normalized_5;
+        }
+        if (array_key_exists('maximumManagedOrganizations', get_object_vars($data)) && null !== ($data->maximumManagedOrganizations ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->maximumManagedOrganizations, 'json', $context);
+            $dataArray['maximum_managed_organizations'] = \is_iterable($normalized_6) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_6) : $normalized_6;
+        }
+        if (array_key_exists('maximumUnallocatedIpAddresses', get_object_vars($data)) && null !== ($data->maximumUnallocatedIpAddresses ?? null)) {
+            $normalized_7 = $this->normalizer->normalize($data->maximumUnallocatedIpAddresses, 'json', $context);
+            $dataArray['maximum_unallocated_ip_addresses'] = \is_iterable($normalized_7) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_7) : $normalized_7;
+        }
+        if (array_key_exists('maximumSecurityGroups', get_object_vars($data)) && null !== ($data->maximumSecurityGroups ?? null)) {
+            $normalized_8 = $this->normalizer->normalize($data->maximumSecurityGroups, 'json', $context);
+            $dataArray['maximum_security_groups'] = \is_iterable($normalized_8) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_8) : $normalized_8;
+        }
+        if (array_key_exists('maximumVirtualNetworks', get_object_vars($data)) && null !== ($data->maximumVirtualNetworks ?? null)) {
+            $normalized_9 = $this->normalizer->normalize($data->maximumVirtualNetworks, 'json', $context);
+            $dataArray['maximum_virtual_networks'] = \is_iterable($normalized_9) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_9) : $normalized_9;
+        }
+        if (array_key_exists('maximumLoadBalancers', get_object_vars($data)) && null !== ($data->maximumLoadBalancers ?? null)) {
+            $normalized_10 = $this->normalizer->normalize($data->maximumLoadBalancers, 'json', $context);
+            $dataArray['maximum_load_balancers'] = \is_iterable($normalized_10) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_10) : $normalized_10;
+        }
+        if (array_key_exists('maximumDnsZones', get_object_vars($data)) && null !== ($data->maximumDnsZones ?? null)) {
+            $normalized_11 = $this->normalizer->normalize($data->maximumDnsZones, 'json', $context);
+            $dataArray['maximum_dns_zones'] = \is_iterable($normalized_11) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_11) : $normalized_11;
+        }
+        if (array_key_exists('maximumCertificates', get_object_vars($data)) && null !== ($data->maximumCertificates ?? null)) {
+            $normalized_12 = $this->normalizer->normalize($data->maximumCertificates, 'json', $context);
+            $dataArray['maximum_certificates'] = \is_iterable($normalized_12) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_12) : $normalized_12;
+        }
+        if (array_key_exists('maximumFileStorageVolumes', get_object_vars($data)) && null !== ($data->maximumFileStorageVolumes ?? null)) {
+            $normalized_13 = $this->normalizer->normalize($data->maximumFileStorageVolumes, 'json', $context);
+            $dataArray['maximum_file_storage_volumes'] = \is_iterable($normalized_13) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_13) : $normalized_13;
+        }
+        if (array_key_exists('maximumIsos', get_object_vars($data)) && null !== ($data->maximumIsos ?? null)) {
+            $normalized_14 = $this->normalizer->normalize($data->maximumIsos, 'json', $context);
+            $dataArray['maximum_isos'] = \is_iterable($normalized_14) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_14) : $normalized_14;
+        }
+        if (array_key_exists('maximumDiskSize', get_object_vars($data)) && null !== ($data->maximumDiskSize ?? null)) {
+            $normalized_15 = $this->normalizer->normalize($data->maximumDiskSize, 'json', $context);
+            $dataArray['maximum_disk_size'] = \is_iterable($normalized_15) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_15) : $normalized_15;
+        }
+        if (array_key_exists('minimumDiskSize', get_object_vars($data)) && null !== ($data->minimumDiskSize ?? null)) {
+            $normalized_16 = $this->normalizer->normalize($data->minimumDiskSize, 'json', $context);
+            $dataArray['minimum_disk_size'] = \is_iterable($normalized_16) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_16) : $normalized_16;
+        }
+        if (array_key_exists('flexibleVirtualMachineResources', get_object_vars($data)) && null !== ($data->flexibleVirtualMachineResources ?? null)) {
+            $dataArray['flexible_virtual_machine_resources'] = $data->flexibleVirtualMachineResources;
+        }
+        if (array_key_exists('allowSuspension', get_object_vars($data)) && null !== ($data->allowSuspension ?? null)) {
+            $dataArray['allow_suspension'] = $data->allowSuspension;
+        }
+        if (array_key_exists('allowRestrictedTrafficTypes', get_object_vars($data)) && null !== ($data->allowRestrictedTrafficTypes ?? null)) {
+            $dataArray['allow_restricted_traffic_types'] = $data->allowRestrictedTrafficTypes;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\OrganizationPolicy::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\OrganizationPolicy::class => false];
     }
 }

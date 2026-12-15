@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinesVirtualMachineDiskBackupPoliciesPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachinesVirtualMachineDiskBackupPoliciesPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var VirtualMachineLookup
-     */
-    protected $virtualMachine;
-    /**
-     * @var DiskBackupPolicyArguments
-     */
-    protected $properties;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
      */
-    public function getVirtualMachine(): VirtualMachineLookup
+    public VirtualMachineLookup $virtualMachine;
+    public DiskBackupPolicyArguments $properties;
+
+    public function definedProperties(): array
     {
-        return $this->virtualMachine;
-    }
-
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setVirtualMachine(VirtualMachineLookup $virtualMachine): self
-    {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
-    }
-
-    public function getProperties(): DiskBackupPolicyArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(DiskBackupPolicyArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
+        return ['virtualMachine' => 'virtual_machine', 'properties' => 'properties'];
     }
 }

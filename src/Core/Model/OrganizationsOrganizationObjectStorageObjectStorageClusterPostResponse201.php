@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The object storage account that was created.
-     *
-     * @var OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201ObjectStorageAccount
-     */
-    protected $objectStorageAccount;
-
+    use AdditionalAndPatternProperties;
     /**
      * The object storage account that was created.
      */
-    public function getObjectStorageAccount(): OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201ObjectStorageAccount
-    {
-        return $this->objectStorageAccount;
-    }
+    public ObjectStorageAccount $objectStorageAccount;
 
-    /**
-     * The object storage account that was created.
-     */
-    public function setObjectStorageAccount(OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201ObjectStorageAccount $objectStorageAccount): self
+    public function definedProperties(): array
     {
-        $this->initialized['objectStorageAccount'] = true;
-        $this->objectStorageAccount = $objectStorageAccount;
-
-        return $this;
+        return ['objectStorageAccount' => 'object_storage_account'];
     }
 }

@@ -10,213 +10,47 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class FileStorageVolumeArguments extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class FileStorageVolumeArguments implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * Unique name to help identify the volume.
-     *
-     * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * All 'data_center[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var DataCenterLookup
      */
-    protected $dataCenter;
+    public DataCenterLookup $dataCenter;
     /**
      * @var list<string>
      */
-    protected $associations;
-    /**
-     * Only available on Generation 2 file storage volumes. Whether file access times are updated.
-     *
-     * @var bool
-     */
-    protected $atimeUpdate;
-    /**
-     * Only available on Generation 2 file storage volumes. Whether NFS root users are mapped to anonymous users.
-     *
-     * @var bool
-     */
-    protected $nfsRootSquash;
-    /**
-     * Only available on Generation 2 file storage volumes. Whether all NFS users are mapped to anonymous users.
-     *
-     * @var bool
-     */
-    protected $nfsAllSquash;
-    /**
-     * Only available on Generation 2 file storage volumes. The anonymous NFS user ID.
-     *
-     * @var int
-     */
-    protected $nfsAnonUid;
-    /**
-     * Only available on Generation 2 file storage volumes. The anonymous NFS group ID.
-     *
-     * @var int
-     */
-    protected $nfsAnonGid;
-
-    /**
-     * Unique name to help identify the volume.
-     */
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    /**
-     * Unique name to help identify the volume.
-     */
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    /**
-     * All 'data_center[]' params are mutually exclusive, only one can be provided.
-     */
-    public function getDataCenter(): DataCenterLookup
-    {
-        return $this->dataCenter;
-    }
-
-    /**
-     * All 'data_center[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setDataCenter(DataCenterLookup $dataCenter): self
-    {
-        $this->initialized['dataCenter'] = true;
-        $this->dataCenter = $dataCenter;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getAssociations(): array
-    {
-        return $this->associations;
-    }
-
-    /**
-     * @param list<string> $associations
-     */
-    public function setAssociations(array $associations): self
-    {
-        $this->initialized['associations'] = true;
-        $this->associations = $associations;
-
-        return $this;
-    }
-
+    public array $associations;
     /**
      * Only available on Generation 2 file storage volumes. Whether file access times are updated.
      */
-    public function getAtimeUpdate(): bool
-    {
-        return $this->atimeUpdate;
-    }
-
-    /**
-     * Only available on Generation 2 file storage volumes. Whether file access times are updated.
-     */
-    public function setAtimeUpdate(bool $atimeUpdate): self
-    {
-        $this->initialized['atimeUpdate'] = true;
-        $this->atimeUpdate = $atimeUpdate;
-
-        return $this;
-    }
-
+    public bool $atimeUpdate;
     /**
      * Only available on Generation 2 file storage volumes. Whether NFS root users are mapped to anonymous users.
      */
-    public function getNfsRootSquash(): bool
-    {
-        return $this->nfsRootSquash;
-    }
-
-    /**
-     * Only available on Generation 2 file storage volumes. Whether NFS root users are mapped to anonymous users.
-     */
-    public function setNfsRootSquash(bool $nfsRootSquash): self
-    {
-        $this->initialized['nfsRootSquash'] = true;
-        $this->nfsRootSquash = $nfsRootSquash;
-
-        return $this;
-    }
-
+    public bool $nfsRootSquash;
     /**
      * Only available on Generation 2 file storage volumes. Whether all NFS users are mapped to anonymous users.
      */
-    public function getNfsAllSquash(): bool
-    {
-        return $this->nfsAllSquash;
-    }
-
-    /**
-     * Only available on Generation 2 file storage volumes. Whether all NFS users are mapped to anonymous users.
-     */
-    public function setNfsAllSquash(bool $nfsAllSquash): self
-    {
-        $this->initialized['nfsAllSquash'] = true;
-        $this->nfsAllSquash = $nfsAllSquash;
-
-        return $this;
-    }
-
+    public bool $nfsAllSquash;
     /**
      * Only available on Generation 2 file storage volumes. The anonymous NFS user ID.
      */
-    public function getNfsAnonUid(): int
-    {
-        return $this->nfsAnonUid;
-    }
-
-    /**
-     * Only available on Generation 2 file storage volumes. The anonymous NFS user ID.
-     */
-    public function setNfsAnonUid(int $nfsAnonUid): self
-    {
-        $this->initialized['nfsAnonUid'] = true;
-        $this->nfsAnonUid = $nfsAnonUid;
-
-        return $this;
-    }
-
+    public int $nfsAnonUid;
     /**
      * Only available on Generation 2 file storage volumes. The anonymous NFS group ID.
      */
-    public function getNfsAnonGid(): int
-    {
-        return $this->nfsAnonGid;
-    }
+    public int $nfsAnonGid;
 
-    /**
-     * Only available on Generation 2 file storage volumes. The anonymous NFS group ID.
-     */
-    public function setNfsAnonGid(int $nfsAnonGid): self
+    public function definedProperties(): array
     {
-        $this->initialized['nfsAnonGid'] = true;
-        $this->nfsAnonGid = $nfsAnonGid;
-
-        return $this;
+        return ['name' => 'name', 'dataCenter' => 'data_center', 'associations' => 'associations', 'atimeUpdate' => 'atime_update', 'nfsRootSquash' => 'nfs_root_squash', 'nfsAllSquash' => 'nfs_all_squash', 'nfsAnonUid' => 'nfs_anon_uid', 'nfsAnonGid' => 'nfs_anon_gid'];
     }
 }

@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationTagsGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OrganizationsOrganizationTagsGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The details for the tags on the organization.
      *
      * @var list<GetOrganizationTags200ResponseTags>
      */
-    protected $tags;
+    public array $tags;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The details for the tags on the organization.
-     *
-     * @return list<GetOrganizationTags200ResponseTags>
-     */
-    public function getTags(): array
-    {
-        return $this->tags;
-    }
-
-    /**
-     * The details for the tags on the organization.
-     *
-     * @param list<GetOrganizationTags200ResponseTags> $tags
-     */
-    public function setTags(array $tags): self
-    {
-        $this->initialized['tags'] = true;
-        $this->tags = $tags;
-
-        return $this;
+        return ['pagination' => 'pagination', 'tags' => 'tags'];
     }
 }

@@ -10,74 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ContainerRegistryBlob extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ContainerRegistryBlob implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $digest;
-    /**
-     * Size of the blob in bytes.
-     *
-     * @var int
-     */
-    protected $size;
-    /**
-     * @var string
-     */
-    protected $mediaType;
-
-    public function getDigest(): string
-    {
-        return $this->digest;
-    }
-
-    public function setDigest(string $digest): self
-    {
-        $this->initialized['digest'] = true;
-        $this->digest = $digest;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public string $digest;
     /**
      * Size of the blob in bytes.
      */
-    public function getSize(): int
+    public int $size;
+    public string $mediaType;
+
+    public function definedProperties(): array
     {
-        return $this->size;
-    }
-
-    /**
-     * Size of the blob in bytes.
-     */
-    public function setSize(int $size): self
-    {
-        $this->initialized['size'] = true;
-        $this->size = $size;
-
-        return $this;
-    }
-
-    public function getMediaType(): string
-    {
-        return $this->mediaType;
-    }
-
-    public function setMediaType(string $mediaType): self
-    {
-        $this->initialized['mediaType'] = true;
-        $this->mediaType = $mediaType;
-
-        return $this;
+        return ['digest' => 'digest', 'size' => 'size', 'mediaType' => 'media_type'];
     }
 }

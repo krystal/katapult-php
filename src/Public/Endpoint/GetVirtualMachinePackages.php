@@ -15,12 +15,14 @@ class GetVirtualMachinePackages extends \KatapultAPI\Public\Runtime\Client\BaseE
     use \KatapultAPI\Public\Runtime\Client\EndpointTrait;
 
     /**
-     * Return the currently available virtual machine packages.
+     * Virtual machine packages.
      *
-     * @param array $queryParameters {
-     *                               'page': int, The page number to request. If not provided, the first page will be returned.
-     *                               'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     *                               }
+     * Return the currently available virtual machine packages
+     *
+     * @param array{
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
     {
@@ -37,7 +39,7 @@ class GetVirtualMachinePackages extends \KatapultAPI\Public\Runtime\Client\BaseE
         return '/virtual_machine_packages';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -60,28 +62,40 @@ class GetVirtualMachinePackages extends \KatapultAPI\Public\Runtime\Client\BaseE
     }
 
     /**
-     * @return \KatapultAPI\Public\Model\VirtualMachinePackagesGetResponse200|null
+     * @return \KatapultAPI\Public\Model\VirtualMachinePackagesGetResponse200
      *
      * @throws \KatapultAPI\Public\Exception\GetVirtualMachinePackagesForbiddenException
      * @throws \KatapultAPI\Public\Exception\GetVirtualMachinePackagesTooManyRequestsException
+     * @throws \KatapultAPI\Public\Exception\BadResponseException
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'KatapultAPI\Public\Model\VirtualMachinePackagesGetResponse200', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'KatapultAPI\Public\Model\VirtualMachinePackagesGetResponse200', 'json');
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Public\Exception\GetVirtualMachinePackagesForbiddenException($serializer->deserialize($body, 'KatapultAPI\Public\Model\ResponseAPIAuthenticator403Response', 'json'), $response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Public\Exception\GetVirtualMachinePackagesForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Public\Model\ResponseAPIAuthenticator403Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Public\Exception\GetVirtualMachinePackagesTooManyRequestsException($serializer->deserialize($body, 'KatapultAPI\Public\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Public\Exception\GetVirtualMachinePackagesTooManyRequestsException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Public\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
         }
+        throw new \KatapultAPI\Public\Exception\BadResponseException($status, $body, $response);
     }
 
     public function getAuthenticationScopes(): array
     {
         return [];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return \KatapultAPI\Public\Model\VirtualMachinePackagesGetResponse200::class;
     }
 }

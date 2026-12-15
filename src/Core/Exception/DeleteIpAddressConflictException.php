@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class DeleteIpAddressConflictException extends ConflictException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseResourceDoesNotSupportUnallocationResponse
-     */
-    private $responseResourceDoesNotSupportUnallocationResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseResourceDoesNotSupportUnallocationResponse $responseResourceDoesNotSupportUnallocationResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseResourceDoesNotSupportUnallocationResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseResourceDoesNotSupportUnallocationResponse $responseResourceDoesNotSupportUnallocationResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('The resource this IP address belongs to does not allow you to unallocate it.');
-        $this->responseResourceDoesNotSupportUnallocationResponse = $responseResourceDoesNotSupportUnallocationResponse;
-        $this->response = $response;
     }
 
     public function getResponseResourceDoesNotSupportUnallocationResponse(): \KatapultAPI\Core\Model\ResponseResourceDoesNotSupportUnallocationResponse
@@ -33,7 +30,7 @@ class DeleteIpAddressConflictException extends ConflictException
         return $this->responseResourceDoesNotSupportUnallocationResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

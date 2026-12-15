@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetVirtualMachineAuthorizedKeysNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseNoVirtualMachineForAPITokenResponse
-     */
-    private $responseNoVirtualMachineForAPITokenResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseNoVirtualMachineForAPITokenResponse $responseNoVirtualMachineForAPITokenResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseNoVirtualMachineForAPITokenResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseNoVirtualMachineForAPITokenResponse $responseNoVirtualMachineForAPITokenResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No virtual machine was found for the provided API token');
-        $this->responseNoVirtualMachineForAPITokenResponse = $responseNoVirtualMachineForAPITokenResponse;
-        $this->response = $response;
     }
 
     public function getResponseNoVirtualMachineForAPITokenResponse(): \KatapultAPI\Core\Model\ResponseNoVirtualMachineForAPITokenResponse
@@ -33,7 +30,7 @@ class GetVirtualMachineAuthorizedKeysNotFoundException extends NotFoundException
         return $this->responseNoVirtualMachineForAPITokenResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

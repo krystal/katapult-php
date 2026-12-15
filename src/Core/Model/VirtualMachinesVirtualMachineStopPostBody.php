@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinesVirtualMachineStopPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachinesVirtualMachineStopPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var VirtualMachineLookup
-     */
-    protected $virtualMachine;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
      */
-    public function getVirtualMachine(): VirtualMachineLookup
-    {
-        return $this->virtualMachine;
-    }
+    public VirtualMachineLookup $virtualMachine;
 
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setVirtualMachine(VirtualMachineLookup $virtualMachine): self
+    public function definedProperties(): array
     {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
+        return ['virtualMachine' => 'virtual_machine'];
     }
 }

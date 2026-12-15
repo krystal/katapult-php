@@ -10,72 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Public\Model;
 
-class Price extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Public\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Public\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var float
-     */
-    protected $price;
+class Price implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public float $price;
     /**
      * @var list<Currency>
      */
-    protected $currency;
+    public array $currency;
 
-    public function getId(): string
+    public function definedProperties(): array
     {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getPrice(): float
-    {
-        return $this->price;
-    }
-
-    public function setPrice(float $price): self
-    {
-        $this->initialized['price'] = true;
-        $this->price = $price;
-
-        return $this;
-    }
-
-    /**
-     * @return list<Currency>
-     */
-    public function getCurrency(): array
-    {
-        return $this->currency;
-    }
-
-    /**
-     * @param list<Currency> $currency
-     */
-    public function setCurrency(array $currency): self
-    {
-        $this->initialized['currency'] = true;
-        $this->currency = $currency;
-
-        return $this;
+        return ['id' => 'id', 'price' => 'price', 'currency' => 'currency'];
     }
 }

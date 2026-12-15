@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class TrashObjectsTrashObjectRestorePostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class TrashObjectsTrashObjectRestorePostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'trash_object[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var TrashObjectLookup
-     */
-    protected $trashObject;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'trash_object[]' params are mutually exclusive, only one can be provided.
      */
-    public function getTrashObject(): TrashObjectLookup
-    {
-        return $this->trashObject;
-    }
+    public TrashObjectLookup $trashObject;
 
-    /**
-     * All 'trash_object[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setTrashObject(TrashObjectLookup $trashObject): self
+    public function definedProperties(): array
     {
-        $this->initialized['trashObject'] = true;
-        $this->trashObject = $trashObject;
-
-        return $this;
+        return ['trashObject' => 'trash_object'];
     }
 }

@@ -10,80 +10,24 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationApiTokensPostBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class OrganizationsOrganizationApiTokensPostBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var OrganizationLookup
      */
-    protected $organization;
-    /**
-     * @var APITokenArguments
-     */
-    protected $properties;
+    public OrganizationLookup $organization;
+    public APITokenArguments $properties;
     /**
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     */
-    public function getOrganization(): OrganizationLookup
+    public function definedProperties(): array
     {
-        return $this->organization;
-    }
-
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setOrganization(OrganizationLookup $organization): self
-    {
-        $this->initialized['organization'] = true;
-        $this->organization = $organization;
-
-        return $this;
-    }
-
-    public function getProperties(): APITokenArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(APITokenArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
-    }
-
-    /**
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['organization' => 'organization', 'properties' => 'properties', 'annotations' => 'annotations'];
     }
 }

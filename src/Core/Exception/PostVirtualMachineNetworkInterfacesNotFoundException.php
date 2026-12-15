@@ -12,18 +12,25 @@ namespace KatapultAPI\Core\Exception;
 
 class PostVirtualMachineNetworkInterfacesNotFoundException extends NotFoundException
 {
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(?\Psr\Http\Message\ResponseInterface $response = null)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\VirtualMachineNotFoundSchema|\KatapultAPI\Core\Model\NetworkNotFoundSchema|\KatapultAPI\Core\Model\VirtualNetworkNotFoundSchema|\KatapultAPI\Core\Model\NetworkSpeedProfileNotFoundSchema
+         */
+        private readonly \KatapultAPI\Core\Model\VirtualMachineNotFoundSchema|\KatapultAPI\Core\Model\NetworkNotFoundSchema|\KatapultAPI\Core\Model\VirtualNetworkNotFoundSchema|\KatapultAPI\Core\Model\NetworkSpeedProfileNotFoundSchema $model,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('404 error response');
-        $this->response = $response;
     }
 
-    public function getResponse(): ?\Psr\Http\Message\ResponseInterface
+    public function getModel(): \KatapultAPI\Core\Model\VirtualMachineNotFoundSchema|\KatapultAPI\Core\Model\NetworkNotFoundSchema|\KatapultAPI\Core\Model\VirtualNetworkNotFoundSchema|\KatapultAPI\Core\Model\NetworkSpeedProfileNotFoundSchema
+    {
+        return $this->model;
+    }
+
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

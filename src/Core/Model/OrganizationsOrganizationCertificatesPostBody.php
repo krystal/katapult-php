@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationCertificatesPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationsOrganizationCertificatesPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var OrganizationLookup
-     */
-    protected $organization;
-    /**
-     * @var CertificateArguments
-     */
-    protected $properties;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'organization[]' params are mutually exclusive, only one can be provided.
      */
-    public function getOrganization(): OrganizationLookup
+    public OrganizationLookup $organization;
+    public CertificateArguments $properties;
+
+    public function definedProperties(): array
     {
-        return $this->organization;
-    }
-
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setOrganization(OrganizationLookup $organization): self
-    {
-        $this->initialized['organization'] = true;
-        $this->organization = $organization;
-
-        return $this;
-    }
-
-    public function getProperties(): CertificateArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(CertificateArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
+        return ['organization' => 'organization', 'properties' => 'properties'];
     }
 }

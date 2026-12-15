@@ -10,115 +10,31 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class IpAddressesIpAddressPatchBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class IpAddressesIpAddressPatchBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'ip_address[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var IPAddressLookup
-     */
-    protected $ipAddress;
-    /**
-     * Whether or not to set this address as a VIP.
-     *
-     * @var bool
-     */
-    protected $vip;
-    /**
-     * The label to give this address if setting it as a VIP.
-     *
-     * @var string
-     */
-    protected $label;
-    /**
-     * The reverse DNS to set for this IP address.
-     *
-     * @var string
-     */
-    protected $reverseDns;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'ip_address[]' params are mutually exclusive, only one can be provided.
      */
-    public function getIpAddress(): IPAddressLookup
-    {
-        return $this->ipAddress;
-    }
-
-    /**
-     * All 'ip_address[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setIpAddress(IPAddressLookup $ipAddress): self
-    {
-        $this->initialized['ipAddress'] = true;
-        $this->ipAddress = $ipAddress;
-
-        return $this;
-    }
-
+    public IPAddressLookup $ipAddress;
     /**
      * Whether or not to set this address as a VIP.
      */
-    public function getVip(): bool
-    {
-        return $this->vip;
-    }
-
-    /**
-     * Whether or not to set this address as a VIP.
-     */
-    public function setVip(bool $vip): self
-    {
-        $this->initialized['vip'] = true;
-        $this->vip = $vip;
-
-        return $this;
-    }
-
+    public bool $vip;
     /**
      * The label to give this address if setting it as a VIP.
      */
-    public function getLabel(): string
-    {
-        return $this->label;
-    }
-
-    /**
-     * The label to give this address if setting it as a VIP.
-     */
-    public function setLabel(string $label): self
-    {
-        $this->initialized['label'] = true;
-        $this->label = $label;
-
-        return $this;
-    }
-
+    public string $label;
     /**
      * The reverse DNS to set for this IP address.
      */
-    public function getReverseDns(): string
-    {
-        return $this->reverseDns;
-    }
+    public string $reverseDns;
 
-    /**
-     * The reverse DNS to set for this IP address.
-     */
-    public function setReverseDns(string $reverseDns): self
+    public function definedProperties(): array
     {
-        $this->initialized['reverseDns'] = true;
-        $this->reverseDns = $reverseDns;
-
-        return $this;
+        return ['ipAddress' => 'ip_address', 'vip' => 'vip', 'label' => 'label', 'reverseDns' => 'reverse_dns'];
     }
 }

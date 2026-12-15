@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetOrganizationUsersWithAccess200ResponseUsers extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GetOrganizationUsersWithAccess200ResponseUsers implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public ?User $user;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var GetOrganizationUsersWithAccess200ResponseUsersUser|null
-     */
-    protected $user;
-
-    public function getUser(): ?GetOrganizationUsersWithAccess200ResponseUsersUser
-    {
-        return $this->user;
-    }
-
-    public function setUser(?GetOrganizationUsersWithAccess200ResponseUsersUser $user): self
-    {
-        $this->initialized['user'] = true;
-        $this->user = $user;
-
-        return $this;
+        return ['user' => 'user'];
     }
 }

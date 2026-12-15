@@ -10,66 +10,18 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DeleteLoadBalancer200ResponseLoadBalancer extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DeleteLoadBalancer200ResponseLoadBalancer implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
+    public ?string $apiReference;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var string|null
-     */
-    protected $apiReference;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getApiReference(): ?string
-    {
-        return $this->apiReference;
-    }
-
-    public function setApiReference(?string $apiReference): self
-    {
-        $this->initialized['apiReference'] = true;
-        $this->apiReference = $apiReference;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'apiReference' => 'api_reference'];
     }
 }

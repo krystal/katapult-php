@@ -12,20 +12,17 @@ namespace KatapultAPI\Public\Exception;
 
 class GetStatsForbiddenException extends ForbiddenException
 {
-    /**
-     * @var \KatapultAPI\Public\Model\ResponseAPIAuthenticator403Response
-     */
-    private $responseAPIAuthenticator403Response;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Public\Model\ResponseAPIAuthenticator403Response $responseAPIAuthenticator403Response, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Public\Model\ResponseAPIAuthenticator403Response
+         */
+        private readonly \KatapultAPI\Public\Model\ResponseAPIAuthenticator403Response $responseAPIAuthenticator403Response,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('403 error response');
-        $this->responseAPIAuthenticator403Response = $responseAPIAuthenticator403Response;
-        $this->response = $response;
     }
 
     public function getResponseAPIAuthenticator403Response(): \KatapultAPI\Public\Model\ResponseAPIAuthenticator403Response
@@ -33,7 +30,7 @@ class GetStatsForbiddenException extends ForbiddenException
         return $this->responseAPIAuthenticator403Response;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

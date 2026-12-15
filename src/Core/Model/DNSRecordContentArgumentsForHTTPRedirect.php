@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DNSRecordContentArgumentsForHTTPRedirect extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DNSRecordContentArgumentsForHTTPRedirect implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $url;
+    public string $httpStatus;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $url;
-    /**
-     * @var string
-     */
-    protected $httpStatus;
-
-    public function getUrl(): string
-    {
-        return $this->url;
-    }
-
-    public function setUrl(string $url): self
-    {
-        $this->initialized['url'] = true;
-        $this->url = $url;
-
-        return $this;
-    }
-
-    public function getHttpStatus(): string
-    {
-        return $this->httpStatus;
-    }
-
-    public function setHttpStatus(string $httpStatus): self
-    {
-        $this->initialized['httpStatus'] = true;
-        $this->httpStatus = $httpStatus;
-
-        return $this;
+        return ['url' => 'url', 'httpStatus' => 'http_status'];
     }
 }

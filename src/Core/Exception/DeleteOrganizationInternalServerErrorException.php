@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class DeleteOrganizationInternalServerErrorException extends InternalServerErrorException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseDeletionFailedResponse
-     */
-    private $responseDeletionFailedResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseDeletionFailedResponse $responseDeletionFailedResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseDeletionFailedResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseDeletionFailedResponse $responseDeletionFailedResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('An error occurred while deleting the organization. Check all deletion steps are satisfied.');
-        $this->responseDeletionFailedResponse = $responseDeletionFailedResponse;
-        $this->response = $response;
     }
 
     public function getResponseDeletionFailedResponse(): \KatapultAPI\Core\Model\ResponseDeletionFailedResponse
@@ -33,7 +30,7 @@ class DeleteOrganizationInternalServerErrorException extends InternalServerError
         return $this->responseDeletionFailedResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

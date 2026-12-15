@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The deleted network interface details.
-     *
-     * @var VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200VirtualMachineNetworkInterface
-     */
-    protected $virtualMachineNetworkInterface;
-
+    use AdditionalAndPatternProperties;
     /**
      * The deleted network interface details.
      */
-    public function getVirtualMachineNetworkInterface(): VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200VirtualMachineNetworkInterface
-    {
-        return $this->virtualMachineNetworkInterface;
-    }
+    public DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterface $virtualMachineNetworkInterface;
 
-    /**
-     * The deleted network interface details.
-     */
-    public function setVirtualMachineNetworkInterface(VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200VirtualMachineNetworkInterface $virtualMachineNetworkInterface): self
+    public function definedProperties(): array
     {
-        $this->initialized['virtualMachineNetworkInterface'] = true;
-        $this->virtualMachineNetworkInterface = $virtualMachineNetworkInterface;
-
-        return $this;
+        return ['virtualMachineNetworkInterface' => 'virtual_machine_network_interface'];
     }
 }

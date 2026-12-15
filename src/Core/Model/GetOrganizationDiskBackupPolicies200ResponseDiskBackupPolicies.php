@@ -10,117 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetOrganizationDiskBackupPolicies200ResponseDiskBackupPolicies extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GetOrganizationDiskBackupPolicies200ResponseDiskBackupPolicies implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public ?string $description;
+    public int $retention;
+    public float $totalSize;
+    public ?DiskBackupPolicyTarget $target;
+    public GetOrganizationDiskBackupPoliciesPartSchedule $schedule;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string|null
-     */
-    protected $description;
-    /**
-     * @var int
-     */
-    protected $retention;
-    /**
-     * @var float
-     */
-    protected $totalSize;
-    /**
-     * @var GetOrganizationDiskBackupPolicies200ResponseDiskBackupPoliciesTarget|null
-     */
-    protected $target;
-    /**
-     * @var GetOrganizationDiskBackupPoliciesPartSchedule
-     */
-    protected $schedule;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(?string $description): self
-    {
-        $this->initialized['description'] = true;
-        $this->description = $description;
-
-        return $this;
-    }
-
-    public function getRetention(): int
-    {
-        return $this->retention;
-    }
-
-    public function setRetention(int $retention): self
-    {
-        $this->initialized['retention'] = true;
-        $this->retention = $retention;
-
-        return $this;
-    }
-
-    public function getTotalSize(): float
-    {
-        return $this->totalSize;
-    }
-
-    public function setTotalSize(float $totalSize): self
-    {
-        $this->initialized['totalSize'] = true;
-        $this->totalSize = $totalSize;
-
-        return $this;
-    }
-
-    public function getTarget(): ?GetOrganizationDiskBackupPolicies200ResponseDiskBackupPoliciesTarget
-    {
-        return $this->target;
-    }
-
-    public function setTarget(?GetOrganizationDiskBackupPolicies200ResponseDiskBackupPoliciesTarget $target): self
-    {
-        $this->initialized['target'] = true;
-        $this->target = $target;
-
-        return $this;
-    }
-
-    public function getSchedule(): GetOrganizationDiskBackupPoliciesPartSchedule
-    {
-        return $this->schedule;
-    }
-
-    public function setSchedule(GetOrganizationDiskBackupPoliciesPartSchedule $schedule): self
-    {
-        $this->initialized['schedule'] = true;
-        $this->schedule = $schedule;
-
-        return $this;
+        return ['id' => 'id', 'description' => 'description', 'retention' => 'retention', 'totalSize' => 'total_size', 'target' => 'target', 'schedule' => 'schedule'];
     }
 }

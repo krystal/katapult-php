@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class FileStorageVolumesFileStorageVolumeDeleteResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class FileStorageVolumesFileStorageVolumeDeleteResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var TrashObject
-     */
-    protected $trashObject;
-    /**
-     * The file storage volume that has been destroyed.
-     *
-     * @var FileStorageVolumesFileStorageVolumeDeleteResponse200FileStorageVolume
-     */
-    protected $fileStorageVolume;
-
-    public function getTrashObject(): TrashObject
-    {
-        return $this->trashObject;
-    }
-
-    public function setTrashObject(TrashObject $trashObject): self
-    {
-        $this->initialized['trashObject'] = true;
-        $this->trashObject = $trashObject;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public TrashObject $trashObject;
     /**
      * The file storage volume that has been destroyed.
      */
-    public function getFileStorageVolume(): FileStorageVolumesFileStorageVolumeDeleteResponse200FileStorageVolume
-    {
-        return $this->fileStorageVolume;
-    }
+    public DeleteFileStorageVolume200ResponseFileStorageVolume $fileStorageVolume;
 
-    /**
-     * The file storage volume that has been destroyed.
-     */
-    public function setFileStorageVolume(FileStorageVolumesFileStorageVolumeDeleteResponse200FileStorageVolume $fileStorageVolume): self
+    public function definedProperties(): array
     {
-        $this->initialized['fileStorageVolume'] = true;
-        $this->fileStorageVolume = $fileStorageVolume;
-
-        return $this;
+        return ['trashObject' => 'trash_object', 'fileStorageVolume' => 'file_storage_volume'];
     }
 }

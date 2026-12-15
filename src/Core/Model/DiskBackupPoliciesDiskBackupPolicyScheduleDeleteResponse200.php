@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The disk backup policy that has been scheduled for deletion.
-     *
-     * @var DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200DiskBackupPolicy
-     */
-    protected $diskBackupPolicy;
-
+    use AdditionalAndPatternProperties;
     /**
      * The disk backup policy that has been scheduled for deletion.
      */
-    public function getDiskBackupPolicy(): DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200DiskBackupPolicy
-    {
-        return $this->diskBackupPolicy;
-    }
+    public DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicy $diskBackupPolicy;
 
-    /**
-     * The disk backup policy that has been scheduled for deletion.
-     */
-    public function setDiskBackupPolicy(DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200DiskBackupPolicy $diskBackupPolicy): self
+    public function definedProperties(): array
     {
-        $this->initialized['diskBackupPolicy'] = true;
-        $this->diskBackupPolicy = $diskBackupPolicy;
-
-        return $this;
+        return ['diskBackupPolicy' => 'disk_backup_policy'];
     }
 }

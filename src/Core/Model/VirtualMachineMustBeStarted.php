@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachineMustBeStarted extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachineMustBeStarted implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $currentState;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $currentState;
-
-    public function getCurrentState(): string
-    {
-        return $this->currentState;
-    }
-
-    public function setCurrentState(string $currentState): self
-    {
-        $this->initialized['currentState'] = true;
-        $this->currentState = $currentState;
-
-        return $this;
+        return ['currentState' => 'current_state'];
     }
 }

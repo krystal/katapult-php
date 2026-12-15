@@ -10,148 +10,28 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachineArguments extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $hostname;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var string
-     */
-    protected $description;
+class VirtualMachineArguments implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $hostname;
+    public string $name;
+    public string $description;
     /**
      * @var list<string>
      */
-    protected $tagNames;
-    /**
-     * All 'gpu_type[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var GPUTypeLookup
-     */
-    protected $gpuType;
-    /**
-     * @var VirtualMachineGroupLookup
-     */
-    protected $group;
-    /**
-     * @var CloudInitArguments
-     */
-    protected $cloudInit;
-
-    public function getHostname(): string
-    {
-        return $this->hostname;
-    }
-
-    public function setHostname(string $hostname): self
-    {
-        $this->initialized['hostname'] = true;
-        $this->hostname = $hostname;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getDescription(): string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(string $description): self
-    {
-        $this->initialized['description'] = true;
-        $this->description = $description;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getTagNames(): array
-    {
-        return $this->tagNames;
-    }
-
-    /**
-     * @param list<string> $tagNames
-     */
-    public function setTagNames(array $tagNames): self
-    {
-        $this->initialized['tagNames'] = true;
-        $this->tagNames = $tagNames;
-
-        return $this;
-    }
-
+    public array $tagNames;
     /**
      * All 'gpu_type[]' params are mutually exclusive, only one can be provided.
      */
-    public function getGpuType(): GPUTypeLookup
+    public GPUTypeLookup $gpuType;
+    public VirtualMachineGroupLookup $group;
+    public CloudInitArguments $cloudInit;
+
+    public function definedProperties(): array
     {
-        return $this->gpuType;
-    }
-
-    /**
-     * All 'gpu_type[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setGpuType(GPUTypeLookup $gpuType): self
-    {
-        $this->initialized['gpuType'] = true;
-        $this->gpuType = $gpuType;
-
-        return $this;
-    }
-
-    public function getGroup(): VirtualMachineGroupLookup
-    {
-        return $this->group;
-    }
-
-    public function setGroup(VirtualMachineGroupLookup $group): self
-    {
-        $this->initialized['group'] = true;
-        $this->group = $group;
-
-        return $this;
-    }
-
-    public function getCloudInit(): CloudInitArguments
-    {
-        return $this->cloudInit;
-    }
-
-    public function setCloudInit(CloudInitArguments $cloudInit): self
-    {
-        $this->initialized['cloudInit'] = true;
-        $this->cloudInit = $cloudInit;
-
-        return $this;
+        return ['hostname' => 'hostname', 'name' => 'name', 'description' => 'description', 'tagNames' => 'tag_names', 'gpuType' => 'gpu_type', 'group' => 'group', 'cloudInit' => 'cloud_init'];
     }
 }

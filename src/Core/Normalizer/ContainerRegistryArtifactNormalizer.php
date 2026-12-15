@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,381 +20,205 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class ContainerRegistryArtifactNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class ContainerRegistryArtifactNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\ContainerRegistryArtifact::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\ContainerRegistryArtifact::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\ContainerRegistryArtifact();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('digest', $data)) {
-                $object->setDigest($data['digest']);
-                unset($data['digest']);
-            }
-            if (\array_key_exists('size', $data) && $data['size'] !== null) {
-                $object->setSize($data['size']);
-                unset($data['size']);
-            } elseif (\array_key_exists('size', $data) && $data['size'] === null) {
-                $object->setSize(null);
-            }
-            if (\array_key_exists('media_type', $data) && $data['media_type'] !== null) {
-                $object->setMediaType($data['media_type']);
-                unset($data['media_type']);
-            } elseif (\array_key_exists('media_type', $data) && $data['media_type'] === null) {
-                $object->setMediaType(null);
-            }
-            if (\array_key_exists('os', $data) && $data['os'] !== null) {
-                $object->setOs($data['os']);
-                unset($data['os']);
-            } elseif (\array_key_exists('os', $data) && $data['os'] === null) {
-                $object->setOs(null);
-            }
-            if (\array_key_exists('architecture', $data) && $data['architecture'] !== null) {
-                $object->setArchitecture($data['architecture']);
-                unset($data['architecture']);
-            } elseif (\array_key_exists('architecture', $data) && $data['architecture'] === null) {
-                $object->setArchitecture(null);
-            }
-            if (\array_key_exists('variant', $data) && $data['variant'] !== null) {
-                $object->setVariant($data['variant']);
-                unset($data['variant']);
-            } elseif (\array_key_exists('variant', $data) && $data['variant'] === null) {
-                $object->setVariant(null);
-            }
-            if (\array_key_exists('annotations', $data)) {
-                $values = [];
-                foreach ($data['annotations'] as $value) {
-                    $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\ContainerRegistryArtifactAnnotationsItem::class, 'json', $context);
-                }
-                $object->setAnnotations($values);
-                unset($data['annotations']);
-            }
-            if (\array_key_exists('last_pushed_at', $data) && $data['last_pushed_at'] !== null) {
-                $object->setLastPushedAt($data['last_pushed_at']);
-                unset($data['last_pushed_at']);
-            } elseif (\array_key_exists('last_pushed_at', $data) && $data['last_pushed_at'] === null) {
-                $object->setLastPushedAt(null);
-            }
-            if (\array_key_exists('last_pulled_at', $data) && $data['last_pulled_at'] !== null) {
-                $object->setLastPulledAt($data['last_pulled_at']);
-                unset($data['last_pulled_at']);
-            } elseif (\array_key_exists('last_pulled_at', $data) && $data['last_pulled_at'] === null) {
-                $object->setLastPulledAt(null);
-            }
-            if (\array_key_exists('last_reconciled_at', $data) && $data['last_reconciled_at'] !== null) {
-                $object->setLastReconciledAt($data['last_reconciled_at']);
-                unset($data['last_reconciled_at']);
-            } elseif (\array_key_exists('last_reconciled_at', $data) && $data['last_reconciled_at'] === null) {
-                $object->setLastReconciledAt(null);
-            }
-            if (\array_key_exists('tags', $data)) {
-                $values_1 = [];
-                foreach ($data['tags'] as $value_1) {
-                    $values_1[] = $value_1;
-                }
-                $object->setTags($values_1);
-                unset($data['tags']);
-            }
-            if (\array_key_exists('child_ids', $data)) {
-                $values_2 = [];
-                foreach ($data['child_ids'] as $value_2) {
-                    $values_2[] = $value_2;
-                }
-                $object->setChildIds($values_2);
-                unset($data['child_ids']);
-            }
-            foreach ($data as $key => $value_3) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_3;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('digest') && null !== $object->getDigest()) {
-                $data['digest'] = $object->getDigest();
-            }
-            if ($object->isInitialized('size') && null !== $object->getSize()) {
-                $data['size'] = $object->getSize();
-            }
-            if ($object->isInitialized('mediaType') && null !== $object->getMediaType()) {
-                $data['media_type'] = $object->getMediaType();
-            }
-            if ($object->isInitialized('os') && null !== $object->getOs()) {
-                $data['os'] = $object->getOs();
-            }
-            if ($object->isInitialized('architecture') && null !== $object->getArchitecture()) {
-                $data['architecture'] = $object->getArchitecture();
-            }
-            if ($object->isInitialized('variant') && null !== $object->getVariant()) {
-                $data['variant'] = $object->getVariant();
-            }
-            if ($object->isInitialized('annotations') && null !== $object->getAnnotations()) {
-                $values = [];
-                foreach ($object->getAnnotations() as $value) {
-                    $values[] = $this->normalizer->normalize($value, 'json', $context);
-                }
-                $data['annotations'] = $values;
-            }
-            if ($object->isInitialized('lastPushedAt') && null !== $object->getLastPushedAt()) {
-                $data['last_pushed_at'] = $object->getLastPushedAt();
-            }
-            if ($object->isInitialized('lastPulledAt') && null !== $object->getLastPulledAt()) {
-                $data['last_pulled_at'] = $object->getLastPulledAt();
-            }
-            if ($object->isInitialized('lastReconciledAt') && null !== $object->getLastReconciledAt()) {
-                $data['last_reconciled_at'] = $object->getLastReconciledAt();
-            }
-            if ($object->isInitialized('tags') && null !== $object->getTags()) {
-                $values_1 = [];
-                foreach ($object->getTags() as $value_1) {
-                    $values_1[] = $value_1;
-                }
-                $data['tags'] = $values_1;
-            }
-            if ($object->isInitialized('childIds') && null !== $object->getChildIds()) {
-                $values_2 = [];
-                foreach ($object->getChildIds() as $value_2) {
-                    $values_2[] = $value_2;
-                }
-                $data['child_ids'] = $values_2;
-            }
-            foreach ($object as $key => $value_3) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_3;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\ContainerRegistryArtifact::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\ContainerRegistryArtifact::class;
     }
-} else {
-    class ContainerRegistryArtifactNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\ContainerRegistryArtifact::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\ContainerRegistryArtifact::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\ContainerRegistryArtifact::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\ContainerRegistryArtifact();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\ContainerRegistryArtifact();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('digest', $data)) {
-                $object->setDigest($data['digest']);
-                unset($data['digest']);
-            }
-            if (\array_key_exists('size', $data) && $data['size'] !== null) {
-                $object->setSize($data['size']);
-                unset($data['size']);
-            } elseif (\array_key_exists('size', $data) && $data['size'] === null) {
-                $object->setSize(null);
-            }
-            if (\array_key_exists('media_type', $data) && $data['media_type'] !== null) {
-                $object->setMediaType($data['media_type']);
-                unset($data['media_type']);
-            } elseif (\array_key_exists('media_type', $data) && $data['media_type'] === null) {
-                $object->setMediaType(null);
-            }
-            if (\array_key_exists('os', $data) && $data['os'] !== null) {
-                $object->setOs($data['os']);
-                unset($data['os']);
-            } elseif (\array_key_exists('os', $data) && $data['os'] === null) {
-                $object->setOs(null);
-            }
-            if (\array_key_exists('architecture', $data) && $data['architecture'] !== null) {
-                $object->setArchitecture($data['architecture']);
-                unset($data['architecture']);
-            } elseif (\array_key_exists('architecture', $data) && $data['architecture'] === null) {
-                $object->setArchitecture(null);
-            }
-            if (\array_key_exists('variant', $data) && $data['variant'] !== null) {
-                $object->setVariant($data['variant']);
-                unset($data['variant']);
-            } elseif (\array_key_exists('variant', $data) && $data['variant'] === null) {
-                $object->setVariant(null);
-            }
-            if (\array_key_exists('annotations', $data)) {
-                $values = [];
-                foreach ($data['annotations'] as $value) {
-                    $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\ContainerRegistryArtifactAnnotationsItem::class, 'json', $context);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\ContainerRegistryArtifact::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
+            unset($data['id']);
+        }
+        if (\array_key_exists('digest', $data)) {
+            $object->digest = $data['digest'];
+            unset($data['digest']);
+        }
+        if (\array_key_exists('size', $data) && $data['size'] !== null) {
+            $object->size = $data['size'];
+            unset($data['size']);
+        } elseif (\array_key_exists('size', $data)) {
+            $object->size = null;
+            unset($data['size']);
+        }
+        if (\array_key_exists('media_type', $data) && $data['media_type'] !== null) {
+            $object->mediaType = $data['media_type'];
+            unset($data['media_type']);
+        } elseif (\array_key_exists('media_type', $data)) {
+            $object->mediaType = null;
+            unset($data['media_type']);
+        }
+        if (\array_key_exists('os', $data) && $data['os'] !== null) {
+            $object->os = $data['os'];
+            unset($data['os']);
+        } elseif (\array_key_exists('os', $data)) {
+            $object->os = null;
+            unset($data['os']);
+        }
+        if (\array_key_exists('architecture', $data) && $data['architecture'] !== null) {
+            $object->architecture = $data['architecture'];
+            unset($data['architecture']);
+        } elseif (\array_key_exists('architecture', $data)) {
+            $object->architecture = null;
+            unset($data['architecture']);
+        }
+        if (\array_key_exists('variant', $data) && $data['variant'] !== null) {
+            $object->variant = $data['variant'];
+            unset($data['variant']);
+        } elseif (\array_key_exists('variant', $data)) {
+            $object->variant = null;
+            unset($data['variant']);
+        }
+        if (\array_key_exists('annotations', $data)) {
+            $values = [];
+            foreach ($data['annotations'] as $value) {
+                if (null === $value) {
+                    $values[] = null;
+                    continue;
                 }
-                $object->setAnnotations($values);
-                unset($data['annotations']);
+                $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\KeyValue::class, 'json', $context);
             }
-            if (\array_key_exists('last_pushed_at', $data) && $data['last_pushed_at'] !== null) {
-                $object->setLastPushedAt($data['last_pushed_at']);
-                unset($data['last_pushed_at']);
-            } elseif (\array_key_exists('last_pushed_at', $data) && $data['last_pushed_at'] === null) {
-                $object->setLastPushedAt(null);
+            $object->annotations = $values;
+            unset($data['annotations']);
+        }
+        if (\array_key_exists('last_pushed_at', $data) && $data['last_pushed_at'] !== null) {
+            $object->lastPushedAt = $data['last_pushed_at'];
+            unset($data['last_pushed_at']);
+        } elseif (\array_key_exists('last_pushed_at', $data)) {
+            $object->lastPushedAt = null;
+            unset($data['last_pushed_at']);
+        }
+        if (\array_key_exists('last_pulled_at', $data) && $data['last_pulled_at'] !== null) {
+            $object->lastPulledAt = $data['last_pulled_at'];
+            unset($data['last_pulled_at']);
+        } elseif (\array_key_exists('last_pulled_at', $data)) {
+            $object->lastPulledAt = null;
+            unset($data['last_pulled_at']);
+        }
+        if (\array_key_exists('last_reconciled_at', $data) && $data['last_reconciled_at'] !== null) {
+            $object->lastReconciledAt = $data['last_reconciled_at'];
+            unset($data['last_reconciled_at']);
+        } elseif (\array_key_exists('last_reconciled_at', $data)) {
+            $object->lastReconciledAt = null;
+            unset($data['last_reconciled_at']);
+        }
+        if (\array_key_exists('tags', $data)) {
+            $values_1 = [];
+            foreach ($data['tags'] as $value_1) {
+                $values_1[] = $value_1;
             }
-            if (\array_key_exists('last_pulled_at', $data) && $data['last_pulled_at'] !== null) {
-                $object->setLastPulledAt($data['last_pulled_at']);
-                unset($data['last_pulled_at']);
-            } elseif (\array_key_exists('last_pulled_at', $data) && $data['last_pulled_at'] === null) {
-                $object->setLastPulledAt(null);
+            $object->tags = $values_1;
+            unset($data['tags']);
+        }
+        if (\array_key_exists('child_ids', $data)) {
+            $values_2 = [];
+            foreach ($data['child_ids'] as $value_2) {
+                $values_2[] = $value_2;
             }
-            if (\array_key_exists('last_reconciled_at', $data) && $data['last_reconciled_at'] !== null) {
-                $object->setLastReconciledAt($data['last_reconciled_at']);
-                unset($data['last_reconciled_at']);
-            } elseif (\array_key_exists('last_reconciled_at', $data) && $data['last_reconciled_at'] === null) {
-                $object->setLastReconciledAt(null);
+            $object->childIds = $values_2;
+            unset($data['child_ids']);
+        }
+        foreach ($data as $key => $value_3) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_3;
             }
-            if (\array_key_exists('tags', $data)) {
-                $values_1 = [];
-                foreach ($data['tags'] as $value_1) {
-                    $values_1[] = $value_1;
-                }
-                $object->setTags($values_1);
-                unset($data['tags']);
-            }
-            if (\array_key_exists('child_ids', $data)) {
-                $values_2 = [];
-                foreach ($data['child_ids'] as $value_2) {
-                    $values_2[] = $value_2;
-                }
-                $object->setChildIds($values_2);
-                unset($data['child_ids']);
-            }
-            foreach ($data as $key => $value_3) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_3;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('digest') && null !== $object->getDigest()) {
-                $data['digest'] = $object->getDigest();
-            }
-            if ($object->isInitialized('size') && null !== $object->getSize()) {
-                $data['size'] = $object->getSize();
-            }
-            if ($object->isInitialized('mediaType') && null !== $object->getMediaType()) {
-                $data['media_type'] = $object->getMediaType();
-            }
-            if ($object->isInitialized('os') && null !== $object->getOs()) {
-                $data['os'] = $object->getOs();
-            }
-            if ($object->isInitialized('architecture') && null !== $object->getArchitecture()) {
-                $data['architecture'] = $object->getArchitecture();
-            }
-            if ($object->isInitialized('variant') && null !== $object->getVariant()) {
-                $data['variant'] = $object->getVariant();
-            }
-            if ($object->isInitialized('annotations') && null !== $object->getAnnotations()) {
-                $values = [];
-                foreach ($object->getAnnotations() as $value) {
-                    $values[] = $this->normalizer->normalize($value, 'json', $context);
-                }
-                $data['annotations'] = $values;
-            }
-            if ($object->isInitialized('lastPushedAt') && null !== $object->getLastPushedAt()) {
-                $data['last_pushed_at'] = $object->getLastPushedAt();
-            }
-            if ($object->isInitialized('lastPulledAt') && null !== $object->getLastPulledAt()) {
-                $data['last_pulled_at'] = $object->getLastPulledAt();
-            }
-            if ($object->isInitialized('lastReconciledAt') && null !== $object->getLastReconciledAt()) {
-                $data['last_reconciled_at'] = $object->getLastReconciledAt();
-            }
-            if ($object->isInitialized('tags') && null !== $object->getTags()) {
-                $values_1 = [];
-                foreach ($object->getTags() as $value_1) {
-                    $values_1[] = $value_1;
-                }
-                $data['tags'] = $values_1;
-            }
-            if ($object->isInitialized('childIds') && null !== $object->getChildIds()) {
-                $values_2 = [];
-                foreach ($object->getChildIds() as $value_2) {
-                    $values_2[] = $value_2;
-                }
-                $data['child_ids'] = $values_2;
-            }
-            foreach ($object as $key => $value_3) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_3;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
+            $dataArray['id'] = $data->id;
+        }
+        if (array_key_exists('digest', get_object_vars($data)) && null !== ($data->digest ?? null)) {
+            $dataArray['digest'] = $data->digest;
+        }
+        if (array_key_exists('size', get_object_vars($data)) && null !== ($data->size ?? null)) {
+            $dataArray['size'] = $data->size;
+        }
+        if (array_key_exists('mediaType', get_object_vars($data)) && null !== ($data->mediaType ?? null)) {
+            $dataArray['media_type'] = $data->mediaType;
+        }
+        if (array_key_exists('os', get_object_vars($data)) && null !== ($data->os ?? null)) {
+            $dataArray['os'] = $data->os;
+        }
+        if (array_key_exists('architecture', get_object_vars($data)) && null !== ($data->architecture ?? null)) {
+            $dataArray['architecture'] = $data->architecture;
+        }
+        if (array_key_exists('variant', get_object_vars($data)) && null !== ($data->variant ?? null)) {
+            $dataArray['variant'] = $data->variant;
+        }
+        if (array_key_exists('annotations', get_object_vars($data)) && null !== ($data->annotations ?? null)) {
+            $values = [];
+            foreach ($data->annotations as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['annotations'] = $values;
+        }
+        if (array_key_exists('lastPushedAt', get_object_vars($data)) && null !== ($data->lastPushedAt ?? null)) {
+            $dataArray['last_pushed_at'] = $data->lastPushedAt;
+        }
+        if (array_key_exists('lastPulledAt', get_object_vars($data)) && null !== ($data->lastPulledAt ?? null)) {
+            $dataArray['last_pulled_at'] = $data->lastPulledAt;
+        }
+        if (array_key_exists('lastReconciledAt', get_object_vars($data)) && null !== ($data->lastReconciledAt ?? null)) {
+            $dataArray['last_reconciled_at'] = $data->lastReconciledAt;
+        }
+        if (array_key_exists('tags', get_object_vars($data)) && null !== ($data->tags ?? null)) {
+            $values_1 = [];
+            foreach ($data->tags as $value_1) {
+                $values_1[] = $value_1;
+            }
+            $dataArray['tags'] = $values_1;
+        }
+        if (array_key_exists('childIds', get_object_vars($data)) && null !== ($data->childIds ?? null)) {
+            $values_2 = [];
+            foreach ($data->childIds as $value_2) {
+                $values_2[] = $value_2;
+            }
+            $dataArray['child_ids'] = $values_2;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_3;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\ContainerRegistryArtifact::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\ContainerRegistryArtifact::class => false];
     }
 }

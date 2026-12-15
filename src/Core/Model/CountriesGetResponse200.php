@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class CountriesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class CountriesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The list of countries.
      *
      * @var list<GetCountries200ResponseCountries>
      */
-    protected $countries;
+    public array $countries;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The list of countries.
-     *
-     * @return list<GetCountries200ResponseCountries>
-     */
-    public function getCountries(): array
-    {
-        return $this->countries;
-    }
-
-    /**
-     * The list of countries.
-     *
-     * @param list<GetCountries200ResponseCountries> $countries
-     */
-    public function setCountries(array $countries): self
-    {
-        $this->initialized['countries'] = true;
-        $this->countries = $countries;
-
-        return $this;
+        return ['pagination' => 'pagination', 'countries' => 'countries'];
     }
 }

@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DnsRecordsDnsRecordPatchResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DnsRecordsDnsRecordPatchResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The DNS record that has been updated.
-     *
-     * @var DnsRecordsDnsRecordPatchResponse200DnsRecord
-     */
-    protected $dnsRecord;
-
+    use AdditionalAndPatternProperties;
     /**
      * The DNS record that has been updated.
      */
-    public function getDnsRecord(): DnsRecordsDnsRecordPatchResponse200DnsRecord
-    {
-        return $this->dnsRecord;
-    }
+    public DNSRecord $dnsRecord;
 
-    /**
-     * The DNS record that has been updated.
-     */
-    public function setDnsRecord(DnsRecordsDnsRecordPatchResponse200DnsRecord $dnsRecord): self
+    public function definedProperties(): array
     {
-        $this->initialized['dnsRecord'] = true;
-        $this->dnsRecord = $dnsRecord;
-
-        return $this;
+        return ['dnsRecord' => 'dns_record'];
     }
 }

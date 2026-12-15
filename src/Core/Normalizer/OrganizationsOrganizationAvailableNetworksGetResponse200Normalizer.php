@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,175 +20,94 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class OrganizationsOrganizationAvailableNetworksGetResponse200Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class OrganizationsOrganizationAvailableNetworksGetResponse200Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('networks', $data)) {
-                $values = [];
-                foreach ($data['networks'] as $value) {
-                    $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseNetworks::class, 'json', $context);
-                }
-                $object->setNetworks($values);
-                unset($data['networks']);
-            }
-            if (\array_key_exists('virtual_networks', $data)) {
-                $values_1 = [];
-                foreach ($data['virtual_networks'] as $value_1) {
-                    $values_1[] = $this->denormalizer->denormalize($value_1, \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseVirtualNetworks::class, 'json', $context);
-                }
-                $object->setVirtualNetworks($values_1);
-                unset($data['virtual_networks']);
-            }
-            foreach ($data as $key => $value_2) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_2;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            $values = [];
-            foreach ($object->getNetworks() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
-            }
-            $data['networks'] = $values;
-            if ($object->isInitialized('virtualNetworks') && null !== $object->getVirtualNetworks()) {
-                $values_1 = [];
-                foreach ($object->getVirtualNetworks() as $value_1) {
-                    $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
-                }
-                $data['virtual_networks'] = $values_1;
-            }
-            foreach ($object as $key => $value_2) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_2;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class;
     }
-} else {
-    class OrganizationsOrganizationAvailableNetworksGetResponse200Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('networks', $data)) {
-                $values = [];
-                foreach ($data['networks'] as $value) {
-                    $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseNetworks::class, 'json', $context);
-                }
-                $object->setNetworks($values);
-                unset($data['networks']);
-            }
-            if (\array_key_exists('virtual_networks', $data)) {
-                $values_1 = [];
-                foreach ($data['virtual_networks'] as $value_1) {
-                    $values_1[] = $this->denormalizer->denormalize($value_1, \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseVirtualNetworks::class, 'json', $context);
-                }
-                $object->setVirtualNetworks($values_1);
-                unset($data['virtual_networks']);
-            }
-            foreach ($data as $key => $value_2) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_2;
-                }
-            }
-
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200();
+        if (null === $data || false === \is_array($data)) {
             return $object;
         }
-
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('networks', $data)) {
             $values = [];
-            foreach ($object->getNetworks() as $value) {
-                $values[] = $this->normalizer->normalize($value, 'json', $context);
+            foreach ($data['networks'] as $value) {
+                $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseNetworks::class, 'json', $context);
             }
-            $data['networks'] = $values;
-            if ($object->isInitialized('virtualNetworks') && null !== $object->getVirtualNetworks()) {
-                $values_1 = [];
-                foreach ($object->getVirtualNetworks() as $value_1) {
-                    $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
-                }
-                $data['virtual_networks'] = $values_1;
+            $object->networks = $values;
+            unset($data['networks']);
+        }
+        if (\array_key_exists('virtual_networks', $data)) {
+            $values_1 = [];
+            foreach ($data['virtual_networks'] as $value_1) {
+                $values_1[] = $this->denormalizer->denormalize($value_1, \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseVirtualNetworks::class, 'json', $context);
             }
-            foreach ($object as $key => $value_2) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_2;
-                }
+            $object->virtualNetworks = $values_1;
+            unset($data['virtual_networks']);
+        }
+        foreach ($data as $key => $value_2) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_2;
             }
-
-            return $data;
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class => false];
+        return $object;
+    }
+
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (!array_key_exists('networks', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class, 'networks');
         }
+        $values = null;
+        if (null !== $data->networks) {
+            $values = [];
+            foreach ($data->networks as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+            }
+        }
+        $dataArray['networks'] = $values;
+        if (array_key_exists('virtualNetworks', get_object_vars($data)) && null !== ($data->virtualNetworks ?? null)) {
+            $values_1 = [];
+            foreach ($data->virtualNetworks as $value_1) {
+                $normalized_1 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_1) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_1) : $normalized_1;
+            }
+            $dataArray['virtual_networks'] = $values_1;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_2;
+            }
+        }
+
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class => false];
     }
 }

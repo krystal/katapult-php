@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetDiskNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseDiskNotFoundResponse
-     */
-    private $responseDiskNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseDiskNotFoundResponse $responseDiskNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseDiskNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseDiskNotFoundResponse $responseDiskNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No disk was found matching any of the criteria provided in the arguments');
-        $this->responseDiskNotFoundResponse = $responseDiskNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseDiskNotFoundResponse(): \KatapultAPI\Core\Model\ResponseDiskNotFoundResponse
@@ -33,7 +30,7 @@ class GetDiskNotFoundException extends NotFoundException
         return $this->responseDiskNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

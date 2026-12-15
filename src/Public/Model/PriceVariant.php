@@ -10,89 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Public\Model;
 
-class PriceVariant extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Public\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Public\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string|null
-     */
-    protected $id;
-    /**
-     * @var string|null
-     */
-    protected $description;
-    /**
-     * @var bool
-     */
-    protected $default;
+class PriceVariant implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public ?string $id;
+    public ?string $description;
+    public bool $default;
     /**
      * @var list<Price>
      */
-    protected $prices;
+    public array $prices;
 
-    public function getId(): ?string
+    public function definedProperties(): array
     {
-        return $this->id;
-    }
-
-    public function setId(?string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(?string $description): self
-    {
-        $this->initialized['description'] = true;
-        $this->description = $description;
-
-        return $this;
-    }
-
-    public function getDefault(): bool
-    {
-        return $this->default;
-    }
-
-    public function setDefault(bool $default): self
-    {
-        $this->initialized['default'] = true;
-        $this->default = $default;
-
-        return $this;
-    }
-
-    /**
-     * @return list<Price>
-     */
-    public function getPrices(): array
-    {
-        return $this->prices;
-    }
-
-    /**
-     * @param list<Price> $prices
-     */
-    public function setPrices(array $prices): self
-    {
-        $this->initialized['prices'] = true;
-        $this->prices = $prices;
-
-        return $this;
+        return ['id' => 'id', 'description' => 'description', 'default' => 'default', 'prices' => 'prices'];
     }
 }

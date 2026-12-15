@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,207 +20,109 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class ObjectStorageObjectNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class ObjectStorageObjectNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\ObjectStorageObject::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\ObjectStorageObject::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\ObjectStorageObject();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('filename', $data)) {
-                $object->setFilename($data['filename']);
-                unset($data['filename']);
-            }
-            if (\array_key_exists('bucket_name', $data)) {
-                $object->setBucketName($data['bucket_name']);
-                unset($data['bucket_name']);
-            }
-            if (\array_key_exists('full_path', $data)) {
-                $object->setFullPath($data['full_path']);
-                unset($data['full_path']);
-            }
-            if (\array_key_exists('public_url', $data)) {
-                $object->setPublicUrl($data['public_url']);
-                unset($data['public_url']);
-            }
-            if (\array_key_exists('size', $data) && $data['size'] !== null) {
-                $object->setSize($data['size']);
-                unset($data['size']);
-            } elseif (\array_key_exists('size', $data) && $data['size'] === null) {
-                $object->setSize(null);
-            }
-            if (\array_key_exists('folder', $data)) {
-                $object->setFolder($data['folder']);
-                unset($data['folder']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('filename') && null !== $object->getFilename()) {
-                $data['filename'] = $object->getFilename();
-            }
-            if ($object->isInitialized('bucketName') && null !== $object->getBucketName()) {
-                $data['bucket_name'] = $object->getBucketName();
-            }
-            if ($object->isInitialized('fullPath') && null !== $object->getFullPath()) {
-                $data['full_path'] = $object->getFullPath();
-            }
-            if ($object->isInitialized('publicUrl') && null !== $object->getPublicUrl()) {
-                $data['public_url'] = $object->getPublicUrl();
-            }
-            if ($object->isInitialized('size') && null !== $object->getSize()) {
-                $data['size'] = $object->getSize();
-            }
-            if ($object->isInitialized('folder') && null !== $object->getFolder()) {
-                $data['folder'] = $object->getFolder();
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\ObjectStorageObject::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\ObjectStorageObject::class;
     }
-} else {
-    class ObjectStorageObjectNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\ObjectStorageObject::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\ObjectStorageObject::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\ObjectStorageObject::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\ObjectStorageObject();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\ObjectStorageObject();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('filename', $data)) {
-                $object->setFilename($data['filename']);
-                unset($data['filename']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\ObjectStorageObject::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('folder', $data) && \is_int($data['folder'])) {
+            $data['folder'] = (bool) $data['folder'];
+        }
+        if (\array_key_exists('filename', $data)) {
+            $object->filename = $data['filename'];
+            unset($data['filename']);
+        }
+        if (\array_key_exists('bucket_name', $data)) {
+            $object->bucketName = $data['bucket_name'];
+            unset($data['bucket_name']);
+        }
+        if (\array_key_exists('full_path', $data)) {
+            $object->fullPath = $data['full_path'];
+            unset($data['full_path']);
+        }
+        if (\array_key_exists('public_url', $data)) {
+            $object->publicUrl = $data['public_url'];
+            unset($data['public_url']);
+        }
+        if (\array_key_exists('size', $data) && $data['size'] !== null) {
+            $object->size = $data['size'];
+            unset($data['size']);
+        } elseif (\array_key_exists('size', $data)) {
+            $object->size = null;
+            unset($data['size']);
+        }
+        if (\array_key_exists('folder', $data)) {
+            $object->folder = $data['folder'];
+            unset($data['folder']);
+        }
+        foreach ($data as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value;
             }
-            if (\array_key_exists('bucket_name', $data)) {
-                $object->setBucketName($data['bucket_name']);
-                unset($data['bucket_name']);
-            }
-            if (\array_key_exists('full_path', $data)) {
-                $object->setFullPath($data['full_path']);
-                unset($data['full_path']);
-            }
-            if (\array_key_exists('public_url', $data)) {
-                $object->setPublicUrl($data['public_url']);
-                unset($data['public_url']);
-            }
-            if (\array_key_exists('size', $data) && $data['size'] !== null) {
-                $object->setSize($data['size']);
-                unset($data['size']);
-            } elseif (\array_key_exists('size', $data) && $data['size'] === null) {
-                $object->setSize(null);
-            }
-            if (\array_key_exists('folder', $data)) {
-                $object->setFolder($data['folder']);
-                unset($data['folder']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('filename') && null !== $object->getFilename()) {
-                $data['filename'] = $object->getFilename();
-            }
-            if ($object->isInitialized('bucketName') && null !== $object->getBucketName()) {
-                $data['bucket_name'] = $object->getBucketName();
-            }
-            if ($object->isInitialized('fullPath') && null !== $object->getFullPath()) {
-                $data['full_path'] = $object->getFullPath();
-            }
-            if ($object->isInitialized('publicUrl') && null !== $object->getPublicUrl()) {
-                $data['public_url'] = $object->getPublicUrl();
-            }
-            if ($object->isInitialized('size') && null !== $object->getSize()) {
-                $data['size'] = $object->getSize();
-            }
-            if ($object->isInitialized('folder') && null !== $object->getFolder()) {
-                $data['folder'] = $object->getFolder();
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('filename', get_object_vars($data)) && null !== ($data->filename ?? null)) {
+            $dataArray['filename'] = $data->filename;
+        }
+        if (array_key_exists('bucketName', get_object_vars($data)) && null !== ($data->bucketName ?? null)) {
+            $dataArray['bucket_name'] = $data->bucketName;
+        }
+        if (array_key_exists('fullPath', get_object_vars($data)) && null !== ($data->fullPath ?? null)) {
+            $dataArray['full_path'] = $data->fullPath;
+        }
+        if (array_key_exists('publicUrl', get_object_vars($data)) && null !== ($data->publicUrl ?? null)) {
+            $dataArray['public_url'] = $data->publicUrl;
+        }
+        if (array_key_exists('size', get_object_vars($data)) && null !== ($data->size ?? null)) {
+            $dataArray['size'] = $data->size;
+        }
+        if (array_key_exists('folder', get_object_vars($data)) && null !== ($data->folder ?? null)) {
+            $dataArray['folder'] = $data->folder;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\ObjectStorageObject::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\ObjectStorageObject::class => false];
     }
 }

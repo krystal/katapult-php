@@ -15,21 +15,23 @@ class GetCountryCountryStates extends \KatapultAPI\Core\Runtime\Client\BaseEndpo
     use \KatapultAPI\Core\Runtime\Client\EndpointTrait;
 
     /**
-     * Return a list of all country states for a specific country.
+     * List country states.
      *
-     * @param array $queryParameters {
-     *                               'country[id]': string, The country to return states for.
+     * Return a list of all country states for a specific country
      *
-     * All 'country[]' params are mutually exclusive, only one can be provided.
-     *      'country[iso_code2]': string, The country to return states for.
-     *
-     * All 'country[]' params are mutually exclusive, only one can be provided.
-     *      'country[iso_code3]': string, The country to return states for.
-     *
-     * All 'country[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
+     * @param array{
+     *    "country[id]"?: string, //The country to return states for.
+     *                            //
+     *                            // All 'country[]' params are mutually exclusive, only one can be provided.
+     *    "country[iso_code2]"?: string, //The country to return states for.
+     *                                   //
+     *                                   // All 'country[]' params are mutually exclusive, only one can be provided.
+     *    "country[iso_code3]"?: string, //The country to return states for.
+     *                                   //
+     *                                   // All 'country[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
     {
@@ -46,7 +48,7 @@ class GetCountryCountryStates extends \KatapultAPI\Core\Runtime\Client\BaseEndpo
         return '/countries/country/country_states';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -72,40 +74,71 @@ class GetCountryCountryStates extends \KatapultAPI\Core\Runtime\Client\BaseEndpo
     }
 
     /**
-     * @return \KatapultAPI\Core\Model\CountriesCountryCountryStatesGetResponse200|null
+     * @return \KatapultAPI\Core\Model\CountriesCountryCountryStatesGetResponse200
      *
      * @throws \KatapultAPI\Core\Exception\GetCountryCountryStatesBadRequestException
      * @throws \KatapultAPI\Core\Exception\GetCountryCountryStatesForbiddenException
      * @throws \KatapultAPI\Core\Exception\GetCountryCountryStatesNotFoundException
      * @throws \KatapultAPI\Core\Exception\GetCountryCountryStatesTooManyRequestsException
      * @throws \KatapultAPI\Core\Exception\GetCountryCountryStatesServiceUnavailableException
+     * @throws \KatapultAPI\Core\Exception\BadResponseException
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'KatapultAPI\Core\Model\CountriesCountryCountryStatesGetResponse200', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\CountriesCountryCountryStatesGetResponse200', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesBadRequestException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesBadRequestException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesForbiddenException($response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'unauthorized_network_for_api_token':
+                            throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+                        case 'invalid_api_token':
+                            throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidAPITokenSchema', 'json'), $response);
+                        case 'token_owner_suspended':
+                            throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\TokenOwnerSuspendedSchema', 'json'), $response);
+                        case 'invalid_capabilities_token':
+                            throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema', 'json'), $response);
+                        case 'scope_not_granted':
+                            throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (404 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesNotFoundException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseCountryNotFoundResponse', 'json'), $response);
+        if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseCountryNotFoundResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesTooManyRequestsException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesTooManyRequestsException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesServiceUnavailableException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetCountryCountryStatesServiceUnavailableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
         }
+        throw new \KatapultAPI\Core\Exception\BadResponseException($status, $body, $response);
     }
 
     public function getAuthenticationScopes(): array
     {
-        return ['OAuth2', 'Authenticator'];
+        return [['OAuth2'], ['Authenticator']];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return \KatapultAPI\Core\Model\CountriesCountryCountryStatesGetResponse200::class;
     }
 }

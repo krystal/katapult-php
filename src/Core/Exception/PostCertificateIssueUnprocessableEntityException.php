@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PostCertificateIssueUnprocessableEntityException extends UnprocessableEntityException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseOperationNotSupportedResponse
-     */
-    private $responseOperationNotSupportedResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseOperationNotSupportedResponse $responseOperationNotSupportedResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseOperationNotSupportedResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseOperationNotSupportedResponse $responseOperationNotSupportedResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('The requested operation is not supported for this resource');
-        $this->responseOperationNotSupportedResponse = $responseOperationNotSupportedResponse;
-        $this->response = $response;
     }
 
     public function getResponseOperationNotSupportedResponse(): \KatapultAPI\Core\Model\ResponseOperationNotSupportedResponse
@@ -33,7 +30,7 @@ class PostCertificateIssueUnprocessableEntityException extends UnprocessableEnti
         return $this->responseOperationNotSupportedResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

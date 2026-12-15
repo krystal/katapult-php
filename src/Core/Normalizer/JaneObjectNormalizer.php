@@ -12,7 +12,6 @@ namespace KatapultAPI\Core\Normalizer;
 
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -20,6409 +19,2566 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+    protected $normalizers = [
+        \KatapultAPI\Core\Model\GetDataCenters200ResponseDataCenters::class => GetDataCenters200ResponseDataCentersNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDataCentersPartCountry::class => GetDataCentersPartCountryNormalizer::class,
+
+        \KatapultAPI\Core\Model\UnauthorizedNetworkForAPIToken::class => UnauthorizedNetworkForAPITokenNormalizer::class,
+
+        \KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema::class => UnauthorizedNetworkForAPITokenSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\InvalidAPIToken::class => InvalidAPITokenNormalizer::class,
+
+        \KatapultAPI\Core\Model\InvalidAPITokenSchema::class => InvalidAPITokenSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\TokenOwnerSuspendedSchema::class => TokenOwnerSuspendedSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema::class => InvalidCapabilitiesTokenSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\ScopeNotGrantedError::class => ScopeNotGrantedErrorNormalizer::class,
+
+        \KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema::class => ScopeNotGrantedErrorSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\RateLimitReached::class => RateLimitReachedNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDataCenter200ResponseDataCenter::class => GetDataCenter200ResponseDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDataCenterPartCountry::class => GetDataCenterPartCountryNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDataCenterDefaultNetwork200ResponseNetwork::class => GetDataCenterDefaultNetwork200ResponseNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDataCenterDefaultNetworkPartDataCenter::class => GetDataCenterDefaultNetworkPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class => GetOrganizations200ResponseOrganizationsNormalizer::class,
+
+        \KatapultAPI\Core\Model\Organization::class => OrganizationNormalizer::class,
+
+        \KatapultAPI\Core\Model\Currency::class => CurrencyNormalizer::class,
+
+        \KatapultAPI\Core\Model\Country::class => CountryNormalizer::class,
+
+        \KatapultAPI\Core\Model\CountryState::class => CountryStateNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationSuspendedSchema::class => OrganizationSuspendedSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationNotActivatedSchema::class => OrganizationNotActivatedSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\PolicyLimits::class => PolicyLimitsNormalizer::class,
+
+        \KatapultAPI\Core\Model\FinancialPolicyLimit::class => FinancialPolicyLimitNormalizer::class,
+
+        \KatapultAPI\Core\Model\PolicyLimit::class => PolicyLimitNormalizer::class,
+
+        \KatapultAPI\Core\Model\PolicyLimitWithoutCurrent::class => PolicyLimitWithoutCurrentNormalizer::class,
+
+        \KatapultAPI\Core\Model\PolicyFeatures::class => PolicyFeaturesNormalizer::class,
+
+        \KatapultAPI\Core\Model\PolicyFeature::class => PolicyFeatureNormalizer::class,
+
+        \KatapultAPI\Core\Model\APIAuthenticator400Schema::class => APIAuthenticator400SchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\PolicyNotAvailableForManagedOrganizationsSchema::class => PolicyNotAvailableForManagedOrganizationsSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationPolicy::class => OrganizationPolicyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DecimalOrUnlimited::class => DecimalOrUnlimitedNormalizer::class,
+
+        \KatapultAPI\Core\Model\IntegerOrUnlimited::class => IntegerOrUnlimitedNormalizer::class,
+
+        \KatapultAPI\Core\Model\IntegerValue::class => IntegerValueNormalizer::class,
+
+        \KatapultAPI\Core\Model\PriceResourceWithSinglePriceVariant::class => PriceResourceWithSinglePriceVariantNormalizer::class,
+
+        \KatapultAPI\Core\Model\SinglePriceVariant::class => SinglePriceVariantNormalizer::class,
+
+        \KatapultAPI\Core\Model\PricesNotAvailableForManagedOrganizationsSchema::class => PricesNotAvailableForManagedOrganizationsSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationDeletionSteps::class => OrganizationDeletionStepsNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationDeletionStep::class => OrganizationDeletionStepNormalizer::class,
+
+        \KatapultAPI\Core\Model\PermissionDenied::class => PermissionDeniedNormalizer::class,
+
+        \KatapultAPI\Core\Model\PermissionDeniedSchema::class => PermissionDeniedSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\PaginationObject::class => PaginationObjectNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationUsersWithAccess200ResponseUsers::class => GetOrganizationUsersWithAccess200ResponseUsersNormalizer::class,
+
+        \KatapultAPI\Core\Model\User::class => UserNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationManaged200ResponseOrganizations::class => GetOrganizationManaged200ResponseOrganizationsNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationLookup::class => OrganizationLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\KeyValue::class => KeyValueNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResourceCreationRestricted::class => ResourceCreationRestrictedNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResourceCreationRestrictedSchema::class => ResourceCreationRestrictedSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationLimitReachedSchema::class => OrganizationLimitReachedSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\ValidationError::class => ValidationErrorNormalizer::class,
+
+        \KatapultAPI\Core\Model\ValidationErrorSchema::class => ValidationErrorSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeletionStepsNotSatisfied::class => DeletionStepsNotSatisfiedNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeletionStepsNotSatisfiedSchema::class => DeletionStepsNotSatisfiedSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\ManagedOrganizationRequiredSchema::class => ManagedOrganizationRequiredSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationDisks200ResponseDisk::class => GetOrganizationDisks200ResponseDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationDisksPartVirtualMachineDisk::class => GetOrganizationDisksPartVirtualMachineDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationDisksPartVirtualMachine::class => GetOrganizationDisksPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskArguments::class => DiskArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\DataCenterLookup::class => DataCenterLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskIOProfileLookup::class => DiskIOProfileLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineDiskArguments::class => VirtualMachineDiskArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineLookup::class => VirtualMachineLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDisk::class => PostOrganizationDisks201ResponseDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskIOProfile::class => DiskIOProfileNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationDisksPartDataCenter::class => PostOrganizationDisksPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationDisksPartVirtualMachineDisk::class => PostOrganizationDisksPartVirtualMachineDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationDisksPartVirtualMachine::class => PostOrganizationDisksPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskInstallation::class => DiskInstallationNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskTemplateVersion::class => DiskTemplateVersionNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskTemplate::class => DiskTemplateNormalizer::class,
+
+        \KatapultAPI\Core\Model\OperatingSystem::class => OperatingSystemNormalizer::class,
+
+        \KatapultAPI\Core\Model\Attachment::class => AttachmentNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskInstallationAttribute::class => DiskInstallationAttributeNormalizer::class,
+
+        \KatapultAPI\Core\Model\Task::class => TaskNormalizer::class,
+
+        \KatapultAPI\Core\Model\TaskQueueingError::class => TaskQueueingErrorNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDisk200ResponseDisk::class => GetDisk200ResponseDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDiskPartDataCenter::class => GetDiskPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDiskPartVirtualMachineDisk::class => GetDiskPartVirtualMachineDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDiskPartVirtualMachine::class => GetDiskPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectInTrash::class => ObjectInTrashNormalizer::class,
+
+        \KatapultAPI\Core\Model\TrashObject::class => TrashObjectNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskLookup::class => DiskLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class => PatchDisk200ResponseDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchDiskPartDataCenter::class => PatchDiskPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchDiskPartVirtualMachineDisk::class => PatchDiskPartVirtualMachineDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchDiskPartVirtualMachine::class => PatchDiskPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\UnassignedDiskSchema::class => UnassignedDiskSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteDisk200ResponseDisk::class => DeleteDisk200ResponseDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteDiskPartDataCenter::class => DeleteDiskPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteDiskPartVirtualMachineDisk::class => DeleteDiskPartVirtualMachineDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteDiskPartVirtualMachine::class => DeleteDiskPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskAssign200ResponseDisk::class => PostDiskAssign200ResponseDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskAssignPartDataCenter::class => PostDiskAssignPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskAssignPartVirtualMachineDisk::class => PostDiskAssignPartVirtualMachineDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskAssignPartVirtualMachine::class => PostDiskAssignPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskNotFoundSchema::class => DiskNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNotFoundSchema::class => VirtualMachineNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\UnableToAssign::class => UnableToAssignNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDisk::class => PostDiskUnassign200ResponseDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskUnassignPartDataCenter::class => PostDiskUnassignPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskUnassignPartVirtualMachineDisk::class => PostDiskUnassignPartVirtualMachineDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskUnassignPartVirtualMachine::class => PostDiskUnassignPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\UnableToUnassign::class => UnableToUnassignNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskAttach200ResponseDisk::class => PostDiskAttach200ResponseDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskAttachPartDataCenter::class => PostDiskAttachPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskAttachPartVirtualMachineDisk::class => PostDiskAttachPartVirtualMachineDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskAttachPartVirtualMachine::class => PostDiskAttachPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineSuspendedSchema::class => VirtualMachineSuspendedSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectInTrashSchema::class => ObjectInTrashSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\TaskQueueingErrorSchema::class => TaskQueueingErrorSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskDetach200ResponseDisk::class => PostDiskDetach200ResponseDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskDetachPartDataCenter::class => PostDiskDetachPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskDetachPartVirtualMachineDisk::class => PostDiskDetachPartVirtualMachineDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskDetachPartVirtualMachine::class => PostDiskDetachPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\PutDiskResize200ResponseDisk::class => PutDiskResize200ResponseDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PutDiskResizePartDataCenter::class => PutDiskResizePartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\PutDiskResizePartVirtualMachineDisk::class => PutDiskResizePartVirtualMachineDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PutDiskResizePartVirtualMachine::class => PutDiskResizePartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDisk::class => PutDiskIOProfile200ResponseDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PutDiskIOProfilePartDataCenter::class => PutDiskIOProfilePartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\PutDiskIOProfilePartVirtualMachineDisk::class => PutDiskIOProfilePartVirtualMachineDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PutDiskIOProfilePartVirtualMachine::class => PutDiskIOProfilePartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskIOProfileNotFoundSchema::class => DiskIOProfileNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachineDisks200ResponseDisks::class => GetVirtualMachineDisks200ResponseDisksNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachineDisksPartDisk::class => GetVirtualMachineDisksPartDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class => GetOrganizationDiskTemplates200ResponseDiskTemplatesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationDiskTemplatesPartLatestVersion::class => GetOrganizationDiskTemplatesPartLatestVersionNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationDiskTemplatesPartOperatingSystem::class => GetOrganizationDiskTemplatesPartOperatingSystemNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationNotFoundSchema::class => OrganizationNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\OperatingSystemNotFoundSchema::class => OperatingSystemNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDiskTemplate200ResponseDiskTemplate::class => GetDiskTemplate200ResponseDiskTemplateNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDiskTemplatePartLatestVersion::class => GetDiskTemplatePartLatestVersionNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDiskTemplateVersions200ResponseDiskTemplate::class => GetDiskTemplateVersions200ResponseDiskTemplateNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDiskTemplateVersions200ResponseDiskTemplateVersions::class => GetDiskTemplateVersions200ResponseDiskTemplateVersionsNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDiskTemplateVersion200ResponseDiskTemplateVersion::class => GetDiskTemplateVersion200ResponseDiskTemplateVersionNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDiskTemplateVersionPartDiskTemplate::class => GetDiskTemplateVersionPartDiskTemplateNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDiskTemplateVersionSpec200ResponseDiskTemplateVersion::class => GetDiskTemplateVersionSpec200ResponseDiskTemplateVersionNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDiskTemplateVersionSpecPartDiskTemplate::class => GetDiskTemplateVersionSpecPartDiskTemplateNormalizer::class,
+
+        \KatapultAPI\Core\Model\TemplateSpec::class => TemplateSpecNormalizer::class,
+
+        \KatapultAPI\Core\Model\TemplateSpecField::class => TemplateSpecFieldNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class => GetGPUTypes200ResponseGPUTypesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetGPUTypesPartDataCenters::class => GetGPUTypesPartDataCentersNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetGPUType200ResponseGPUType::class => GetGPUType200ResponseGPUTypeNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetGPUTypePartDataCenters::class => GetGPUTypePartDataCentersNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDataCenterGPUTypes200ResponseGPUTypes::class => GetDataCenterGPUTypes200ResponseGPUTypesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachines::class => GetOrganizationVirtualMachines200ResponseVirtualMachinesNormalizer::class,
+
+        \KatapultAPI\Core\Model\Zone::class => ZoneNormalizer::class,
+
+        \KatapultAPI\Core\Model\DataCenter::class => DataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartPackage::class => GetOrganizationVirtualMachinesPartPackageNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartGPUType::class => GetOrganizationVirtualMachinesPartGPUTypeNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartIPAddresses::class => GetOrganizationVirtualMachinesPartIPAddressesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartHypervisor::class => GetOrganizationVirtualMachinesPartHypervisorNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class => GetVirtualMachine200ResponseVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineGroup::class => VirtualMachineGroupNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinePackage::class => VirtualMachinePackageNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinePackageGroup::class => VirtualMachinePackageGroupNormalizer::class,
+
+        \KatapultAPI\Core\Model\ISO::class => ISONormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachinePartGPUType::class => GetVirtualMachinePartGPUTypeNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineGPU::class => VirtualMachineGPUNormalizer::class,
+
+        \KatapultAPI\Core\Model\GPUType::class => GPUTypeNormalizer::class,
+
+        \KatapultAPI\Core\Model\Tag::class => TagNormalizer::class,
+
+        \KatapultAPI\Core\Model\IPAddress::class => IPAddressNormalizer::class,
+
+        \KatapultAPI\Core\Model\Network::class => NetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\Subnet::class => SubnetNormalizer::class,
+
+        \KatapultAPI\Core\Model\Hypervisor::class => HypervisorNormalizer::class,
+
+        \KatapultAPI\Core\Model\CloudInit::class => CloudInitNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineArguments::class => VirtualMachineArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\GPUTypeLookup::class => GPUTypeLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineGroupLookup::class => VirtualMachineGroupLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\CloudInitArguments::class => CloudInitArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachine::class => PatchVirtualMachine200ResponseVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchVirtualMachinePartGPUType::class => PatchVirtualMachinePartGPUTypeNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachine::class => DeleteVirtualMachine200ResponseVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteVirtualMachinePartGPUType::class => DeleteVirtualMachinePartGPUTypeNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinePackageLookup::class => VirtualMachinePackageLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinePackageNotFoundSchema::class => VirtualMachinePackageNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineFlexibleResources::class => VirtualMachineFlexibleResourcesNormalizer::class,
+
+        \KatapultAPI\Core\Model\FlexibleResourcesUnavailableToOrganizationSchema::class => FlexibleResourcesUnavailableToOrganizationSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\IPAddressLookup::class => IPAddressLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\IPAddressNotFoundSchema::class => IPAddressNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\NoInterfaceAvailableSchema::class => NoInterfaceAvailableSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\IPAlreadyAllocatedSchema::class => IPAlreadyAllocatedSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\ZoneLookup::class => ZoneLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskTemplateLookup::class => DiskTemplateLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineBuildDiskArguments::class => VirtualMachineBuildDiskArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\NetworkLookup::class => NetworkLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseTask::class => PostOrganizationVirtualMachinesBuild201ResponseTaskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseBuild::class => PostOrganizationVirtualMachinesBuild201ResponseBuildNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseVirtualMachineBuild::class => PostOrganizationVirtualMachinesBuild201ResponseVirtualMachineBuildNormalizer::class,
+
+        \KatapultAPI\Core\Model\ZoneNotFoundSchema::class => ZoneNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\DataCenterNotFoundSchema::class => DataCenterNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskTemplateNotFoundSchema::class => DiskTemplateNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\NetworkNotFoundSchema::class => NetworkNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\LocationRequiredSchema::class => LocationRequiredSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\OneSystemDiskRequiredSchema::class => OneSystemDiskRequiredSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseTask::class => PostOrganizationVirtualMachinesBuildFromSpec201ResponseTaskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseBuild::class => PostOrganizationVirtualMachinesBuildFromSpec201ResponseBuildNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseVirtualMachineBuild::class => PostOrganizationVirtualMachinesBuildFromSpec201ResponseVirtualMachineBuildNormalizer::class,
+
+        \KatapultAPI\Core\Model\InvalidSpecXML::class => InvalidSpecXMLNormalizer::class,
+
+        \KatapultAPI\Core\Model\InvalidSpecXMLSchema::class => InvalidSpecXMLSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuild::class => GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuildNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachinesBuildsVirtualMachineBuildPartVirtualMachine::class => GetVirtualMachinesBuildsVirtualMachineBuildPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineStart200ResponseTask::class => PostVirtualMachineStart200ResponseTaskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineStop200ResponseTask::class => PostVirtualMachineStop200ResponseTaskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineShutdown200ResponseTask::class => PostVirtualMachineShutdown200ResponseTaskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineReset200ResponseTask::class => PostVirtualMachineReset200ResponseTaskNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineConsoleSessions201ResponseConsoleSession::class => PostVirtualMachineConsoleSessions201ResponseConsoleSessionNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineConsoleSessionsPartVirtualMachine::class => PostVirtualMachineConsoleSessionsPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\UserSuspendedSchema::class => UserSuspendedSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\UserNotFoundSchema::class => UserNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineMustBeStarted::class => VirtualMachineMustBeStartedNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineMustBeStartedSchema::class => VirtualMachineMustBeStartedSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\APIAuthenticator503Schema::class => APIAuthenticator503SchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\IdentityUnavailableSchema::class => IdentityUnavailableSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\AuthSSHKey::class => AuthSSHKeyNormalizer::class,
+
+        \KatapultAPI\Core\Model\AuthSSHKeyProperties::class => AuthSSHKeyPropertiesNormalizer::class,
+
+        \KatapultAPI\Core\Model\AuthSSHKeyLookup::class => AuthSSHKeyLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeletionRestricted::class => DeletionRestrictedNormalizer::class,
+
+        \KatapultAPI\Core\Model\APIToken::class => APITokenNormalizer::class,
+
+        \KatapultAPI\Core\Model\APITokenArguments::class => APITokenArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\APITokenLookup::class => APITokenLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteAPIToken200ResponseAPIToken::class => DeleteAPIToken200ResponseAPITokenNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationDiskBackupPolicies200ResponseDiskBackupPolicies::class => GetOrganizationDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskBackupPolicyTarget::class => DiskBackupPolicyTargetNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachine::class => VirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\Disk::class => DiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineDisk::class => VirtualMachineDiskNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationDiskBackupPoliciesPartSchedule::class => GetOrganizationDiskBackupPoliciesPartScheduleNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskBackupPolicyTargetArguments::class => DiskBackupPolicyTargetArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskBackupPolicyArguments::class => DiskBackupPolicyArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\ScheduleArguments::class => ScheduleArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicy::class => PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer::class,
+
+        \KatapultAPI\Core\Model\Schedule::class => ScheduleNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicies::class => GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachineDiskBackupPoliciesPartSchedule::class => GetVirtualMachineDiskBackupPoliciesPartScheduleNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDiskDiskBackupPolicies200ResponseDiskBackupPolicies::class => GetDiskDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDiskDiskBackupPoliciesPartSchedule::class => GetDiskDiskBackupPoliciesPartScheduleNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetDiskBackupPolicy200ResponseDiskBackupPolicy::class => GetDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskBackupPolicyLookup::class => DiskBackupPolicyLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteDiskBackupPolicy200ResponseDiskBackupPolicy::class => DeleteDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicy::class => DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicyNormalizer::class,
+
+        \KatapultAPI\Core\Model\InvalidTimestampSchema::class => InvalidTimestampSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchDiskBackupPolicy200ResponseDiskBackupPolicy::class => PatchDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicy::class => PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostDiskDiskBackupPolicies200ResponseDiskBackupPolicy::class => PostDiskDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSZone::class => DNSZoneNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSZoneArguments::class => DNSZoneArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSZoneLookup::class => DNSZoneLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecord::class => DNSRecordNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentAttributes::class => DNSRecordContentAttributesNormalizer::class,
+
+        \KatapultAPI\Core\Model\RecordContentAttributesForA::class => RecordContentAttributesForANormalizer::class,
+
+        \KatapultAPI\Core\Model\RecordContentAttributesForAAAA::class => RecordContentAttributesForAAAANormalizer::class,
+
+        \KatapultAPI\Core\Model\RecordContentAttributesForALIAS::class => RecordContentAttributesForALIASNormalizer::class,
+
+        \KatapultAPI\Core\Model\RecordContentAttributesForCAA::class => RecordContentAttributesForCAANormalizer::class,
+
+        \KatapultAPI\Core\Model\RecordContentAttributesForCNAME::class => RecordContentAttributesForCNAMENormalizer::class,
+
+        \KatapultAPI\Core\Model\RecordContentAttributesForHTTPRedirect::class => RecordContentAttributesForHTTPRedirectNormalizer::class,
+
+        \KatapultAPI\Core\Model\RecordContentAttributesForIPS::class => RecordContentAttributesForIPSNormalizer::class,
+
+        \KatapultAPI\Core\Model\RecordContentAttributesForMX::class => RecordContentAttributesForMXNormalizer::class,
+
+        \KatapultAPI\Core\Model\RecordContentAttributesForNS::class => RecordContentAttributesForNSNormalizer::class,
+
+        \KatapultAPI\Core\Model\RecordContentAttributesForPTR::class => RecordContentAttributesForPTRNormalizer::class,
+
+        \KatapultAPI\Core\Model\RecordContentAttributesForSRV::class => RecordContentAttributesForSRVNormalizer::class,
+
+        \KatapultAPI\Core\Model\RecordContentAttributesForSSHFP::class => RecordContentAttributesForSSHFPNormalizer::class,
+
+        \KatapultAPI\Core\Model\RecordContentAttributesForTXT::class => RecordContentAttributesForTXTNormalizer::class,
+
+        \KatapultAPI\Core\Model\RecordContentAttributesForVirtualMachine::class => RecordContentAttributesForVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordArguments::class => DNSRecordArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArguments::class => DNSRecordContentArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArgumentsForA::class => DNSRecordContentArgumentsForANormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArgumentsForAAAA::class => DNSRecordContentArgumentsForAAAANormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArgumentsForALIAS::class => DNSRecordContentArgumentsForALIASNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArgumentsForCAA::class => DNSRecordContentArgumentsForCAANormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArgumentsForCNAME::class => DNSRecordContentArgumentsForCNAMENormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArgumentsForHTTPRedirect::class => DNSRecordContentArgumentsForHTTPRedirectNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArgumentsForIPS::class => DNSRecordContentArgumentsForIPSNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArgumentsForMX::class => DNSRecordContentArgumentsForMXNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArgumentsForNS::class => DNSRecordContentArgumentsForNSNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArgumentsForPTR::class => DNSRecordContentArgumentsForPTRNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArgumentsForSRV::class => DNSRecordContentArgumentsForSRVNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArgumentsForSSHFP::class => DNSRecordContentArgumentsForSSHFPNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArgumentsForTXT::class => DNSRecordContentArgumentsForTXTNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordContentArgumentsForVirtualMachine::class => DNSRecordContentArgumentsForVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\DNSRecordLookup::class => DNSRecordLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroup::class => SecurityGroupNormalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupArguments::class => SecurityGroupArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupLookup::class => SecurityGroupLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteSecurityGroup200ResponseSecurityGroup::class => DeleteSecurityGroup200ResponseSecurityGroupNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class => GetSecurityGroupRules200ResponseSecurityGroupRulesNormalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupRuleArguments::class => SecurityGroupRuleArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostSecurityGroupRules200ResponseSecurityGroupRule::class => PostSecurityGroupRules200ResponseSecurityGroupRuleNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostSecurityGroupRulesPartSecurityGroup::class => PostSecurityGroupRulesPartSecurityGroupNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => GetSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetSecurityGroupsRulesSecurityGroupRulePartSecurityGroup::class => GetSecurityGroupsRulesSecurityGroupRulePartSecurityGroupNormalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupRuleLookup::class => SecurityGroupRuleLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => PatchSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchSecurityGroupsRulesSecurityGroupRulePartSecurityGroup::class => PatchSecurityGroupsRulesSecurityGroupRulePartSecurityGroupNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => DeleteSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class => GetOrganizationFileStorageVolumes200ResponseFileStorageVolumesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumesPartDataCenter::class => GetOrganizationFileStorageVolumesPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetFileStorageVolume200ResponseFileStorageVolume::class => GetFileStorageVolume200ResponseFileStorageVolumeNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetFileStorageVolumePartDataCenter::class => GetFileStorageVolumePartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\FileStorageVolumeArguments::class => FileStorageVolumeArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationFileStorageVolumes201ResponseFileStorageVolume::class => PostOrganizationFileStorageVolumes201ResponseFileStorageVolumeNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationFileStorageVolumesPartDataCenter::class => PostOrganizationFileStorageVolumesPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\FileStorageVolumeLookup::class => FileStorageVolumeLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchFileStorageVolume200ResponseFileStorageVolume::class => PatchFileStorageVolume200ResponseFileStorageVolumeNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchFileStorageVolumePartDataCenter::class => PatchFileStorageVolumePartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteFileStorageVolume200ResponseFileStorageVolume::class => DeleteFileStorageVolume200ResponseFileStorageVolumeNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteFileStorageVolumePartDataCenter::class => DeleteFileStorageVolumePartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseNetworks::class => GetOrganizationAvailableNetworks200ResponseNetworksNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationAvailableNetworksPartDataCenter::class => GetOrganizationAvailableNetworksPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseVirtualNetworks::class => GetOrganizationAvailableNetworks200ResponseVirtualNetworksNormalizer::class,
+
+        \KatapultAPI\Core\Model\NetworkSpeedProfile::class => NetworkSpeedProfileNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualNetwork::class => VirtualNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualNetworkArguments::class => VirtualNetworkArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualNetworkLookup::class => VirtualNetworkLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetAddressLists200ResponseAddressLists::class => GetAddressLists200ResponseAddressListsNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationAddressLists200ResponseAddressLists::class => GetOrganizationAddressLists200ResponseAddressListsNormalizer::class,
+
+        \KatapultAPI\Core\Model\AddressList::class => AddressListNormalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListEntry::class => AddressListEntryNormalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListArguments::class => AddressListArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListLookup::class => AddressListLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListEntryArguments::class => AddressListEntryArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListEntryLookup::class => AddressListEntryLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationCertificates200ResponseCertificates::class => GetOrganizationCertificates200ResponseCertificatesNormalizer::class,
+
+        \KatapultAPI\Core\Model\Certificate::class => CertificateNormalizer::class,
+
+        \KatapultAPI\Core\Model\CertificateArguments::class => CertificateArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\CertificateLookup::class => CertificateLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\OperationNotSupported::class => OperationNotSupportedNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class => GetOrganizationLoadBalancers200ResponseLoadBalancersNormalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancerResource::class => LoadBalancerResourceNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartIPAddress::class => GetOrganizationLoadBalancersPartIPAddressNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartDataCenter::class => GetOrganizationLoadBalancersPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancerArguments::class => LoadBalancerArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancerWeightsArguments::class => LoadBalancerWeightsArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationLoadBalancers201ResponseLoadBalancer::class => PostOrganizationLoadBalancers201ResponseLoadBalancerNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationLoadBalancersPartIPAddress::class => PostOrganizationLoadBalancersPartIPAddressNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostOrganizationLoadBalancersPartDataCenter::class => PostOrganizationLoadBalancersPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancerWeight::class => LoadBalancerWeightNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetLoadBalancer200ResponseLoadBalancer::class => GetLoadBalancer200ResponseLoadBalancerNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetLoadBalancerPartIPAddress::class => GetLoadBalancerPartIPAddressNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetLoadBalancerPartDataCenter::class => GetLoadBalancerPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancerLookup::class => LoadBalancerLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchLoadBalancer200ResponseLoadBalancer::class => PatchLoadBalancer200ResponseLoadBalancerNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchLoadBalancerPartIPAddress::class => PatchLoadBalancerPartIPAddressNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchLoadBalancerPartDataCenter::class => PatchLoadBalancerPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteLoadBalancer200ResponseLoadBalancer::class => DeleteLoadBalancer200ResponseLoadBalancerNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class => GetLoadBalancerRules200ResponseLoadBalancerRulesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetLoadBalancerRulesPartCertificates::class => GetLoadBalancerRulesPartCertificatesNormalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancerRuleArguments::class => LoadBalancerRuleArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostLoadBalancerRules200ResponseLoadBalancerRule::class => PostLoadBalancerRules200ResponseLoadBalancerRuleNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostLoadBalancerRulesPartCertificates::class => PostLoadBalancerRulesPartCertificatesNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostLoadBalancerRulesPartLoadBalancer::class => PostLoadBalancerRulesPartLoadBalancerNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => GetLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRulePartCertificates::class => GetLoadBalancersRulesLoadBalancerRulePartCertificatesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRulePartLoadBalancer::class => GetLoadBalancersRulesLoadBalancerRulePartLoadBalancerNormalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancerRuleLookup::class => LoadBalancerRuleLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => PatchLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRulePartCertificates::class => PatchLoadBalancersRulesLoadBalancerRulePartCertificatesNormalizer::class,
+
+        \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRulePartLoadBalancer::class => PatchLoadBalancersRulesLoadBalancerRulePartLoadBalancerNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => DeleteLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationIPAddresses200ResponseIPAddresses::class => GetOrganizationIPAddresses200ResponseIPAddressesNormalizer::class,
+
+        \KatapultAPI\Core\Model\NoAvailableAddressesSchema::class => NoAvailableAddressesSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetIPAddress200ResponseAllocation::class => GetIPAddress200ResponseAllocationNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaces::class => GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartNetwork::class => GetVirtualMachineNetworkInterfacesPartNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartVirtualNetwork::class => GetVirtualMachineNetworkInterfacesPartVirtualNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartIPAddresses::class => GetVirtualMachineNetworkInterfacesPartIPAddressesNormalizer::class,
+
+        \KatapultAPI\Core\Model\NetworkSpeedProfileLookup::class => NetworkSpeedProfileLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterface::class => PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartVirtualMachine::class => PostVirtualMachineNetworkInterfacesPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartNetwork::class => PostVirtualMachineNetworkInterfacesPartNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartVirtualNetwork::class => PostVirtualMachineNetworkInterfacesPartVirtualNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartIPAddresses::class => PostVirtualMachineNetworkInterfacesPartIPAddressesNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartSpeedProfile::class => PostVirtualMachineNetworkInterfacesPartSpeedProfileNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualNetworkNotFoundSchema::class => VirtualNetworkNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\NetworkSpeedProfileNotFoundSchema::class => NetworkSpeedProfileNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterface::class => GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartVirtualMachine::class => GetVirtualMachineNetworkInterfacePartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartNetwork::class => GetVirtualMachineNetworkInterfacePartNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartVirtualNetwork::class => GetVirtualMachineNetworkInterfacePartVirtualNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartIPAddresses::class => GetVirtualMachineNetworkInterfacePartIPAddressesNormalizer::class,
+
+        \KatapultAPI\Core\Model\InterfaceNotFoundSchema::class => InterfaceNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVMNIVMNI200ResponseVirtualMachineNetworkInterface::class => GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVMNIVMNIPartVirtualMachine::class => GetVMNIVMNIPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVMNIVMNIPartNetwork::class => GetVMNIVMNIPartNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVMNIVMNIPartVirtualNetwork::class => GetVMNIVMNIPartVirtualNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVMNIVMNIPartIPAddresses::class => GetVMNIVMNIPartIPAddressesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetVMNIVMNIPartSpeedProfile::class => GetVMNIVMNIPartSpeedProfileNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfaceLookup::class => VirtualMachineNetworkInterfaceLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterface::class => DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartVirtualMachine::class => DeleteVirtualMachineNetworkInterfacePartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartNetwork::class => DeleteVirtualMachineNetworkInterfacePartNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartVirtualNetwork::class => DeleteVirtualMachineNetworkInterfacePartVirtualNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartIPAddresses::class => DeleteVirtualMachineNetworkInterfacePartIPAddressesNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartSpeedProfile::class => DeleteVirtualMachineNetworkInterfacePartSpeedProfileNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterface::class => PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualMachine::class => PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartNetwork::class => PostVirtualMachineNetworkInterfaceAllocateIPPartNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualNetwork::class => PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartIPAddresses::class => PostVirtualMachineNetworkInterfaceAllocateIPPartIPAddressesNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfaceNotFoundSchema::class => VirtualMachineNetworkInterfaceNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\InvalidIPSchema::class => InvalidIPSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterface::class => PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartVirtualMachine::class => PostVirtualMachineNetworkInterfaceAttachPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartNetwork::class => PostVirtualMachineNetworkInterfaceAttachPartNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartVirtualNetwork::class => PostVirtualMachineNetworkInterfaceAttachPartVirtualNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartIPAddresses::class => PostVirtualMachineNetworkInterfaceAttachPartIPAddressesNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartSpeedProfile::class => PostVirtualMachineNetworkInterfaceAttachPartSpeedProfileNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterface::class => PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartVirtualMachine::class => PostVirtualMachineNetworkInterfaceDetachPartVirtualMachineNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartNetwork::class => PostVirtualMachineNetworkInterfaceDetachPartNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartVirtualNetwork::class => PostVirtualMachineNetworkInterfaceDetachPartVirtualNetworkNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartIPAddresses::class => PostVirtualMachineNetworkInterfaceDetachPartIPAddressesNormalizer::class,
+
+        \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartSpeedProfile::class => PostVirtualMachineNetworkInterfaceDetachPartSpeedProfileNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationTags200ResponseTags::class => GetOrganizationTags200ResponseTagsNormalizer::class,
+
+        \KatapultAPI\Core\Model\TagArguments::class => TagArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\TagLookup::class => TagLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineGroupArguments::class => VirtualMachineGroupArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOperatingSystems200ResponseOperatingSystems::class => GetOperatingSystems200ResponseOperatingSystemsNormalizer::class,
+
+        \KatapultAPI\Core\Model\TrashPurgingDisabledSchema::class => TrashPurgingDisabledSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\TrashObjectLookup::class => TrashObjectLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetZones200ResponseZones::class => GetZones200ResponseZonesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetZonesPartDataCenter::class => GetZonesPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetCountries200ResponseCountries::class => GetCountries200ResponseCountriesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetCountryCountryStates200ResponseCountryStates::class => GetCountryCountryStates200ResponseCountryStatesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetCurrencies200ResponseCurrencies::class => GetCurrencies200ResponseCurrenciesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetUsersCurrent200ResponseOrganizations::class => GetUsersCurrent200ResponseOrganizationsNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageClusterLookup::class => ObjectStorageClusterLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageAccount::class => ObjectStorageAccountNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageClusterNotFoundSchema::class => ObjectStorageClusterNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageAccountNotProvisionedSchema::class => ObjectStorageAccountNotProvisionedSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageAccountSuspendedSchema::class => ObjectStorageAccountSuspendedSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageAccountNotFoundSchema::class => ObjectStorageAccountNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteOrganizationObjectStorageObjectStorageCluster200ResponseTrashObject::class => DeleteOrganizationObjectStorageObjectStorageCluster200ResponseTrashObjectNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageBucketArguments::class => ObjectStorageBucketArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageBucketACLArguments::class => ObjectStorageBucketACLArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageBucket::class => ObjectStorageBucketNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageBucketAccessControlList::class => ObjectStorageBucketAccessControlListNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageBucketLookup::class => ObjectStorageBucketLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageBucketNotFoundSchema::class => ObjectStorageBucketNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageBucketDeletionError::class => ObjectStorageBucketDeletionErrorNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageBucketDeletionErrorSchema::class => ObjectStorageBucketDeletionErrorSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageObject::class => ObjectStorageObjectNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectNotFoundSchema::class => ObjectNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageObjectPresignedURLArguments::class => ObjectStorageObjectPresignedURLArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageAccessKeyArguments::class => ObjectStorageAccessKeyArgumentsNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageAccessKey::class => ObjectStorageAccessKeyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageAccessKeyLookup::class => ObjectStorageAccessKeyLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageProvisioningErrorSchema::class => ObjectStorageProvisioningErrorSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetContainerRegistryRegions200ResponseRegions::class => GetContainerRegistryRegions200ResponseRegionsNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetContainerRegistryRegionsPartDataCenter::class => GetContainerRegistryRegionsPartDataCenterNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class => GetOrganizationContainerRegistryRepositories200ResponseRepositoriesNormalizer::class,
+
+        \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositoriesPartRegion::class => GetOrganizationContainerRegistryRepositoriesPartRegionNormalizer::class,
+
+        \KatapultAPI\Core\Model\ContainerRegistryRegionNotFoundSchema::class => ContainerRegistryRegionNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\ContainerRegistryArtifact::class => ContainerRegistryArtifactNormalizer::class,
+
+        \KatapultAPI\Core\Model\RepositoryNotFoundSchema::class => RepositoryNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\ContainerRegistryBlob::class => ContainerRegistryBlobNormalizer::class,
+
+        \KatapultAPI\Core\Model\ContainerRegistryTag::class => ContainerRegistryTagNormalizer::class,
+
+        \KatapultAPI\Core\Model\ArtifactNotFoundSchema::class => ArtifactNotFoundSchemaNormalizer::class,
+
+        \KatapultAPI\Core\Model\ContainerRegistryRegionLookup::class => ContainerRegistryRegionLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\ContainerRegistryRepositoryLookup::class => ContainerRegistryRepositoryLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\ContainerRegistryArtifactLookup::class => ContainerRegistryArtifactLookupNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteContainerRegistryRepository200ResponseRepository::class => DeleteContainerRegistryRepository200ResponseRepositoryNormalizer::class,
+
+        \KatapultAPI\Core\Model\DeleteContainerRegistryRepositoryPartRegion::class => DeleteContainerRegistryRepositoryPartRegionNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response::class => ResponseAPIAuthenticator400ResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response::class => ResponseAPIAuthenticator429ResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response::class => ResponseAPIAuthenticator503ResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseDataCenterNotFoundResponse::class => ResponseDataCenterNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse::class => ResponseOrganizationNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseManagedOrganizationRequiredResponse::class => ResponseManagedOrganizationRequiredResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseValidationErrorResponse::class => ResponseValidationErrorResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseDeletionFailedResponse::class => ResponseDeletionFailedResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseTaskQueueingErrorResponse::class => ResponseTaskQueueingErrorResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseDiskNotFoundResponse::class => ResponseDiskNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseObjectInTrashResponse::class => ResponseObjectInTrashResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseUnableToAssignResponse::class => ResponseUnableToAssignResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseUnableToUnassignResponse::class => ResponseUnableToUnassignResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseUnassignedDiskResponse::class => ResponseUnassignedDiskResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse::class => ResponseVirtualMachineNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseDiskTemplateNotFoundResponse::class => ResponseDiskTemplateNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseDiskTemplateVersionNotFoundResponse::class => ResponseDiskTemplateVersionNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseGPUTypeNotFoundResponse::class => ResponseGPUTypeNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseNoVirtualMachineForAPITokenResponse::class => ResponseNoVirtualMachineForAPITokenResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseContinuousManagementDisabledResponse::class => ResponseContinuousManagementDisabledResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseVirtualMachineBuildNotFoundResponse::class => ResponseVirtualMachineBuildNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseVirtualMachinePackageNotFoundResponse::class => ResponseVirtualMachinePackageNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseSSHKeyNotFoundResponse::class => ResponseSSHKeyNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseDeletionRestrictedResponse::class => ResponseDeletionRestrictedResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseAPITokenNotFoundResponse::class => ResponseAPITokenNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseDiskBackupPolicyNotFoundResponse::class => ResponseDiskBackupPolicyNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseDNSZoneNotFoundResponse::class => ResponseDNSZoneNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseDNSZoneNotVerifiedResponse::class => ResponseDNSZoneNotVerifiedResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseDNSRecordNotFoundResponse::class => ResponseDNSRecordNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseSecurityGroupNotFoundResponse::class => ResponseSecurityGroupNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseSecurityGroupRuleNotFoundResponse::class => ResponseSecurityGroupRuleNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseFileStorageVolumeNotFoundResponse::class => ResponseFileStorageVolumeNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseNetworkNotFoundResponse::class => ResponseNetworkNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseVirtualNetworkNotFoundResponse::class => ResponseVirtualNetworkNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseAddressListNotFoundResponse::class => ResponseAddressListNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseAddressListEntryNotFoundResponse::class => ResponseAddressListEntryNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseCertificateNotFoundResponse::class => ResponseCertificateNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseOperationNotSupportedResponse::class => ResponseOperationNotSupportedResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseLoadBalancerNotFoundResponse::class => ResponseLoadBalancerNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseLoadBalancerRuleNotFoundResponse::class => ResponseLoadBalancerRuleNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseIPAddressNotFoundResponse::class => ResponseIPAddressNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseResourceDoesNotSupportUnallocationResponse::class => ResponseResourceDoesNotSupportUnallocationResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseNoAllocationResponse::class => ResponseNoAllocationResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceNotFoundResponse::class => ResponseVirtualMachineNetworkInterfaceNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseSpeedProfileAlreadyAssignedResponse::class => ResponseSpeedProfileAlreadyAssignedResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponse::class => ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponse::class => ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseTagNotFoundResponse::class => ResponseTagNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseVirtualMachineGroupNotFoundResponse::class => ResponseVirtualMachineGroupNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseOperatingSystemNotFoundResponse::class => ResponseOperatingSystemNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseTrashObjectNotFoundResponse::class => ResponseTrashObjectNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseZoneNotFoundResponse::class => ResponseZoneNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseCountryNotFoundResponse::class => ResponseCountryNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseCountryStateNotFoundResponse::class => ResponseCountryStateNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseCurrencyNotFoundResponse::class => ResponseCurrencyNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseTaskNotFoundResponse::class => ResponseTaskNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseNoUserAssociatedWithIdentityResponse::class => ResponseNoUserAssociatedWithIdentityResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseMultipleObjectStorageBucketsFoundResponse::class => ResponseMultipleObjectStorageBucketsFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseNetworkErrorResponse::class => ResponseNetworkErrorResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseObjectStorageAccessKeyNotFoundResponse::class => ResponseObjectStorageAccessKeyNotFoundResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\ResponseObjectStorageProvisioningErrorResponse::class => ResponseObjectStorageProvisioningErrorResponseNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensGetResponse200::class => OrganizationsOrganizationApiTokensGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensPostBody::class => OrganizationsOrganizationApiTokensPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensPostResponse200::class => OrganizationsOrganizationApiTokensPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ApiTokensApiTokenDeleteBody::class => ApiTokensApiTokenDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ApiTokensApiTokenDeleteResponse200::class => ApiTokensApiTokenDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ApiTokensApiTokenPatchBody::class => ApiTokensApiTokenPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ApiTokensApiTokenPatchResponse200::class => ApiTokensApiTokenPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ApiTokensApiTokenRegenerateSecretPostBody::class => ApiTokensApiTokenRegenerateSecretPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ApiTokensApiTokenRegenerateSecretPostResponse200::class => ApiTokensApiTokenRegenerateSecretPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostBody::class => OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostResponse201::class => OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageAccessKeysGetResponse200::class => OrganizationsOrganizationObjectStorageAccessKeysGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostBody::class => ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200::class => ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyDeleteBody::class => ObjectStorageAccessKeysAccessKeyDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyDeleteResponse200::class => ObjectStorageAccessKeysAccessKeyDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGetResponse200::class => ObjectStorageAccessKeysAccessKeyGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyPatchBody::class => ObjectStorageAccessKeysAccessKeyPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyPatchResponse200::class => ObjectStorageAccessKeysAccessKeyPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListsAddressListEntriesGetResponse200::class => AddressListsAddressListEntriesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListsAddressListEntriesPostBody::class => AddressListsAddressListEntriesPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListsAddressListEntriesPostResponse201::class => AddressListsAddressListEntriesPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryDeleteBody::class => AddressListEntriesAddressListEntryDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryDeleteResponse200::class => AddressListEntriesAddressListEntryDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryGetResponse200::class => AddressListEntriesAddressListEntryGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryPatchBody::class => AddressListEntriesAddressListEntryPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryPatchResponse200::class => AddressListEntriesAddressListEntryPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListsAddressListEntriesBulkPostBody::class => AddressListsAddressListEntriesBulkPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListsAddressListEntriesBulkPostResponse200::class => AddressListsAddressListEntriesBulkPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListsGetResponse200::class => AddressListsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsGetResponse200::class => OrganizationsOrganizationAddressListsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsPostBody::class => OrganizationsOrganizationAddressListsPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsPostResponse201::class => OrganizationsOrganizationAddressListsPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListsAddressListDeleteBody::class => AddressListsAddressListDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListsAddressListDeleteResponse200::class => AddressListsAddressListDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListsAddressListGetResponse200::class => AddressListsAddressListGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListsAddressListPatchBody::class => AddressListsAddressListPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\AddressListsAddressListPatchResponse200::class => AddressListsAddressListPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostBody::class => OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostResponse201::class => OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketDeleteBody::class => ObjectStorageObjectStorageClusterBucketsBucketDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketDeleteResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketGetResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPatchBody::class => ObjectStorageObjectStorageClusterBucketsBucketPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPatchResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostBody::class => ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketObjectGetResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketObjectGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostBody::class => ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class => OrganizationsOrganizationVirtualMachinesBuildPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201::class => OrganizationsOrganizationVirtualMachinesBuildPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostBody::class => OrganizationsOrganizationVirtualMachinesBuildFromSpecPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201::class => OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesBuildsVirtualMachineBuildGetResponse200::class => VirtualMachinesBuildsVirtualMachineBuildGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesGetResponse200::class => OrganizationsOrganizationCertificatesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesPostBody::class => OrganizationsOrganizationCertificatesPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesPostResponse201::class => OrganizationsOrganizationCertificatesPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\CertificatesCertificateDeleteBody::class => CertificatesCertificateDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\CertificatesCertificateDeleteResponse200::class => CertificatesCertificateDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\CertificatesCertificateGetResponse200::class => CertificatesCertificateGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\CertificatesCertificateIssuePostBody::class => CertificatesCertificateIssuePostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\CertificatesCertificateIssuePostResponse200::class => CertificatesCertificateIssuePostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\CertificatesCertificateResetTokenPostBody::class => CertificatesCertificateResetTokenPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\CertificatesCertificateResetTokenPostResponse200::class => CertificatesCertificateResetTokenPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineConsoleSessionsPostBody::class => VirtualMachinesVirtualMachineConsoleSessionsPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineConsoleSessionsPostResponse201::class => VirtualMachinesVirtualMachineConsoleSessionsPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\ContainerRegistryRegionsGetResponse200::class => ContainerRegistryRegionsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationContainerRegistryRepositoriesGetResponse200::class => OrganizationsOrganizationContainerRegistryRepositoriesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryArtifactsGetResponse200::class => ContainerRegistryRepositoriesRepositoryArtifactsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteBody::class => ContainerRegistryArtifactsArtifactDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteResponse200::class => ContainerRegistryArtifactsArtifactDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactGetResponse200::class => ContainerRegistryArtifactsArtifactGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryDeleteBody::class => ContainerRegistryRepositoriesRepositoryDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryDeleteResponse200::class => ContainerRegistryRepositoriesRepositoryDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\CountriesGetResponse200::class => CountriesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\CountriesCountryGetResponse200::class => CountriesCountryGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\CountriesCountryCountryStatesGetResponse200::class => CountriesCountryCountryStatesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\CountryStatesCountryStateGetResponse200::class => CountryStatesCountryStateGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\CurrenciesGetResponse200::class => CurrenciesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\CurrenciesCurrencyGetResponse200::class => CurrenciesCurrencyGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesGetResponse200::class => OrganizationsOrganizationDnsZonesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesPostBody::class => OrganizationsOrganizationDnsZonesPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesPostResponse201::class => OrganizationsOrganizationDnsZonesPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesNameserversGetResponse200::class => OrganizationsOrganizationDnsZonesNameserversGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DnsZonesDnsZoneDeleteBody::class => DnsZonesDnsZoneDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DnsZonesDnsZoneDeleteResponse200::class => DnsZonesDnsZoneDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DnsZonesDnsZoneGetResponse200::class => DnsZonesDnsZoneGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DnsZonesDnsZonePatchBody::class => DnsZonesDnsZonePatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DnsZonesDnsZonePatchResponse200::class => DnsZonesDnsZonePatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DnsZonesDnsZoneVerifyPostBody::class => DnsZonesDnsZoneVerifyPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DnsZonesDnsZoneVerifyPostResponse200::class => DnsZonesDnsZoneVerifyPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DataCentersGetResponse200::class => DataCentersGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DataCentersDataCenterGetResponse200::class => DataCentersDataCenterGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DataCentersDataCenterDefaultNetworkGetResponse200::class => DataCentersDataCenterDefaultNetworkGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationDiskIoProfilesGetResponse200::class => OrganizationsOrganizationDiskIoProfilesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesGetResponse200::class => OrganizationsOrganizationDiskBackupPoliciesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesPostBody::class => OrganizationsOrganizationDiskBackupPoliciesPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesPostResponse200::class => OrganizationsOrganizationDiskBackupPoliciesPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesGetResponse200::class => VirtualMachinesVirtualMachineDiskBackupPoliciesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostBody::class => VirtualMachinesVirtualMachineDiskBackupPoliciesPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200::class => VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesGetResponse200::class => DisksDiskDiskBackupPoliciesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesPostBody::class => DisksDiskDiskBackupPoliciesPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesPostResponse200::class => DisksDiskDiskBackupPoliciesPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyDeleteBody::class => DiskBackupPoliciesDiskBackupPolicyDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyDeleteResponse200::class => DiskBackupPoliciesDiskBackupPolicyDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyGetResponse200::class => DiskBackupPoliciesDiskBackupPolicyGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyPatchBody::class => DiskBackupPoliciesDiskBackupPolicyPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyPatchResponse200::class => DiskBackupPoliciesDiskBackupPolicyPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteBody::class => DiskBackupPoliciesDiskBackupPolicyScheduleDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200::class => DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DiskTemplatesDiskTemplateVersionsGetResponse200::class => DiskTemplatesDiskTemplateVersionsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionGetResponse200::class => DiskTemplateVersionsDiskTemplateVersionGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200::class => DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationDiskTemplatesGetResponse200::class => OrganizationsOrganizationDiskTemplatesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DiskTemplatesDiskTemplateGetResponse200::class => DiskTemplatesDiskTemplateGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationDisksGetResponse200::class => OrganizationsOrganizationDisksGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostBody::class => OrganizationsOrganizationDisksPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostResponse201::class => OrganizationsOrganizationDisksPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskDeleteBody::class => DisksDiskDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskDeleteResponse200::class => DisksDiskDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskGetResponse200::class => DisksDiskGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskPatchBody::class => DisksDiskPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskPatchResponse200::class => DisksDiskPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskAssignPostBody::class => DisksDiskAssignPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskAssignPostResponse200::class => DisksDiskAssignPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskUnassignPostBody::class => DisksDiskUnassignPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskUnassignPostResponse200::class => DisksDiskUnassignPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskAttachPostBody::class => DisksDiskAttachPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskAttachPostResponse200::class => DisksDiskAttachPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskDetachPostBody::class => DisksDiskDetachPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskDetachPostResponse200::class => DisksDiskDetachPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskResizePutBody::class => DisksDiskResizePutBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskResizePutResponse200::class => DisksDiskResizePutResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskIoProfilePutBody::class => DisksDiskIoProfilePutBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DisksDiskIoProfilePutResponse200::class => DisksDiskIoProfilePutResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDisksGetResponse200::class => VirtualMachinesVirtualMachineDisksGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesGetResponse200::class => OrganizationsOrganizationFileStorageVolumesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesPostBody::class => OrganizationsOrganizationFileStorageVolumesPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesPostResponse201::class => OrganizationsOrganizationFileStorageVolumesPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeDeleteBody::class => FileStorageVolumesFileStorageVolumeDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeDeleteResponse200::class => FileStorageVolumesFileStorageVolumeDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeGetResponse200::class => FileStorageVolumesFileStorageVolumeGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumePatchBody::class => FileStorageVolumesFileStorageVolumePatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumePatchResponse200::class => FileStorageVolumesFileStorageVolumePatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\GpuTypesGetResponse200::class => GpuTypesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\GpuTypesGpuTypeGetResponse200::class => GpuTypesGpuTypeGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DataCentersDataCenterGpuTypesGetResponse200::class => DataCentersDataCenterGpuTypesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesGetResponse200::class => OrganizationsOrganizationIpAddressesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesPostBody::class => OrganizationsOrganizationIpAddressesPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesPostResponse200::class => OrganizationsOrganizationIpAddressesPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\IpAddressesIpAddressDeleteBody::class => IpAddressesIpAddressDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\IpAddressesIpAddressDeleteResponse200::class => IpAddressesIpAddressDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\IpAddressesIpAddressGetResponse200::class => IpAddressesIpAddressGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\IpAddressesIpAddressPatchBody::class => IpAddressesIpAddressPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\IpAddressesIpAddressPatchResponse200::class => IpAddressesIpAddressPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\IpAddressesIpAddressUnallocatePostBody::class => IpAddressesIpAddressUnallocatePostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\IpAddressesIpAddressUnallocatePostResponse200::class => IpAddressesIpAddressUnallocatePostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesGetResponse200::class => LoadBalancersLoadBalancerRulesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesPostBody::class => LoadBalancersLoadBalancerRulesPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesPostResponse200::class => LoadBalancersLoadBalancerRulesPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleDeleteBody::class => LoadBalancersRulesLoadBalancerRuleDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleDeleteResponse200::class => LoadBalancersRulesLoadBalancerRuleDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleGetResponse200::class => LoadBalancersRulesLoadBalancerRuleGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRulePatchBody::class => LoadBalancersRulesLoadBalancerRulePatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRulePatchResponse200::class => LoadBalancersRulesLoadBalancerRulePatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersGetResponse200::class => OrganizationsOrganizationLoadBalancersGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersPostBody::class => OrganizationsOrganizationLoadBalancersPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersPostResponse201::class => OrganizationsOrganizationLoadBalancersPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancersLoadBalancerDeleteBody::class => LoadBalancersLoadBalancerDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancersLoadBalancerDeleteResponse200::class => LoadBalancersLoadBalancerDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancersLoadBalancerGetResponse200::class => LoadBalancersLoadBalancerGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancersLoadBalancerPatchBody::class => LoadBalancersLoadBalancerPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\LoadBalancersLoadBalancerPatchResponse200::class => LoadBalancersLoadBalancerPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationManagedGetResponse200::class => OrganizationsOrganizationManagedGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationManagedPostBody::class => OrganizationsOrganizationManagedPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationManagedPostResponse201::class => OrganizationsOrganizationManagedPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationDeleteBody::class => ManagedOrganizationsOrganizationDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationDeleteResponse200::class => ManagedOrganizationsOrganizationDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationPatchBody::class => ManagedOrganizationsOrganizationPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationPatchResponse200::class => ManagedOrganizationsOrganizationPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationNetworkSpeedProfilesGetResponse200::class => OrganizationsOrganizationNetworkSpeedProfilesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class => OrganizationsOrganizationAvailableNetworksGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\NetworksNetworkGetResponse200::class => NetworksNetworkGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteBody::class => OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteResponse200::class => OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterGetResponse200::class => OrganizationsOrganizationObjectStorageObjectStorageClusterGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostBody::class => OrganizationsOrganizationObjectStorageObjectStorageClusterPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201::class => OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\OperatingSystemsGetResponse200::class => OperatingSystemsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OperatingSystemsOperatingSystemGetResponse200::class => OperatingSystemsOperatingSystemGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationUsersWithAccessGetResponse200::class => OrganizationsOrganizationUsersWithAccessGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsGetResponse200::class => OrganizationsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationGetResponse200::class => OrganizationsOrganizationGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class => OrganizationsOrganizationPolicyGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyLimitsGetResponse200::class => OrganizationsOrganizationPolicyLimitsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationPricesGetResponse200::class => OrganizationsOrganizationPricesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationDeletionStepsGetResponse200::class => OrganizationsOrganizationDeletionStepsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStartPostBody::class => VirtualMachinesVirtualMachineStartPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStartPostResponse200::class => VirtualMachinesVirtualMachineStartPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStopPostBody::class => VirtualMachinesVirtualMachineStopPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStopPostResponse200::class => VirtualMachinesVirtualMachineStopPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineShutdownPostBody::class => VirtualMachinesVirtualMachineShutdownPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineShutdownPostResponse200::class => VirtualMachinesVirtualMachineShutdownPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineResetPostBody::class => VirtualMachinesVirtualMachineResetPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineResetPostResponse200::class => VirtualMachinesVirtualMachineResetPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsGetResponse200::class => DnsZonesDnsZoneRecordsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsPostBody::class => DnsZonesDnsZoneRecordsPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsPostResponse200::class => DnsZonesDnsZoneRecordsPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DnsRecordsDnsRecordDeleteBody::class => DnsRecordsDnsRecordDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DnsRecordsDnsRecordDeleteResponse200::class => DnsRecordsDnsRecordDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DnsRecordsDnsRecordGetResponse200::class => DnsRecordsDnsRecordGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\DnsRecordsDnsRecordPatchBody::class => DnsRecordsDnsRecordPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\DnsRecordsDnsRecordPatchResponse200::class => DnsRecordsDnsRecordPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysGetResponse200::class => OrganizationsOrganizationSshKeysGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysPostBody::class => OrganizationsOrganizationSshKeysPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysPostResponse201::class => OrganizationsOrganizationSshKeysPostResponse201Normalizer::class,
+
+        \KatapultAPI\Core\Model\SshKeysSshKeyDeleteBody::class => SshKeysSshKeyDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\SshKeysSshKeyDeleteResponse200::class => SshKeysSshKeyDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesGetResponse200::class => SecurityGroupsSecurityGroupRulesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesPostBody::class => SecurityGroupsSecurityGroupRulesPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesPostResponse200::class => SecurityGroupsSecurityGroupRulesPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleDeleteBody::class => SecurityGroupsRulesSecurityGroupRuleDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleDeleteResponse200::class => SecurityGroupsRulesSecurityGroupRuleDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleGetResponse200::class => SecurityGroupsRulesSecurityGroupRuleGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRulePatchBody::class => SecurityGroupsRulesSecurityGroupRulePatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRulePatchResponse200::class => SecurityGroupsRulesSecurityGroupRulePatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsGetResponse200::class => OrganizationsOrganizationSecurityGroupsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsPostBody::class => OrganizationsOrganizationSecurityGroupsPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsPostResponse200::class => OrganizationsOrganizationSecurityGroupsPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupDeleteBody::class => SecurityGroupsSecurityGroupDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupDeleteResponse200::class => SecurityGroupsSecurityGroupDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupGetResponse200::class => SecurityGroupsSecurityGroupGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupPatchBody::class => SecurityGroupsSecurityGroupPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupPatchResponse200::class => SecurityGroupsSecurityGroupPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationTagsGetResponse200::class => OrganizationsOrganizationTagsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationTagsPostBody::class => OrganizationsOrganizationTagsPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationTagsPostResponse200::class => OrganizationsOrganizationTagsPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\TagsTagDeleteBody::class => TagsTagDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\TagsTagDeleteResponse200::class => TagsTagDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\TagsTagGetResponse200::class => TagsTagGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\TagsTagPatchBody::class => TagsTagPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\TagsTagPatchResponse200::class => TagsTagPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\TasksTaskGetResponse200::class => TasksTaskGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsGetResponse200::class => OrganizationsOrganizationTrashObjectsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsPurgeAllPostBody::class => OrganizationsOrganizationTrashObjectsPurgeAllPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsPurgeAllPostResponse200::class => OrganizationsOrganizationTrashObjectsPurgeAllPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\TrashObjectsTrashObjectDeleteBody::class => TrashObjectsTrashObjectDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\TrashObjectsTrashObjectDeleteResponse200::class => TrashObjectsTrashObjectDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\TrashObjectsTrashObjectGetResponse200::class => TrashObjectsTrashObjectGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\TrashObjectsTrashObjectRestorePostBody::class => TrashObjectsTrashObjectRestorePostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\TrashObjectsTrashObjectRestorePostResponse200::class => TrashObjectsTrashObjectRestorePostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\UsersCurrentGetResponse200::class => UsersCurrentGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksGetResponse200::class => OrganizationsOrganizationVirtualNetworksGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksPostBody::class => OrganizationsOrganizationVirtualNetworksPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksPostResponse200::class => OrganizationsOrganizationVirtualNetworksPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkDeleteBody::class => VirtualNetworksVirtualNetworkDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkDeleteResponse200::class => VirtualNetworksVirtualNetworkDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkGetResponse200::class => VirtualNetworksVirtualNetworkGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkPatchBody::class => VirtualNetworksVirtualNetworkPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkPatchResponse200::class => VirtualNetworksVirtualNetworkPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsGetResponse200::class => OrganizationsOrganizationVirtualMachineGroupsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsPostBody::class => OrganizationsOrganizationVirtualMachineGroupsPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsPostResponse200::class => OrganizationsOrganizationVirtualMachineGroupsPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupDeleteBody::class => VirtualMachineGroupsVirtualMachineGroupDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupDeleteResponse200::class => VirtualMachineGroupsVirtualMachineGroupDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupGetResponse200::class => VirtualMachineGroupsVirtualMachineGroupGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupPatchBody::class => VirtualMachineGroupsVirtualMachineGroupPatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupPatchResponse200::class => VirtualMachineGroupsVirtualMachineGroupPatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesGetResponse200::class => VirtualMachinesVirtualMachineNetworkInterfacesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesPostBody::class => VirtualMachinesVirtualMachineNetworkInterfacesPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200::class => VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200::class => VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAvailableIpsAddressVersionGetResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAvailableIpsAddressVersionGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinePackagesGetResponse200::class => VirtualMachinePackagesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinePackagesVirtualMachinePackageGetResponse200::class => VirtualMachinePackagesVirtualMachinePackageGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesGetResponse200::class => OrganizationsOrganizationVirtualMachinesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDeleteBody::class => VirtualMachinesVirtualMachineDeleteBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDeleteResponse200::class => VirtualMachinesVirtualMachineDeleteResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineGetResponse200::class => VirtualMachinesVirtualMachineGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePatchBody::class => VirtualMachinesVirtualMachinePatchBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePatchResponse200::class => VirtualMachinesVirtualMachinePatchResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePackagePutBody::class => VirtualMachinesVirtualMachinePackagePutBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePackagePutResponse200::class => VirtualMachinesVirtualMachinePackagePutResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineFlexibleResourcesPutBody::class => VirtualMachinesVirtualMachineFlexibleResourcesPutBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineFlexibleResourcesPutResponse200::class => VirtualMachinesVirtualMachineFlexibleResourcesPutResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineAllocateIpPostBody::class => VirtualMachinesVirtualMachineAllocateIpPostBodyNormalizer::class,
+
+        \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineAllocateIpPostResponse200::class => VirtualMachinesVirtualMachineAllocateIpPostResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ZonesGetResponse200::class => ZonesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Core\Model\ZonesZoneGetResponse200::class => ZonesZoneGetResponse200Normalizer::class,
+
+        \Jane\Component\JsonSchemaRuntime\Reference::class => \KatapultAPI\Core\Runtime\Normalizer\ReferenceNormalizer::class,
+    ];
+    protected $normalizersCache = [];
+
+    public function setNormalizer(NormalizerInterface $normalizer): void
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-        protected $normalizers = [
-            \KatapultAPI\Core\Model\GetDataCenters200ResponseDataCenters::class => GetDataCenters200ResponseDataCentersNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDataCentersPartCountry::class => GetDataCentersPartCountryNormalizer::class,
-
-            \KatapultAPI\Core\Model\UnauthorizedNetworkForAPIToken::class => UnauthorizedNetworkForAPITokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema::class => UnauthorizedNetworkForAPITokenSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\InvalidAPIToken::class => InvalidAPITokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\InvalidAPITokenSchema::class => InvalidAPITokenSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\TokenOwnerSuspendedSchema::class => TokenOwnerSuspendedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema::class => InvalidCapabilitiesTokenSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ScopeNotGrantedError::class => ScopeNotGrantedErrorNormalizer::class,
-
-            \KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema::class => ScopeNotGrantedErrorSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\RateLimitReached::class => RateLimitReachedNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDataCenter200ResponseDataCenter::class => GetDataCenter200ResponseDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDataCenterPartCountry::class => GetDataCenterPartCountryNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDataCenterDefaultNetwork200ResponseNetwork::class => GetDataCenterDefaultNetwork200ResponseNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDataCenterDefaultNetworkPartDataCenter::class => GetDataCenterDefaultNetworkPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class => GetOrganizations200ResponseOrganizationsNormalizer::class,
-
-            \KatapultAPI\Core\Model\Organization::class => OrganizationNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationCountry::class => OrganizationCountryNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationCountryState::class => OrganizationCountryStateNormalizer::class,
-
-            \KatapultAPI\Core\Model\Currency::class => CurrencyNormalizer::class,
-
-            \KatapultAPI\Core\Model\Country::class => CountryNormalizer::class,
-
-            \KatapultAPI\Core\Model\CountryState::class => CountryStateNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationSuspendedSchema::class => OrganizationSuspendedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationNotActivatedSchema::class => OrganizationNotActivatedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\PolicyLimits::class => PolicyLimitsNormalizer::class,
-
-            \KatapultAPI\Core\Model\FinancialPolicyLimit::class => FinancialPolicyLimitNormalizer::class,
-
-            \KatapultAPI\Core\Model\PolicyLimit::class => PolicyLimitNormalizer::class,
-
-            \KatapultAPI\Core\Model\PolicyLimitWithoutCurrent::class => PolicyLimitWithoutCurrentNormalizer::class,
-
-            \KatapultAPI\Core\Model\PolicyFeatures::class => PolicyFeaturesNormalizer::class,
-
-            \KatapultAPI\Core\Model\PolicyFeature::class => PolicyFeatureNormalizer::class,
-
-            \KatapultAPI\Core\Model\APIAuthenticator400Schema::class => APIAuthenticator400SchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\PolicyNotAvailableForManagedOrganizationsSchema::class => PolicyNotAvailableForManagedOrganizationsSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationPolicy::class => OrganizationPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DecimalOrUnlimited::class => DecimalOrUnlimitedNormalizer::class,
-
-            \KatapultAPI\Core\Model\IntegerOrUnlimited::class => IntegerOrUnlimitedNormalizer::class,
-
-            \KatapultAPI\Core\Model\IntegerValue::class => IntegerValueNormalizer::class,
-
-            \KatapultAPI\Core\Model\PriceResourceWithSinglePriceVariant::class => PriceResourceWithSinglePriceVariantNormalizer::class,
-
-            \KatapultAPI\Core\Model\SinglePriceVariant::class => SinglePriceVariantNormalizer::class,
-
-            \KatapultAPI\Core\Model\PricesNotAvailableForManagedOrganizationsSchema::class => PricesNotAvailableForManagedOrganizationsSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationDeletionSteps::class => OrganizationDeletionStepsNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationDeletionStep::class => OrganizationDeletionStepNormalizer::class,
-
-            \KatapultAPI\Core\Model\PermissionDenied::class => PermissionDeniedNormalizer::class,
-
-            \KatapultAPI\Core\Model\PermissionDeniedSchema::class => PermissionDeniedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\PaginationObject::class => PaginationObjectNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationUsersWithAccess200ResponseUsers::class => GetOrganizationUsersWithAccess200ResponseUsersNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationUsersWithAccess200ResponseUsersUser::class => GetOrganizationUsersWithAccess200ResponseUsersUserNormalizer::class,
-
-            \KatapultAPI\Core\Model\User::class => UserNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationManaged200ResponseOrganizations::class => GetOrganizationManaged200ResponseOrganizationsNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationLookup::class => OrganizationLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\KeyValue::class => KeyValueNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResourceCreationRestricted::class => ResourceCreationRestrictedNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResourceCreationRestrictedSchema::class => ResourceCreationRestrictedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationLimitReachedSchema::class => OrganizationLimitReachedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ValidationError::class => ValidationErrorNormalizer::class,
-
-            \KatapultAPI\Core\Model\ValidationErrorSchema::class => ValidationErrorSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeletionStepsNotSatisfied::class => DeletionStepsNotSatisfiedNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeletionStepsNotSatisfiedSchema::class => DeletionStepsNotSatisfiedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ManagedOrganizationRequiredSchema::class => ManagedOrganizationRequiredSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDisks200ResponseDisk::class => GetOrganizationDisks200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDisks200ResponseDiskVirtualMachineDisk::class => GetOrganizationDisks200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDisksPartVirtualMachineDisk::class => GetOrganizationDisksPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDisksPartVirtualMachine::class => GetOrganizationDisksPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskArguments::class => DiskArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\DataCenterLookup::class => DataCenterLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskIOProfileLookup::class => DiskIOProfileLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineDiskArguments::class => VirtualMachineDiskArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineLookup::class => VirtualMachineLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDisk::class => PostOrganizationDisks201ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDiskIoProfile::class => PostOrganizationDisks201ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDiskVirtualMachineDisk::class => PostOrganizationDisks201ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDiskInstallation::class => PostOrganizationDisks201ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskIOProfile::class => DiskIOProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDisksPartDataCenter::class => PostOrganizationDisksPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDisksPartVirtualMachineDisk::class => PostOrganizationDisksPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDisksPartVirtualMachine::class => PostOrganizationDisksPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskInstallation::class => DiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateVersion::class => DiskTemplateVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplate::class => DiskTemplateNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateLatestVersion::class => DiskTemplateLatestVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateOperatingSystem::class => DiskTemplateOperatingSystemNormalizer::class,
-
-            \KatapultAPI\Core\Model\OperatingSystem::class => OperatingSystemNormalizer::class,
-
-            \KatapultAPI\Core\Model\OperatingSystemBadge::class => OperatingSystemBadgeNormalizer::class,
-
-            \KatapultAPI\Core\Model\Attachment::class => AttachmentNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskInstallationAttribute::class => DiskInstallationAttributeNormalizer::class,
-
-            \KatapultAPI\Core\Model\Task::class => TaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\TaskQueueingError::class => TaskQueueingErrorNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDisk200ResponseDisk::class => GetDisk200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDisk200ResponseDiskIoProfile::class => GetDisk200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDisk200ResponseDiskVirtualMachineDisk::class => GetDisk200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDisk200ResponseDiskInstallation::class => GetDisk200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskPartDataCenter::class => GetDiskPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskPartVirtualMachineDisk::class => GetDiskPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskPartVirtualMachine::class => GetDiskPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectInTrash::class => ObjectInTrashNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectInTrashTrashObject::class => ObjectInTrashTrashObjectNormalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObject::class => TrashObjectNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskLookup::class => DiskLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class => PatchDisk200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDisk200ResponseDiskIoProfile::class => PatchDisk200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDisk200ResponseDiskVirtualMachineDisk::class => PatchDisk200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDisk200ResponseDiskInstallation::class => PatchDisk200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDiskPartDataCenter::class => PatchDiskPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDiskPartVirtualMachineDisk::class => PatchDiskPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDiskPartVirtualMachine::class => PatchDiskPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\UnassignedDiskSchema::class => UnassignedDiskSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDisk200ResponseDisk::class => DeleteDisk200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDisk200ResponseDiskIoProfile::class => DeleteDisk200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDisk200ResponseDiskVirtualMachineDisk::class => DeleteDisk200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDisk200ResponseDiskInstallation::class => DeleteDisk200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDiskPartDataCenter::class => DeleteDiskPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDiskPartVirtualMachineDisk::class => DeleteDiskPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDiskPartVirtualMachine::class => DeleteDiskPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAssign200ResponseDisk::class => PostDiskAssign200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAssign200ResponseDiskIoProfile::class => PostDiskAssign200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAssign200ResponseDiskVirtualMachineDisk::class => PostDiskAssign200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAssign200ResponseDiskInstallation::class => PostDiskAssign200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAssignPartDataCenter::class => PostDiskAssignPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAssignPartVirtualMachineDisk::class => PostDiskAssignPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAssignPartVirtualMachine::class => PostDiskAssignPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskNotFoundSchema::class => DiskNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNotFoundSchema::class => VirtualMachineNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\UnableToAssign::class => UnableToAssignNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDisk::class => PostDiskUnassign200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDiskIoProfile::class => PostDiskUnassign200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDiskVirtualMachineDisk::class => PostDiskUnassign200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDiskInstallation::class => PostDiskUnassign200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskUnassignPartDataCenter::class => PostDiskUnassignPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskUnassignPartVirtualMachineDisk::class => PostDiskUnassignPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskUnassignPartVirtualMachine::class => PostDiskUnassignPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\UnableToUnassign::class => UnableToUnassignNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAttach200ResponseDisk::class => PostDiskAttach200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAttach200ResponseDiskIoProfile::class => PostDiskAttach200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAttach200ResponseDiskVirtualMachineDisk::class => PostDiskAttach200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAttach200ResponseDiskInstallation::class => PostDiskAttach200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAttachPartDataCenter::class => PostDiskAttachPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAttachPartVirtualMachineDisk::class => PostDiskAttachPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAttachPartVirtualMachine::class => PostDiskAttachPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineSuspendedSchema::class => VirtualMachineSuspendedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectInTrashSchema::class => ObjectInTrashSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\TaskQueueingErrorSchema::class => TaskQueueingErrorSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDetach200ResponseDisk::class => PostDiskDetach200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDetach200ResponseDiskIoProfile::class => PostDiskDetach200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDetach200ResponseDiskVirtualMachineDisk::class => PostDiskDetach200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDetach200ResponseDiskInstallation::class => PostDiskDetach200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDetachPartDataCenter::class => PostDiskDetachPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDetachPartVirtualMachineDisk::class => PostDiskDetachPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDetachPartVirtualMachine::class => PostDiskDetachPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskResize200ResponseDisk::class => PutDiskResize200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskResize200ResponseDiskIoProfile::class => PutDiskResize200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskResize200ResponseDiskVirtualMachineDisk::class => PutDiskResize200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskResize200ResponseDiskInstallation::class => PutDiskResize200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskResizePartDataCenter::class => PutDiskResizePartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskResizePartVirtualMachineDisk::class => PutDiskResizePartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskResizePartVirtualMachine::class => PutDiskResizePartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDisk::class => PutDiskIOProfile200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDiskIoProfile::class => PutDiskIOProfile200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDiskVirtualMachineDisk::class => PutDiskIOProfile200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDiskInstallation::class => PutDiskIOProfile200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskIOProfilePartDataCenter::class => PutDiskIOProfilePartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskIOProfilePartVirtualMachineDisk::class => PutDiskIOProfilePartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskIOProfilePartVirtualMachine::class => PutDiskIOProfilePartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskIOProfileNotFoundSchema::class => DiskIOProfileNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineDisks200ResponseDisks::class => GetVirtualMachineDisks200ResponseDisksNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineDisksPartDisk::class => GetVirtualMachineDisksPartDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class => GetOrganizationDiskTemplates200ResponseDiskTemplatesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplatesLatestVersion::class => GetOrganizationDiskTemplates200ResponseDiskTemplatesLatestVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplatesOperatingSystem::class => GetOrganizationDiskTemplates200ResponseDiskTemplatesOperatingSystemNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskTemplatesPartLatestVersion::class => GetOrganizationDiskTemplatesPartLatestVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskTemplatesPartOperatingSystem::class => GetOrganizationDiskTemplatesPartOperatingSystemNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationNotFoundSchema::class => OrganizationNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\OperatingSystemNotFoundSchema::class => OperatingSystemNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplate200ResponseDiskTemplate::class => GetDiskTemplate200ResponseDiskTemplateNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplate200ResponseDiskTemplateLatestVersion::class => GetDiskTemplate200ResponseDiskTemplateLatestVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplate200ResponseDiskTemplateOperatingSystem::class => GetDiskTemplate200ResponseDiskTemplateOperatingSystemNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplatePartLatestVersion::class => GetDiskTemplatePartLatestVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplateVersions200ResponseDiskTemplate::class => GetDiskTemplateVersions200ResponseDiskTemplateNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplateVersions200ResponseDiskTemplateVersions::class => GetDiskTemplateVersions200ResponseDiskTemplateVersionsNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplateVersion200ResponseDiskTemplateVersion::class => GetDiskTemplateVersion200ResponseDiskTemplateVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplateVersionPartDiskTemplate::class => GetDiskTemplateVersionPartDiskTemplateNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplateVersionSpec200ResponseDiskTemplateVersion::class => GetDiskTemplateVersionSpec200ResponseDiskTemplateVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplateVersionSpecPartDiskTemplate::class => GetDiskTemplateVersionSpecPartDiskTemplateNormalizer::class,
-
-            \KatapultAPI\Core\Model\TemplateSpec::class => TemplateSpecNormalizer::class,
-
-            \KatapultAPI\Core\Model\TemplateSpecField::class => TemplateSpecFieldNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class => GetGPUTypes200ResponseGPUTypesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypesDataCentersItem::class => GetGPUTypes200ResponseGPUTypesDataCentersItemNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetGPUTypesPartDataCenters::class => GetGPUTypesPartDataCentersNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetGPUType200ResponseGPUType::class => GetGPUType200ResponseGPUTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetGPUType200ResponseGPUTypeDataCentersItem::class => GetGPUType200ResponseGPUTypeDataCentersItemNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetGPUTypePartDataCenters::class => GetGPUTypePartDataCentersNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDataCenterGPUTypes200ResponseGPUTypes::class => GetDataCenterGPUTypes200ResponseGPUTypesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachines::class => GetOrganizationVirtualMachines200ResponseVirtualMachinesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachinesPackage::class => GetOrganizationVirtualMachines200ResponseVirtualMachinesPackageNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachinesGpuType::class => GetOrganizationVirtualMachines200ResponseVirtualMachinesGpuTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachinesHypervisor::class => GetOrganizationVirtualMachines200ResponseVirtualMachinesHypervisorNormalizer::class,
-
-            \KatapultAPI\Core\Model\Zone::class => ZoneNormalizer::class,
-
-            \KatapultAPI\Core\Model\DataCenter::class => DataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartPackage::class => GetOrganizationVirtualMachinesPartPackageNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartGPUType::class => GetOrganizationVirtualMachinesPartGPUTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartIPAddresses::class => GetOrganizationVirtualMachinesPartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartHypervisor::class => GetOrganizationVirtualMachinesPartHypervisorNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class => GetVirtualMachine200ResponseVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineGroup::class => GetVirtualMachine200ResponseVirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachinePackage::class => GetVirtualMachine200ResponseVirtualMachinePackageNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineAttachedIso::class => GetVirtualMachine200ResponseVirtualMachineAttachedIsoNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineGpuType::class => GetVirtualMachine200ResponseVirtualMachineGpuTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineHypervisor::class => GetVirtualMachine200ResponseVirtualMachineHypervisorNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineCloudInit::class => GetVirtualMachine200ResponseVirtualMachineCloudInitNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroup::class => VirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinePackage::class => VirtualMachinePackageNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinePackageIcon::class => VirtualMachinePackageIconNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinePackageGroup::class => VirtualMachinePackageGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\ISO::class => ISONormalizer::class,
-
-            \KatapultAPI\Core\Model\ISOOperatingSystem::class => ISOOperatingSystemNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachinePartGPUType::class => GetVirtualMachinePartGPUTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGPU::class => VirtualMachineGPUNormalizer::class,
-
-            \KatapultAPI\Core\Model\GPUType::class => GPUTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\GPUTypeDataCentersItem::class => GPUTypeDataCentersItemNormalizer::class,
-
-            \KatapultAPI\Core\Model\Tag::class => TagNormalizer::class,
-
-            \KatapultAPI\Core\Model\IPAddress::class => IPAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\Network::class => NetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\Subnet::class => SubnetNormalizer::class,
-
-            \KatapultAPI\Core\Model\Hypervisor::class => HypervisorNormalizer::class,
-
-            \KatapultAPI\Core\Model\CloudInit::class => CloudInitNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineArguments::class => VirtualMachineArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\GPUTypeLookup::class => GPUTypeLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupLookup::class => VirtualMachineGroupLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\CloudInitArguments::class => CloudInitArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachine::class => PatchVirtualMachine200ResponseVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineGroup::class => PatchVirtualMachine200ResponseVirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachinePackage::class => PatchVirtualMachine200ResponseVirtualMachinePackageNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineAttachedIso::class => PatchVirtualMachine200ResponseVirtualMachineAttachedIsoNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineGpuType::class => PatchVirtualMachine200ResponseVirtualMachineGpuTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineHypervisor::class => PatchVirtualMachine200ResponseVirtualMachineHypervisorNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineCloudInit::class => PatchVirtualMachine200ResponseVirtualMachineCloudInitNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachinePartGPUType::class => PatchVirtualMachinePartGPUTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachine::class => DeleteVirtualMachine200ResponseVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineGroup::class => DeleteVirtualMachine200ResponseVirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachinePackage::class => DeleteVirtualMachine200ResponseVirtualMachinePackageNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineAttachedIso::class => DeleteVirtualMachine200ResponseVirtualMachineAttachedIsoNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineGpuType::class => DeleteVirtualMachine200ResponseVirtualMachineGpuTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineHypervisor::class => DeleteVirtualMachine200ResponseVirtualMachineHypervisorNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineCloudInit::class => DeleteVirtualMachine200ResponseVirtualMachineCloudInitNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachinePartGPUType::class => DeleteVirtualMachinePartGPUTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinePackageLookup::class => VirtualMachinePackageLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinePackageNotFoundSchema::class => VirtualMachinePackageNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineFlexibleResources::class => VirtualMachineFlexibleResourcesNormalizer::class,
-
-            \KatapultAPI\Core\Model\FlexibleResourcesUnavailableToOrganizationSchema::class => FlexibleResourcesUnavailableToOrganizationSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\IPAddressLookup::class => IPAddressLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\IPAddressNotFoundSchema::class => IPAddressNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\NoInterfaceAvailableSchema::class => NoInterfaceAvailableSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\IPAlreadyAllocatedSchema::class => IPAlreadyAllocatedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ZoneLookup::class => ZoneLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateLookup::class => DiskTemplateLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineBuildDiskArguments::class => VirtualMachineBuildDiskArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\NetworkLookup::class => NetworkLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseTask::class => PostOrganizationVirtualMachinesBuild201ResponseTaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseBuild::class => PostOrganizationVirtualMachinesBuild201ResponseBuildNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseVirtualMachineBuild::class => PostOrganizationVirtualMachinesBuild201ResponseVirtualMachineBuildNormalizer::class,
-
-            \KatapultAPI\Core\Model\ZoneNotFoundSchema::class => ZoneNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\DataCenterNotFoundSchema::class => DataCenterNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateNotFoundSchema::class => DiskTemplateNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\NetworkNotFoundSchema::class => NetworkNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\LocationRequiredSchema::class => LocationRequiredSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\OneSystemDiskRequiredSchema::class => OneSystemDiskRequiredSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseTask::class => PostOrganizationVirtualMachinesBuildFromSpec201ResponseTaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseBuild::class => PostOrganizationVirtualMachinesBuildFromSpec201ResponseBuildNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseVirtualMachineBuild::class => PostOrganizationVirtualMachinesBuildFromSpec201ResponseVirtualMachineBuildNormalizer::class,
-
-            \KatapultAPI\Core\Model\InvalidSpecXML::class => InvalidSpecXMLNormalizer::class,
-
-            \KatapultAPI\Core\Model\InvalidSpecXMLSchema::class => InvalidSpecXMLSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuild::class => GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuildNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuildVirtualMachine::class => GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuildVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachinesBuildsVirtualMachineBuildPartVirtualMachine::class => GetVirtualMachinesBuildsVirtualMachineBuildPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineStart200ResponseTask::class => PostVirtualMachineStart200ResponseTaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineStop200ResponseTask::class => PostVirtualMachineStop200ResponseTaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineShutdown200ResponseTask::class => PostVirtualMachineShutdown200ResponseTaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineReset200ResponseTask::class => PostVirtualMachineReset200ResponseTaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineConsoleSessions201ResponseConsoleSession::class => PostVirtualMachineConsoleSessions201ResponseConsoleSessionNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineConsoleSessionsPartVirtualMachine::class => PostVirtualMachineConsoleSessionsPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\UserSuspendedSchema::class => UserSuspendedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\UserNotFoundSchema::class => UserNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineMustBeStarted::class => VirtualMachineMustBeStartedNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineMustBeStartedSchema::class => VirtualMachineMustBeStartedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\APIAuthenticator503Schema::class => APIAuthenticator503SchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\IdentityUnavailableSchema::class => IdentityUnavailableSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\AuthSSHKey::class => AuthSSHKeyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AuthSSHKeyProperties::class => AuthSSHKeyPropertiesNormalizer::class,
-
-            \KatapultAPI\Core\Model\AuthSSHKeyLookup::class => AuthSSHKeyLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeletionRestricted::class => DeletionRestrictedNormalizer::class,
-
-            \KatapultAPI\Core\Model\APIToken::class => APITokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\APITokenArguments::class => APITokenArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\APITokenLookup::class => APITokenLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteAPIToken200ResponseAPIToken::class => DeleteAPIToken200ResponseAPITokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskBackupPolicies200ResponseDiskBackupPolicies::class => GetOrganizationDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskBackupPolicies200ResponseDiskBackupPoliciesTarget::class => GetOrganizationDiskBackupPolicies200ResponseDiskBackupPoliciesTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPolicyTarget::class => DiskBackupPolicyTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachine::class => VirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineAttachedIso::class => VirtualMachineAttachedIsoNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGpuType::class => VirtualMachineGpuTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineHypervisor::class => VirtualMachineHypervisorNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineCloudInit::class => VirtualMachineCloudInitNormalizer::class,
-
-            \KatapultAPI\Core\Model\Disk::class => DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskIoProfile::class => DiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskVirtualMachineDisk::class => DiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineDisk::class => VirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskBackupPoliciesPartSchedule::class => GetOrganizationDiskBackupPoliciesPartScheduleNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPolicyTargetArguments::class => DiskBackupPolicyTargetArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPolicyArguments::class => DiskBackupPolicyArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\ScheduleArguments::class => ScheduleArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicy::class => PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicyTarget::class => PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicyTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\Schedule::class => ScheduleNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicies::class => GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPoliciesTarget::class => GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPoliciesTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineDiskBackupPoliciesPartSchedule::class => GetVirtualMachineDiskBackupPoliciesPartScheduleNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskDiskBackupPolicies200ResponseDiskBackupPolicies::class => GetDiskDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskDiskBackupPolicies200ResponseDiskBackupPoliciesTarget::class => GetDiskDiskBackupPolicies200ResponseDiskBackupPoliciesTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskDiskBackupPoliciesPartSchedule::class => GetDiskDiskBackupPoliciesPartScheduleNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskBackupPolicy200ResponseDiskBackupPolicy::class => GetDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskBackupPolicy200ResponseDiskBackupPolicyTarget::class => GetDiskBackupPolicy200ResponseDiskBackupPolicyTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPolicyLookup::class => DiskBackupPolicyLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDiskBackupPolicy200ResponseDiskBackupPolicy::class => DeleteDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicy::class => DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicyTarget::class => DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicyTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\InvalidTimestampSchema::class => InvalidTimestampSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDiskBackupPolicy200ResponseDiskBackupPolicy::class => PatchDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDiskBackupPolicy200ResponseDiskBackupPolicyTarget::class => PatchDiskBackupPolicy200ResponseDiskBackupPolicyTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicy::class => PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicyTarget::class => PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicyTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDiskBackupPolicies200ResponseDiskBackupPolicy::class => PostDiskDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDiskBackupPolicies200ResponseDiskBackupPolicyTarget::class => PostDiskDiskBackupPolicies200ResponseDiskBackupPolicyTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSZone::class => DNSZoneNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSZoneArguments::class => DNSZoneArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSZoneLookup::class => DNSZoneLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecord::class => DNSRecordNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributes::class => DNSRecordContentAttributesNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesA::class => DNSRecordContentAttributesANormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesAAAA::class => DNSRecordContentAttributesAAAANormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesALIAS::class => DNSRecordContentAttributesALIASNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesCAA::class => DNSRecordContentAttributesCAANormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesCNAME::class => DNSRecordContentAttributesCNAMENormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesHTTPRedirect::class => DNSRecordContentAttributesHTTPRedirectNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesIPS::class => DNSRecordContentAttributesIPSNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesMX::class => DNSRecordContentAttributesMXNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesNS::class => DNSRecordContentAttributesNSNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesPTR::class => DNSRecordContentAttributesPTRNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesSRV::class => DNSRecordContentAttributesSRVNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesSSHFP::class => DNSRecordContentAttributesSSHFPNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesTXT::class => DNSRecordContentAttributesTXTNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesVirtualMachine::class => DNSRecordContentAttributesVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForA::class => RecordContentAttributesForANormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForAAAA::class => RecordContentAttributesForAAAANormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForALIAS::class => RecordContentAttributesForALIASNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForCAA::class => RecordContentAttributesForCAANormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForCNAME::class => RecordContentAttributesForCNAMENormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForHTTPRedirect::class => RecordContentAttributesForHTTPRedirectNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForIPS::class => RecordContentAttributesForIPSNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForMX::class => RecordContentAttributesForMXNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForNS::class => RecordContentAttributesForNSNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForPTR::class => RecordContentAttributesForPTRNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForSRV::class => RecordContentAttributesForSRVNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForSSHFP::class => RecordContentAttributesForSSHFPNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForTXT::class => RecordContentAttributesForTXTNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForVirtualMachine::class => RecordContentAttributesForVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordArguments::class => DNSRecordArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArguments::class => DNSRecordContentArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForA::class => DNSRecordContentArgumentsForANormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForAAAA::class => DNSRecordContentArgumentsForAAAANormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForALIAS::class => DNSRecordContentArgumentsForALIASNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForCAA::class => DNSRecordContentArgumentsForCAANormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForCNAME::class => DNSRecordContentArgumentsForCNAMENormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForHTTPRedirect::class => DNSRecordContentArgumentsForHTTPRedirectNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForIPS::class => DNSRecordContentArgumentsForIPSNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForMX::class => DNSRecordContentArgumentsForMXNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForNS::class => DNSRecordContentArgumentsForNSNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForPTR::class => DNSRecordContentArgumentsForPTRNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForSRV::class => DNSRecordContentArgumentsForSRVNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForSSHFP::class => DNSRecordContentArgumentsForSSHFPNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForTXT::class => DNSRecordContentArgumentsForTXTNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForVirtualMachine::class => DNSRecordContentArgumentsForVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordLookup::class => DNSRecordLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroup::class => SecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupArguments::class => SecurityGroupArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupLookup::class => SecurityGroupLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteSecurityGroup200ResponseSecurityGroup::class => DeleteSecurityGroup200ResponseSecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class => GetSecurityGroupRules200ResponseSecurityGroupRulesNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupRuleArguments::class => SecurityGroupRuleArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostSecurityGroupRules200ResponseSecurityGroupRule::class => PostSecurityGroupRules200ResponseSecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostSecurityGroupRulesPartSecurityGroup::class => PostSecurityGroupRulesPartSecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => GetSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetSecurityGroupsRulesSecurityGroupRulePartSecurityGroup::class => GetSecurityGroupsRulesSecurityGroupRulePartSecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupRuleLookup::class => SecurityGroupRuleLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => PatchSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchSecurityGroupsRulesSecurityGroupRulePartSecurityGroup::class => PatchSecurityGroupsRulesSecurityGroupRulePartSecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => DeleteSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class => GetOrganizationFileStorageVolumes200ResponseFileStorageVolumesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumesPartDataCenter::class => GetOrganizationFileStorageVolumesPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetFileStorageVolume200ResponseFileStorageVolume::class => GetFileStorageVolume200ResponseFileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetFileStorageVolumePartDataCenter::class => GetFileStorageVolumePartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumeArguments::class => FileStorageVolumeArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationFileStorageVolumes201ResponseFileStorageVolume::class => PostOrganizationFileStorageVolumes201ResponseFileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationFileStorageVolumesPartDataCenter::class => PostOrganizationFileStorageVolumesPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumeLookup::class => FileStorageVolumeLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchFileStorageVolume200ResponseFileStorageVolume::class => PatchFileStorageVolume200ResponseFileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchFileStorageVolumePartDataCenter::class => PatchFileStorageVolumePartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteFileStorageVolume200ResponseFileStorageVolume::class => DeleteFileStorageVolume200ResponseFileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteFileStorageVolumePartDataCenter::class => DeleteFileStorageVolumePartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseNetworks::class => GetOrganizationAvailableNetworks200ResponseNetworksNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationAvailableNetworksPartDataCenter::class => GetOrganizationAvailableNetworksPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseVirtualNetworks::class => GetOrganizationAvailableNetworks200ResponseVirtualNetworksNormalizer::class,
-
-            \KatapultAPI\Core\Model\NetworkSpeedProfile::class => NetworkSpeedProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetwork::class => VirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworkArguments::class => VirtualNetworkArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworkLookup::class => VirtualNetworkLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetAddressLists200ResponseAddressLists::class => GetAddressLists200ResponseAddressListsNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationAddressLists200ResponseAddressLists::class => GetOrganizationAddressLists200ResponseAddressListsNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressList::class => AddressListNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntry::class => AddressListEntryNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListArguments::class => AddressListArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListLookup::class => AddressListLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntryArguments::class => AddressListEntryArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntryLookup::class => AddressListEntryLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationCertificates200ResponseCertificates::class => GetOrganizationCertificates200ResponseCertificatesNormalizer::class,
-
-            \KatapultAPI\Core\Model\Certificate::class => CertificateNormalizer::class,
-
-            \KatapultAPI\Core\Model\CertificateArguments::class => CertificateArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\CertificateLookup::class => CertificateLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\OperationNotSupported::class => OperationNotSupportedNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class => GetOrganizationLoadBalancers200ResponseLoadBalancersNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancerResource::class => LoadBalancerResourceNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartIPAddress::class => GetOrganizationLoadBalancersPartIPAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartDataCenter::class => GetOrganizationLoadBalancersPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancerArguments::class => LoadBalancerArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancerWeightsArguments::class => LoadBalancerWeightsArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationLoadBalancers201ResponseLoadBalancer::class => PostOrganizationLoadBalancers201ResponseLoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationLoadBalancersPartIPAddress::class => PostOrganizationLoadBalancersPartIPAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationLoadBalancersPartDataCenter::class => PostOrganizationLoadBalancersPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancerWeight::class => LoadBalancerWeightNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancer200ResponseLoadBalancer::class => GetLoadBalancer200ResponseLoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancerPartIPAddress::class => GetLoadBalancerPartIPAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancerPartDataCenter::class => GetLoadBalancerPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancerLookup::class => LoadBalancerLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchLoadBalancer200ResponseLoadBalancer::class => PatchLoadBalancer200ResponseLoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchLoadBalancerPartIPAddress::class => PatchLoadBalancerPartIPAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchLoadBalancerPartDataCenter::class => PatchLoadBalancerPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteLoadBalancer200ResponseLoadBalancer::class => DeleteLoadBalancer200ResponseLoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class => GetLoadBalancerRules200ResponseLoadBalancerRulesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancerRulesPartCertificates::class => GetLoadBalancerRulesPartCertificatesNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancerRuleArguments::class => LoadBalancerRuleArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostLoadBalancerRules200ResponseLoadBalancerRule::class => PostLoadBalancerRules200ResponseLoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostLoadBalancerRulesPartCertificates::class => PostLoadBalancerRulesPartCertificatesNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostLoadBalancerRulesPartLoadBalancer::class => PostLoadBalancerRulesPartLoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => GetLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRulePartCertificates::class => GetLoadBalancersRulesLoadBalancerRulePartCertificatesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRulePartLoadBalancer::class => GetLoadBalancersRulesLoadBalancerRulePartLoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancerRuleLookup::class => LoadBalancerRuleLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => PatchLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRulePartCertificates::class => PatchLoadBalancersRulesLoadBalancerRulePartCertificatesNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRulePartLoadBalancer::class => PatchLoadBalancersRulesLoadBalancerRulePartLoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => DeleteLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationIPAddresses200ResponseIPAddresses::class => GetOrganizationIPAddresses200ResponseIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\NoAvailableAddressesSchema::class => NoAvailableAddressesSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetIPAddress200ResponseAllocation::class => GetIPAddress200ResponseAllocationNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaces::class => GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesNetwork::class => GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesVirtualNetwork::class => GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartNetwork::class => GetVirtualMachineNetworkInterfacesPartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartVirtualNetwork::class => GetVirtualMachineNetworkInterfacesPartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartIPAddresses::class => GetVirtualMachineNetworkInterfacesPartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\NetworkSpeedProfileLookup::class => NetworkSpeedProfileLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterface::class => PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceNetwork::class => PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartVirtualMachine::class => PostVirtualMachineNetworkInterfacesPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartNetwork::class => PostVirtualMachineNetworkInterfacesPartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartVirtualNetwork::class => PostVirtualMachineNetworkInterfacesPartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartIPAddresses::class => PostVirtualMachineNetworkInterfacesPartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartSpeedProfile::class => PostVirtualMachineNetworkInterfacesPartSpeedProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworkNotFoundSchema::class => VirtualNetworkNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\NetworkSpeedProfileNotFoundSchema::class => NetworkSpeedProfileNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterface::class => GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNetwork::class => GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartVirtualMachine::class => GetVirtualMachineNetworkInterfacePartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartNetwork::class => GetVirtualMachineNetworkInterfacePartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartVirtualNetwork::class => GetVirtualMachineNetworkInterfacePartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartIPAddresses::class => GetVirtualMachineNetworkInterfacePartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\InterfaceNotFoundSchema::class => InterfaceNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNI200ResponseVirtualMachineNetworkInterface::class => GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceNetwork::class => GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNIPartVirtualMachine::class => GetVMNIVMNIPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNIPartNetwork::class => GetVMNIVMNIPartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNIPartVirtualNetwork::class => GetVMNIVMNIPartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNIPartIPAddresses::class => GetVMNIVMNIPartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNIPartSpeedProfile::class => GetVMNIVMNIPartSpeedProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfaceLookup::class => VirtualMachineNetworkInterfaceLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterface::class => DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNetwork::class => DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartVirtualMachine::class => DeleteVirtualMachineNetworkInterfacePartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartNetwork::class => DeleteVirtualMachineNetworkInterfacePartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartVirtualNetwork::class => DeleteVirtualMachineNetworkInterfacePartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartIPAddresses::class => DeleteVirtualMachineNetworkInterfacePartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartSpeedProfile::class => DeleteVirtualMachineNetworkInterfacePartSpeedProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterface::class => PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceNetwork::class => PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualMachine::class => PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartNetwork::class => PostVirtualMachineNetworkInterfaceAllocateIPPartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualNetwork::class => PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartIPAddresses::class => PostVirtualMachineNetworkInterfaceAllocateIPPartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfaceNotFoundSchema::class => VirtualMachineNetworkInterfaceNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\InvalidIPSchema::class => InvalidIPSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterface::class => PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceNetwork::class => PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartVirtualMachine::class => PostVirtualMachineNetworkInterfaceAttachPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartNetwork::class => PostVirtualMachineNetworkInterfaceAttachPartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartVirtualNetwork::class => PostVirtualMachineNetworkInterfaceAttachPartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartIPAddresses::class => PostVirtualMachineNetworkInterfaceAttachPartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartSpeedProfile::class => PostVirtualMachineNetworkInterfaceAttachPartSpeedProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterface::class => PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceNetwork::class => PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartVirtualMachine::class => PostVirtualMachineNetworkInterfaceDetachPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartNetwork::class => PostVirtualMachineNetworkInterfaceDetachPartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartVirtualNetwork::class => PostVirtualMachineNetworkInterfaceDetachPartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartIPAddresses::class => PostVirtualMachineNetworkInterfaceDetachPartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartSpeedProfile::class => PostVirtualMachineNetworkInterfaceDetachPartSpeedProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationTags200ResponseTags::class => GetOrganizationTags200ResponseTagsNormalizer::class,
-
-            \KatapultAPI\Core\Model\TagArguments::class => TagArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\TagLookup::class => TagLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupArguments::class => VirtualMachineGroupArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOperatingSystems200ResponseOperatingSystems::class => GetOperatingSystems200ResponseOperatingSystemsNormalizer::class,
-
-            \KatapultAPI\Core\Model\TrashPurgingDisabledSchema::class => TrashPurgingDisabledSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectLookup::class => TrashObjectLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetZones200ResponseZones::class => GetZones200ResponseZonesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetZonesPartDataCenter::class => GetZonesPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetCountries200ResponseCountries::class => GetCountries200ResponseCountriesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetCountryCountryStates200ResponseCountryStates::class => GetCountryCountryStates200ResponseCountryStatesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetCurrencies200ResponseCurrencies::class => GetCurrencies200ResponseCurrenciesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetUsersCurrent200ResponseOrganizations::class => GetUsersCurrent200ResponseOrganizationsNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageClusterLookup::class => ObjectStorageClusterLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccount::class => ObjectStorageAccountNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageClusterNotFoundSchema::class => ObjectStorageClusterNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccountNotProvisionedSchema::class => ObjectStorageAccountNotProvisionedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccountSuspendedSchema::class => ObjectStorageAccountSuspendedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccountNotFoundSchema::class => ObjectStorageAccountNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteOrganizationObjectStorageObjectStorageCluster200ResponseTrashObject::class => DeleteOrganizationObjectStorageObjectStorageCluster200ResponseTrashObjectNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucketArguments::class => ObjectStorageBucketArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucketACLArguments::class => ObjectStorageBucketACLArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucket::class => ObjectStorageBucketNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucketAccessControlList::class => ObjectStorageBucketAccessControlListNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucketLookup::class => ObjectStorageBucketLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucketNotFoundSchema::class => ObjectStorageBucketNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucketDeletionError::class => ObjectStorageBucketDeletionErrorNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucketDeletionErrorSchema::class => ObjectStorageBucketDeletionErrorSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObject::class => ObjectStorageObjectNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectNotFoundSchema::class => ObjectNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectPresignedURLArguments::class => ObjectStorageObjectPresignedURLArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeyArguments::class => ObjectStorageAccessKeyArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKey::class => ObjectStorageAccessKeyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeyLookup::class => ObjectStorageAccessKeyLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageProvisioningErrorSchema::class => ObjectStorageProvisioningErrorSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetContainerRegistryRegions200ResponseRegions::class => GetContainerRegistryRegions200ResponseRegionsNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetContainerRegistryRegionsPartDataCenter::class => GetContainerRegistryRegionsPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class => GetOrganizationContainerRegistryRepositories200ResponseRepositoriesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositoriesPartRegion::class => GetOrganizationContainerRegistryRepositoriesPartRegionNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRegionNotFoundSchema::class => ContainerRegistryRegionNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifact::class => ContainerRegistryArtifactNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifactAnnotationsItem::class => ContainerRegistryArtifactAnnotationsItemNormalizer::class,
-
-            \KatapultAPI\Core\Model\RepositoryNotFoundSchema::class => RepositoryNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryBlob::class => ContainerRegistryBlobNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryTag::class => ContainerRegistryTagNormalizer::class,
-
-            \KatapultAPI\Core\Model\ArtifactNotFoundSchema::class => ArtifactNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRegionLookup::class => ContainerRegistryRegionLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRepositoryLookup::class => ContainerRegistryRepositoryLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifactLookup::class => ContainerRegistryArtifactLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteContainerRegistryRepository200ResponseRepository::class => DeleteContainerRegistryRepository200ResponseRepositoryNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteContainerRegistryRepositoryPartRegion::class => DeleteContainerRegistryRepositoryPartRegionNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response::class => ResponseAPIAuthenticator400ResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response::class => ResponseAPIAuthenticator429ResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response::class => ResponseAPIAuthenticator503ResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDataCenterNotFoundResponse::class => ResponseDataCenterNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse::class => ResponseOrganizationNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseManagedOrganizationRequiredResponse::class => ResponseManagedOrganizationRequiredResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseValidationErrorResponse::class => ResponseValidationErrorResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDeletionFailedResponse::class => ResponseDeletionFailedResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseTaskQueueingErrorResponse::class => ResponseTaskQueueingErrorResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDiskNotFoundResponse::class => ResponseDiskNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseObjectInTrashResponse::class => ResponseObjectInTrashResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseUnableToAssignResponse::class => ResponseUnableToAssignResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseUnableToUnassignResponse::class => ResponseUnableToUnassignResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseUnassignedDiskResponse::class => ResponseUnassignedDiskResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse::class => ResponseVirtualMachineNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDiskTemplateNotFoundResponse::class => ResponseDiskTemplateNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDiskTemplateVersionNotFoundResponse::class => ResponseDiskTemplateVersionNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseGPUTypeNotFoundResponse::class => ResponseGPUTypeNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseNoVirtualMachineForAPITokenResponse::class => ResponseNoVirtualMachineForAPITokenResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseContinuousManagementDisabledResponse::class => ResponseContinuousManagementDisabledResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualMachineBuildNotFoundResponse::class => ResponseVirtualMachineBuildNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualMachinePackageNotFoundResponse::class => ResponseVirtualMachinePackageNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseSSHKeyNotFoundResponse::class => ResponseSSHKeyNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDeletionRestrictedResponse::class => ResponseDeletionRestrictedResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseAPITokenNotFoundResponse::class => ResponseAPITokenNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDiskBackupPolicyNotFoundResponse::class => ResponseDiskBackupPolicyNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDNSZoneNotFoundResponse::class => ResponseDNSZoneNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDNSZoneNotVerifiedResponse::class => ResponseDNSZoneNotVerifiedResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDNSRecordNotFoundResponse::class => ResponseDNSRecordNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseSecurityGroupNotFoundResponse::class => ResponseSecurityGroupNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseSecurityGroupRuleNotFoundResponse::class => ResponseSecurityGroupRuleNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseFileStorageVolumeNotFoundResponse::class => ResponseFileStorageVolumeNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseNetworkNotFoundResponse::class => ResponseNetworkNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualNetworkNotFoundResponse::class => ResponseVirtualNetworkNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseAddressListNotFoundResponse::class => ResponseAddressListNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseAddressListEntryNotFoundResponse::class => ResponseAddressListEntryNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseCertificateNotFoundResponse::class => ResponseCertificateNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseOperationNotSupportedResponse::class => ResponseOperationNotSupportedResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseLoadBalancerNotFoundResponse::class => ResponseLoadBalancerNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseLoadBalancerRuleNotFoundResponse::class => ResponseLoadBalancerRuleNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseIPAddressNotFoundResponse::class => ResponseIPAddressNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseResourceDoesNotSupportUnallocationResponse::class => ResponseResourceDoesNotSupportUnallocationResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseNoAllocationResponse::class => ResponseNoAllocationResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceNotFoundResponse::class => ResponseVirtualMachineNetworkInterfaceNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseSpeedProfileAlreadyAssignedResponse::class => ResponseSpeedProfileAlreadyAssignedResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponse::class => ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponse::class => ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseTagNotFoundResponse::class => ResponseTagNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualMachineGroupNotFoundResponse::class => ResponseVirtualMachineGroupNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseOperatingSystemNotFoundResponse::class => ResponseOperatingSystemNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseTrashObjectNotFoundResponse::class => ResponseTrashObjectNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseZoneNotFoundResponse::class => ResponseZoneNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseCountryNotFoundResponse::class => ResponseCountryNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseCountryStateNotFoundResponse::class => ResponseCountryStateNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseCurrencyNotFoundResponse::class => ResponseCurrencyNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseTaskNotFoundResponse::class => ResponseTaskNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseNoUserAssociatedWithIdentityResponse::class => ResponseNoUserAssociatedWithIdentityResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseMultipleObjectStorageBucketsFoundResponse::class => ResponseMultipleObjectStorageBucketsFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseNetworkErrorResponse::class => ResponseNetworkErrorResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseObjectStorageAccessKeyNotFoundResponse::class => ResponseObjectStorageAccessKeyNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseObjectStorageProvisioningErrorResponse::class => ResponseObjectStorageProvisioningErrorResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensGetResponse200::class => OrganizationsOrganizationApiTokensGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensPostBody::class => OrganizationsOrganizationApiTokensPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensPostResponse200::class => OrganizationsOrganizationApiTokensPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensPostResponse200ApiToken::class => OrganizationsOrganizationApiTokensPostResponse200ApiTokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenDeleteBody::class => ApiTokensApiTokenDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenDeleteResponse200::class => ApiTokensApiTokenDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenDeleteResponse200ApiToken::class => ApiTokensApiTokenDeleteResponse200ApiTokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenPatchBody::class => ApiTokensApiTokenPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenPatchResponse200::class => ApiTokensApiTokenPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenPatchResponse200ApiToken::class => ApiTokensApiTokenPatchResponse200ApiTokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenRegenerateSecretPostBody::class => ApiTokensApiTokenRegenerateSecretPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenRegenerateSecretPostResponse200::class => ApiTokensApiTokenRegenerateSecretPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenRegenerateSecretPostResponse200ApiToken::class => ApiTokensApiTokenRegenerateSecretPostResponse200ApiTokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostBody::class => OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostResponse201::class => OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageAccessKeysGetResponse200::class => OrganizationsOrganizationObjectStorageAccessKeysGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostBody::class => ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200::class => ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200ObjectStorageAccessKey::class => ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200ObjectStorageAccessKeyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyDeleteBody::class => ObjectStorageAccessKeysAccessKeyDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyDeleteResponse200::class => ObjectStorageAccessKeysAccessKeyDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGetResponse200::class => ObjectStorageAccessKeysAccessKeyGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyPatchBody::class => ObjectStorageAccessKeysAccessKeyPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyPatchResponse200::class => ObjectStorageAccessKeysAccessKeyPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyPatchResponse200ObjectStorageAccessKey::class => ObjectStorageAccessKeysAccessKeyPatchResponse200ObjectStorageAccessKeyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListEntriesGetResponse200::class => AddressListsAddressListEntriesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListEntriesPostBody::class => AddressListsAddressListEntriesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListEntriesPostResponse201::class => AddressListsAddressListEntriesPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListEntriesPostResponse201AddressListEntry::class => AddressListsAddressListEntriesPostResponse201AddressListEntryNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryDeleteBody::class => AddressListEntriesAddressListEntryDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryDeleteResponse200::class => AddressListEntriesAddressListEntryDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryDeleteResponse200AddressListEntry::class => AddressListEntriesAddressListEntryDeleteResponse200AddressListEntryNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryGetResponse200::class => AddressListEntriesAddressListEntryGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryGetResponse200AddressListEntry::class => AddressListEntriesAddressListEntryGetResponse200AddressListEntryNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryPatchBody::class => AddressListEntriesAddressListEntryPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryPatchResponse200::class => AddressListEntriesAddressListEntryPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryPatchResponse200AddressListEntry::class => AddressListEntriesAddressListEntryPatchResponse200AddressListEntryNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListEntriesBulkPostBody::class => AddressListsAddressListEntriesBulkPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListEntriesBulkPostResponse200::class => AddressListsAddressListEntriesBulkPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsGetResponse200::class => AddressListsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsGetResponse200::class => OrganizationsOrganizationAddressListsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsPostBody::class => OrganizationsOrganizationAddressListsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsPostResponse201::class => OrganizationsOrganizationAddressListsPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsPostResponse201AddressList::class => OrganizationsOrganizationAddressListsPostResponse201AddressListNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListDeleteBody::class => AddressListsAddressListDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListDeleteResponse200::class => AddressListsAddressListDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListDeleteResponse200AddressList::class => AddressListsAddressListDeleteResponse200AddressListNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListGetResponse200::class => AddressListsAddressListGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListGetResponse200AddressList::class => AddressListsAddressListGetResponse200AddressListNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListPatchBody::class => AddressListsAddressListPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListPatchResponse200::class => AddressListsAddressListPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListPatchResponse200AddressList::class => AddressListsAddressListPatchResponse200AddressListNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostBody::class => OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostResponse201::class => OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketDeleteBody::class => ObjectStorageObjectStorageClusterBucketsBucketDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketDeleteResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketGetResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPatchBody::class => ObjectStorageObjectStorageClusterBucketsBucketPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPatchResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostBody::class => ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketObjectGetResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketObjectGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostBody::class => ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class => OrganizationsOrganizationVirtualMachinesBuildPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201::class => OrganizationsOrganizationVirtualMachinesBuildPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201Build::class => OrganizationsOrganizationVirtualMachinesBuildPostResponse201BuildNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostBody::class => OrganizationsOrganizationVirtualMachinesBuildFromSpecPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201::class => OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201Build::class => OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201BuildNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesBuildsVirtualMachineBuildGetResponse200::class => VirtualMachinesBuildsVirtualMachineBuildGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesGetResponse200::class => OrganizationsOrganizationCertificatesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesPostBody::class => OrganizationsOrganizationCertificatesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesPostResponse201::class => OrganizationsOrganizationCertificatesPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesPostResponse201Task::class => OrganizationsOrganizationCertificatesPostResponse201TaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\CertificatesCertificateDeleteBody::class => CertificatesCertificateDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\CertificatesCertificateDeleteResponse200::class => CertificatesCertificateDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CertificatesCertificateGetResponse200::class => CertificatesCertificateGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CertificatesCertificateIssuePostBody::class => CertificatesCertificateIssuePostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\CertificatesCertificateIssuePostResponse200::class => CertificatesCertificateIssuePostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CertificatesCertificateResetTokenPostBody::class => CertificatesCertificateResetTokenPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\CertificatesCertificateResetTokenPostResponse200::class => CertificatesCertificateResetTokenPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineConsoleSessionsPostBody::class => VirtualMachinesVirtualMachineConsoleSessionsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineConsoleSessionsPostResponse201::class => VirtualMachinesVirtualMachineConsoleSessionsPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRegionsGetResponse200::class => ContainerRegistryRegionsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationContainerRegistryRepositoriesGetResponse200::class => OrganizationsOrganizationContainerRegistryRepositoriesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryArtifactsGetResponse200::class => ContainerRegistryRepositoriesRepositoryArtifactsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteBody::class => ContainerRegistryArtifactsArtifactDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteResponse200::class => ContainerRegistryArtifactsArtifactDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteResponse200Artifact::class => ContainerRegistryArtifactsArtifactDeleteResponse200ArtifactNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactGetResponse200::class => ContainerRegistryArtifactsArtifactGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactGetResponse200Artifact::class => ContainerRegistryArtifactsArtifactGetResponse200ArtifactNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryDeleteBody::class => ContainerRegistryRepositoriesRepositoryDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryDeleteResponse200::class => ContainerRegistryRepositoriesRepositoryDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryDeleteResponse200Repository::class => ContainerRegistryRepositoriesRepositoryDeleteResponse200RepositoryNormalizer::class,
-
-            \KatapultAPI\Core\Model\CountriesGetResponse200::class => CountriesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CountriesCountryGetResponse200::class => CountriesCountryGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CountriesCountryGetResponse200Country::class => CountriesCountryGetResponse200CountryNormalizer::class,
-
-            \KatapultAPI\Core\Model\CountriesCountryCountryStatesGetResponse200::class => CountriesCountryCountryStatesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CountryStatesCountryStateGetResponse200::class => CountryStatesCountryStateGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CountryStatesCountryStateGetResponse200CountryState::class => CountryStatesCountryStateGetResponse200CountryStateNormalizer::class,
-
-            \KatapultAPI\Core\Model\CurrenciesGetResponse200::class => CurrenciesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CurrenciesCurrencyGetResponse200::class => CurrenciesCurrencyGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CurrenciesCurrencyGetResponse200Currency::class => CurrenciesCurrencyGetResponse200CurrencyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesGetResponse200::class => OrganizationsOrganizationDnsZonesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesPostBody::class => OrganizationsOrganizationDnsZonesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesPostResponse201::class => OrganizationsOrganizationDnsZonesPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesPostResponse201DnsZone::class => OrganizationsOrganizationDnsZonesPostResponse201DnsZoneNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesNameserversGetResponse200::class => OrganizationsOrganizationDnsZonesNameserversGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneDeleteBody::class => DnsZonesDnsZoneDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneDeleteResponse200::class => DnsZonesDnsZoneDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneGetResponse200::class => DnsZonesDnsZoneGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneGetResponse200DnsZone::class => DnsZonesDnsZoneGetResponse200DnsZoneNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZonePatchBody::class => DnsZonesDnsZonePatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZonePatchResponse200::class => DnsZonesDnsZonePatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZonePatchResponse200DnsZone::class => DnsZonesDnsZonePatchResponse200DnsZoneNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneVerifyPostBody::class => DnsZonesDnsZoneVerifyPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneVerifyPostResponse200::class => DnsZonesDnsZoneVerifyPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneVerifyPostResponse200DnsZone::class => DnsZonesDnsZoneVerifyPostResponse200DnsZoneNormalizer::class,
-
-            \KatapultAPI\Core\Model\DataCentersGetResponse200::class => DataCentersGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DataCentersDataCenterGetResponse200::class => DataCentersDataCenterGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DataCentersDataCenterDefaultNetworkGetResponse200::class => DataCentersDataCenterDefaultNetworkGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DataCentersDataCenterDefaultNetworkGetResponse200Network::class => DataCentersDataCenterDefaultNetworkGetResponse200NetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDiskIoProfilesGetResponse200::class => OrganizationsOrganizationDiskIoProfilesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesGetResponse200::class => OrganizationsOrganizationDiskBackupPoliciesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesPostBody::class => OrganizationsOrganizationDiskBackupPoliciesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesPostResponse200::class => OrganizationsOrganizationDiskBackupPoliciesPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesPostResponse200DiskBackupPolicy::class => OrganizationsOrganizationDiskBackupPoliciesPostResponse200DiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesGetResponse200::class => VirtualMachinesVirtualMachineDiskBackupPoliciesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostBody::class => VirtualMachinesVirtualMachineDiskBackupPoliciesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200::class => VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200DiskBackupPolicy::class => VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200DiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesGetResponse200::class => DisksDiskDiskBackupPoliciesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesPostBody::class => DisksDiskDiskBackupPoliciesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesPostResponse200::class => DisksDiskDiskBackupPoliciesPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesPostResponse200DiskBackupPolicy::class => DisksDiskDiskBackupPoliciesPostResponse200DiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyDeleteBody::class => DiskBackupPoliciesDiskBackupPolicyDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyDeleteResponse200::class => DiskBackupPoliciesDiskBackupPolicyDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyDeleteResponse200DiskBackupPolicy::class => DiskBackupPoliciesDiskBackupPolicyDeleteResponse200DiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyGetResponse200::class => DiskBackupPoliciesDiskBackupPolicyGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyGetResponse200DiskBackupPolicy::class => DiskBackupPoliciesDiskBackupPolicyGetResponse200DiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyPatchBody::class => DiskBackupPoliciesDiskBackupPolicyPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyPatchResponse200::class => DiskBackupPoliciesDiskBackupPolicyPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyPatchResponse200DiskBackupPolicy::class => DiskBackupPoliciesDiskBackupPolicyPatchResponse200DiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteBody::class => DiskBackupPoliciesDiskBackupPolicyScheduleDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200::class => DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200DiskBackupPolicy::class => DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200DiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplatesDiskTemplateVersionsGetResponse200::class => DiskTemplatesDiskTemplateVersionsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionGetResponse200::class => DiskTemplateVersionsDiskTemplateVersionGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionGetResponse200DiskTemplateVersion::class => DiskTemplateVersionsDiskTemplateVersionGetResponse200DiskTemplateVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200::class => DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200DiskTemplateVersion::class => DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200DiskTemplateVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDiskTemplatesGetResponse200::class => OrganizationsOrganizationDiskTemplatesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplatesDiskTemplateGetResponse200::class => DiskTemplatesDiskTemplateGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplatesDiskTemplateGetResponse200DiskTemplate::class => DiskTemplatesDiskTemplateGetResponse200DiskTemplateNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDisksGetResponse200::class => OrganizationsOrganizationDisksGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostBody::class => OrganizationsOrganizationDisksPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostResponse201::class => OrganizationsOrganizationDisksPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostResponse201Disk::class => OrganizationsOrganizationDisksPostResponse201DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDeleteBody::class => DisksDiskDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDeleteResponse200::class => DisksDiskDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDeleteResponse200Disk::class => DisksDiskDeleteResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskGetResponse200::class => DisksDiskGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskGetResponse200Disk::class => DisksDiskGetResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskPatchBody::class => DisksDiskPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskPatchResponse200::class => DisksDiskPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskPatchResponse200Disk::class => DisksDiskPatchResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskAssignPostBody::class => DisksDiskAssignPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskAssignPostResponse200::class => DisksDiskAssignPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskAssignPostResponse200Disk::class => DisksDiskAssignPostResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskUnassignPostBody::class => DisksDiskUnassignPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskUnassignPostResponse200::class => DisksDiskUnassignPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskUnassignPostResponse200Disk::class => DisksDiskUnassignPostResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskAttachPostBody::class => DisksDiskAttachPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskAttachPostResponse200::class => DisksDiskAttachPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskAttachPostResponse200Disk::class => DisksDiskAttachPostResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDetachPostBody::class => DisksDiskDetachPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDetachPostResponse200::class => DisksDiskDetachPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDetachPostResponse200Disk::class => DisksDiskDetachPostResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskResizePutBody::class => DisksDiskResizePutBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskResizePutResponse200::class => DisksDiskResizePutResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskResizePutResponse200Disk::class => DisksDiskResizePutResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskIoProfilePutBody::class => DisksDiskIoProfilePutBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskIoProfilePutResponse200::class => DisksDiskIoProfilePutResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskIoProfilePutResponse200Disk::class => DisksDiskIoProfilePutResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDisksGetResponse200::class => VirtualMachinesVirtualMachineDisksGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesGetResponse200::class => OrganizationsOrganizationFileStorageVolumesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesPostBody::class => OrganizationsOrganizationFileStorageVolumesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesPostResponse201::class => OrganizationsOrganizationFileStorageVolumesPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesPostResponse201FileStorageVolume::class => OrganizationsOrganizationFileStorageVolumesPostResponse201FileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeDeleteBody::class => FileStorageVolumesFileStorageVolumeDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeDeleteResponse200::class => FileStorageVolumesFileStorageVolumeDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeDeleteResponse200FileStorageVolume::class => FileStorageVolumesFileStorageVolumeDeleteResponse200FileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeGetResponse200::class => FileStorageVolumesFileStorageVolumeGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeGetResponse200FileStorageVolume::class => FileStorageVolumesFileStorageVolumeGetResponse200FileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumePatchBody::class => FileStorageVolumesFileStorageVolumePatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumePatchResponse200::class => FileStorageVolumesFileStorageVolumePatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumePatchResponse200FileStorageVolume::class => FileStorageVolumesFileStorageVolumePatchResponse200FileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\GpuTypesGetResponse200::class => GpuTypesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\GpuTypesGpuTypeGetResponse200::class => GpuTypesGpuTypeGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DataCentersDataCenterGpuTypesGetResponse200::class => DataCentersDataCenterGpuTypesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesGetResponse200::class => OrganizationsOrganizationIpAddressesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesPostBody::class => OrganizationsOrganizationIpAddressesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesPostResponse200::class => OrganizationsOrganizationIpAddressesPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesPostResponse200IpAddress::class => OrganizationsOrganizationIpAddressesPostResponse200IpAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressDeleteBody::class => IpAddressesIpAddressDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressDeleteResponse200::class => IpAddressesIpAddressDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressGetResponse200::class => IpAddressesIpAddressGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressGetResponse200IpAddress::class => IpAddressesIpAddressGetResponse200IpAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressGetResponse200Allocation::class => IpAddressesIpAddressGetResponse200AllocationNormalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressPatchBody::class => IpAddressesIpAddressPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressPatchResponse200::class => IpAddressesIpAddressPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressPatchResponse200IpAddress::class => IpAddressesIpAddressPatchResponse200IpAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressUnallocatePostBody::class => IpAddressesIpAddressUnallocatePostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressUnallocatePostResponse200::class => IpAddressesIpAddressUnallocatePostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesGetResponse200::class => LoadBalancersLoadBalancerRulesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesPostBody::class => LoadBalancersLoadBalancerRulesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesPostResponse200::class => LoadBalancersLoadBalancerRulesPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesPostResponse200LoadBalancerRule::class => LoadBalancersLoadBalancerRulesPostResponse200LoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleDeleteBody::class => LoadBalancersRulesLoadBalancerRuleDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleDeleteResponse200::class => LoadBalancersRulesLoadBalancerRuleDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleDeleteResponse200LoadBalancerRule::class => LoadBalancersRulesLoadBalancerRuleDeleteResponse200LoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleGetResponse200::class => LoadBalancersRulesLoadBalancerRuleGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleGetResponse200LoadBalancerRule::class => LoadBalancersRulesLoadBalancerRuleGetResponse200LoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRulePatchBody::class => LoadBalancersRulesLoadBalancerRulePatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRulePatchResponse200::class => LoadBalancersRulesLoadBalancerRulePatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRulePatchResponse200LoadBalancerRule::class => LoadBalancersRulesLoadBalancerRulePatchResponse200LoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersGetResponse200::class => OrganizationsOrganizationLoadBalancersGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersPostBody::class => OrganizationsOrganizationLoadBalancersPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersPostResponse201::class => OrganizationsOrganizationLoadBalancersPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersPostResponse201LoadBalancer::class => OrganizationsOrganizationLoadBalancersPostResponse201LoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerDeleteBody::class => LoadBalancersLoadBalancerDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerDeleteResponse200::class => LoadBalancersLoadBalancerDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerDeleteResponse200LoadBalancer::class => LoadBalancersLoadBalancerDeleteResponse200LoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerGetResponse200::class => LoadBalancersLoadBalancerGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerGetResponse200LoadBalancer::class => LoadBalancersLoadBalancerGetResponse200LoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerPatchBody::class => LoadBalancersLoadBalancerPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerPatchResponse200::class => LoadBalancersLoadBalancerPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerPatchResponse200LoadBalancer::class => LoadBalancersLoadBalancerPatchResponse200LoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationManagedGetResponse200::class => OrganizationsOrganizationManagedGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationManagedPostBody::class => OrganizationsOrganizationManagedPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationManagedPostResponse201::class => OrganizationsOrganizationManagedPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationDeleteBody::class => ManagedOrganizationsOrganizationDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationDeleteResponse200::class => ManagedOrganizationsOrganizationDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationPatchBody::class => ManagedOrganizationsOrganizationPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationPatchResponse200::class => ManagedOrganizationsOrganizationPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationNetworkSpeedProfilesGetResponse200::class => OrganizationsOrganizationNetworkSpeedProfilesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class => OrganizationsOrganizationAvailableNetworksGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\NetworksNetworkGetResponse200::class => NetworksNetworkGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\NetworksNetworkGetResponse200Network::class => NetworksNetworkGetResponse200NetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteBody::class => OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteResponse200::class => OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterGetResponse200::class => OrganizationsOrganizationObjectStorageObjectStorageClusterGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostBody::class => OrganizationsOrganizationObjectStorageObjectStorageClusterPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201::class => OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201ObjectStorageAccount::class => OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201ObjectStorageAccountNormalizer::class,
-
-            \KatapultAPI\Core\Model\OperatingSystemsGetResponse200::class => OperatingSystemsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OperatingSystemsOperatingSystemGetResponse200::class => OperatingSystemsOperatingSystemGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OperatingSystemsOperatingSystemGetResponse200OperatingSystem::class => OperatingSystemsOperatingSystemGetResponse200OperatingSystemNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationUsersWithAccessGetResponse200::class => OrganizationsOrganizationUsersWithAccessGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsGetResponse200::class => OrganizationsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationGetResponse200::class => OrganizationsOrganizationGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class => OrganizationsOrganizationPolicyGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyLimitsGetResponse200::class => OrganizationsOrganizationPolicyLimitsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationPricesGetResponse200::class => OrganizationsOrganizationPricesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDeletionStepsGetResponse200::class => OrganizationsOrganizationDeletionStepsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStartPostBody::class => VirtualMachinesVirtualMachineStartPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStartPostResponse200::class => VirtualMachinesVirtualMachineStartPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStopPostBody::class => VirtualMachinesVirtualMachineStopPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStopPostResponse200::class => VirtualMachinesVirtualMachineStopPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineShutdownPostBody::class => VirtualMachinesVirtualMachineShutdownPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineShutdownPostResponse200::class => VirtualMachinesVirtualMachineShutdownPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineResetPostBody::class => VirtualMachinesVirtualMachineResetPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineResetPostResponse200::class => VirtualMachinesVirtualMachineResetPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsGetResponse200::class => DnsZonesDnsZoneRecordsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsPostBody::class => DnsZonesDnsZoneRecordsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsPostResponse200::class => DnsZonesDnsZoneRecordsPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsRecordsDnsRecordDeleteBody::class => DnsRecordsDnsRecordDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsRecordsDnsRecordDeleteResponse200::class => DnsRecordsDnsRecordDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsRecordsDnsRecordGetResponse200::class => DnsRecordsDnsRecordGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsRecordsDnsRecordGetResponse200DnsRecord::class => DnsRecordsDnsRecordGetResponse200DnsRecordNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsRecordsDnsRecordPatchBody::class => DnsRecordsDnsRecordPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsRecordsDnsRecordPatchResponse200::class => DnsRecordsDnsRecordPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsRecordsDnsRecordPatchResponse200DnsRecord::class => DnsRecordsDnsRecordPatchResponse200DnsRecordNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysGetResponse200::class => OrganizationsOrganizationSshKeysGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysPostBody::class => OrganizationsOrganizationSshKeysPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysPostResponse201::class => OrganizationsOrganizationSshKeysPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\SshKeysSshKeyDeleteBody::class => SshKeysSshKeyDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\SshKeysSshKeyDeleteResponse200::class => SshKeysSshKeyDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesGetResponse200::class => SecurityGroupsSecurityGroupRulesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesPostBody::class => SecurityGroupsSecurityGroupRulesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesPostResponse200::class => SecurityGroupsSecurityGroupRulesPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesPostResponse200SecurityGroupRule::class => SecurityGroupsSecurityGroupRulesPostResponse200SecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleDeleteBody::class => SecurityGroupsRulesSecurityGroupRuleDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleDeleteResponse200::class => SecurityGroupsRulesSecurityGroupRuleDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleDeleteResponse200SecurityGroupRule::class => SecurityGroupsRulesSecurityGroupRuleDeleteResponse200SecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleGetResponse200::class => SecurityGroupsRulesSecurityGroupRuleGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleGetResponse200SecurityGroupRule::class => SecurityGroupsRulesSecurityGroupRuleGetResponse200SecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRulePatchBody::class => SecurityGroupsRulesSecurityGroupRulePatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRulePatchResponse200::class => SecurityGroupsRulesSecurityGroupRulePatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRulePatchResponse200SecurityGroupRule::class => SecurityGroupsRulesSecurityGroupRulePatchResponse200SecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsGetResponse200::class => OrganizationsOrganizationSecurityGroupsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsPostBody::class => OrganizationsOrganizationSecurityGroupsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsPostResponse200::class => OrganizationsOrganizationSecurityGroupsPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsPostResponse200SecurityGroup::class => OrganizationsOrganizationSecurityGroupsPostResponse200SecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupDeleteBody::class => SecurityGroupsSecurityGroupDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupDeleteResponse200::class => SecurityGroupsSecurityGroupDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupDeleteResponse200SecurityGroup::class => SecurityGroupsSecurityGroupDeleteResponse200SecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupGetResponse200::class => SecurityGroupsSecurityGroupGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupGetResponse200SecurityGroup::class => SecurityGroupsSecurityGroupGetResponse200SecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupPatchBody::class => SecurityGroupsSecurityGroupPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupPatchResponse200::class => SecurityGroupsSecurityGroupPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupPatchResponse200SecurityGroup::class => SecurityGroupsSecurityGroupPatchResponse200SecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationTagsGetResponse200::class => OrganizationsOrganizationTagsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationTagsPostBody::class => OrganizationsOrganizationTagsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationTagsPostResponse200::class => OrganizationsOrganizationTagsPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationTagsPostResponse200Tag::class => OrganizationsOrganizationTagsPostResponse200TagNormalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagDeleteBody::class => TagsTagDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagDeleteResponse200::class => TagsTagDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagDeleteResponse200Tag::class => TagsTagDeleteResponse200TagNormalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagGetResponse200::class => TagsTagGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagGetResponse200Tag::class => TagsTagGetResponse200TagNormalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagPatchBody::class => TagsTagPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagPatchResponse200::class => TagsTagPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagPatchResponse200Tag::class => TagsTagPatchResponse200TagNormalizer::class,
-
-            \KatapultAPI\Core\Model\TasksTaskGetResponse200::class => TasksTaskGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsGetResponse200::class => OrganizationsOrganizationTrashObjectsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsPurgeAllPostBody::class => OrganizationsOrganizationTrashObjectsPurgeAllPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsPurgeAllPostResponse200::class => OrganizationsOrganizationTrashObjectsPurgeAllPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectsTrashObjectDeleteBody::class => TrashObjectsTrashObjectDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectsTrashObjectDeleteResponse200::class => TrashObjectsTrashObjectDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectsTrashObjectGetResponse200::class => TrashObjectsTrashObjectGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectsTrashObjectGetResponse200TrashObject::class => TrashObjectsTrashObjectGetResponse200TrashObjectNormalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectsTrashObjectRestorePostBody::class => TrashObjectsTrashObjectRestorePostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectsTrashObjectRestorePostResponse200::class => TrashObjectsTrashObjectRestorePostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectsTrashObjectRestorePostResponse200TrashObject::class => TrashObjectsTrashObjectRestorePostResponse200TrashObjectNormalizer::class,
-
-            \KatapultAPI\Core\Model\UsersCurrentGetResponse200::class => UsersCurrentGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksGetResponse200::class => OrganizationsOrganizationVirtualNetworksGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksPostBody::class => OrganizationsOrganizationVirtualNetworksPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksPostResponse200::class => OrganizationsOrganizationVirtualNetworksPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksPostResponse200VirtualNetwork::class => OrganizationsOrganizationVirtualNetworksPostResponse200VirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkDeleteBody::class => VirtualNetworksVirtualNetworkDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkDeleteResponse200::class => VirtualNetworksVirtualNetworkDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkDeleteResponse200VirtualNetwork::class => VirtualNetworksVirtualNetworkDeleteResponse200VirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkGetResponse200::class => VirtualNetworksVirtualNetworkGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkGetResponse200VirtualNetwork::class => VirtualNetworksVirtualNetworkGetResponse200VirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkPatchBody::class => VirtualNetworksVirtualNetworkPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkPatchResponse200::class => VirtualNetworksVirtualNetworkPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkPatchResponse200VirtualNetwork::class => VirtualNetworksVirtualNetworkPatchResponse200VirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsGetResponse200::class => OrganizationsOrganizationVirtualMachineGroupsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsPostBody::class => OrganizationsOrganizationVirtualMachineGroupsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsPostResponse200::class => OrganizationsOrganizationVirtualMachineGroupsPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsPostResponse200VirtualMachineGroup::class => OrganizationsOrganizationVirtualMachineGroupsPostResponse200VirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupDeleteBody::class => VirtualMachineGroupsVirtualMachineGroupDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupDeleteResponse200::class => VirtualMachineGroupsVirtualMachineGroupDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupDeleteResponse200VirtualMachineGroup::class => VirtualMachineGroupsVirtualMachineGroupDeleteResponse200VirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupGetResponse200::class => VirtualMachineGroupsVirtualMachineGroupGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupGetResponse200VirtualMachineGroup::class => VirtualMachineGroupsVirtualMachineGroupGetResponse200VirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupPatchBody::class => VirtualMachineGroupsVirtualMachineGroupPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupPatchResponse200::class => VirtualMachineGroupsVirtualMachineGroupPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupPatchResponse200VirtualMachineGroup::class => VirtualMachineGroupsVirtualMachineGroupPatchResponse200VirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesGetResponse200::class => VirtualMachinesVirtualMachineNetworkInterfacesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesPostBody::class => VirtualMachinesVirtualMachineNetworkInterfacesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200::class => VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200VirtualMachineNetworkInterface::class => VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200VirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200::class => VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200VirtualMachineNetworkInterface::class => VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200VirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200VirtualMachineNetworkInterface::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200VirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200VirtualMachineNetworkInterface::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200VirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAvailableIpsAddressVersionGetResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAvailableIpsAddressVersionGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200VirtualMachineNetworkInterface::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200VirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200IpAddress::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200IpAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200Task::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200TaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200VirtualMachineNetworkInterface::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200VirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200VirtualMachineNetworkInterface::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200VirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinePackagesGetResponse200::class => VirtualMachinePackagesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinePackagesVirtualMachinePackageGetResponse200::class => VirtualMachinePackagesVirtualMachinePackageGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesGetResponse200::class => OrganizationsOrganizationVirtualMachinesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDeleteBody::class => VirtualMachinesVirtualMachineDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDeleteResponse200::class => VirtualMachinesVirtualMachineDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineGetResponse200::class => VirtualMachinesVirtualMachineGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePatchBody::class => VirtualMachinesVirtualMachinePatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePatchResponse200::class => VirtualMachinesVirtualMachinePatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePatchResponse200VirtualMachine::class => VirtualMachinesVirtualMachinePatchResponse200VirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePackagePutBody::class => VirtualMachinesVirtualMachinePackagePutBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePackagePutResponse200::class => VirtualMachinesVirtualMachinePackagePutResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineFlexibleResourcesPutBody::class => VirtualMachinesVirtualMachineFlexibleResourcesPutBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineFlexibleResourcesPutResponse200::class => VirtualMachinesVirtualMachineFlexibleResourcesPutResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineAllocateIpPostBody::class => VirtualMachinesVirtualMachineAllocateIpPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineAllocateIpPostResponse200::class => VirtualMachinesVirtualMachineAllocateIpPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineAllocateIpPostResponse200IpAddress::class => VirtualMachinesVirtualMachineAllocateIpPostResponse200IpAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\ZonesGetResponse200::class => ZonesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ZonesZoneGetResponse200::class => ZonesZoneGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ZonesZoneGetResponse200Zone::class => ZonesZoneGetResponse200ZoneNormalizer::class,
-
-            \Jane\Component\JsonSchemaRuntime\Reference::class => \KatapultAPI\Core\Runtime\Normalizer\ReferenceNormalizer::class,
-        ];
-        protected $normalizersCache = [];
-
-        public function supportsDenormalization($data, $type, $format = null, array $context = []): bool
-        {
-            return array_key_exists($type, $this->normalizers);
-        }
-
-        public function supportsNormalization($data, $format = null, array $context = []): bool
-        {
-            return is_object($data) && array_key_exists(get_class($data), $this->normalizers);
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $normalizerClass = $this->normalizers[get_class($object)];
-            $normalizer = $this->getNormalizer($normalizerClass);
-
-            return $normalizer->normalize($object, $format, $context);
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            $denormalizerClass = $this->normalizers[$type];
-            $denormalizer = $this->getNormalizer($denormalizerClass);
-
-            return $denormalizer->denormalize($data, $type, $format, $context);
-        }
-
-        private function getNormalizer(string $normalizerClass)
-        {
-            return $this->normalizersCache[$normalizerClass] ?? $this->initNormalizer($normalizerClass);
-        }
-
-        private function initNormalizer(string $normalizerClass)
-        {
-            $normalizer = new $normalizerClass();
-            $normalizer->setNormalizer($this->normalizer);
-            $normalizer->setDenormalizer($this->denormalizer);
-            $this->normalizersCache[$normalizerClass] = $normalizer;
-
-            return $normalizer;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [
-                \KatapultAPI\Core\Model\GetDataCenters200ResponseDataCenters::class => false,
-                \KatapultAPI\Core\Model\GetDataCentersPartCountry::class => false,
-                \KatapultAPI\Core\Model\UnauthorizedNetworkForAPIToken::class => false,
-                \KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema::class => false,
-                \KatapultAPI\Core\Model\InvalidAPIToken::class => false,
-                \KatapultAPI\Core\Model\InvalidAPITokenSchema::class => false,
-                \KatapultAPI\Core\Model\TokenOwnerSuspendedSchema::class => false,
-                \KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema::class => false,
-                \KatapultAPI\Core\Model\ScopeNotGrantedError::class => false,
-                \KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema::class => false,
-                \KatapultAPI\Core\Model\RateLimitReached::class => false,
-                \KatapultAPI\Core\Model\GetDataCenter200ResponseDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetDataCenterPartCountry::class => false,
-                \KatapultAPI\Core\Model\GetDataCenterDefaultNetwork200ResponseNetwork::class => false,
-                \KatapultAPI\Core\Model\GetDataCenterDefaultNetworkPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class => false,
-                \KatapultAPI\Core\Model\Organization::class => false,
-                \KatapultAPI\Core\Model\OrganizationCountry::class => false,
-                \KatapultAPI\Core\Model\OrganizationCountryState::class => false,
-                \KatapultAPI\Core\Model\Currency::class => false,
-                \KatapultAPI\Core\Model\Country::class => false,
-                \KatapultAPI\Core\Model\CountryState::class => false,
-                \KatapultAPI\Core\Model\OrganizationSuspendedSchema::class => false,
-                \KatapultAPI\Core\Model\OrganizationNotActivatedSchema::class => false,
-                \KatapultAPI\Core\Model\PolicyLimits::class => false,
-                \KatapultAPI\Core\Model\FinancialPolicyLimit::class => false,
-                \KatapultAPI\Core\Model\PolicyLimit::class => false,
-                \KatapultAPI\Core\Model\PolicyLimitWithoutCurrent::class => false,
-                \KatapultAPI\Core\Model\PolicyFeatures::class => false,
-                \KatapultAPI\Core\Model\PolicyFeature::class => false,
-                \KatapultAPI\Core\Model\APIAuthenticator400Schema::class => false,
-                \KatapultAPI\Core\Model\PolicyNotAvailableForManagedOrganizationsSchema::class => false,
-                \KatapultAPI\Core\Model\OrganizationPolicy::class => false,
-                \KatapultAPI\Core\Model\DecimalOrUnlimited::class => false,
-                \KatapultAPI\Core\Model\IntegerOrUnlimited::class => false,
-                \KatapultAPI\Core\Model\IntegerValue::class => false,
-                \KatapultAPI\Core\Model\PriceResourceWithSinglePriceVariant::class => false,
-                \KatapultAPI\Core\Model\SinglePriceVariant::class => false,
-                \KatapultAPI\Core\Model\PricesNotAvailableForManagedOrganizationsSchema::class => false,
-                \KatapultAPI\Core\Model\OrganizationDeletionSteps::class => false,
-                \KatapultAPI\Core\Model\OrganizationDeletionStep::class => false,
-                \KatapultAPI\Core\Model\PermissionDenied::class => false,
-                \KatapultAPI\Core\Model\PermissionDeniedSchema::class => false,
-                \KatapultAPI\Core\Model\PaginationObject::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationUsersWithAccess200ResponseUsers::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationUsersWithAccess200ResponseUsersUser::class => false,
-                \KatapultAPI\Core\Model\User::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationManaged200ResponseOrganizations::class => false,
-                \KatapultAPI\Core\Model\OrganizationLookup::class => false,
-                \KatapultAPI\Core\Model\KeyValue::class => false,
-                \KatapultAPI\Core\Model\ResourceCreationRestricted::class => false,
-                \KatapultAPI\Core\Model\ResourceCreationRestrictedSchema::class => false,
-                \KatapultAPI\Core\Model\OrganizationLimitReachedSchema::class => false,
-                \KatapultAPI\Core\Model\ValidationError::class => false,
-                \KatapultAPI\Core\Model\ValidationErrorSchema::class => false,
-                \KatapultAPI\Core\Model\DeletionStepsNotSatisfied::class => false,
-                \KatapultAPI\Core\Model\DeletionStepsNotSatisfiedSchema::class => false,
-                \KatapultAPI\Core\Model\ManagedOrganizationRequiredSchema::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDisks200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDisks200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDisksPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDisksPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DiskArguments::class => false,
-                \KatapultAPI\Core\Model\DataCenterLookup::class => false,
-                \KatapultAPI\Core\Model\DiskIOProfileLookup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineDiskArguments::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineLookup::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\DiskIOProfile::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDisksPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDisksPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDisksPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DiskInstallation::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateVersion::class => false,
-                \KatapultAPI\Core\Model\DiskTemplate::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateLatestVersion::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateOperatingSystem::class => false,
-                \KatapultAPI\Core\Model\OperatingSystem::class => false,
-                \KatapultAPI\Core\Model\OperatingSystemBadge::class => false,
-                \KatapultAPI\Core\Model\Attachment::class => false,
-                \KatapultAPI\Core\Model\DiskInstallationAttribute::class => false,
-                \KatapultAPI\Core\Model\Task::class => false,
-                \KatapultAPI\Core\Model\TaskQueueingError::class => false,
-                \KatapultAPI\Core\Model\GetDisk200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\GetDisk200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\GetDisk200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\GetDisk200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\GetDiskPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetDiskPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\GetDiskPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\ObjectInTrash::class => false,
-                \KatapultAPI\Core\Model\ObjectInTrashTrashObject::class => false,
-                \KatapultAPI\Core\Model\TrashObject::class => false,
-                \KatapultAPI\Core\Model\DiskLookup::class => false,
-                \KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PatchDisk200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PatchDisk200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PatchDisk200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\PatchDiskPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PatchDiskPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PatchDiskPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\UnassignedDiskSchema::class => false,
-                \KatapultAPI\Core\Model\DeleteDisk200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\DeleteDisk200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\DeleteDisk200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\DeleteDisk200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\DeleteDiskPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\DeleteDiskPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\DeleteDiskPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PostDiskAssign200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskAssign200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PostDiskAssign200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskAssign200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\PostDiskAssignPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PostDiskAssignPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskAssignPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DiskNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\UnableToAssign::class => false,
-                \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\PostDiskUnassignPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PostDiskUnassignPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskUnassignPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\UnableToUnassign::class => false,
-                \KatapultAPI\Core\Model\PostDiskAttach200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskAttach200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PostDiskAttach200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskAttach200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\PostDiskAttachPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PostDiskAttachPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskAttachPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineSuspendedSchema::class => false,
-                \KatapultAPI\Core\Model\ObjectInTrashSchema::class => false,
-                \KatapultAPI\Core\Model\TaskQueueingErrorSchema::class => false,
-                \KatapultAPI\Core\Model\PostDiskDetach200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskDetach200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PostDiskDetach200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskDetach200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\PostDiskDetachPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PostDiskDetachPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskDetachPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PutDiskResize200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PutDiskResize200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PutDiskResize200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PutDiskResize200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\PutDiskResizePartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PutDiskResizePartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PutDiskResizePartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\PutDiskIOProfilePartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PutDiskIOProfilePartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PutDiskIOProfilePartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DiskIOProfileNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineDisks200ResponseDisks::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineDisksPartDisk::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplatesLatestVersion::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplatesOperatingSystem::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskTemplatesPartLatestVersion::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskTemplatesPartOperatingSystem::class => false,
-                \KatapultAPI\Core\Model\OrganizationNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\OperatingSystemNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplate200ResponseDiskTemplate::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplate200ResponseDiskTemplateLatestVersion::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplate200ResponseDiskTemplateOperatingSystem::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplatePartLatestVersion::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplateVersions200ResponseDiskTemplate::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplateVersions200ResponseDiskTemplateVersions::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplateVersion200ResponseDiskTemplateVersion::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplateVersionPartDiskTemplate::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplateVersionSpec200ResponseDiskTemplateVersion::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplateVersionSpecPartDiskTemplate::class => false,
-                \KatapultAPI\Core\Model\TemplateSpec::class => false,
-                \KatapultAPI\Core\Model\TemplateSpecField::class => false,
-                \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class => false,
-                \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypesDataCentersItem::class => false,
-                \KatapultAPI\Core\Model\GetGPUTypesPartDataCenters::class => false,
-                \KatapultAPI\Core\Model\GetGPUType200ResponseGPUType::class => false,
-                \KatapultAPI\Core\Model\GetGPUType200ResponseGPUTypeDataCentersItem::class => false,
-                \KatapultAPI\Core\Model\GetGPUTypePartDataCenters::class => false,
-                \KatapultAPI\Core\Model\GetDataCenterGPUTypes200ResponseGPUTypes::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachines::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachinesPackage::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachinesGpuType::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachinesHypervisor::class => false,
-                \KatapultAPI\Core\Model\Zone::class => false,
-                \KatapultAPI\Core\Model\DataCenter::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartPackage::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartGPUType::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartHypervisor::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachinePackage::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineAttachedIso::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineGpuType::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineHypervisor::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineCloudInit::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinePackage::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinePackageIcon::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinePackageGroup::class => false,
-                \KatapultAPI\Core\Model\ISO::class => false,
-                \KatapultAPI\Core\Model\ISOOperatingSystem::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachinePartGPUType::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGPU::class => false,
-                \KatapultAPI\Core\Model\GPUType::class => false,
-                \KatapultAPI\Core\Model\GPUTypeDataCentersItem::class => false,
-                \KatapultAPI\Core\Model\Tag::class => false,
-                \KatapultAPI\Core\Model\IPAddress::class => false,
-                \KatapultAPI\Core\Model\Network::class => false,
-                \KatapultAPI\Core\Model\Subnet::class => false,
-                \KatapultAPI\Core\Model\Hypervisor::class => false,
-                \KatapultAPI\Core\Model\CloudInit::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineArguments::class => false,
-                \KatapultAPI\Core\Model\GPUTypeLookup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupLookup::class => false,
-                \KatapultAPI\Core\Model\CloudInitArguments::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachinePackage::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineAttachedIso::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineGpuType::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineHypervisor::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineCloudInit::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachinePartGPUType::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachinePackage::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineAttachedIso::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineGpuType::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineHypervisor::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineCloudInit::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachinePartGPUType::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinePackageLookup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinePackageNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineFlexibleResources::class => false,
-                \KatapultAPI\Core\Model\FlexibleResourcesUnavailableToOrganizationSchema::class => false,
-                \KatapultAPI\Core\Model\IPAddressLookup::class => false,
-                \KatapultAPI\Core\Model\IPAddressNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\NoInterfaceAvailableSchema::class => false,
-                \KatapultAPI\Core\Model\IPAlreadyAllocatedSchema::class => false,
-                \KatapultAPI\Core\Model\ZoneLookup::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateLookup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineBuildDiskArguments::class => false,
-                \KatapultAPI\Core\Model\NetworkLookup::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseTask::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseBuild::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseVirtualMachineBuild::class => false,
-                \KatapultAPI\Core\Model\ZoneNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\DataCenterNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\NetworkNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\LocationRequiredSchema::class => false,
-                \KatapultAPI\Core\Model\OneSystemDiskRequiredSchema::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseTask::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseBuild::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseVirtualMachineBuild::class => false,
-                \KatapultAPI\Core\Model\InvalidSpecXML::class => false,
-                \KatapultAPI\Core\Model\InvalidSpecXMLSchema::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuild::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuildVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachinesBuildsVirtualMachineBuildPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineStart200ResponseTask::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineStop200ResponseTask::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineShutdown200ResponseTask::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineReset200ResponseTask::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineConsoleSessions201ResponseConsoleSession::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineConsoleSessionsPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\UserSuspendedSchema::class => false,
-                \KatapultAPI\Core\Model\UserNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineMustBeStarted::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineMustBeStartedSchema::class => false,
-                \KatapultAPI\Core\Model\APIAuthenticator503Schema::class => false,
-                \KatapultAPI\Core\Model\IdentityUnavailableSchema::class => false,
-                \KatapultAPI\Core\Model\AuthSSHKey::class => false,
-                \KatapultAPI\Core\Model\AuthSSHKeyProperties::class => false,
-                \KatapultAPI\Core\Model\AuthSSHKeyLookup::class => false,
-                \KatapultAPI\Core\Model\DeletionRestricted::class => false,
-                \KatapultAPI\Core\Model\APIToken::class => false,
-                \KatapultAPI\Core\Model\APITokenArguments::class => false,
-                \KatapultAPI\Core\Model\APITokenLookup::class => false,
-                \KatapultAPI\Core\Model\DeleteAPIToken200ResponseAPIToken::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskBackupPolicies200ResponseDiskBackupPolicies::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskBackupPolicies200ResponseDiskBackupPoliciesTarget::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPolicyTarget::class => false,
-                \KatapultAPI\Core\Model\VirtualMachine::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineAttachedIso::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGpuType::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineHypervisor::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineCloudInit::class => false,
-                \KatapultAPI\Core\Model\Disk::class => false,
-                \KatapultAPI\Core\Model\DiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\DiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskBackupPoliciesPartSchedule::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPolicyTargetArguments::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPolicyArguments::class => false,
-                \KatapultAPI\Core\Model\ScheduleArguments::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicyTarget::class => false,
-                \KatapultAPI\Core\Model\Schedule::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicies::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPoliciesTarget::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineDiskBackupPoliciesPartSchedule::class => false,
-                \KatapultAPI\Core\Model\GetDiskDiskBackupPolicies200ResponseDiskBackupPolicies::class => false,
-                \KatapultAPI\Core\Model\GetDiskDiskBackupPolicies200ResponseDiskBackupPoliciesTarget::class => false,
-                \KatapultAPI\Core\Model\GetDiskDiskBackupPoliciesPartSchedule::class => false,
-                \KatapultAPI\Core\Model\GetDiskBackupPolicy200ResponseDiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\GetDiskBackupPolicy200ResponseDiskBackupPolicyTarget::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPolicyLookup::class => false,
-                \KatapultAPI\Core\Model\DeleteDiskBackupPolicy200ResponseDiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicyTarget::class => false,
-                \KatapultAPI\Core\Model\InvalidTimestampSchema::class => false,
-                \KatapultAPI\Core\Model\PatchDiskBackupPolicy200ResponseDiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\PatchDiskBackupPolicy200ResponseDiskBackupPolicyTarget::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicyTarget::class => false,
-                \KatapultAPI\Core\Model\PostDiskDiskBackupPolicies200ResponseDiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\PostDiskDiskBackupPolicies200ResponseDiskBackupPolicyTarget::class => false,
-                \KatapultAPI\Core\Model\DNSZone::class => false,
-                \KatapultAPI\Core\Model\DNSZoneArguments::class => false,
-                \KatapultAPI\Core\Model\DNSZoneLookup::class => false,
-                \KatapultAPI\Core\Model\DNSRecord::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributes::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesA::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesAAAA::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesALIAS::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesCAA::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesCNAME::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesHTTPRedirect::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesIPS::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesMX::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesNS::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesPTR::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesSRV::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesSSHFP::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesTXT::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForA::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForAAAA::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForALIAS::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForCAA::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForCNAME::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForHTTPRedirect::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForIPS::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForMX::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForNS::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForPTR::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForSRV::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForSSHFP::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForTXT::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DNSRecordArguments::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArguments::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForA::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForAAAA::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForALIAS::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForCAA::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForCNAME::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForHTTPRedirect::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForIPS::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForMX::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForNS::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForPTR::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForSRV::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForSSHFP::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForTXT::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DNSRecordLookup::class => false,
-                \KatapultAPI\Core\Model\SecurityGroup::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupArguments::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupLookup::class => false,
-                \KatapultAPI\Core\Model\DeleteSecurityGroup200ResponseSecurityGroup::class => false,
-                \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupRuleArguments::class => false,
-                \KatapultAPI\Core\Model\PostSecurityGroupRules200ResponseSecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\PostSecurityGroupRulesPartSecurityGroup::class => false,
-                \KatapultAPI\Core\Model\GetSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\GetSecurityGroupsRulesSecurityGroupRulePartSecurityGroup::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupRuleLookup::class => false,
-                \KatapultAPI\Core\Model\PatchSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\PatchSecurityGroupsRulesSecurityGroupRulePartSecurityGroup::class => false,
-                \KatapultAPI\Core\Model\DeleteSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumesPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetFileStorageVolume200ResponseFileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\GetFileStorageVolumePartDataCenter::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumeArguments::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationFileStorageVolumes201ResponseFileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationFileStorageVolumesPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumeLookup::class => false,
-                \KatapultAPI\Core\Model\PatchFileStorageVolume200ResponseFileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\PatchFileStorageVolumePartDataCenter::class => false,
-                \KatapultAPI\Core\Model\DeleteFileStorageVolume200ResponseFileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\DeleteFileStorageVolumePartDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseNetworks::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationAvailableNetworksPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseVirtualNetworks::class => false,
-                \KatapultAPI\Core\Model\NetworkSpeedProfile::class => false,
-                \KatapultAPI\Core\Model\VirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworkArguments::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworkLookup::class => false,
-                \KatapultAPI\Core\Model\GetAddressLists200ResponseAddressLists::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationAddressLists200ResponseAddressLists::class => false,
-                \KatapultAPI\Core\Model\AddressList::class => false,
-                \KatapultAPI\Core\Model\AddressListEntry::class => false,
-                \KatapultAPI\Core\Model\AddressListArguments::class => false,
-                \KatapultAPI\Core\Model\AddressListLookup::class => false,
-                \KatapultAPI\Core\Model\AddressListEntryArguments::class => false,
-                \KatapultAPI\Core\Model\AddressListEntryLookup::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationCertificates200ResponseCertificates::class => false,
-                \KatapultAPI\Core\Model\Certificate::class => false,
-                \KatapultAPI\Core\Model\CertificateArguments::class => false,
-                \KatapultAPI\Core\Model\CertificateLookup::class => false,
-                \KatapultAPI\Core\Model\OperationNotSupported::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class => false,
-                \KatapultAPI\Core\Model\LoadBalancerResource::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartIPAddress::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\LoadBalancerArguments::class => false,
-                \KatapultAPI\Core\Model\LoadBalancerWeightsArguments::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationLoadBalancers201ResponseLoadBalancer::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationLoadBalancersPartIPAddress::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationLoadBalancersPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\LoadBalancerWeight::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancer200ResponseLoadBalancer::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancerPartIPAddress::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancerPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\LoadBalancerLookup::class => false,
-                \KatapultAPI\Core\Model\PatchLoadBalancer200ResponseLoadBalancer::class => false,
-                \KatapultAPI\Core\Model\PatchLoadBalancerPartIPAddress::class => false,
-                \KatapultAPI\Core\Model\PatchLoadBalancerPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\DeleteLoadBalancer200ResponseLoadBalancer::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancerRulesPartCertificates::class => false,
-                \KatapultAPI\Core\Model\LoadBalancerRuleArguments::class => false,
-                \KatapultAPI\Core\Model\PostLoadBalancerRules200ResponseLoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\PostLoadBalancerRulesPartCertificates::class => false,
-                \KatapultAPI\Core\Model\PostLoadBalancerRulesPartLoadBalancer::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRulePartCertificates::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRulePartLoadBalancer::class => false,
-                \KatapultAPI\Core\Model\LoadBalancerRuleLookup::class => false,
-                \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRulePartCertificates::class => false,
-                \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRulePartLoadBalancer::class => false,
-                \KatapultAPI\Core\Model\DeleteLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationIPAddresses200ResponseIPAddresses::class => false,
-                \KatapultAPI\Core\Model\NoAvailableAddressesSchema::class => false,
-                \KatapultAPI\Core\Model\GetIPAddress200ResponseAllocation::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaces::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\NetworkSpeedProfileLookup::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartSpeedProfile::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworkNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\NetworkSpeedProfileNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\InterfaceNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNI200ResponseVirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNIPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNIPartNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNIPartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNIPartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNIPartSpeedProfile::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfaceLookup::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNetwork::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartNetwork::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartSpeedProfile::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfaceNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\InvalidIPSchema::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartSpeedProfile::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartSpeedProfile::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationTags200ResponseTags::class => false,
-                \KatapultAPI\Core\Model\TagArguments::class => false,
-                \KatapultAPI\Core\Model\TagLookup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupArguments::class => false,
-                \KatapultAPI\Core\Model\GetOperatingSystems200ResponseOperatingSystems::class => false,
-                \KatapultAPI\Core\Model\TrashPurgingDisabledSchema::class => false,
-                \KatapultAPI\Core\Model\TrashObjectLookup::class => false,
-                \KatapultAPI\Core\Model\GetZones200ResponseZones::class => false,
-                \KatapultAPI\Core\Model\GetZonesPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetCountries200ResponseCountries::class => false,
-                \KatapultAPI\Core\Model\GetCountryCountryStates200ResponseCountryStates::class => false,
-                \KatapultAPI\Core\Model\GetCurrencies200ResponseCurrencies::class => false,
-                \KatapultAPI\Core\Model\GetUsersCurrent200ResponseOrganizations::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageClusterLookup::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccount::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageClusterNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccountNotProvisionedSchema::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccountSuspendedSchema::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccountNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\DeleteOrganizationObjectStorageObjectStorageCluster200ResponseTrashObject::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucketArguments::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucketACLArguments::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucket::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucketAccessControlList::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucketLookup::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucketNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucketDeletionError::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucketDeletionErrorSchema::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObject::class => false,
-                \KatapultAPI\Core\Model\ObjectNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectPresignedURLArguments::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeyArguments::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKey::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeyLookup::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageProvisioningErrorSchema::class => false,
-                \KatapultAPI\Core\Model\GetContainerRegistryRegions200ResponseRegions::class => false,
-                \KatapultAPI\Core\Model\GetContainerRegistryRegionsPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositoriesPartRegion::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRegionNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifact::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifactAnnotationsItem::class => false,
-                \KatapultAPI\Core\Model\RepositoryNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryBlob::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryTag::class => false,
-                \KatapultAPI\Core\Model\ArtifactNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRegionLookup::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRepositoryLookup::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifactLookup::class => false,
-                \KatapultAPI\Core\Model\DeleteContainerRegistryRepository200ResponseRepository::class => false,
-                \KatapultAPI\Core\Model\DeleteContainerRegistryRepositoryPartRegion::class => false,
-                \KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response::class => false,
-                \KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response::class => false,
-                \KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response::class => false,
-                \KatapultAPI\Core\Model\ResponseDataCenterNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseManagedOrganizationRequiredResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseValidationErrorResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDeletionFailedResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseTaskQueueingErrorResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDiskNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseObjectInTrashResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseUnableToAssignResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseUnableToUnassignResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseUnassignedDiskResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDiskTemplateNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDiskTemplateVersionNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseGPUTypeNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseNoVirtualMachineForAPITokenResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseContinuousManagementDisabledResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualMachineBuildNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualMachinePackageNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseSSHKeyNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDeletionRestrictedResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseAPITokenNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDiskBackupPolicyNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDNSZoneNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDNSZoneNotVerifiedResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDNSRecordNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseSecurityGroupNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseSecurityGroupRuleNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseFileStorageVolumeNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseNetworkNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualNetworkNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseAddressListNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseAddressListEntryNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseCertificateNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseOperationNotSupportedResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseLoadBalancerNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseLoadBalancerRuleNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseIPAddressNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseResourceDoesNotSupportUnallocationResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseNoAllocationResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseSpeedProfileAlreadyAssignedResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseTagNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualMachineGroupNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseOperatingSystemNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseTrashObjectNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseZoneNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseCountryNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseCountryStateNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseCurrencyNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseTaskNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseNoUserAssociatedWithIdentityResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseMultipleObjectStorageBucketsFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseNetworkErrorResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseObjectStorageAccessKeyNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseObjectStorageProvisioningErrorResponse::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensPostResponse200ApiToken::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenDeleteBody::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenDeleteResponse200ApiToken::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenPatchBody::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenPatchResponse200ApiToken::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenRegenerateSecretPostBody::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenRegenerateSecretPostResponse200::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenRegenerateSecretPostResponse200ApiToken::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageAccessKeysGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostBody::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200ObjectStorageAccessKey::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyDeleteBody::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyPatchBody::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyPatchResponse200ObjectStorageAccessKey::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListEntriesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListEntriesPostBody::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListEntriesPostResponse201::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListEntriesPostResponse201AddressListEntry::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryDeleteBody::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryDeleteResponse200AddressListEntry::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryGetResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryGetResponse200AddressListEntry::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryPatchBody::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryPatchResponse200AddressListEntry::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListEntriesBulkPostBody::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListEntriesBulkPostResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsPostResponse201AddressList::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListDeleteBody::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListDeleteResponse200AddressList::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListGetResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListGetResponse200AddressList::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListPatchBody::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListPatchResponse200AddressList::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostResponse201::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketDeleteBody::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPatchBody::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostBody::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketObjectGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostBody::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201Build::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201Build::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesBuildsVirtualMachineBuildGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesPostResponse201Task::class => false,
-                \KatapultAPI\Core\Model\CertificatesCertificateDeleteBody::class => false,
-                \KatapultAPI\Core\Model\CertificatesCertificateDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\CertificatesCertificateGetResponse200::class => false,
-                \KatapultAPI\Core\Model\CertificatesCertificateIssuePostBody::class => false,
-                \KatapultAPI\Core\Model\CertificatesCertificateIssuePostResponse200::class => false,
-                \KatapultAPI\Core\Model\CertificatesCertificateResetTokenPostBody::class => false,
-                \KatapultAPI\Core\Model\CertificatesCertificateResetTokenPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineConsoleSessionsPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineConsoleSessionsPostResponse201::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRegionsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationContainerRegistryRepositoriesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryArtifactsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteBody::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteResponse200Artifact::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactGetResponse200Artifact::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryDeleteBody::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryDeleteResponse200Repository::class => false,
-                \KatapultAPI\Core\Model\CountriesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\CountriesCountryGetResponse200::class => false,
-                \KatapultAPI\Core\Model\CountriesCountryGetResponse200Country::class => false,
-                \KatapultAPI\Core\Model\CountriesCountryCountryStatesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\CountryStatesCountryStateGetResponse200::class => false,
-                \KatapultAPI\Core\Model\CountryStatesCountryStateGetResponse200CountryState::class => false,
-                \KatapultAPI\Core\Model\CurrenciesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\CurrenciesCurrencyGetResponse200::class => false,
-                \KatapultAPI\Core\Model\CurrenciesCurrencyGetResponse200Currency::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesPostResponse201DnsZone::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesNameserversGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneDeleteBody::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneGetResponse200DnsZone::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZonePatchBody::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZonePatchResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZonePatchResponse200DnsZone::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneVerifyPostBody::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneVerifyPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneVerifyPostResponse200DnsZone::class => false,
-                \KatapultAPI\Core\Model\DataCentersGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DataCentersDataCenterGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DataCentersDataCenterDefaultNetworkGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DataCentersDataCenterDefaultNetworkGetResponse200Network::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDiskIoProfilesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesPostResponse200DiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200DiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesPostBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesPostResponse200DiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyDeleteBody::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyDeleteResponse200DiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyGetResponse200DiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyPatchBody::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyPatchResponse200DiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteBody::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200DiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DiskTemplatesDiskTemplateVersionsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionGetResponse200DiskTemplateVersion::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200DiskTemplateVersion::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDiskTemplatesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskTemplatesDiskTemplateGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskTemplatesDiskTemplateGetResponse200DiskTemplate::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDisksGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostResponse201Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDeleteBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDeleteResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskGetResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskPatchBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskPatchResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskAssignPostBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskAssignPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskAssignPostResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskUnassignPostBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskUnassignPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskUnassignPostResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskAttachPostBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskAttachPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskAttachPostResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDetachPostBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDetachPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDetachPostResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskResizePutBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskResizePutResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskResizePutResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskIoProfilePutBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskIoProfilePutResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskIoProfilePutResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDisksGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesPostResponse201FileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeDeleteBody::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeDeleteResponse200FileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeGetResponse200::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeGetResponse200FileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumePatchBody::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumePatchResponse200::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumePatchResponse200FileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\GpuTypesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\GpuTypesGpuTypeGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DataCentersDataCenterGpuTypesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesPostResponse200IpAddress::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressDeleteBody::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressGetResponse200::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressGetResponse200IpAddress::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressGetResponse200Allocation::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressPatchBody::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressPatchResponse200IpAddress::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressUnallocatePostBody::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressUnallocatePostResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesPostBody::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesPostResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesPostResponse200LoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleDeleteBody::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleDeleteResponse200LoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleGetResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleGetResponse200LoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRulePatchBody::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRulePatchResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRulePatchResponse200LoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersPostResponse201LoadBalancer::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerDeleteBody::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerDeleteResponse200LoadBalancer::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerGetResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerGetResponse200LoadBalancer::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerPatchBody::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerPatchResponse200LoadBalancer::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationManagedGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationManagedPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationManagedPostResponse201::class => false,
-                \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationDeleteBody::class => false,
-                \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationPatchBody::class => false,
-                \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationNetworkSpeedProfilesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class => false,
-                \KatapultAPI\Core\Model\NetworksNetworkGetResponse200::class => false,
-                \KatapultAPI\Core\Model\NetworksNetworkGetResponse200Network::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201ObjectStorageAccount::class => false,
-                \KatapultAPI\Core\Model\OperatingSystemsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OperatingSystemsOperatingSystemGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OperatingSystemsOperatingSystemGetResponse200OperatingSystem::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationUsersWithAccessGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyLimitsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationPricesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDeletionStepsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStartPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStartPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStopPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStopPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineShutdownPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineShutdownPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineResetPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineResetPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsPostBody::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsRecordsDnsRecordDeleteBody::class => false,
-                \KatapultAPI\Core\Model\DnsRecordsDnsRecordDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsRecordsDnsRecordGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsRecordsDnsRecordGetResponse200DnsRecord::class => false,
-                \KatapultAPI\Core\Model\DnsRecordsDnsRecordPatchBody::class => false,
-                \KatapultAPI\Core\Model\DnsRecordsDnsRecordPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsRecordsDnsRecordPatchResponse200DnsRecord::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysPostResponse201::class => false,
-                \KatapultAPI\Core\Model\SshKeysSshKeyDeleteBody::class => false,
-                \KatapultAPI\Core\Model\SshKeysSshKeyDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesPostBody::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesPostResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesPostResponse200SecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleDeleteBody::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleDeleteResponse200SecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleGetResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleGetResponse200SecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRulePatchBody::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRulePatchResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRulePatchResponse200SecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsPostResponse200SecurityGroup::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupDeleteBody::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupDeleteResponse200SecurityGroup::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupGetResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupGetResponse200SecurityGroup::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupPatchBody::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupPatchResponse200SecurityGroup::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationTagsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationTagsPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationTagsPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationTagsPostResponse200Tag::class => false,
-                \KatapultAPI\Core\Model\TagsTagDeleteBody::class => false,
-                \KatapultAPI\Core\Model\TagsTagDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\TagsTagDeleteResponse200Tag::class => false,
-                \KatapultAPI\Core\Model\TagsTagGetResponse200::class => false,
-                \KatapultAPI\Core\Model\TagsTagGetResponse200Tag::class => false,
-                \KatapultAPI\Core\Model\TagsTagPatchBody::class => false,
-                \KatapultAPI\Core\Model\TagsTagPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\TagsTagPatchResponse200Tag::class => false,
-                \KatapultAPI\Core\Model\TasksTaskGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsPurgeAllPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsPurgeAllPostResponse200::class => false,
-                \KatapultAPI\Core\Model\TrashObjectsTrashObjectDeleteBody::class => false,
-                \KatapultAPI\Core\Model\TrashObjectsTrashObjectDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\TrashObjectsTrashObjectGetResponse200::class => false,
-                \KatapultAPI\Core\Model\TrashObjectsTrashObjectGetResponse200TrashObject::class => false,
-                \KatapultAPI\Core\Model\TrashObjectsTrashObjectRestorePostBody::class => false,
-                \KatapultAPI\Core\Model\TrashObjectsTrashObjectRestorePostResponse200::class => false,
-                \KatapultAPI\Core\Model\TrashObjectsTrashObjectRestorePostResponse200TrashObject::class => false,
-                \KatapultAPI\Core\Model\UsersCurrentGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksPostResponse200VirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkDeleteBody::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkDeleteResponse200VirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkGetResponse200VirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkPatchBody::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkPatchResponse200VirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsPostResponse200VirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupDeleteBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupDeleteResponse200VirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupGetResponse200VirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupPatchBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupPatchResponse200VirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200VirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200VirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200VirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200VirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAvailableIpsAddressVersionGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200VirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200IpAddress::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200Task::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200VirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200VirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinePackagesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinePackagesVirtualMachinePackageGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDeleteBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePatchBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePatchResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePatchResponse200VirtualMachine::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePackagePutBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePackagePutResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineFlexibleResourcesPutBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineFlexibleResourcesPutResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineAllocateIpPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineAllocateIpPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineAllocateIpPostResponse200IpAddress::class => false,
-                \KatapultAPI\Core\Model\ZonesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ZonesZoneGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ZonesZoneGetResponse200Zone::class => false,
-                \Jane\Component\JsonSchemaRuntime\Reference::class => false,
-            ];
-        }
+        $this->normalizer = $normalizer;
+        $this->normalizersCache = [];
     }
-} else {
-    class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function setDenormalizer(DenormalizerInterface $denormalizer): void
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-        protected $normalizers = [
-            \KatapultAPI\Core\Model\GetDataCenters200ResponseDataCenters::class => GetDataCenters200ResponseDataCentersNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDataCentersPartCountry::class => GetDataCentersPartCountryNormalizer::class,
-
-            \KatapultAPI\Core\Model\UnauthorizedNetworkForAPIToken::class => UnauthorizedNetworkForAPITokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema::class => UnauthorizedNetworkForAPITokenSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\InvalidAPIToken::class => InvalidAPITokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\InvalidAPITokenSchema::class => InvalidAPITokenSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\TokenOwnerSuspendedSchema::class => TokenOwnerSuspendedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema::class => InvalidCapabilitiesTokenSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ScopeNotGrantedError::class => ScopeNotGrantedErrorNormalizer::class,
-
-            \KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema::class => ScopeNotGrantedErrorSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\RateLimitReached::class => RateLimitReachedNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDataCenter200ResponseDataCenter::class => GetDataCenter200ResponseDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDataCenterPartCountry::class => GetDataCenterPartCountryNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDataCenterDefaultNetwork200ResponseNetwork::class => GetDataCenterDefaultNetwork200ResponseNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDataCenterDefaultNetworkPartDataCenter::class => GetDataCenterDefaultNetworkPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class => GetOrganizations200ResponseOrganizationsNormalizer::class,
-
-            \KatapultAPI\Core\Model\Organization::class => OrganizationNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationCountry::class => OrganizationCountryNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationCountryState::class => OrganizationCountryStateNormalizer::class,
-
-            \KatapultAPI\Core\Model\Currency::class => CurrencyNormalizer::class,
-
-            \KatapultAPI\Core\Model\Country::class => CountryNormalizer::class,
-
-            \KatapultAPI\Core\Model\CountryState::class => CountryStateNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationSuspendedSchema::class => OrganizationSuspendedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationNotActivatedSchema::class => OrganizationNotActivatedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\PolicyLimits::class => PolicyLimitsNormalizer::class,
-
-            \KatapultAPI\Core\Model\FinancialPolicyLimit::class => FinancialPolicyLimitNormalizer::class,
-
-            \KatapultAPI\Core\Model\PolicyLimit::class => PolicyLimitNormalizer::class,
-
-            \KatapultAPI\Core\Model\PolicyLimitWithoutCurrent::class => PolicyLimitWithoutCurrentNormalizer::class,
-
-            \KatapultAPI\Core\Model\PolicyFeatures::class => PolicyFeaturesNormalizer::class,
-
-            \KatapultAPI\Core\Model\PolicyFeature::class => PolicyFeatureNormalizer::class,
-
-            \KatapultAPI\Core\Model\APIAuthenticator400Schema::class => APIAuthenticator400SchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\PolicyNotAvailableForManagedOrganizationsSchema::class => PolicyNotAvailableForManagedOrganizationsSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationPolicy::class => OrganizationPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DecimalOrUnlimited::class => DecimalOrUnlimitedNormalizer::class,
-
-            \KatapultAPI\Core\Model\IntegerOrUnlimited::class => IntegerOrUnlimitedNormalizer::class,
-
-            \KatapultAPI\Core\Model\IntegerValue::class => IntegerValueNormalizer::class,
-
-            \KatapultAPI\Core\Model\PriceResourceWithSinglePriceVariant::class => PriceResourceWithSinglePriceVariantNormalizer::class,
-
-            \KatapultAPI\Core\Model\SinglePriceVariant::class => SinglePriceVariantNormalizer::class,
-
-            \KatapultAPI\Core\Model\PricesNotAvailableForManagedOrganizationsSchema::class => PricesNotAvailableForManagedOrganizationsSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationDeletionSteps::class => OrganizationDeletionStepsNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationDeletionStep::class => OrganizationDeletionStepNormalizer::class,
-
-            \KatapultAPI\Core\Model\PermissionDenied::class => PermissionDeniedNormalizer::class,
-
-            \KatapultAPI\Core\Model\PermissionDeniedSchema::class => PermissionDeniedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\PaginationObject::class => PaginationObjectNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationUsersWithAccess200ResponseUsers::class => GetOrganizationUsersWithAccess200ResponseUsersNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationUsersWithAccess200ResponseUsersUser::class => GetOrganizationUsersWithAccess200ResponseUsersUserNormalizer::class,
-
-            \KatapultAPI\Core\Model\User::class => UserNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationManaged200ResponseOrganizations::class => GetOrganizationManaged200ResponseOrganizationsNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationLookup::class => OrganizationLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\KeyValue::class => KeyValueNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResourceCreationRestricted::class => ResourceCreationRestrictedNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResourceCreationRestrictedSchema::class => ResourceCreationRestrictedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationLimitReachedSchema::class => OrganizationLimitReachedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ValidationError::class => ValidationErrorNormalizer::class,
-
-            \KatapultAPI\Core\Model\ValidationErrorSchema::class => ValidationErrorSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeletionStepsNotSatisfied::class => DeletionStepsNotSatisfiedNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeletionStepsNotSatisfiedSchema::class => DeletionStepsNotSatisfiedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ManagedOrganizationRequiredSchema::class => ManagedOrganizationRequiredSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDisks200ResponseDisk::class => GetOrganizationDisks200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDisks200ResponseDiskVirtualMachineDisk::class => GetOrganizationDisks200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDisksPartVirtualMachineDisk::class => GetOrganizationDisksPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDisksPartVirtualMachine::class => GetOrganizationDisksPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskArguments::class => DiskArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\DataCenterLookup::class => DataCenterLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskIOProfileLookup::class => DiskIOProfileLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineDiskArguments::class => VirtualMachineDiskArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineLookup::class => VirtualMachineLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDisk::class => PostOrganizationDisks201ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDiskIoProfile::class => PostOrganizationDisks201ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDiskVirtualMachineDisk::class => PostOrganizationDisks201ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDiskInstallation::class => PostOrganizationDisks201ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskIOProfile::class => DiskIOProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDisksPartDataCenter::class => PostOrganizationDisksPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDisksPartVirtualMachineDisk::class => PostOrganizationDisksPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDisksPartVirtualMachine::class => PostOrganizationDisksPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskInstallation::class => DiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateVersion::class => DiskTemplateVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplate::class => DiskTemplateNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateLatestVersion::class => DiskTemplateLatestVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateOperatingSystem::class => DiskTemplateOperatingSystemNormalizer::class,
-
-            \KatapultAPI\Core\Model\OperatingSystem::class => OperatingSystemNormalizer::class,
-
-            \KatapultAPI\Core\Model\OperatingSystemBadge::class => OperatingSystemBadgeNormalizer::class,
-
-            \KatapultAPI\Core\Model\Attachment::class => AttachmentNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskInstallationAttribute::class => DiskInstallationAttributeNormalizer::class,
-
-            \KatapultAPI\Core\Model\Task::class => TaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\TaskQueueingError::class => TaskQueueingErrorNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDisk200ResponseDisk::class => GetDisk200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDisk200ResponseDiskIoProfile::class => GetDisk200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDisk200ResponseDiskVirtualMachineDisk::class => GetDisk200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDisk200ResponseDiskInstallation::class => GetDisk200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskPartDataCenter::class => GetDiskPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskPartVirtualMachineDisk::class => GetDiskPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskPartVirtualMachine::class => GetDiskPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectInTrash::class => ObjectInTrashNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectInTrashTrashObject::class => ObjectInTrashTrashObjectNormalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObject::class => TrashObjectNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskLookup::class => DiskLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class => PatchDisk200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDisk200ResponseDiskIoProfile::class => PatchDisk200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDisk200ResponseDiskVirtualMachineDisk::class => PatchDisk200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDisk200ResponseDiskInstallation::class => PatchDisk200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDiskPartDataCenter::class => PatchDiskPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDiskPartVirtualMachineDisk::class => PatchDiskPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDiskPartVirtualMachine::class => PatchDiskPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\UnassignedDiskSchema::class => UnassignedDiskSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDisk200ResponseDisk::class => DeleteDisk200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDisk200ResponseDiskIoProfile::class => DeleteDisk200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDisk200ResponseDiskVirtualMachineDisk::class => DeleteDisk200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDisk200ResponseDiskInstallation::class => DeleteDisk200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDiskPartDataCenter::class => DeleteDiskPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDiskPartVirtualMachineDisk::class => DeleteDiskPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDiskPartVirtualMachine::class => DeleteDiskPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAssign200ResponseDisk::class => PostDiskAssign200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAssign200ResponseDiskIoProfile::class => PostDiskAssign200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAssign200ResponseDiskVirtualMachineDisk::class => PostDiskAssign200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAssign200ResponseDiskInstallation::class => PostDiskAssign200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAssignPartDataCenter::class => PostDiskAssignPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAssignPartVirtualMachineDisk::class => PostDiskAssignPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAssignPartVirtualMachine::class => PostDiskAssignPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskNotFoundSchema::class => DiskNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNotFoundSchema::class => VirtualMachineNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\UnableToAssign::class => UnableToAssignNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDisk::class => PostDiskUnassign200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDiskIoProfile::class => PostDiskUnassign200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDiskVirtualMachineDisk::class => PostDiskUnassign200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDiskInstallation::class => PostDiskUnassign200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskUnassignPartDataCenter::class => PostDiskUnassignPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskUnassignPartVirtualMachineDisk::class => PostDiskUnassignPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskUnassignPartVirtualMachine::class => PostDiskUnassignPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\UnableToUnassign::class => UnableToUnassignNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAttach200ResponseDisk::class => PostDiskAttach200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAttach200ResponseDiskIoProfile::class => PostDiskAttach200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAttach200ResponseDiskVirtualMachineDisk::class => PostDiskAttach200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAttach200ResponseDiskInstallation::class => PostDiskAttach200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAttachPartDataCenter::class => PostDiskAttachPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAttachPartVirtualMachineDisk::class => PostDiskAttachPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskAttachPartVirtualMachine::class => PostDiskAttachPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineSuspendedSchema::class => VirtualMachineSuspendedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectInTrashSchema::class => ObjectInTrashSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\TaskQueueingErrorSchema::class => TaskQueueingErrorSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDetach200ResponseDisk::class => PostDiskDetach200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDetach200ResponseDiskIoProfile::class => PostDiskDetach200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDetach200ResponseDiskVirtualMachineDisk::class => PostDiskDetach200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDetach200ResponseDiskInstallation::class => PostDiskDetach200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDetachPartDataCenter::class => PostDiskDetachPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDetachPartVirtualMachineDisk::class => PostDiskDetachPartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDetachPartVirtualMachine::class => PostDiskDetachPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskResize200ResponseDisk::class => PutDiskResize200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskResize200ResponseDiskIoProfile::class => PutDiskResize200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskResize200ResponseDiskVirtualMachineDisk::class => PutDiskResize200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskResize200ResponseDiskInstallation::class => PutDiskResize200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskResizePartDataCenter::class => PutDiskResizePartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskResizePartVirtualMachineDisk::class => PutDiskResizePartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskResizePartVirtualMachine::class => PutDiskResizePartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDisk::class => PutDiskIOProfile200ResponseDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDiskIoProfile::class => PutDiskIOProfile200ResponseDiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDiskVirtualMachineDisk::class => PutDiskIOProfile200ResponseDiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDiskInstallation::class => PutDiskIOProfile200ResponseDiskInstallationNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskIOProfilePartDataCenter::class => PutDiskIOProfilePartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskIOProfilePartVirtualMachineDisk::class => PutDiskIOProfilePartVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PutDiskIOProfilePartVirtualMachine::class => PutDiskIOProfilePartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskIOProfileNotFoundSchema::class => DiskIOProfileNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineDisks200ResponseDisks::class => GetVirtualMachineDisks200ResponseDisksNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineDisksPartDisk::class => GetVirtualMachineDisksPartDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class => GetOrganizationDiskTemplates200ResponseDiskTemplatesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplatesLatestVersion::class => GetOrganizationDiskTemplates200ResponseDiskTemplatesLatestVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplatesOperatingSystem::class => GetOrganizationDiskTemplates200ResponseDiskTemplatesOperatingSystemNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskTemplatesPartLatestVersion::class => GetOrganizationDiskTemplatesPartLatestVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskTemplatesPartOperatingSystem::class => GetOrganizationDiskTemplatesPartOperatingSystemNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationNotFoundSchema::class => OrganizationNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\OperatingSystemNotFoundSchema::class => OperatingSystemNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplate200ResponseDiskTemplate::class => GetDiskTemplate200ResponseDiskTemplateNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplate200ResponseDiskTemplateLatestVersion::class => GetDiskTemplate200ResponseDiskTemplateLatestVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplate200ResponseDiskTemplateOperatingSystem::class => GetDiskTemplate200ResponseDiskTemplateOperatingSystemNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplatePartLatestVersion::class => GetDiskTemplatePartLatestVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplateVersions200ResponseDiskTemplate::class => GetDiskTemplateVersions200ResponseDiskTemplateNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplateVersions200ResponseDiskTemplateVersions::class => GetDiskTemplateVersions200ResponseDiskTemplateVersionsNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplateVersion200ResponseDiskTemplateVersion::class => GetDiskTemplateVersion200ResponseDiskTemplateVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplateVersionPartDiskTemplate::class => GetDiskTemplateVersionPartDiskTemplateNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplateVersionSpec200ResponseDiskTemplateVersion::class => GetDiskTemplateVersionSpec200ResponseDiskTemplateVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskTemplateVersionSpecPartDiskTemplate::class => GetDiskTemplateVersionSpecPartDiskTemplateNormalizer::class,
-
-            \KatapultAPI\Core\Model\TemplateSpec::class => TemplateSpecNormalizer::class,
-
-            \KatapultAPI\Core\Model\TemplateSpecField::class => TemplateSpecFieldNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class => GetGPUTypes200ResponseGPUTypesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypesDataCentersItem::class => GetGPUTypes200ResponseGPUTypesDataCentersItemNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetGPUTypesPartDataCenters::class => GetGPUTypesPartDataCentersNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetGPUType200ResponseGPUType::class => GetGPUType200ResponseGPUTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetGPUType200ResponseGPUTypeDataCentersItem::class => GetGPUType200ResponseGPUTypeDataCentersItemNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetGPUTypePartDataCenters::class => GetGPUTypePartDataCentersNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDataCenterGPUTypes200ResponseGPUTypes::class => GetDataCenterGPUTypes200ResponseGPUTypesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachines::class => GetOrganizationVirtualMachines200ResponseVirtualMachinesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachinesPackage::class => GetOrganizationVirtualMachines200ResponseVirtualMachinesPackageNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachinesGpuType::class => GetOrganizationVirtualMachines200ResponseVirtualMachinesGpuTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachinesHypervisor::class => GetOrganizationVirtualMachines200ResponseVirtualMachinesHypervisorNormalizer::class,
-
-            \KatapultAPI\Core\Model\Zone::class => ZoneNormalizer::class,
-
-            \KatapultAPI\Core\Model\DataCenter::class => DataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartPackage::class => GetOrganizationVirtualMachinesPartPackageNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartGPUType::class => GetOrganizationVirtualMachinesPartGPUTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartIPAddresses::class => GetOrganizationVirtualMachinesPartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartHypervisor::class => GetOrganizationVirtualMachinesPartHypervisorNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class => GetVirtualMachine200ResponseVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineGroup::class => GetVirtualMachine200ResponseVirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachinePackage::class => GetVirtualMachine200ResponseVirtualMachinePackageNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineAttachedIso::class => GetVirtualMachine200ResponseVirtualMachineAttachedIsoNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineGpuType::class => GetVirtualMachine200ResponseVirtualMachineGpuTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineHypervisor::class => GetVirtualMachine200ResponseVirtualMachineHypervisorNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineCloudInit::class => GetVirtualMachine200ResponseVirtualMachineCloudInitNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroup::class => VirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinePackage::class => VirtualMachinePackageNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinePackageIcon::class => VirtualMachinePackageIconNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinePackageGroup::class => VirtualMachinePackageGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\ISO::class => ISONormalizer::class,
-
-            \KatapultAPI\Core\Model\ISOOperatingSystem::class => ISOOperatingSystemNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachinePartGPUType::class => GetVirtualMachinePartGPUTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGPU::class => VirtualMachineGPUNormalizer::class,
-
-            \KatapultAPI\Core\Model\GPUType::class => GPUTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\GPUTypeDataCentersItem::class => GPUTypeDataCentersItemNormalizer::class,
-
-            \KatapultAPI\Core\Model\Tag::class => TagNormalizer::class,
-
-            \KatapultAPI\Core\Model\IPAddress::class => IPAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\Network::class => NetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\Subnet::class => SubnetNormalizer::class,
-
-            \KatapultAPI\Core\Model\Hypervisor::class => HypervisorNormalizer::class,
-
-            \KatapultAPI\Core\Model\CloudInit::class => CloudInitNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineArguments::class => VirtualMachineArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\GPUTypeLookup::class => GPUTypeLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupLookup::class => VirtualMachineGroupLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\CloudInitArguments::class => CloudInitArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachine::class => PatchVirtualMachine200ResponseVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineGroup::class => PatchVirtualMachine200ResponseVirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachinePackage::class => PatchVirtualMachine200ResponseVirtualMachinePackageNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineAttachedIso::class => PatchVirtualMachine200ResponseVirtualMachineAttachedIsoNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineGpuType::class => PatchVirtualMachine200ResponseVirtualMachineGpuTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineHypervisor::class => PatchVirtualMachine200ResponseVirtualMachineHypervisorNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineCloudInit::class => PatchVirtualMachine200ResponseVirtualMachineCloudInitNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchVirtualMachinePartGPUType::class => PatchVirtualMachinePartGPUTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachine::class => DeleteVirtualMachine200ResponseVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineGroup::class => DeleteVirtualMachine200ResponseVirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachinePackage::class => DeleteVirtualMachine200ResponseVirtualMachinePackageNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineAttachedIso::class => DeleteVirtualMachine200ResponseVirtualMachineAttachedIsoNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineGpuType::class => DeleteVirtualMachine200ResponseVirtualMachineGpuTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineHypervisor::class => DeleteVirtualMachine200ResponseVirtualMachineHypervisorNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineCloudInit::class => DeleteVirtualMachine200ResponseVirtualMachineCloudInitNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachinePartGPUType::class => DeleteVirtualMachinePartGPUTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinePackageLookup::class => VirtualMachinePackageLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinePackageNotFoundSchema::class => VirtualMachinePackageNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineFlexibleResources::class => VirtualMachineFlexibleResourcesNormalizer::class,
-
-            \KatapultAPI\Core\Model\FlexibleResourcesUnavailableToOrganizationSchema::class => FlexibleResourcesUnavailableToOrganizationSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\IPAddressLookup::class => IPAddressLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\IPAddressNotFoundSchema::class => IPAddressNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\NoInterfaceAvailableSchema::class => NoInterfaceAvailableSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\IPAlreadyAllocatedSchema::class => IPAlreadyAllocatedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ZoneLookup::class => ZoneLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateLookup::class => DiskTemplateLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineBuildDiskArguments::class => VirtualMachineBuildDiskArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\NetworkLookup::class => NetworkLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseTask::class => PostOrganizationVirtualMachinesBuild201ResponseTaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseBuild::class => PostOrganizationVirtualMachinesBuild201ResponseBuildNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseVirtualMachineBuild::class => PostOrganizationVirtualMachinesBuild201ResponseVirtualMachineBuildNormalizer::class,
-
-            \KatapultAPI\Core\Model\ZoneNotFoundSchema::class => ZoneNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\DataCenterNotFoundSchema::class => DataCenterNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateNotFoundSchema::class => DiskTemplateNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\NetworkNotFoundSchema::class => NetworkNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\LocationRequiredSchema::class => LocationRequiredSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\OneSystemDiskRequiredSchema::class => OneSystemDiskRequiredSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseTask::class => PostOrganizationVirtualMachinesBuildFromSpec201ResponseTaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseBuild::class => PostOrganizationVirtualMachinesBuildFromSpec201ResponseBuildNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseVirtualMachineBuild::class => PostOrganizationVirtualMachinesBuildFromSpec201ResponseVirtualMachineBuildNormalizer::class,
-
-            \KatapultAPI\Core\Model\InvalidSpecXML::class => InvalidSpecXMLNormalizer::class,
-
-            \KatapultAPI\Core\Model\InvalidSpecXMLSchema::class => InvalidSpecXMLSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuild::class => GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuildNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuildVirtualMachine::class => GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuildVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachinesBuildsVirtualMachineBuildPartVirtualMachine::class => GetVirtualMachinesBuildsVirtualMachineBuildPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineStart200ResponseTask::class => PostVirtualMachineStart200ResponseTaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineStop200ResponseTask::class => PostVirtualMachineStop200ResponseTaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineShutdown200ResponseTask::class => PostVirtualMachineShutdown200ResponseTaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineReset200ResponseTask::class => PostVirtualMachineReset200ResponseTaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineConsoleSessions201ResponseConsoleSession::class => PostVirtualMachineConsoleSessions201ResponseConsoleSessionNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineConsoleSessionsPartVirtualMachine::class => PostVirtualMachineConsoleSessionsPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\UserSuspendedSchema::class => UserSuspendedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\UserNotFoundSchema::class => UserNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineMustBeStarted::class => VirtualMachineMustBeStartedNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineMustBeStartedSchema::class => VirtualMachineMustBeStartedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\APIAuthenticator503Schema::class => APIAuthenticator503SchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\IdentityUnavailableSchema::class => IdentityUnavailableSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\AuthSSHKey::class => AuthSSHKeyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AuthSSHKeyProperties::class => AuthSSHKeyPropertiesNormalizer::class,
-
-            \KatapultAPI\Core\Model\AuthSSHKeyLookup::class => AuthSSHKeyLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeletionRestricted::class => DeletionRestrictedNormalizer::class,
-
-            \KatapultAPI\Core\Model\APIToken::class => APITokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\APITokenArguments::class => APITokenArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\APITokenLookup::class => APITokenLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteAPIToken200ResponseAPIToken::class => DeleteAPIToken200ResponseAPITokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskBackupPolicies200ResponseDiskBackupPolicies::class => GetOrganizationDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskBackupPolicies200ResponseDiskBackupPoliciesTarget::class => GetOrganizationDiskBackupPolicies200ResponseDiskBackupPoliciesTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPolicyTarget::class => DiskBackupPolicyTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachine::class => VirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineAttachedIso::class => VirtualMachineAttachedIsoNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGpuType::class => VirtualMachineGpuTypeNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineHypervisor::class => VirtualMachineHypervisorNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineCloudInit::class => VirtualMachineCloudInitNormalizer::class,
-
-            \KatapultAPI\Core\Model\Disk::class => DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskIoProfile::class => DiskIoProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskVirtualMachineDisk::class => DiskVirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineDisk::class => VirtualMachineDiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationDiskBackupPoliciesPartSchedule::class => GetOrganizationDiskBackupPoliciesPartScheduleNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPolicyTargetArguments::class => DiskBackupPolicyTargetArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPolicyArguments::class => DiskBackupPolicyArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\ScheduleArguments::class => ScheduleArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicy::class => PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicyTarget::class => PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicyTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\Schedule::class => ScheduleNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicies::class => GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPoliciesTarget::class => GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPoliciesTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineDiskBackupPoliciesPartSchedule::class => GetVirtualMachineDiskBackupPoliciesPartScheduleNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskDiskBackupPolicies200ResponseDiskBackupPolicies::class => GetDiskDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskDiskBackupPolicies200ResponseDiskBackupPoliciesTarget::class => GetDiskDiskBackupPolicies200ResponseDiskBackupPoliciesTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskDiskBackupPoliciesPartSchedule::class => GetDiskDiskBackupPoliciesPartScheduleNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskBackupPolicy200ResponseDiskBackupPolicy::class => GetDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetDiskBackupPolicy200ResponseDiskBackupPolicyTarget::class => GetDiskBackupPolicy200ResponseDiskBackupPolicyTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPolicyLookup::class => DiskBackupPolicyLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDiskBackupPolicy200ResponseDiskBackupPolicy::class => DeleteDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicy::class => DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicyTarget::class => DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicyTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\InvalidTimestampSchema::class => InvalidTimestampSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDiskBackupPolicy200ResponseDiskBackupPolicy::class => PatchDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchDiskBackupPolicy200ResponseDiskBackupPolicyTarget::class => PatchDiskBackupPolicy200ResponseDiskBackupPolicyTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicy::class => PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicyTarget::class => PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicyTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDiskBackupPolicies200ResponseDiskBackupPolicy::class => PostDiskDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostDiskDiskBackupPolicies200ResponseDiskBackupPolicyTarget::class => PostDiskDiskBackupPolicies200ResponseDiskBackupPolicyTargetNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSZone::class => DNSZoneNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSZoneArguments::class => DNSZoneArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSZoneLookup::class => DNSZoneLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecord::class => DNSRecordNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributes::class => DNSRecordContentAttributesNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesA::class => DNSRecordContentAttributesANormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesAAAA::class => DNSRecordContentAttributesAAAANormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesALIAS::class => DNSRecordContentAttributesALIASNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesCAA::class => DNSRecordContentAttributesCAANormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesCNAME::class => DNSRecordContentAttributesCNAMENormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesHTTPRedirect::class => DNSRecordContentAttributesHTTPRedirectNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesIPS::class => DNSRecordContentAttributesIPSNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesMX::class => DNSRecordContentAttributesMXNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesNS::class => DNSRecordContentAttributesNSNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesPTR::class => DNSRecordContentAttributesPTRNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesSRV::class => DNSRecordContentAttributesSRVNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesSSHFP::class => DNSRecordContentAttributesSSHFPNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesTXT::class => DNSRecordContentAttributesTXTNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentAttributesVirtualMachine::class => DNSRecordContentAttributesVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForA::class => RecordContentAttributesForANormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForAAAA::class => RecordContentAttributesForAAAANormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForALIAS::class => RecordContentAttributesForALIASNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForCAA::class => RecordContentAttributesForCAANormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForCNAME::class => RecordContentAttributesForCNAMENormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForHTTPRedirect::class => RecordContentAttributesForHTTPRedirectNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForIPS::class => RecordContentAttributesForIPSNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForMX::class => RecordContentAttributesForMXNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForNS::class => RecordContentAttributesForNSNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForPTR::class => RecordContentAttributesForPTRNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForSRV::class => RecordContentAttributesForSRVNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForSSHFP::class => RecordContentAttributesForSSHFPNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForTXT::class => RecordContentAttributesForTXTNormalizer::class,
-
-            \KatapultAPI\Core\Model\RecordContentAttributesForVirtualMachine::class => RecordContentAttributesForVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordArguments::class => DNSRecordArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArguments::class => DNSRecordContentArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForA::class => DNSRecordContentArgumentsForANormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForAAAA::class => DNSRecordContentArgumentsForAAAANormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForALIAS::class => DNSRecordContentArgumentsForALIASNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForCAA::class => DNSRecordContentArgumentsForCAANormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForCNAME::class => DNSRecordContentArgumentsForCNAMENormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForHTTPRedirect::class => DNSRecordContentArgumentsForHTTPRedirectNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForIPS::class => DNSRecordContentArgumentsForIPSNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForMX::class => DNSRecordContentArgumentsForMXNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForNS::class => DNSRecordContentArgumentsForNSNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForPTR::class => DNSRecordContentArgumentsForPTRNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForSRV::class => DNSRecordContentArgumentsForSRVNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForSSHFP::class => DNSRecordContentArgumentsForSSHFPNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForTXT::class => DNSRecordContentArgumentsForTXTNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordContentArgumentsForVirtualMachine::class => DNSRecordContentArgumentsForVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DNSRecordLookup::class => DNSRecordLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroup::class => SecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupArguments::class => SecurityGroupArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupLookup::class => SecurityGroupLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteSecurityGroup200ResponseSecurityGroup::class => DeleteSecurityGroup200ResponseSecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class => GetSecurityGroupRules200ResponseSecurityGroupRulesNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupRuleArguments::class => SecurityGroupRuleArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostSecurityGroupRules200ResponseSecurityGroupRule::class => PostSecurityGroupRules200ResponseSecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostSecurityGroupRulesPartSecurityGroup::class => PostSecurityGroupRulesPartSecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => GetSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetSecurityGroupsRulesSecurityGroupRulePartSecurityGroup::class => GetSecurityGroupsRulesSecurityGroupRulePartSecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupRuleLookup::class => SecurityGroupRuleLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => PatchSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchSecurityGroupsRulesSecurityGroupRulePartSecurityGroup::class => PatchSecurityGroupsRulesSecurityGroupRulePartSecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => DeleteSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class => GetOrganizationFileStorageVolumes200ResponseFileStorageVolumesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumesPartDataCenter::class => GetOrganizationFileStorageVolumesPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetFileStorageVolume200ResponseFileStorageVolume::class => GetFileStorageVolume200ResponseFileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetFileStorageVolumePartDataCenter::class => GetFileStorageVolumePartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumeArguments::class => FileStorageVolumeArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationFileStorageVolumes201ResponseFileStorageVolume::class => PostOrganizationFileStorageVolumes201ResponseFileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationFileStorageVolumesPartDataCenter::class => PostOrganizationFileStorageVolumesPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumeLookup::class => FileStorageVolumeLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchFileStorageVolume200ResponseFileStorageVolume::class => PatchFileStorageVolume200ResponseFileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchFileStorageVolumePartDataCenter::class => PatchFileStorageVolumePartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteFileStorageVolume200ResponseFileStorageVolume::class => DeleteFileStorageVolume200ResponseFileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteFileStorageVolumePartDataCenter::class => DeleteFileStorageVolumePartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseNetworks::class => GetOrganizationAvailableNetworks200ResponseNetworksNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationAvailableNetworksPartDataCenter::class => GetOrganizationAvailableNetworksPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseVirtualNetworks::class => GetOrganizationAvailableNetworks200ResponseVirtualNetworksNormalizer::class,
-
-            \KatapultAPI\Core\Model\NetworkSpeedProfile::class => NetworkSpeedProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetwork::class => VirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworkArguments::class => VirtualNetworkArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworkLookup::class => VirtualNetworkLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetAddressLists200ResponseAddressLists::class => GetAddressLists200ResponseAddressListsNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationAddressLists200ResponseAddressLists::class => GetOrganizationAddressLists200ResponseAddressListsNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressList::class => AddressListNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntry::class => AddressListEntryNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListArguments::class => AddressListArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListLookup::class => AddressListLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntryArguments::class => AddressListEntryArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntryLookup::class => AddressListEntryLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationCertificates200ResponseCertificates::class => GetOrganizationCertificates200ResponseCertificatesNormalizer::class,
-
-            \KatapultAPI\Core\Model\Certificate::class => CertificateNormalizer::class,
-
-            \KatapultAPI\Core\Model\CertificateArguments::class => CertificateArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\CertificateLookup::class => CertificateLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\OperationNotSupported::class => OperationNotSupportedNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class => GetOrganizationLoadBalancers200ResponseLoadBalancersNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancerResource::class => LoadBalancerResourceNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartIPAddress::class => GetOrganizationLoadBalancersPartIPAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartDataCenter::class => GetOrganizationLoadBalancersPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancerArguments::class => LoadBalancerArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancerWeightsArguments::class => LoadBalancerWeightsArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationLoadBalancers201ResponseLoadBalancer::class => PostOrganizationLoadBalancers201ResponseLoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationLoadBalancersPartIPAddress::class => PostOrganizationLoadBalancersPartIPAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostOrganizationLoadBalancersPartDataCenter::class => PostOrganizationLoadBalancersPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancerWeight::class => LoadBalancerWeightNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancer200ResponseLoadBalancer::class => GetLoadBalancer200ResponseLoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancerPartIPAddress::class => GetLoadBalancerPartIPAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancerPartDataCenter::class => GetLoadBalancerPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancerLookup::class => LoadBalancerLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchLoadBalancer200ResponseLoadBalancer::class => PatchLoadBalancer200ResponseLoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchLoadBalancerPartIPAddress::class => PatchLoadBalancerPartIPAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchLoadBalancerPartDataCenter::class => PatchLoadBalancerPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteLoadBalancer200ResponseLoadBalancer::class => DeleteLoadBalancer200ResponseLoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class => GetLoadBalancerRules200ResponseLoadBalancerRulesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancerRulesPartCertificates::class => GetLoadBalancerRulesPartCertificatesNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancerRuleArguments::class => LoadBalancerRuleArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostLoadBalancerRules200ResponseLoadBalancerRule::class => PostLoadBalancerRules200ResponseLoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostLoadBalancerRulesPartCertificates::class => PostLoadBalancerRulesPartCertificatesNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostLoadBalancerRulesPartLoadBalancer::class => PostLoadBalancerRulesPartLoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => GetLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRulePartCertificates::class => GetLoadBalancersRulesLoadBalancerRulePartCertificatesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRulePartLoadBalancer::class => GetLoadBalancersRulesLoadBalancerRulePartLoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancerRuleLookup::class => LoadBalancerRuleLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => PatchLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRulePartCertificates::class => PatchLoadBalancersRulesLoadBalancerRulePartCertificatesNormalizer::class,
-
-            \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRulePartLoadBalancer::class => PatchLoadBalancersRulesLoadBalancerRulePartLoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => DeleteLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationIPAddresses200ResponseIPAddresses::class => GetOrganizationIPAddresses200ResponseIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\NoAvailableAddressesSchema::class => NoAvailableAddressesSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetIPAddress200ResponseAllocation::class => GetIPAddress200ResponseAllocationNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaces::class => GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesNetwork::class => GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesVirtualNetwork::class => GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartNetwork::class => GetVirtualMachineNetworkInterfacesPartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartVirtualNetwork::class => GetVirtualMachineNetworkInterfacesPartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartIPAddresses::class => GetVirtualMachineNetworkInterfacesPartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\NetworkSpeedProfileLookup::class => NetworkSpeedProfileLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterface::class => PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceNetwork::class => PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartVirtualMachine::class => PostVirtualMachineNetworkInterfacesPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartNetwork::class => PostVirtualMachineNetworkInterfacesPartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartVirtualNetwork::class => PostVirtualMachineNetworkInterfacesPartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartIPAddresses::class => PostVirtualMachineNetworkInterfacesPartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartSpeedProfile::class => PostVirtualMachineNetworkInterfacesPartSpeedProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworkNotFoundSchema::class => VirtualNetworkNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\NetworkSpeedProfileNotFoundSchema::class => NetworkSpeedProfileNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterface::class => GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNetwork::class => GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartVirtualMachine::class => GetVirtualMachineNetworkInterfacePartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartNetwork::class => GetVirtualMachineNetworkInterfacePartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartVirtualNetwork::class => GetVirtualMachineNetworkInterfacePartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartIPAddresses::class => GetVirtualMachineNetworkInterfacePartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\InterfaceNotFoundSchema::class => InterfaceNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNI200ResponseVirtualMachineNetworkInterface::class => GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceNetwork::class => GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNIPartVirtualMachine::class => GetVMNIVMNIPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNIPartNetwork::class => GetVMNIVMNIPartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNIPartVirtualNetwork::class => GetVMNIVMNIPartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNIPartIPAddresses::class => GetVMNIVMNIPartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetVMNIVMNIPartSpeedProfile::class => GetVMNIVMNIPartSpeedProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfaceLookup::class => VirtualMachineNetworkInterfaceLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterface::class => DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNetwork::class => DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartVirtualMachine::class => DeleteVirtualMachineNetworkInterfacePartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartNetwork::class => DeleteVirtualMachineNetworkInterfacePartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartVirtualNetwork::class => DeleteVirtualMachineNetworkInterfacePartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartIPAddresses::class => DeleteVirtualMachineNetworkInterfacePartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartSpeedProfile::class => DeleteVirtualMachineNetworkInterfacePartSpeedProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterface::class => PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceNetwork::class => PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualMachine::class => PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartNetwork::class => PostVirtualMachineNetworkInterfaceAllocateIPPartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualNetwork::class => PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartIPAddresses::class => PostVirtualMachineNetworkInterfaceAllocateIPPartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfaceNotFoundSchema::class => VirtualMachineNetworkInterfaceNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\InvalidIPSchema::class => InvalidIPSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterface::class => PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceNetwork::class => PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartVirtualMachine::class => PostVirtualMachineNetworkInterfaceAttachPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartNetwork::class => PostVirtualMachineNetworkInterfaceAttachPartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartVirtualNetwork::class => PostVirtualMachineNetworkInterfaceAttachPartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartIPAddresses::class => PostVirtualMachineNetworkInterfaceAttachPartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartSpeedProfile::class => PostVirtualMachineNetworkInterfaceAttachPartSpeedProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterface::class => PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceNetwork::class => PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartVirtualMachine::class => PostVirtualMachineNetworkInterfaceDetachPartVirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartNetwork::class => PostVirtualMachineNetworkInterfaceDetachPartNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartVirtualNetwork::class => PostVirtualMachineNetworkInterfaceDetachPartVirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartIPAddresses::class => PostVirtualMachineNetworkInterfaceDetachPartIPAddressesNormalizer::class,
-
-            \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartSpeedProfile::class => PostVirtualMachineNetworkInterfaceDetachPartSpeedProfileNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationTags200ResponseTags::class => GetOrganizationTags200ResponseTagsNormalizer::class,
-
-            \KatapultAPI\Core\Model\TagArguments::class => TagArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\TagLookup::class => TagLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupArguments::class => VirtualMachineGroupArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOperatingSystems200ResponseOperatingSystems::class => GetOperatingSystems200ResponseOperatingSystemsNormalizer::class,
-
-            \KatapultAPI\Core\Model\TrashPurgingDisabledSchema::class => TrashPurgingDisabledSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectLookup::class => TrashObjectLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetZones200ResponseZones::class => GetZones200ResponseZonesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetZonesPartDataCenter::class => GetZonesPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetCountries200ResponseCountries::class => GetCountries200ResponseCountriesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetCountryCountryStates200ResponseCountryStates::class => GetCountryCountryStates200ResponseCountryStatesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetCurrencies200ResponseCurrencies::class => GetCurrencies200ResponseCurrenciesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetUsersCurrent200ResponseOrganizations::class => GetUsersCurrent200ResponseOrganizationsNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageClusterLookup::class => ObjectStorageClusterLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccount::class => ObjectStorageAccountNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageClusterNotFoundSchema::class => ObjectStorageClusterNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccountNotProvisionedSchema::class => ObjectStorageAccountNotProvisionedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccountSuspendedSchema::class => ObjectStorageAccountSuspendedSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccountNotFoundSchema::class => ObjectStorageAccountNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteOrganizationObjectStorageObjectStorageCluster200ResponseTrashObject::class => DeleteOrganizationObjectStorageObjectStorageCluster200ResponseTrashObjectNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucketArguments::class => ObjectStorageBucketArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucketACLArguments::class => ObjectStorageBucketACLArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucket::class => ObjectStorageBucketNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucketAccessControlList::class => ObjectStorageBucketAccessControlListNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucketLookup::class => ObjectStorageBucketLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucketNotFoundSchema::class => ObjectStorageBucketNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucketDeletionError::class => ObjectStorageBucketDeletionErrorNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageBucketDeletionErrorSchema::class => ObjectStorageBucketDeletionErrorSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObject::class => ObjectStorageObjectNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectNotFoundSchema::class => ObjectNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectPresignedURLArguments::class => ObjectStorageObjectPresignedURLArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeyArguments::class => ObjectStorageAccessKeyArgumentsNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKey::class => ObjectStorageAccessKeyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeyLookup::class => ObjectStorageAccessKeyLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageProvisioningErrorSchema::class => ObjectStorageProvisioningErrorSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetContainerRegistryRegions200ResponseRegions::class => GetContainerRegistryRegions200ResponseRegionsNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetContainerRegistryRegionsPartDataCenter::class => GetContainerRegistryRegionsPartDataCenterNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class => GetOrganizationContainerRegistryRepositories200ResponseRepositoriesNormalizer::class,
-
-            \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositoriesPartRegion::class => GetOrganizationContainerRegistryRepositoriesPartRegionNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRegionNotFoundSchema::class => ContainerRegistryRegionNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifact::class => ContainerRegistryArtifactNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifactAnnotationsItem::class => ContainerRegistryArtifactAnnotationsItemNormalizer::class,
-
-            \KatapultAPI\Core\Model\RepositoryNotFoundSchema::class => RepositoryNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryBlob::class => ContainerRegistryBlobNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryTag::class => ContainerRegistryTagNormalizer::class,
-
-            \KatapultAPI\Core\Model\ArtifactNotFoundSchema::class => ArtifactNotFoundSchemaNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRegionLookup::class => ContainerRegistryRegionLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRepositoryLookup::class => ContainerRegistryRepositoryLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifactLookup::class => ContainerRegistryArtifactLookupNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteContainerRegistryRepository200ResponseRepository::class => DeleteContainerRegistryRepository200ResponseRepositoryNormalizer::class,
-
-            \KatapultAPI\Core\Model\DeleteContainerRegistryRepositoryPartRegion::class => DeleteContainerRegistryRepositoryPartRegionNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response::class => ResponseAPIAuthenticator400ResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response::class => ResponseAPIAuthenticator429ResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response::class => ResponseAPIAuthenticator503ResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDataCenterNotFoundResponse::class => ResponseDataCenterNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse::class => ResponseOrganizationNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseManagedOrganizationRequiredResponse::class => ResponseManagedOrganizationRequiredResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseValidationErrorResponse::class => ResponseValidationErrorResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDeletionFailedResponse::class => ResponseDeletionFailedResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseTaskQueueingErrorResponse::class => ResponseTaskQueueingErrorResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDiskNotFoundResponse::class => ResponseDiskNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseObjectInTrashResponse::class => ResponseObjectInTrashResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseUnableToAssignResponse::class => ResponseUnableToAssignResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseUnableToUnassignResponse::class => ResponseUnableToUnassignResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseUnassignedDiskResponse::class => ResponseUnassignedDiskResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse::class => ResponseVirtualMachineNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDiskTemplateNotFoundResponse::class => ResponseDiskTemplateNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDiskTemplateVersionNotFoundResponse::class => ResponseDiskTemplateVersionNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseGPUTypeNotFoundResponse::class => ResponseGPUTypeNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseNoVirtualMachineForAPITokenResponse::class => ResponseNoVirtualMachineForAPITokenResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseContinuousManagementDisabledResponse::class => ResponseContinuousManagementDisabledResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualMachineBuildNotFoundResponse::class => ResponseVirtualMachineBuildNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualMachinePackageNotFoundResponse::class => ResponseVirtualMachinePackageNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseSSHKeyNotFoundResponse::class => ResponseSSHKeyNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDeletionRestrictedResponse::class => ResponseDeletionRestrictedResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseAPITokenNotFoundResponse::class => ResponseAPITokenNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDiskBackupPolicyNotFoundResponse::class => ResponseDiskBackupPolicyNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDNSZoneNotFoundResponse::class => ResponseDNSZoneNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDNSZoneNotVerifiedResponse::class => ResponseDNSZoneNotVerifiedResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseDNSRecordNotFoundResponse::class => ResponseDNSRecordNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseSecurityGroupNotFoundResponse::class => ResponseSecurityGroupNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseSecurityGroupRuleNotFoundResponse::class => ResponseSecurityGroupRuleNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseFileStorageVolumeNotFoundResponse::class => ResponseFileStorageVolumeNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseNetworkNotFoundResponse::class => ResponseNetworkNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualNetworkNotFoundResponse::class => ResponseVirtualNetworkNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseAddressListNotFoundResponse::class => ResponseAddressListNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseAddressListEntryNotFoundResponse::class => ResponseAddressListEntryNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseCertificateNotFoundResponse::class => ResponseCertificateNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseOperationNotSupportedResponse::class => ResponseOperationNotSupportedResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseLoadBalancerNotFoundResponse::class => ResponseLoadBalancerNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseLoadBalancerRuleNotFoundResponse::class => ResponseLoadBalancerRuleNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseIPAddressNotFoundResponse::class => ResponseIPAddressNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseResourceDoesNotSupportUnallocationResponse::class => ResponseResourceDoesNotSupportUnallocationResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseNoAllocationResponse::class => ResponseNoAllocationResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceNotFoundResponse::class => ResponseVirtualMachineNetworkInterfaceNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseSpeedProfileAlreadyAssignedResponse::class => ResponseSpeedProfileAlreadyAssignedResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponse::class => ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponse::class => ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseTagNotFoundResponse::class => ResponseTagNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseVirtualMachineGroupNotFoundResponse::class => ResponseVirtualMachineGroupNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseOperatingSystemNotFoundResponse::class => ResponseOperatingSystemNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseTrashObjectNotFoundResponse::class => ResponseTrashObjectNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseZoneNotFoundResponse::class => ResponseZoneNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseCountryNotFoundResponse::class => ResponseCountryNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseCountryStateNotFoundResponse::class => ResponseCountryStateNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseCurrencyNotFoundResponse::class => ResponseCurrencyNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseTaskNotFoundResponse::class => ResponseTaskNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseNoUserAssociatedWithIdentityResponse::class => ResponseNoUserAssociatedWithIdentityResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseMultipleObjectStorageBucketsFoundResponse::class => ResponseMultipleObjectStorageBucketsFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseNetworkErrorResponse::class => ResponseNetworkErrorResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseObjectStorageAccessKeyNotFoundResponse::class => ResponseObjectStorageAccessKeyNotFoundResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\ResponseObjectStorageProvisioningErrorResponse::class => ResponseObjectStorageProvisioningErrorResponseNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensGetResponse200::class => OrganizationsOrganizationApiTokensGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensPostBody::class => OrganizationsOrganizationApiTokensPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensPostResponse200::class => OrganizationsOrganizationApiTokensPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensPostResponse200ApiToken::class => OrganizationsOrganizationApiTokensPostResponse200ApiTokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenDeleteBody::class => ApiTokensApiTokenDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenDeleteResponse200::class => ApiTokensApiTokenDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenDeleteResponse200ApiToken::class => ApiTokensApiTokenDeleteResponse200ApiTokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenPatchBody::class => ApiTokensApiTokenPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenPatchResponse200::class => ApiTokensApiTokenPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenPatchResponse200ApiToken::class => ApiTokensApiTokenPatchResponse200ApiTokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenRegenerateSecretPostBody::class => ApiTokensApiTokenRegenerateSecretPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenRegenerateSecretPostResponse200::class => ApiTokensApiTokenRegenerateSecretPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ApiTokensApiTokenRegenerateSecretPostResponse200ApiToken::class => ApiTokensApiTokenRegenerateSecretPostResponse200ApiTokenNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostBody::class => OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostResponse201::class => OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageAccessKeysGetResponse200::class => OrganizationsOrganizationObjectStorageAccessKeysGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostBody::class => ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200::class => ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200ObjectStorageAccessKey::class => ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200ObjectStorageAccessKeyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyDeleteBody::class => ObjectStorageAccessKeysAccessKeyDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyDeleteResponse200::class => ObjectStorageAccessKeysAccessKeyDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGetResponse200::class => ObjectStorageAccessKeysAccessKeyGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyPatchBody::class => ObjectStorageAccessKeysAccessKeyPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyPatchResponse200::class => ObjectStorageAccessKeysAccessKeyPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyPatchResponse200ObjectStorageAccessKey::class => ObjectStorageAccessKeysAccessKeyPatchResponse200ObjectStorageAccessKeyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListEntriesGetResponse200::class => AddressListsAddressListEntriesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListEntriesPostBody::class => AddressListsAddressListEntriesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListEntriesPostResponse201::class => AddressListsAddressListEntriesPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListEntriesPostResponse201AddressListEntry::class => AddressListsAddressListEntriesPostResponse201AddressListEntryNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryDeleteBody::class => AddressListEntriesAddressListEntryDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryDeleteResponse200::class => AddressListEntriesAddressListEntryDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryDeleteResponse200AddressListEntry::class => AddressListEntriesAddressListEntryDeleteResponse200AddressListEntryNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryGetResponse200::class => AddressListEntriesAddressListEntryGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryGetResponse200AddressListEntry::class => AddressListEntriesAddressListEntryGetResponse200AddressListEntryNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryPatchBody::class => AddressListEntriesAddressListEntryPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryPatchResponse200::class => AddressListEntriesAddressListEntryPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryPatchResponse200AddressListEntry::class => AddressListEntriesAddressListEntryPatchResponse200AddressListEntryNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListEntriesBulkPostBody::class => AddressListsAddressListEntriesBulkPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListEntriesBulkPostResponse200::class => AddressListsAddressListEntriesBulkPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsGetResponse200::class => AddressListsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsGetResponse200::class => OrganizationsOrganizationAddressListsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsPostBody::class => OrganizationsOrganizationAddressListsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsPostResponse201::class => OrganizationsOrganizationAddressListsPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsPostResponse201AddressList::class => OrganizationsOrganizationAddressListsPostResponse201AddressListNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListDeleteBody::class => AddressListsAddressListDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListDeleteResponse200::class => AddressListsAddressListDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListDeleteResponse200AddressList::class => AddressListsAddressListDeleteResponse200AddressListNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListGetResponse200::class => AddressListsAddressListGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListGetResponse200AddressList::class => AddressListsAddressListGetResponse200AddressListNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListPatchBody::class => AddressListsAddressListPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListPatchResponse200::class => AddressListsAddressListPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\AddressListsAddressListPatchResponse200AddressList::class => AddressListsAddressListPatchResponse200AddressListNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostBody::class => OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostResponse201::class => OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketDeleteBody::class => ObjectStorageObjectStorageClusterBucketsBucketDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketDeleteResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketGetResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPatchBody::class => ObjectStorageObjectStorageClusterBucketsBucketPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPatchResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostBody::class => ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketObjectGetResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketObjectGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostBody::class => ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostResponse200::class => ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class => OrganizationsOrganizationVirtualMachinesBuildPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201::class => OrganizationsOrganizationVirtualMachinesBuildPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201Build::class => OrganizationsOrganizationVirtualMachinesBuildPostResponse201BuildNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostBody::class => OrganizationsOrganizationVirtualMachinesBuildFromSpecPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201::class => OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201Build::class => OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201BuildNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesBuildsVirtualMachineBuildGetResponse200::class => VirtualMachinesBuildsVirtualMachineBuildGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesGetResponse200::class => OrganizationsOrganizationCertificatesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesPostBody::class => OrganizationsOrganizationCertificatesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesPostResponse201::class => OrganizationsOrganizationCertificatesPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesPostResponse201Task::class => OrganizationsOrganizationCertificatesPostResponse201TaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\CertificatesCertificateDeleteBody::class => CertificatesCertificateDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\CertificatesCertificateDeleteResponse200::class => CertificatesCertificateDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CertificatesCertificateGetResponse200::class => CertificatesCertificateGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CertificatesCertificateIssuePostBody::class => CertificatesCertificateIssuePostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\CertificatesCertificateIssuePostResponse200::class => CertificatesCertificateIssuePostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CertificatesCertificateResetTokenPostBody::class => CertificatesCertificateResetTokenPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\CertificatesCertificateResetTokenPostResponse200::class => CertificatesCertificateResetTokenPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineConsoleSessionsPostBody::class => VirtualMachinesVirtualMachineConsoleSessionsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineConsoleSessionsPostResponse201::class => VirtualMachinesVirtualMachineConsoleSessionsPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRegionsGetResponse200::class => ContainerRegistryRegionsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationContainerRegistryRepositoriesGetResponse200::class => OrganizationsOrganizationContainerRegistryRepositoriesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryArtifactsGetResponse200::class => ContainerRegistryRepositoriesRepositoryArtifactsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteBody::class => ContainerRegistryArtifactsArtifactDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteResponse200::class => ContainerRegistryArtifactsArtifactDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteResponse200Artifact::class => ContainerRegistryArtifactsArtifactDeleteResponse200ArtifactNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactGetResponse200::class => ContainerRegistryArtifactsArtifactGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactGetResponse200Artifact::class => ContainerRegistryArtifactsArtifactGetResponse200ArtifactNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryDeleteBody::class => ContainerRegistryRepositoriesRepositoryDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryDeleteResponse200::class => ContainerRegistryRepositoriesRepositoryDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryDeleteResponse200Repository::class => ContainerRegistryRepositoriesRepositoryDeleteResponse200RepositoryNormalizer::class,
-
-            \KatapultAPI\Core\Model\CountriesGetResponse200::class => CountriesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CountriesCountryGetResponse200::class => CountriesCountryGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CountriesCountryGetResponse200Country::class => CountriesCountryGetResponse200CountryNormalizer::class,
-
-            \KatapultAPI\Core\Model\CountriesCountryCountryStatesGetResponse200::class => CountriesCountryCountryStatesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CountryStatesCountryStateGetResponse200::class => CountryStatesCountryStateGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CountryStatesCountryStateGetResponse200CountryState::class => CountryStatesCountryStateGetResponse200CountryStateNormalizer::class,
-
-            \KatapultAPI\Core\Model\CurrenciesGetResponse200::class => CurrenciesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CurrenciesCurrencyGetResponse200::class => CurrenciesCurrencyGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\CurrenciesCurrencyGetResponse200Currency::class => CurrenciesCurrencyGetResponse200CurrencyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesGetResponse200::class => OrganizationsOrganizationDnsZonesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesPostBody::class => OrganizationsOrganizationDnsZonesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesPostResponse201::class => OrganizationsOrganizationDnsZonesPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesPostResponse201DnsZone::class => OrganizationsOrganizationDnsZonesPostResponse201DnsZoneNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesNameserversGetResponse200::class => OrganizationsOrganizationDnsZonesNameserversGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneDeleteBody::class => DnsZonesDnsZoneDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneDeleteResponse200::class => DnsZonesDnsZoneDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneGetResponse200::class => DnsZonesDnsZoneGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneGetResponse200DnsZone::class => DnsZonesDnsZoneGetResponse200DnsZoneNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZonePatchBody::class => DnsZonesDnsZonePatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZonePatchResponse200::class => DnsZonesDnsZonePatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZonePatchResponse200DnsZone::class => DnsZonesDnsZonePatchResponse200DnsZoneNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneVerifyPostBody::class => DnsZonesDnsZoneVerifyPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneVerifyPostResponse200::class => DnsZonesDnsZoneVerifyPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneVerifyPostResponse200DnsZone::class => DnsZonesDnsZoneVerifyPostResponse200DnsZoneNormalizer::class,
-
-            \KatapultAPI\Core\Model\DataCentersGetResponse200::class => DataCentersGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DataCentersDataCenterGetResponse200::class => DataCentersDataCenterGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DataCentersDataCenterDefaultNetworkGetResponse200::class => DataCentersDataCenterDefaultNetworkGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DataCentersDataCenterDefaultNetworkGetResponse200Network::class => DataCentersDataCenterDefaultNetworkGetResponse200NetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDiskIoProfilesGetResponse200::class => OrganizationsOrganizationDiskIoProfilesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesGetResponse200::class => OrganizationsOrganizationDiskBackupPoliciesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesPostBody::class => OrganizationsOrganizationDiskBackupPoliciesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesPostResponse200::class => OrganizationsOrganizationDiskBackupPoliciesPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesPostResponse200DiskBackupPolicy::class => OrganizationsOrganizationDiskBackupPoliciesPostResponse200DiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesGetResponse200::class => VirtualMachinesVirtualMachineDiskBackupPoliciesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostBody::class => VirtualMachinesVirtualMachineDiskBackupPoliciesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200::class => VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200DiskBackupPolicy::class => VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200DiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesGetResponse200::class => DisksDiskDiskBackupPoliciesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesPostBody::class => DisksDiskDiskBackupPoliciesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesPostResponse200::class => DisksDiskDiskBackupPoliciesPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesPostResponse200DiskBackupPolicy::class => DisksDiskDiskBackupPoliciesPostResponse200DiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyDeleteBody::class => DiskBackupPoliciesDiskBackupPolicyDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyDeleteResponse200::class => DiskBackupPoliciesDiskBackupPolicyDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyDeleteResponse200DiskBackupPolicy::class => DiskBackupPoliciesDiskBackupPolicyDeleteResponse200DiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyGetResponse200::class => DiskBackupPoliciesDiskBackupPolicyGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyGetResponse200DiskBackupPolicy::class => DiskBackupPoliciesDiskBackupPolicyGetResponse200DiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyPatchBody::class => DiskBackupPoliciesDiskBackupPolicyPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyPatchResponse200::class => DiskBackupPoliciesDiskBackupPolicyPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyPatchResponse200DiskBackupPolicy::class => DiskBackupPoliciesDiskBackupPolicyPatchResponse200DiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteBody::class => DiskBackupPoliciesDiskBackupPolicyScheduleDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200::class => DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200DiskBackupPolicy::class => DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200DiskBackupPolicyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplatesDiskTemplateVersionsGetResponse200::class => DiskTemplatesDiskTemplateVersionsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionGetResponse200::class => DiskTemplateVersionsDiskTemplateVersionGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionGetResponse200DiskTemplateVersion::class => DiskTemplateVersionsDiskTemplateVersionGetResponse200DiskTemplateVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200::class => DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200DiskTemplateVersion::class => DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200DiskTemplateVersionNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDiskTemplatesGetResponse200::class => OrganizationsOrganizationDiskTemplatesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplatesDiskTemplateGetResponse200::class => DiskTemplatesDiskTemplateGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DiskTemplatesDiskTemplateGetResponse200DiskTemplate::class => DiskTemplatesDiskTemplateGetResponse200DiskTemplateNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDisksGetResponse200::class => OrganizationsOrganizationDisksGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostBody::class => OrganizationsOrganizationDisksPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostResponse201::class => OrganizationsOrganizationDisksPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostResponse201Disk::class => OrganizationsOrganizationDisksPostResponse201DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDeleteBody::class => DisksDiskDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDeleteResponse200::class => DisksDiskDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDeleteResponse200Disk::class => DisksDiskDeleteResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskGetResponse200::class => DisksDiskGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskGetResponse200Disk::class => DisksDiskGetResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskPatchBody::class => DisksDiskPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskPatchResponse200::class => DisksDiskPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskPatchResponse200Disk::class => DisksDiskPatchResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskAssignPostBody::class => DisksDiskAssignPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskAssignPostResponse200::class => DisksDiskAssignPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskAssignPostResponse200Disk::class => DisksDiskAssignPostResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskUnassignPostBody::class => DisksDiskUnassignPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskUnassignPostResponse200::class => DisksDiskUnassignPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskUnassignPostResponse200Disk::class => DisksDiskUnassignPostResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskAttachPostBody::class => DisksDiskAttachPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskAttachPostResponse200::class => DisksDiskAttachPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskAttachPostResponse200Disk::class => DisksDiskAttachPostResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDetachPostBody::class => DisksDiskDetachPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDetachPostResponse200::class => DisksDiskDetachPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskDetachPostResponse200Disk::class => DisksDiskDetachPostResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskResizePutBody::class => DisksDiskResizePutBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskResizePutResponse200::class => DisksDiskResizePutResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskResizePutResponse200Disk::class => DisksDiskResizePutResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskIoProfilePutBody::class => DisksDiskIoProfilePutBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskIoProfilePutResponse200::class => DisksDiskIoProfilePutResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DisksDiskIoProfilePutResponse200Disk::class => DisksDiskIoProfilePutResponse200DiskNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDisksGetResponse200::class => VirtualMachinesVirtualMachineDisksGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesGetResponse200::class => OrganizationsOrganizationFileStorageVolumesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesPostBody::class => OrganizationsOrganizationFileStorageVolumesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesPostResponse201::class => OrganizationsOrganizationFileStorageVolumesPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesPostResponse201FileStorageVolume::class => OrganizationsOrganizationFileStorageVolumesPostResponse201FileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeDeleteBody::class => FileStorageVolumesFileStorageVolumeDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeDeleteResponse200::class => FileStorageVolumesFileStorageVolumeDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeDeleteResponse200FileStorageVolume::class => FileStorageVolumesFileStorageVolumeDeleteResponse200FileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeGetResponse200::class => FileStorageVolumesFileStorageVolumeGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeGetResponse200FileStorageVolume::class => FileStorageVolumesFileStorageVolumeGetResponse200FileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumePatchBody::class => FileStorageVolumesFileStorageVolumePatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumePatchResponse200::class => FileStorageVolumesFileStorageVolumePatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumePatchResponse200FileStorageVolume::class => FileStorageVolumesFileStorageVolumePatchResponse200FileStorageVolumeNormalizer::class,
-
-            \KatapultAPI\Core\Model\GpuTypesGetResponse200::class => GpuTypesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\GpuTypesGpuTypeGetResponse200::class => GpuTypesGpuTypeGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DataCentersDataCenterGpuTypesGetResponse200::class => DataCentersDataCenterGpuTypesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesGetResponse200::class => OrganizationsOrganizationIpAddressesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesPostBody::class => OrganizationsOrganizationIpAddressesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesPostResponse200::class => OrganizationsOrganizationIpAddressesPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesPostResponse200IpAddress::class => OrganizationsOrganizationIpAddressesPostResponse200IpAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressDeleteBody::class => IpAddressesIpAddressDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressDeleteResponse200::class => IpAddressesIpAddressDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressGetResponse200::class => IpAddressesIpAddressGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressGetResponse200IpAddress::class => IpAddressesIpAddressGetResponse200IpAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressGetResponse200Allocation::class => IpAddressesIpAddressGetResponse200AllocationNormalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressPatchBody::class => IpAddressesIpAddressPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressPatchResponse200::class => IpAddressesIpAddressPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressPatchResponse200IpAddress::class => IpAddressesIpAddressPatchResponse200IpAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressUnallocatePostBody::class => IpAddressesIpAddressUnallocatePostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\IpAddressesIpAddressUnallocatePostResponse200::class => IpAddressesIpAddressUnallocatePostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesGetResponse200::class => LoadBalancersLoadBalancerRulesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesPostBody::class => LoadBalancersLoadBalancerRulesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesPostResponse200::class => LoadBalancersLoadBalancerRulesPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesPostResponse200LoadBalancerRule::class => LoadBalancersLoadBalancerRulesPostResponse200LoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleDeleteBody::class => LoadBalancersRulesLoadBalancerRuleDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleDeleteResponse200::class => LoadBalancersRulesLoadBalancerRuleDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleDeleteResponse200LoadBalancerRule::class => LoadBalancersRulesLoadBalancerRuleDeleteResponse200LoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleGetResponse200::class => LoadBalancersRulesLoadBalancerRuleGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleGetResponse200LoadBalancerRule::class => LoadBalancersRulesLoadBalancerRuleGetResponse200LoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRulePatchBody::class => LoadBalancersRulesLoadBalancerRulePatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRulePatchResponse200::class => LoadBalancersRulesLoadBalancerRulePatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRulePatchResponse200LoadBalancerRule::class => LoadBalancersRulesLoadBalancerRulePatchResponse200LoadBalancerRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersGetResponse200::class => OrganizationsOrganizationLoadBalancersGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersPostBody::class => OrganizationsOrganizationLoadBalancersPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersPostResponse201::class => OrganizationsOrganizationLoadBalancersPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersPostResponse201LoadBalancer::class => OrganizationsOrganizationLoadBalancersPostResponse201LoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerDeleteBody::class => LoadBalancersLoadBalancerDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerDeleteResponse200::class => LoadBalancersLoadBalancerDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerDeleteResponse200LoadBalancer::class => LoadBalancersLoadBalancerDeleteResponse200LoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerGetResponse200::class => LoadBalancersLoadBalancerGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerGetResponse200LoadBalancer::class => LoadBalancersLoadBalancerGetResponse200LoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerPatchBody::class => LoadBalancersLoadBalancerPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerPatchResponse200::class => LoadBalancersLoadBalancerPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\LoadBalancersLoadBalancerPatchResponse200LoadBalancer::class => LoadBalancersLoadBalancerPatchResponse200LoadBalancerNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationManagedGetResponse200::class => OrganizationsOrganizationManagedGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationManagedPostBody::class => OrganizationsOrganizationManagedPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationManagedPostResponse201::class => OrganizationsOrganizationManagedPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationDeleteBody::class => ManagedOrganizationsOrganizationDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationDeleteResponse200::class => ManagedOrganizationsOrganizationDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationPatchBody::class => ManagedOrganizationsOrganizationPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationPatchResponse200::class => ManagedOrganizationsOrganizationPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationNetworkSpeedProfilesGetResponse200::class => OrganizationsOrganizationNetworkSpeedProfilesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class => OrganizationsOrganizationAvailableNetworksGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\NetworksNetworkGetResponse200::class => NetworksNetworkGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\NetworksNetworkGetResponse200Network::class => NetworksNetworkGetResponse200NetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteBody::class => OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteResponse200::class => OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterGetResponse200::class => OrganizationsOrganizationObjectStorageObjectStorageClusterGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostBody::class => OrganizationsOrganizationObjectStorageObjectStorageClusterPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201::class => OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201ObjectStorageAccount::class => OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201ObjectStorageAccountNormalizer::class,
-
-            \KatapultAPI\Core\Model\OperatingSystemsGetResponse200::class => OperatingSystemsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OperatingSystemsOperatingSystemGetResponse200::class => OperatingSystemsOperatingSystemGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OperatingSystemsOperatingSystemGetResponse200OperatingSystem::class => OperatingSystemsOperatingSystemGetResponse200OperatingSystemNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationUsersWithAccessGetResponse200::class => OrganizationsOrganizationUsersWithAccessGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsGetResponse200::class => OrganizationsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationGetResponse200::class => OrganizationsOrganizationGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class => OrganizationsOrganizationPolicyGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyLimitsGetResponse200::class => OrganizationsOrganizationPolicyLimitsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationPricesGetResponse200::class => OrganizationsOrganizationPricesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationDeletionStepsGetResponse200::class => OrganizationsOrganizationDeletionStepsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStartPostBody::class => VirtualMachinesVirtualMachineStartPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStartPostResponse200::class => VirtualMachinesVirtualMachineStartPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStopPostBody::class => VirtualMachinesVirtualMachineStopPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStopPostResponse200::class => VirtualMachinesVirtualMachineStopPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineShutdownPostBody::class => VirtualMachinesVirtualMachineShutdownPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineShutdownPostResponse200::class => VirtualMachinesVirtualMachineShutdownPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineResetPostBody::class => VirtualMachinesVirtualMachineResetPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineResetPostResponse200::class => VirtualMachinesVirtualMachineResetPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsGetResponse200::class => DnsZonesDnsZoneRecordsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsPostBody::class => DnsZonesDnsZoneRecordsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsPostResponse200::class => DnsZonesDnsZoneRecordsPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsRecordsDnsRecordDeleteBody::class => DnsRecordsDnsRecordDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsRecordsDnsRecordDeleteResponse200::class => DnsRecordsDnsRecordDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsRecordsDnsRecordGetResponse200::class => DnsRecordsDnsRecordGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsRecordsDnsRecordGetResponse200DnsRecord::class => DnsRecordsDnsRecordGetResponse200DnsRecordNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsRecordsDnsRecordPatchBody::class => DnsRecordsDnsRecordPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\DnsRecordsDnsRecordPatchResponse200::class => DnsRecordsDnsRecordPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\DnsRecordsDnsRecordPatchResponse200DnsRecord::class => DnsRecordsDnsRecordPatchResponse200DnsRecordNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysGetResponse200::class => OrganizationsOrganizationSshKeysGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysPostBody::class => OrganizationsOrganizationSshKeysPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysPostResponse201::class => OrganizationsOrganizationSshKeysPostResponse201Normalizer::class,
-
-            \KatapultAPI\Core\Model\SshKeysSshKeyDeleteBody::class => SshKeysSshKeyDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\SshKeysSshKeyDeleteResponse200::class => SshKeysSshKeyDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesGetResponse200::class => SecurityGroupsSecurityGroupRulesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesPostBody::class => SecurityGroupsSecurityGroupRulesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesPostResponse200::class => SecurityGroupsSecurityGroupRulesPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesPostResponse200SecurityGroupRule::class => SecurityGroupsSecurityGroupRulesPostResponse200SecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleDeleteBody::class => SecurityGroupsRulesSecurityGroupRuleDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleDeleteResponse200::class => SecurityGroupsRulesSecurityGroupRuleDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleDeleteResponse200SecurityGroupRule::class => SecurityGroupsRulesSecurityGroupRuleDeleteResponse200SecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleGetResponse200::class => SecurityGroupsRulesSecurityGroupRuleGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleGetResponse200SecurityGroupRule::class => SecurityGroupsRulesSecurityGroupRuleGetResponse200SecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRulePatchBody::class => SecurityGroupsRulesSecurityGroupRulePatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRulePatchResponse200::class => SecurityGroupsRulesSecurityGroupRulePatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRulePatchResponse200SecurityGroupRule::class => SecurityGroupsRulesSecurityGroupRulePatchResponse200SecurityGroupRuleNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsGetResponse200::class => OrganizationsOrganizationSecurityGroupsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsPostBody::class => OrganizationsOrganizationSecurityGroupsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsPostResponse200::class => OrganizationsOrganizationSecurityGroupsPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsPostResponse200SecurityGroup::class => OrganizationsOrganizationSecurityGroupsPostResponse200SecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupDeleteBody::class => SecurityGroupsSecurityGroupDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupDeleteResponse200::class => SecurityGroupsSecurityGroupDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupDeleteResponse200SecurityGroup::class => SecurityGroupsSecurityGroupDeleteResponse200SecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupGetResponse200::class => SecurityGroupsSecurityGroupGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupGetResponse200SecurityGroup::class => SecurityGroupsSecurityGroupGetResponse200SecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupPatchBody::class => SecurityGroupsSecurityGroupPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupPatchResponse200::class => SecurityGroupsSecurityGroupPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupPatchResponse200SecurityGroup::class => SecurityGroupsSecurityGroupPatchResponse200SecurityGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationTagsGetResponse200::class => OrganizationsOrganizationTagsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationTagsPostBody::class => OrganizationsOrganizationTagsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationTagsPostResponse200::class => OrganizationsOrganizationTagsPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationTagsPostResponse200Tag::class => OrganizationsOrganizationTagsPostResponse200TagNormalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagDeleteBody::class => TagsTagDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagDeleteResponse200::class => TagsTagDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagDeleteResponse200Tag::class => TagsTagDeleteResponse200TagNormalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagGetResponse200::class => TagsTagGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagGetResponse200Tag::class => TagsTagGetResponse200TagNormalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagPatchBody::class => TagsTagPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagPatchResponse200::class => TagsTagPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\TagsTagPatchResponse200Tag::class => TagsTagPatchResponse200TagNormalizer::class,
-
-            \KatapultAPI\Core\Model\TasksTaskGetResponse200::class => TasksTaskGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsGetResponse200::class => OrganizationsOrganizationTrashObjectsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsPurgeAllPostBody::class => OrganizationsOrganizationTrashObjectsPurgeAllPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsPurgeAllPostResponse200::class => OrganizationsOrganizationTrashObjectsPurgeAllPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectsTrashObjectDeleteBody::class => TrashObjectsTrashObjectDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectsTrashObjectDeleteResponse200::class => TrashObjectsTrashObjectDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectsTrashObjectGetResponse200::class => TrashObjectsTrashObjectGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectsTrashObjectGetResponse200TrashObject::class => TrashObjectsTrashObjectGetResponse200TrashObjectNormalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectsTrashObjectRestorePostBody::class => TrashObjectsTrashObjectRestorePostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectsTrashObjectRestorePostResponse200::class => TrashObjectsTrashObjectRestorePostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\TrashObjectsTrashObjectRestorePostResponse200TrashObject::class => TrashObjectsTrashObjectRestorePostResponse200TrashObjectNormalizer::class,
-
-            \KatapultAPI\Core\Model\UsersCurrentGetResponse200::class => UsersCurrentGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksGetResponse200::class => OrganizationsOrganizationVirtualNetworksGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksPostBody::class => OrganizationsOrganizationVirtualNetworksPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksPostResponse200::class => OrganizationsOrganizationVirtualNetworksPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksPostResponse200VirtualNetwork::class => OrganizationsOrganizationVirtualNetworksPostResponse200VirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkDeleteBody::class => VirtualNetworksVirtualNetworkDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkDeleteResponse200::class => VirtualNetworksVirtualNetworkDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkDeleteResponse200VirtualNetwork::class => VirtualNetworksVirtualNetworkDeleteResponse200VirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkGetResponse200::class => VirtualNetworksVirtualNetworkGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkGetResponse200VirtualNetwork::class => VirtualNetworksVirtualNetworkGetResponse200VirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkPatchBody::class => VirtualNetworksVirtualNetworkPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkPatchResponse200::class => VirtualNetworksVirtualNetworkPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkPatchResponse200VirtualNetwork::class => VirtualNetworksVirtualNetworkPatchResponse200VirtualNetworkNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsGetResponse200::class => OrganizationsOrganizationVirtualMachineGroupsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsPostBody::class => OrganizationsOrganizationVirtualMachineGroupsPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsPostResponse200::class => OrganizationsOrganizationVirtualMachineGroupsPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsPostResponse200VirtualMachineGroup::class => OrganizationsOrganizationVirtualMachineGroupsPostResponse200VirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupDeleteBody::class => VirtualMachineGroupsVirtualMachineGroupDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupDeleteResponse200::class => VirtualMachineGroupsVirtualMachineGroupDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupDeleteResponse200VirtualMachineGroup::class => VirtualMachineGroupsVirtualMachineGroupDeleteResponse200VirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupGetResponse200::class => VirtualMachineGroupsVirtualMachineGroupGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupGetResponse200VirtualMachineGroup::class => VirtualMachineGroupsVirtualMachineGroupGetResponse200VirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupPatchBody::class => VirtualMachineGroupsVirtualMachineGroupPatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupPatchResponse200::class => VirtualMachineGroupsVirtualMachineGroupPatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupPatchResponse200VirtualMachineGroup::class => VirtualMachineGroupsVirtualMachineGroupPatchResponse200VirtualMachineGroupNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesGetResponse200::class => VirtualMachinesVirtualMachineNetworkInterfacesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesPostBody::class => VirtualMachinesVirtualMachineNetworkInterfacesPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200::class => VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200VirtualMachineNetworkInterface::class => VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200VirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200::class => VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200VirtualMachineNetworkInterface::class => VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200VirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200VirtualMachineNetworkInterface::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200VirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200VirtualMachineNetworkInterface::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200VirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAvailableIpsAddressVersionGetResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAvailableIpsAddressVersionGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200VirtualMachineNetworkInterface::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200VirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200IpAddress::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200IpAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200Task::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200TaskNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200VirtualMachineNetworkInterface::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200VirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostBody::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200VirtualMachineNetworkInterface::class => VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200VirtualMachineNetworkInterfaceNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinePackagesGetResponse200::class => VirtualMachinePackagesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinePackagesVirtualMachinePackageGetResponse200::class => VirtualMachinePackagesVirtualMachinePackageGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesGetResponse200::class => OrganizationsOrganizationVirtualMachinesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDeleteBody::class => VirtualMachinesVirtualMachineDeleteBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDeleteResponse200::class => VirtualMachinesVirtualMachineDeleteResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineGetResponse200::class => VirtualMachinesVirtualMachineGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePatchBody::class => VirtualMachinesVirtualMachinePatchBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePatchResponse200::class => VirtualMachinesVirtualMachinePatchResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePatchResponse200VirtualMachine::class => VirtualMachinesVirtualMachinePatchResponse200VirtualMachineNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePackagePutBody::class => VirtualMachinesVirtualMachinePackagePutBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePackagePutResponse200::class => VirtualMachinesVirtualMachinePackagePutResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineFlexibleResourcesPutBody::class => VirtualMachinesVirtualMachineFlexibleResourcesPutBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineFlexibleResourcesPutResponse200::class => VirtualMachinesVirtualMachineFlexibleResourcesPutResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineAllocateIpPostBody::class => VirtualMachinesVirtualMachineAllocateIpPostBodyNormalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineAllocateIpPostResponse200::class => VirtualMachinesVirtualMachineAllocateIpPostResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineAllocateIpPostResponse200IpAddress::class => VirtualMachinesVirtualMachineAllocateIpPostResponse200IpAddressNormalizer::class,
-
-            \KatapultAPI\Core\Model\ZonesGetResponse200::class => ZonesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ZonesZoneGetResponse200::class => ZonesZoneGetResponse200Normalizer::class,
-
-            \KatapultAPI\Core\Model\ZonesZoneGetResponse200Zone::class => ZonesZoneGetResponse200ZoneNormalizer::class,
-
-            \Jane\Component\JsonSchemaRuntime\Reference::class => \KatapultAPI\Core\Runtime\Normalizer\ReferenceNormalizer::class,
-        ];
-        protected $normalizersCache = [];
-
-        public function supportsDenormalization($data, $type, $format = null, array $context = []): bool
-        {
-            return array_key_exists($type, $this->normalizers);
-        }
-
-        public function supportsNormalization($data, $format = null, array $context = []): bool
-        {
-            return is_object($data) && array_key_exists(get_class($data), $this->normalizers);
-        }
-
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $normalizerClass = $this->normalizers[get_class($object)];
-            $normalizer = $this->getNormalizer($normalizerClass);
-
-            return $normalizer->normalize($object, $format, $context);
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            $denormalizerClass = $this->normalizers[$type];
-            $denormalizer = $this->getNormalizer($denormalizerClass);
-
-            return $denormalizer->denormalize($data, $type, $format, $context);
-        }
-
-        private function getNormalizer(string $normalizerClass)
-        {
-            return $this->normalizersCache[$normalizerClass] ?? $this->initNormalizer($normalizerClass);
-        }
-
-        private function initNormalizer(string $normalizerClass)
-        {
-            $normalizer = new $normalizerClass();
+        $this->denormalizer = $denormalizer;
+        $this->normalizersCache = [];
+    }
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
+    {
+        return array_key_exists($type, $this->normalizers);
+    }
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
+    {
+        return is_object($data) && array_key_exists(get_class($data), $this->normalizers);
+    }
+
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $normalizerClass = $this->normalizers[get_class($data)];
+        $normalizer = $this->getNormalizer($normalizerClass);
+
+        return $normalizer->normalize($data, $format, $context);
+    }
+
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $denormalizerClass = $this->normalizers[$type];
+        $denormalizer = $this->getNormalizer($denormalizerClass);
+
+        return $denormalizer->denormalize($data, $type, $format, $context);
+    }
+
+    private function getNormalizer(string $normalizerClass)
+    {
+        return $this->normalizersCache[$normalizerClass] ?? $this->initNormalizer($normalizerClass);
+    }
+
+    private function initNormalizer(string $normalizerClass)
+    {
+        $normalizer = match ($normalizerClass) {
+            GetDataCenters200ResponseDataCentersNormalizer::class => new GetDataCenters200ResponseDataCentersNormalizer(),
+            GetDataCentersPartCountryNormalizer::class => new GetDataCentersPartCountryNormalizer(),
+            UnauthorizedNetworkForAPITokenNormalizer::class => new UnauthorizedNetworkForAPITokenNormalizer(),
+            UnauthorizedNetworkForAPITokenSchemaNormalizer::class => new UnauthorizedNetworkForAPITokenSchemaNormalizer(),
+            InvalidAPITokenNormalizer::class => new InvalidAPITokenNormalizer(),
+            InvalidAPITokenSchemaNormalizer::class => new InvalidAPITokenSchemaNormalizer(),
+            TokenOwnerSuspendedSchemaNormalizer::class => new TokenOwnerSuspendedSchemaNormalizer(),
+            InvalidCapabilitiesTokenSchemaNormalizer::class => new InvalidCapabilitiesTokenSchemaNormalizer(),
+            ScopeNotGrantedErrorNormalizer::class => new ScopeNotGrantedErrorNormalizer(),
+            ScopeNotGrantedErrorSchemaNormalizer::class => new ScopeNotGrantedErrorSchemaNormalizer(),
+            RateLimitReachedNormalizer::class => new RateLimitReachedNormalizer(),
+            GetDataCenter200ResponseDataCenterNormalizer::class => new GetDataCenter200ResponseDataCenterNormalizer(),
+            GetDataCenterPartCountryNormalizer::class => new GetDataCenterPartCountryNormalizer(),
+            GetDataCenterDefaultNetwork200ResponseNetworkNormalizer::class => new GetDataCenterDefaultNetwork200ResponseNetworkNormalizer(),
+            GetDataCenterDefaultNetworkPartDataCenterNormalizer::class => new GetDataCenterDefaultNetworkPartDataCenterNormalizer(),
+            GetOrganizations200ResponseOrganizationsNormalizer::class => new GetOrganizations200ResponseOrganizationsNormalizer(),
+            OrganizationNormalizer::class => new OrganizationNormalizer(),
+            CurrencyNormalizer::class => new CurrencyNormalizer(),
+            CountryNormalizer::class => new CountryNormalizer(),
+            CountryStateNormalizer::class => new CountryStateNormalizer(),
+            OrganizationSuspendedSchemaNormalizer::class => new OrganizationSuspendedSchemaNormalizer(),
+            OrganizationNotActivatedSchemaNormalizer::class => new OrganizationNotActivatedSchemaNormalizer(),
+            PolicyLimitsNormalizer::class => new PolicyLimitsNormalizer(),
+            FinancialPolicyLimitNormalizer::class => new FinancialPolicyLimitNormalizer(),
+            PolicyLimitNormalizer::class => new PolicyLimitNormalizer(),
+            PolicyLimitWithoutCurrentNormalizer::class => new PolicyLimitWithoutCurrentNormalizer(),
+            PolicyFeaturesNormalizer::class => new PolicyFeaturesNormalizer(),
+            PolicyFeatureNormalizer::class => new PolicyFeatureNormalizer(),
+            APIAuthenticator400SchemaNormalizer::class => new APIAuthenticator400SchemaNormalizer(),
+            PolicyNotAvailableForManagedOrganizationsSchemaNormalizer::class => new PolicyNotAvailableForManagedOrganizationsSchemaNormalizer(),
+            OrganizationPolicyNormalizer::class => new OrganizationPolicyNormalizer(),
+            DecimalOrUnlimitedNormalizer::class => new DecimalOrUnlimitedNormalizer(),
+            IntegerOrUnlimitedNormalizer::class => new IntegerOrUnlimitedNormalizer(),
+            IntegerValueNormalizer::class => new IntegerValueNormalizer(),
+            PriceResourceWithSinglePriceVariantNormalizer::class => new PriceResourceWithSinglePriceVariantNormalizer(),
+            SinglePriceVariantNormalizer::class => new SinglePriceVariantNormalizer(),
+            PricesNotAvailableForManagedOrganizationsSchemaNormalizer::class => new PricesNotAvailableForManagedOrganizationsSchemaNormalizer(),
+            OrganizationDeletionStepsNormalizer::class => new OrganizationDeletionStepsNormalizer(),
+            OrganizationDeletionStepNormalizer::class => new OrganizationDeletionStepNormalizer(),
+            PermissionDeniedNormalizer::class => new PermissionDeniedNormalizer(),
+            PermissionDeniedSchemaNormalizer::class => new PermissionDeniedSchemaNormalizer(),
+            PaginationObjectNormalizer::class => new PaginationObjectNormalizer(),
+            GetOrganizationUsersWithAccess200ResponseUsersNormalizer::class => new GetOrganizationUsersWithAccess200ResponseUsersNormalizer(),
+            UserNormalizer::class => new UserNormalizer(),
+            GetOrganizationManaged200ResponseOrganizationsNormalizer::class => new GetOrganizationManaged200ResponseOrganizationsNormalizer(),
+            OrganizationLookupNormalizer::class => new OrganizationLookupNormalizer(),
+            KeyValueNormalizer::class => new KeyValueNormalizer(),
+            ResourceCreationRestrictedNormalizer::class => new ResourceCreationRestrictedNormalizer(),
+            ResourceCreationRestrictedSchemaNormalizer::class => new ResourceCreationRestrictedSchemaNormalizer(),
+            OrganizationLimitReachedSchemaNormalizer::class => new OrganizationLimitReachedSchemaNormalizer(),
+            ValidationErrorNormalizer::class => new ValidationErrorNormalizer(),
+            ValidationErrorSchemaNormalizer::class => new ValidationErrorSchemaNormalizer(),
+            DeletionStepsNotSatisfiedNormalizer::class => new DeletionStepsNotSatisfiedNormalizer(),
+            DeletionStepsNotSatisfiedSchemaNormalizer::class => new DeletionStepsNotSatisfiedSchemaNormalizer(),
+            ManagedOrganizationRequiredSchemaNormalizer::class => new ManagedOrganizationRequiredSchemaNormalizer(),
+            GetOrganizationDisks200ResponseDiskNormalizer::class => new GetOrganizationDisks200ResponseDiskNormalizer(),
+            GetOrganizationDisksPartVirtualMachineDiskNormalizer::class => new GetOrganizationDisksPartVirtualMachineDiskNormalizer(),
+            GetOrganizationDisksPartVirtualMachineNormalizer::class => new GetOrganizationDisksPartVirtualMachineNormalizer(),
+            DiskArgumentsNormalizer::class => new DiskArgumentsNormalizer(),
+            DataCenterLookupNormalizer::class => new DataCenterLookupNormalizer(),
+            DiskIOProfileLookupNormalizer::class => new DiskIOProfileLookupNormalizer(),
+            VirtualMachineDiskArgumentsNormalizer::class => new VirtualMachineDiskArgumentsNormalizer(),
+            VirtualMachineLookupNormalizer::class => new VirtualMachineLookupNormalizer(),
+            PostOrganizationDisks201ResponseDiskNormalizer::class => new PostOrganizationDisks201ResponseDiskNormalizer(),
+            DiskIOProfileNormalizer::class => new DiskIOProfileNormalizer(),
+            PostOrganizationDisksPartDataCenterNormalizer::class => new PostOrganizationDisksPartDataCenterNormalizer(),
+            PostOrganizationDisksPartVirtualMachineDiskNormalizer::class => new PostOrganizationDisksPartVirtualMachineDiskNormalizer(),
+            PostOrganizationDisksPartVirtualMachineNormalizer::class => new PostOrganizationDisksPartVirtualMachineNormalizer(),
+            DiskInstallationNormalizer::class => new DiskInstallationNormalizer(),
+            DiskTemplateVersionNormalizer::class => new DiskTemplateVersionNormalizer(),
+            DiskTemplateNormalizer::class => new DiskTemplateNormalizer(),
+            OperatingSystemNormalizer::class => new OperatingSystemNormalizer(),
+            AttachmentNormalizer::class => new AttachmentNormalizer(),
+            DiskInstallationAttributeNormalizer::class => new DiskInstallationAttributeNormalizer(),
+            TaskNormalizer::class => new TaskNormalizer(),
+            TaskQueueingErrorNormalizer::class => new TaskQueueingErrorNormalizer(),
+            GetDisk200ResponseDiskNormalizer::class => new GetDisk200ResponseDiskNormalizer(),
+            GetDiskPartDataCenterNormalizer::class => new GetDiskPartDataCenterNormalizer(),
+            GetDiskPartVirtualMachineDiskNormalizer::class => new GetDiskPartVirtualMachineDiskNormalizer(),
+            GetDiskPartVirtualMachineNormalizer::class => new GetDiskPartVirtualMachineNormalizer(),
+            ObjectInTrashNormalizer::class => new ObjectInTrashNormalizer(),
+            TrashObjectNormalizer::class => new TrashObjectNormalizer(),
+            DiskLookupNormalizer::class => new DiskLookupNormalizer(),
+            PatchDisk200ResponseDiskNormalizer::class => new PatchDisk200ResponseDiskNormalizer(),
+            PatchDiskPartDataCenterNormalizer::class => new PatchDiskPartDataCenterNormalizer(),
+            PatchDiskPartVirtualMachineDiskNormalizer::class => new PatchDiskPartVirtualMachineDiskNormalizer(),
+            PatchDiskPartVirtualMachineNormalizer::class => new PatchDiskPartVirtualMachineNormalizer(),
+            UnassignedDiskSchemaNormalizer::class => new UnassignedDiskSchemaNormalizer(),
+            DeleteDisk200ResponseDiskNormalizer::class => new DeleteDisk200ResponseDiskNormalizer(),
+            DeleteDiskPartDataCenterNormalizer::class => new DeleteDiskPartDataCenterNormalizer(),
+            DeleteDiskPartVirtualMachineDiskNormalizer::class => new DeleteDiskPartVirtualMachineDiskNormalizer(),
+            DeleteDiskPartVirtualMachineNormalizer::class => new DeleteDiskPartVirtualMachineNormalizer(),
+            PostDiskAssign200ResponseDiskNormalizer::class => new PostDiskAssign200ResponseDiskNormalizer(),
+            PostDiskAssignPartDataCenterNormalizer::class => new PostDiskAssignPartDataCenterNormalizer(),
+            PostDiskAssignPartVirtualMachineDiskNormalizer::class => new PostDiskAssignPartVirtualMachineDiskNormalizer(),
+            PostDiskAssignPartVirtualMachineNormalizer::class => new PostDiskAssignPartVirtualMachineNormalizer(),
+            DiskNotFoundSchemaNormalizer::class => new DiskNotFoundSchemaNormalizer(),
+            VirtualMachineNotFoundSchemaNormalizer::class => new VirtualMachineNotFoundSchemaNormalizer(),
+            UnableToAssignNormalizer::class => new UnableToAssignNormalizer(),
+            PostDiskUnassign200ResponseDiskNormalizer::class => new PostDiskUnassign200ResponseDiskNormalizer(),
+            PostDiskUnassignPartDataCenterNormalizer::class => new PostDiskUnassignPartDataCenterNormalizer(),
+            PostDiskUnassignPartVirtualMachineDiskNormalizer::class => new PostDiskUnassignPartVirtualMachineDiskNormalizer(),
+            PostDiskUnassignPartVirtualMachineNormalizer::class => new PostDiskUnassignPartVirtualMachineNormalizer(),
+            UnableToUnassignNormalizer::class => new UnableToUnassignNormalizer(),
+            PostDiskAttach200ResponseDiskNormalizer::class => new PostDiskAttach200ResponseDiskNormalizer(),
+            PostDiskAttachPartDataCenterNormalizer::class => new PostDiskAttachPartDataCenterNormalizer(),
+            PostDiskAttachPartVirtualMachineDiskNormalizer::class => new PostDiskAttachPartVirtualMachineDiskNormalizer(),
+            PostDiskAttachPartVirtualMachineNormalizer::class => new PostDiskAttachPartVirtualMachineNormalizer(),
+            VirtualMachineSuspendedSchemaNormalizer::class => new VirtualMachineSuspendedSchemaNormalizer(),
+            ObjectInTrashSchemaNormalizer::class => new ObjectInTrashSchemaNormalizer(),
+            TaskQueueingErrorSchemaNormalizer::class => new TaskQueueingErrorSchemaNormalizer(),
+            PostDiskDetach200ResponseDiskNormalizer::class => new PostDiskDetach200ResponseDiskNormalizer(),
+            PostDiskDetachPartDataCenterNormalizer::class => new PostDiskDetachPartDataCenterNormalizer(),
+            PostDiskDetachPartVirtualMachineDiskNormalizer::class => new PostDiskDetachPartVirtualMachineDiskNormalizer(),
+            PostDiskDetachPartVirtualMachineNormalizer::class => new PostDiskDetachPartVirtualMachineNormalizer(),
+            PutDiskResize200ResponseDiskNormalizer::class => new PutDiskResize200ResponseDiskNormalizer(),
+            PutDiskResizePartDataCenterNormalizer::class => new PutDiskResizePartDataCenterNormalizer(),
+            PutDiskResizePartVirtualMachineDiskNormalizer::class => new PutDiskResizePartVirtualMachineDiskNormalizer(),
+            PutDiskResizePartVirtualMachineNormalizer::class => new PutDiskResizePartVirtualMachineNormalizer(),
+            PutDiskIOProfile200ResponseDiskNormalizer::class => new PutDiskIOProfile200ResponseDiskNormalizer(),
+            PutDiskIOProfilePartDataCenterNormalizer::class => new PutDiskIOProfilePartDataCenterNormalizer(),
+            PutDiskIOProfilePartVirtualMachineDiskNormalizer::class => new PutDiskIOProfilePartVirtualMachineDiskNormalizer(),
+            PutDiskIOProfilePartVirtualMachineNormalizer::class => new PutDiskIOProfilePartVirtualMachineNormalizer(),
+            DiskIOProfileNotFoundSchemaNormalizer::class => new DiskIOProfileNotFoundSchemaNormalizer(),
+            GetVirtualMachineDisks200ResponseDisksNormalizer::class => new GetVirtualMachineDisks200ResponseDisksNormalizer(),
+            GetVirtualMachineDisksPartDiskNormalizer::class => new GetVirtualMachineDisksPartDiskNormalizer(),
+            GetOrganizationDiskTemplates200ResponseDiskTemplatesNormalizer::class => new GetOrganizationDiskTemplates200ResponseDiskTemplatesNormalizer(),
+            GetOrganizationDiskTemplatesPartLatestVersionNormalizer::class => new GetOrganizationDiskTemplatesPartLatestVersionNormalizer(),
+            GetOrganizationDiskTemplatesPartOperatingSystemNormalizer::class => new GetOrganizationDiskTemplatesPartOperatingSystemNormalizer(),
+            OrganizationNotFoundSchemaNormalizer::class => new OrganizationNotFoundSchemaNormalizer(),
+            OperatingSystemNotFoundSchemaNormalizer::class => new OperatingSystemNotFoundSchemaNormalizer(),
+            GetDiskTemplate200ResponseDiskTemplateNormalizer::class => new GetDiskTemplate200ResponseDiskTemplateNormalizer(),
+            GetDiskTemplatePartLatestVersionNormalizer::class => new GetDiskTemplatePartLatestVersionNormalizer(),
+            GetDiskTemplateVersions200ResponseDiskTemplateNormalizer::class => new GetDiskTemplateVersions200ResponseDiskTemplateNormalizer(),
+            GetDiskTemplateVersions200ResponseDiskTemplateVersionsNormalizer::class => new GetDiskTemplateVersions200ResponseDiskTemplateVersionsNormalizer(),
+            GetDiskTemplateVersion200ResponseDiskTemplateVersionNormalizer::class => new GetDiskTemplateVersion200ResponseDiskTemplateVersionNormalizer(),
+            GetDiskTemplateVersionPartDiskTemplateNormalizer::class => new GetDiskTemplateVersionPartDiskTemplateNormalizer(),
+            GetDiskTemplateVersionSpec200ResponseDiskTemplateVersionNormalizer::class => new GetDiskTemplateVersionSpec200ResponseDiskTemplateVersionNormalizer(),
+            GetDiskTemplateVersionSpecPartDiskTemplateNormalizer::class => new GetDiskTemplateVersionSpecPartDiskTemplateNormalizer(),
+            TemplateSpecNormalizer::class => new TemplateSpecNormalizer(),
+            TemplateSpecFieldNormalizer::class => new TemplateSpecFieldNormalizer(),
+            GetGPUTypes200ResponseGPUTypesNormalizer::class => new GetGPUTypes200ResponseGPUTypesNormalizer(),
+            GetGPUTypesPartDataCentersNormalizer::class => new GetGPUTypesPartDataCentersNormalizer(),
+            GetGPUType200ResponseGPUTypeNormalizer::class => new GetGPUType200ResponseGPUTypeNormalizer(),
+            GetGPUTypePartDataCentersNormalizer::class => new GetGPUTypePartDataCentersNormalizer(),
+            GetDataCenterGPUTypes200ResponseGPUTypesNormalizer::class => new GetDataCenterGPUTypes200ResponseGPUTypesNormalizer(),
+            GetOrganizationVirtualMachines200ResponseVirtualMachinesNormalizer::class => new GetOrganizationVirtualMachines200ResponseVirtualMachinesNormalizer(),
+            ZoneNormalizer::class => new ZoneNormalizer(),
+            DataCenterNormalizer::class => new DataCenterNormalizer(),
+            GetOrganizationVirtualMachinesPartPackageNormalizer::class => new GetOrganizationVirtualMachinesPartPackageNormalizer(),
+            GetOrganizationVirtualMachinesPartGPUTypeNormalizer::class => new GetOrganizationVirtualMachinesPartGPUTypeNormalizer(),
+            GetOrganizationVirtualMachinesPartIPAddressesNormalizer::class => new GetOrganizationVirtualMachinesPartIPAddressesNormalizer(),
+            GetOrganizationVirtualMachinesPartHypervisorNormalizer::class => new GetOrganizationVirtualMachinesPartHypervisorNormalizer(),
+            GetVirtualMachine200ResponseVirtualMachineNormalizer::class => new GetVirtualMachine200ResponseVirtualMachineNormalizer(),
+            VirtualMachineGroupNormalizer::class => new VirtualMachineGroupNormalizer(),
+            VirtualMachinePackageNormalizer::class => new VirtualMachinePackageNormalizer(),
+            VirtualMachinePackageGroupNormalizer::class => new VirtualMachinePackageGroupNormalizer(),
+            ISONormalizer::class => new ISONormalizer(),
+            GetVirtualMachinePartGPUTypeNormalizer::class => new GetVirtualMachinePartGPUTypeNormalizer(),
+            VirtualMachineGPUNormalizer::class => new VirtualMachineGPUNormalizer(),
+            GPUTypeNormalizer::class => new GPUTypeNormalizer(),
+            TagNormalizer::class => new TagNormalizer(),
+            IPAddressNormalizer::class => new IPAddressNormalizer(),
+            NetworkNormalizer::class => new NetworkNormalizer(),
+            SubnetNormalizer::class => new SubnetNormalizer(),
+            HypervisorNormalizer::class => new HypervisorNormalizer(),
+            CloudInitNormalizer::class => new CloudInitNormalizer(),
+            VirtualMachineArgumentsNormalizer::class => new VirtualMachineArgumentsNormalizer(),
+            GPUTypeLookupNormalizer::class => new GPUTypeLookupNormalizer(),
+            VirtualMachineGroupLookupNormalizer::class => new VirtualMachineGroupLookupNormalizer(),
+            CloudInitArgumentsNormalizer::class => new CloudInitArgumentsNormalizer(),
+            PatchVirtualMachine200ResponseVirtualMachineNormalizer::class => new PatchVirtualMachine200ResponseVirtualMachineNormalizer(),
+            PatchVirtualMachinePartGPUTypeNormalizer::class => new PatchVirtualMachinePartGPUTypeNormalizer(),
+            DeleteVirtualMachine200ResponseVirtualMachineNormalizer::class => new DeleteVirtualMachine200ResponseVirtualMachineNormalizer(),
+            DeleteVirtualMachinePartGPUTypeNormalizer::class => new DeleteVirtualMachinePartGPUTypeNormalizer(),
+            VirtualMachinePackageLookupNormalizer::class => new VirtualMachinePackageLookupNormalizer(),
+            VirtualMachinePackageNotFoundSchemaNormalizer::class => new VirtualMachinePackageNotFoundSchemaNormalizer(),
+            VirtualMachineFlexibleResourcesNormalizer::class => new VirtualMachineFlexibleResourcesNormalizer(),
+            FlexibleResourcesUnavailableToOrganizationSchemaNormalizer::class => new FlexibleResourcesUnavailableToOrganizationSchemaNormalizer(),
+            IPAddressLookupNormalizer::class => new IPAddressLookupNormalizer(),
+            IPAddressNotFoundSchemaNormalizer::class => new IPAddressNotFoundSchemaNormalizer(),
+            NoInterfaceAvailableSchemaNormalizer::class => new NoInterfaceAvailableSchemaNormalizer(),
+            IPAlreadyAllocatedSchemaNormalizer::class => new IPAlreadyAllocatedSchemaNormalizer(),
+            ZoneLookupNormalizer::class => new ZoneLookupNormalizer(),
+            DiskTemplateLookupNormalizer::class => new DiskTemplateLookupNormalizer(),
+            VirtualMachineBuildDiskArgumentsNormalizer::class => new VirtualMachineBuildDiskArgumentsNormalizer(),
+            NetworkLookupNormalizer::class => new NetworkLookupNormalizer(),
+            PostOrganizationVirtualMachinesBuild201ResponseTaskNormalizer::class => new PostOrganizationVirtualMachinesBuild201ResponseTaskNormalizer(),
+            PostOrganizationVirtualMachinesBuild201ResponseBuildNormalizer::class => new PostOrganizationVirtualMachinesBuild201ResponseBuildNormalizer(),
+            PostOrganizationVirtualMachinesBuild201ResponseVirtualMachineBuildNormalizer::class => new PostOrganizationVirtualMachinesBuild201ResponseVirtualMachineBuildNormalizer(),
+            ZoneNotFoundSchemaNormalizer::class => new ZoneNotFoundSchemaNormalizer(),
+            DataCenterNotFoundSchemaNormalizer::class => new DataCenterNotFoundSchemaNormalizer(),
+            DiskTemplateNotFoundSchemaNormalizer::class => new DiskTemplateNotFoundSchemaNormalizer(),
+            NetworkNotFoundSchemaNormalizer::class => new NetworkNotFoundSchemaNormalizer(),
+            LocationRequiredSchemaNormalizer::class => new LocationRequiredSchemaNormalizer(),
+            OneSystemDiskRequiredSchemaNormalizer::class => new OneSystemDiskRequiredSchemaNormalizer(),
+            PostOrganizationVirtualMachinesBuildFromSpec201ResponseTaskNormalizer::class => new PostOrganizationVirtualMachinesBuildFromSpec201ResponseTaskNormalizer(),
+            PostOrganizationVirtualMachinesBuildFromSpec201ResponseBuildNormalizer::class => new PostOrganizationVirtualMachinesBuildFromSpec201ResponseBuildNormalizer(),
+            PostOrganizationVirtualMachinesBuildFromSpec201ResponseVirtualMachineBuildNormalizer::class => new PostOrganizationVirtualMachinesBuildFromSpec201ResponseVirtualMachineBuildNormalizer(),
+            InvalidSpecXMLNormalizer::class => new InvalidSpecXMLNormalizer(),
+            InvalidSpecXMLSchemaNormalizer::class => new InvalidSpecXMLSchemaNormalizer(),
+            GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuildNormalizer::class => new GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuildNormalizer(),
+            GetVirtualMachinesBuildsVirtualMachineBuildPartVirtualMachineNormalizer::class => new GetVirtualMachinesBuildsVirtualMachineBuildPartVirtualMachineNormalizer(),
+            PostVirtualMachineStart200ResponseTaskNormalizer::class => new PostVirtualMachineStart200ResponseTaskNormalizer(),
+            PostVirtualMachineStop200ResponseTaskNormalizer::class => new PostVirtualMachineStop200ResponseTaskNormalizer(),
+            PostVirtualMachineShutdown200ResponseTaskNormalizer::class => new PostVirtualMachineShutdown200ResponseTaskNormalizer(),
+            PostVirtualMachineReset200ResponseTaskNormalizer::class => new PostVirtualMachineReset200ResponseTaskNormalizer(),
+            PostVirtualMachineConsoleSessions201ResponseConsoleSessionNormalizer::class => new PostVirtualMachineConsoleSessions201ResponseConsoleSessionNormalizer(),
+            PostVirtualMachineConsoleSessionsPartVirtualMachineNormalizer::class => new PostVirtualMachineConsoleSessionsPartVirtualMachineNormalizer(),
+            UserSuspendedSchemaNormalizer::class => new UserSuspendedSchemaNormalizer(),
+            UserNotFoundSchemaNormalizer::class => new UserNotFoundSchemaNormalizer(),
+            VirtualMachineMustBeStartedNormalizer::class => new VirtualMachineMustBeStartedNormalizer(),
+            VirtualMachineMustBeStartedSchemaNormalizer::class => new VirtualMachineMustBeStartedSchemaNormalizer(),
+            APIAuthenticator503SchemaNormalizer::class => new APIAuthenticator503SchemaNormalizer(),
+            IdentityUnavailableSchemaNormalizer::class => new IdentityUnavailableSchemaNormalizer(),
+            AuthSSHKeyNormalizer::class => new AuthSSHKeyNormalizer(),
+            AuthSSHKeyPropertiesNormalizer::class => new AuthSSHKeyPropertiesNormalizer(),
+            AuthSSHKeyLookupNormalizer::class => new AuthSSHKeyLookupNormalizer(),
+            DeletionRestrictedNormalizer::class => new DeletionRestrictedNormalizer(),
+            APITokenNormalizer::class => new APITokenNormalizer(),
+            APITokenArgumentsNormalizer::class => new APITokenArgumentsNormalizer(),
+            APITokenLookupNormalizer::class => new APITokenLookupNormalizer(),
+            DeleteAPIToken200ResponseAPITokenNormalizer::class => new DeleteAPIToken200ResponseAPITokenNormalizer(),
+            GetOrganizationDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer::class => new GetOrganizationDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer(),
+            DiskBackupPolicyTargetNormalizer::class => new DiskBackupPolicyTargetNormalizer(),
+            VirtualMachineNormalizer::class => new VirtualMachineNormalizer(),
+            DiskNormalizer::class => new DiskNormalizer(),
+            VirtualMachineDiskNormalizer::class => new VirtualMachineDiskNormalizer(),
+            GetOrganizationDiskBackupPoliciesPartScheduleNormalizer::class => new GetOrganizationDiskBackupPoliciesPartScheduleNormalizer(),
+            DiskBackupPolicyTargetArgumentsNormalizer::class => new DiskBackupPolicyTargetArgumentsNormalizer(),
+            DiskBackupPolicyArgumentsNormalizer::class => new DiskBackupPolicyArgumentsNormalizer(),
+            ScheduleArgumentsNormalizer::class => new ScheduleArgumentsNormalizer(),
+            PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer::class => new PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer(),
+            ScheduleNormalizer::class => new ScheduleNormalizer(),
+            GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer::class => new GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer(),
+            GetVirtualMachineDiskBackupPoliciesPartScheduleNormalizer::class => new GetVirtualMachineDiskBackupPoliciesPartScheduleNormalizer(),
+            GetDiskDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer::class => new GetDiskDiskBackupPolicies200ResponseDiskBackupPoliciesNormalizer(),
+            GetDiskDiskBackupPoliciesPartScheduleNormalizer::class => new GetDiskDiskBackupPoliciesPartScheduleNormalizer(),
+            GetDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer::class => new GetDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer(),
+            DiskBackupPolicyLookupNormalizer::class => new DiskBackupPolicyLookupNormalizer(),
+            DeleteDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer::class => new DeleteDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer(),
+            DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicyNormalizer::class => new DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicyNormalizer(),
+            InvalidTimestampSchemaNormalizer::class => new InvalidTimestampSchemaNormalizer(),
+            PatchDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer::class => new PatchDiskBackupPolicy200ResponseDiskBackupPolicyNormalizer(),
+            PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer::class => new PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer(),
+            PostDiskDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer::class => new PostDiskDiskBackupPolicies200ResponseDiskBackupPolicyNormalizer(),
+            DNSZoneNormalizer::class => new DNSZoneNormalizer(),
+            DNSZoneArgumentsNormalizer::class => new DNSZoneArgumentsNormalizer(),
+            DNSZoneLookupNormalizer::class => new DNSZoneLookupNormalizer(),
+            DNSRecordNormalizer::class => new DNSRecordNormalizer(),
+            DNSRecordContentAttributesNormalizer::class => new DNSRecordContentAttributesNormalizer(),
+            RecordContentAttributesForANormalizer::class => new RecordContentAttributesForANormalizer(),
+            RecordContentAttributesForAAAANormalizer::class => new RecordContentAttributesForAAAANormalizer(),
+            RecordContentAttributesForALIASNormalizer::class => new RecordContentAttributesForALIASNormalizer(),
+            RecordContentAttributesForCAANormalizer::class => new RecordContentAttributesForCAANormalizer(),
+            RecordContentAttributesForCNAMENormalizer::class => new RecordContentAttributesForCNAMENormalizer(),
+            RecordContentAttributesForHTTPRedirectNormalizer::class => new RecordContentAttributesForHTTPRedirectNormalizer(),
+            RecordContentAttributesForIPSNormalizer::class => new RecordContentAttributesForIPSNormalizer(),
+            RecordContentAttributesForMXNormalizer::class => new RecordContentAttributesForMXNormalizer(),
+            RecordContentAttributesForNSNormalizer::class => new RecordContentAttributesForNSNormalizer(),
+            RecordContentAttributesForPTRNormalizer::class => new RecordContentAttributesForPTRNormalizer(),
+            RecordContentAttributesForSRVNormalizer::class => new RecordContentAttributesForSRVNormalizer(),
+            RecordContentAttributesForSSHFPNormalizer::class => new RecordContentAttributesForSSHFPNormalizer(),
+            RecordContentAttributesForTXTNormalizer::class => new RecordContentAttributesForTXTNormalizer(),
+            RecordContentAttributesForVirtualMachineNormalizer::class => new RecordContentAttributesForVirtualMachineNormalizer(),
+            DNSRecordArgumentsNormalizer::class => new DNSRecordArgumentsNormalizer(),
+            DNSRecordContentArgumentsNormalizer::class => new DNSRecordContentArgumentsNormalizer(),
+            DNSRecordContentArgumentsForANormalizer::class => new DNSRecordContentArgumentsForANormalizer(),
+            DNSRecordContentArgumentsForAAAANormalizer::class => new DNSRecordContentArgumentsForAAAANormalizer(),
+            DNSRecordContentArgumentsForALIASNormalizer::class => new DNSRecordContentArgumentsForALIASNormalizer(),
+            DNSRecordContentArgumentsForCAANormalizer::class => new DNSRecordContentArgumentsForCAANormalizer(),
+            DNSRecordContentArgumentsForCNAMENormalizer::class => new DNSRecordContentArgumentsForCNAMENormalizer(),
+            DNSRecordContentArgumentsForHTTPRedirectNormalizer::class => new DNSRecordContentArgumentsForHTTPRedirectNormalizer(),
+            DNSRecordContentArgumentsForIPSNormalizer::class => new DNSRecordContentArgumentsForIPSNormalizer(),
+            DNSRecordContentArgumentsForMXNormalizer::class => new DNSRecordContentArgumentsForMXNormalizer(),
+            DNSRecordContentArgumentsForNSNormalizer::class => new DNSRecordContentArgumentsForNSNormalizer(),
+            DNSRecordContentArgumentsForPTRNormalizer::class => new DNSRecordContentArgumentsForPTRNormalizer(),
+            DNSRecordContentArgumentsForSRVNormalizer::class => new DNSRecordContentArgumentsForSRVNormalizer(),
+            DNSRecordContentArgumentsForSSHFPNormalizer::class => new DNSRecordContentArgumentsForSSHFPNormalizer(),
+            DNSRecordContentArgumentsForTXTNormalizer::class => new DNSRecordContentArgumentsForTXTNormalizer(),
+            DNSRecordContentArgumentsForVirtualMachineNormalizer::class => new DNSRecordContentArgumentsForVirtualMachineNormalizer(),
+            DNSRecordLookupNormalizer::class => new DNSRecordLookupNormalizer(),
+            SecurityGroupNormalizer::class => new SecurityGroupNormalizer(),
+            SecurityGroupArgumentsNormalizer::class => new SecurityGroupArgumentsNormalizer(),
+            SecurityGroupLookupNormalizer::class => new SecurityGroupLookupNormalizer(),
+            DeleteSecurityGroup200ResponseSecurityGroupNormalizer::class => new DeleteSecurityGroup200ResponseSecurityGroupNormalizer(),
+            GetSecurityGroupRules200ResponseSecurityGroupRulesNormalizer::class => new GetSecurityGroupRules200ResponseSecurityGroupRulesNormalizer(),
+            SecurityGroupRuleArgumentsNormalizer::class => new SecurityGroupRuleArgumentsNormalizer(),
+            PostSecurityGroupRules200ResponseSecurityGroupRuleNormalizer::class => new PostSecurityGroupRules200ResponseSecurityGroupRuleNormalizer(),
+            PostSecurityGroupRulesPartSecurityGroupNormalizer::class => new PostSecurityGroupRulesPartSecurityGroupNormalizer(),
+            GetSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer::class => new GetSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer(),
+            GetSecurityGroupsRulesSecurityGroupRulePartSecurityGroupNormalizer::class => new GetSecurityGroupsRulesSecurityGroupRulePartSecurityGroupNormalizer(),
+            SecurityGroupRuleLookupNormalizer::class => new SecurityGroupRuleLookupNormalizer(),
+            PatchSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer::class => new PatchSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer(),
+            PatchSecurityGroupsRulesSecurityGroupRulePartSecurityGroupNormalizer::class => new PatchSecurityGroupsRulesSecurityGroupRulePartSecurityGroupNormalizer(),
+            DeleteSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer::class => new DeleteSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRuleNormalizer(),
+            GetOrganizationFileStorageVolumes200ResponseFileStorageVolumesNormalizer::class => new GetOrganizationFileStorageVolumes200ResponseFileStorageVolumesNormalizer(),
+            GetOrganizationFileStorageVolumesPartDataCenterNormalizer::class => new GetOrganizationFileStorageVolumesPartDataCenterNormalizer(),
+            GetFileStorageVolume200ResponseFileStorageVolumeNormalizer::class => new GetFileStorageVolume200ResponseFileStorageVolumeNormalizer(),
+            GetFileStorageVolumePartDataCenterNormalizer::class => new GetFileStorageVolumePartDataCenterNormalizer(),
+            FileStorageVolumeArgumentsNormalizer::class => new FileStorageVolumeArgumentsNormalizer(),
+            PostOrganizationFileStorageVolumes201ResponseFileStorageVolumeNormalizer::class => new PostOrganizationFileStorageVolumes201ResponseFileStorageVolumeNormalizer(),
+            PostOrganizationFileStorageVolumesPartDataCenterNormalizer::class => new PostOrganizationFileStorageVolumesPartDataCenterNormalizer(),
+            FileStorageVolumeLookupNormalizer::class => new FileStorageVolumeLookupNormalizer(),
+            PatchFileStorageVolume200ResponseFileStorageVolumeNormalizer::class => new PatchFileStorageVolume200ResponseFileStorageVolumeNormalizer(),
+            PatchFileStorageVolumePartDataCenterNormalizer::class => new PatchFileStorageVolumePartDataCenterNormalizer(),
+            DeleteFileStorageVolume200ResponseFileStorageVolumeNormalizer::class => new DeleteFileStorageVolume200ResponseFileStorageVolumeNormalizer(),
+            DeleteFileStorageVolumePartDataCenterNormalizer::class => new DeleteFileStorageVolumePartDataCenterNormalizer(),
+            GetOrganizationAvailableNetworks200ResponseNetworksNormalizer::class => new GetOrganizationAvailableNetworks200ResponseNetworksNormalizer(),
+            GetOrganizationAvailableNetworksPartDataCenterNormalizer::class => new GetOrganizationAvailableNetworksPartDataCenterNormalizer(),
+            GetOrganizationAvailableNetworks200ResponseVirtualNetworksNormalizer::class => new GetOrganizationAvailableNetworks200ResponseVirtualNetworksNormalizer(),
+            NetworkSpeedProfileNormalizer::class => new NetworkSpeedProfileNormalizer(),
+            VirtualNetworkNormalizer::class => new VirtualNetworkNormalizer(),
+            VirtualNetworkArgumentsNormalizer::class => new VirtualNetworkArgumentsNormalizer(),
+            VirtualNetworkLookupNormalizer::class => new VirtualNetworkLookupNormalizer(),
+            GetAddressLists200ResponseAddressListsNormalizer::class => new GetAddressLists200ResponseAddressListsNormalizer(),
+            GetOrganizationAddressLists200ResponseAddressListsNormalizer::class => new GetOrganizationAddressLists200ResponseAddressListsNormalizer(),
+            AddressListNormalizer::class => new AddressListNormalizer(),
+            AddressListEntryNormalizer::class => new AddressListEntryNormalizer(),
+            AddressListArgumentsNormalizer::class => new AddressListArgumentsNormalizer(),
+            AddressListLookupNormalizer::class => new AddressListLookupNormalizer(),
+            AddressListEntryArgumentsNormalizer::class => new AddressListEntryArgumentsNormalizer(),
+            AddressListEntryLookupNormalizer::class => new AddressListEntryLookupNormalizer(),
+            GetOrganizationCertificates200ResponseCertificatesNormalizer::class => new GetOrganizationCertificates200ResponseCertificatesNormalizer(),
+            CertificateNormalizer::class => new CertificateNormalizer(),
+            CertificateArgumentsNormalizer::class => new CertificateArgumentsNormalizer(),
+            CertificateLookupNormalizer::class => new CertificateLookupNormalizer(),
+            OperationNotSupportedNormalizer::class => new OperationNotSupportedNormalizer(),
+            GetOrganizationLoadBalancers200ResponseLoadBalancersNormalizer::class => new GetOrganizationLoadBalancers200ResponseLoadBalancersNormalizer(),
+            LoadBalancerResourceNormalizer::class => new LoadBalancerResourceNormalizer(),
+            GetOrganizationLoadBalancersPartIPAddressNormalizer::class => new GetOrganizationLoadBalancersPartIPAddressNormalizer(),
+            GetOrganizationLoadBalancersPartDataCenterNormalizer::class => new GetOrganizationLoadBalancersPartDataCenterNormalizer(),
+            LoadBalancerArgumentsNormalizer::class => new LoadBalancerArgumentsNormalizer(),
+            LoadBalancerWeightsArgumentsNormalizer::class => new LoadBalancerWeightsArgumentsNormalizer(),
+            PostOrganizationLoadBalancers201ResponseLoadBalancerNormalizer::class => new PostOrganizationLoadBalancers201ResponseLoadBalancerNormalizer(),
+            PostOrganizationLoadBalancersPartIPAddressNormalizer::class => new PostOrganizationLoadBalancersPartIPAddressNormalizer(),
+            PostOrganizationLoadBalancersPartDataCenterNormalizer::class => new PostOrganizationLoadBalancersPartDataCenterNormalizer(),
+            LoadBalancerWeightNormalizer::class => new LoadBalancerWeightNormalizer(),
+            GetLoadBalancer200ResponseLoadBalancerNormalizer::class => new GetLoadBalancer200ResponseLoadBalancerNormalizer(),
+            GetLoadBalancerPartIPAddressNormalizer::class => new GetLoadBalancerPartIPAddressNormalizer(),
+            GetLoadBalancerPartDataCenterNormalizer::class => new GetLoadBalancerPartDataCenterNormalizer(),
+            LoadBalancerLookupNormalizer::class => new LoadBalancerLookupNormalizer(),
+            PatchLoadBalancer200ResponseLoadBalancerNormalizer::class => new PatchLoadBalancer200ResponseLoadBalancerNormalizer(),
+            PatchLoadBalancerPartIPAddressNormalizer::class => new PatchLoadBalancerPartIPAddressNormalizer(),
+            PatchLoadBalancerPartDataCenterNormalizer::class => new PatchLoadBalancerPartDataCenterNormalizer(),
+            DeleteLoadBalancer200ResponseLoadBalancerNormalizer::class => new DeleteLoadBalancer200ResponseLoadBalancerNormalizer(),
+            GetLoadBalancerRules200ResponseLoadBalancerRulesNormalizer::class => new GetLoadBalancerRules200ResponseLoadBalancerRulesNormalizer(),
+            GetLoadBalancerRulesPartCertificatesNormalizer::class => new GetLoadBalancerRulesPartCertificatesNormalizer(),
+            LoadBalancerRuleArgumentsNormalizer::class => new LoadBalancerRuleArgumentsNormalizer(),
+            PostLoadBalancerRules200ResponseLoadBalancerRuleNormalizer::class => new PostLoadBalancerRules200ResponseLoadBalancerRuleNormalizer(),
+            PostLoadBalancerRulesPartCertificatesNormalizer::class => new PostLoadBalancerRulesPartCertificatesNormalizer(),
+            PostLoadBalancerRulesPartLoadBalancerNormalizer::class => new PostLoadBalancerRulesPartLoadBalancerNormalizer(),
+            GetLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer::class => new GetLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer(),
+            GetLoadBalancersRulesLoadBalancerRulePartCertificatesNormalizer::class => new GetLoadBalancersRulesLoadBalancerRulePartCertificatesNormalizer(),
+            GetLoadBalancersRulesLoadBalancerRulePartLoadBalancerNormalizer::class => new GetLoadBalancersRulesLoadBalancerRulePartLoadBalancerNormalizer(),
+            LoadBalancerRuleLookupNormalizer::class => new LoadBalancerRuleLookupNormalizer(),
+            PatchLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer::class => new PatchLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer(),
+            PatchLoadBalancersRulesLoadBalancerRulePartCertificatesNormalizer::class => new PatchLoadBalancersRulesLoadBalancerRulePartCertificatesNormalizer(),
+            PatchLoadBalancersRulesLoadBalancerRulePartLoadBalancerNormalizer::class => new PatchLoadBalancersRulesLoadBalancerRulePartLoadBalancerNormalizer(),
+            DeleteLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer::class => new DeleteLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRuleNormalizer(),
+            GetOrganizationIPAddresses200ResponseIPAddressesNormalizer::class => new GetOrganizationIPAddresses200ResponseIPAddressesNormalizer(),
+            NoAvailableAddressesSchemaNormalizer::class => new NoAvailableAddressesSchemaNormalizer(),
+            GetIPAddress200ResponseAllocationNormalizer::class => new GetIPAddress200ResponseAllocationNormalizer(),
+            GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesNormalizer::class => new GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesNormalizer(),
+            GetVirtualMachineNetworkInterfacesPartNetworkNormalizer::class => new GetVirtualMachineNetworkInterfacesPartNetworkNormalizer(),
+            GetVirtualMachineNetworkInterfacesPartVirtualNetworkNormalizer::class => new GetVirtualMachineNetworkInterfacesPartVirtualNetworkNormalizer(),
+            GetVirtualMachineNetworkInterfacesPartIPAddressesNormalizer::class => new GetVirtualMachineNetworkInterfacesPartIPAddressesNormalizer(),
+            NetworkSpeedProfileLookupNormalizer::class => new NetworkSpeedProfileLookupNormalizer(),
+            PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceNormalizer::class => new PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceNormalizer(),
+            PostVirtualMachineNetworkInterfacesPartVirtualMachineNormalizer::class => new PostVirtualMachineNetworkInterfacesPartVirtualMachineNormalizer(),
+            PostVirtualMachineNetworkInterfacesPartNetworkNormalizer::class => new PostVirtualMachineNetworkInterfacesPartNetworkNormalizer(),
+            PostVirtualMachineNetworkInterfacesPartVirtualNetworkNormalizer::class => new PostVirtualMachineNetworkInterfacesPartVirtualNetworkNormalizer(),
+            PostVirtualMachineNetworkInterfacesPartIPAddressesNormalizer::class => new PostVirtualMachineNetworkInterfacesPartIPAddressesNormalizer(),
+            PostVirtualMachineNetworkInterfacesPartSpeedProfileNormalizer::class => new PostVirtualMachineNetworkInterfacesPartSpeedProfileNormalizer(),
+            VirtualNetworkNotFoundSchemaNormalizer::class => new VirtualNetworkNotFoundSchemaNormalizer(),
+            NetworkSpeedProfileNotFoundSchemaNormalizer::class => new NetworkSpeedProfileNotFoundSchemaNormalizer(),
+            GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNormalizer::class => new GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNormalizer(),
+            GetVirtualMachineNetworkInterfacePartVirtualMachineNormalizer::class => new GetVirtualMachineNetworkInterfacePartVirtualMachineNormalizer(),
+            GetVirtualMachineNetworkInterfacePartNetworkNormalizer::class => new GetVirtualMachineNetworkInterfacePartNetworkNormalizer(),
+            GetVirtualMachineNetworkInterfacePartVirtualNetworkNormalizer::class => new GetVirtualMachineNetworkInterfacePartVirtualNetworkNormalizer(),
+            GetVirtualMachineNetworkInterfacePartIPAddressesNormalizer::class => new GetVirtualMachineNetworkInterfacePartIPAddressesNormalizer(),
+            InterfaceNotFoundSchemaNormalizer::class => new InterfaceNotFoundSchemaNormalizer(),
+            GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceNormalizer::class => new GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceNormalizer(),
+            GetVMNIVMNIPartVirtualMachineNormalizer::class => new GetVMNIVMNIPartVirtualMachineNormalizer(),
+            GetVMNIVMNIPartNetworkNormalizer::class => new GetVMNIVMNIPartNetworkNormalizer(),
+            GetVMNIVMNIPartVirtualNetworkNormalizer::class => new GetVMNIVMNIPartVirtualNetworkNormalizer(),
+            GetVMNIVMNIPartIPAddressesNormalizer::class => new GetVMNIVMNIPartIPAddressesNormalizer(),
+            GetVMNIVMNIPartSpeedProfileNormalizer::class => new GetVMNIVMNIPartSpeedProfileNormalizer(),
+            VirtualMachineNetworkInterfaceLookupNormalizer::class => new VirtualMachineNetworkInterfaceLookupNormalizer(),
+            DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNormalizer::class => new DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNormalizer(),
+            DeleteVirtualMachineNetworkInterfacePartVirtualMachineNormalizer::class => new DeleteVirtualMachineNetworkInterfacePartVirtualMachineNormalizer(),
+            DeleteVirtualMachineNetworkInterfacePartNetworkNormalizer::class => new DeleteVirtualMachineNetworkInterfacePartNetworkNormalizer(),
+            DeleteVirtualMachineNetworkInterfacePartVirtualNetworkNormalizer::class => new DeleteVirtualMachineNetworkInterfacePartVirtualNetworkNormalizer(),
+            DeleteVirtualMachineNetworkInterfacePartIPAddressesNormalizer::class => new DeleteVirtualMachineNetworkInterfacePartIPAddressesNormalizer(),
+            DeleteVirtualMachineNetworkInterfacePartSpeedProfileNormalizer::class => new DeleteVirtualMachineNetworkInterfacePartSpeedProfileNormalizer(),
+            PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceNormalizer::class => new PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceNormalizer(),
+            PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualMachineNormalizer::class => new PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualMachineNormalizer(),
+            PostVirtualMachineNetworkInterfaceAllocateIPPartNetworkNormalizer::class => new PostVirtualMachineNetworkInterfaceAllocateIPPartNetworkNormalizer(),
+            PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualNetworkNormalizer::class => new PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualNetworkNormalizer(),
+            PostVirtualMachineNetworkInterfaceAllocateIPPartIPAddressesNormalizer::class => new PostVirtualMachineNetworkInterfaceAllocateIPPartIPAddressesNormalizer(),
+            VirtualMachineNetworkInterfaceNotFoundSchemaNormalizer::class => new VirtualMachineNetworkInterfaceNotFoundSchemaNormalizer(),
+            InvalidIPSchemaNormalizer::class => new InvalidIPSchemaNormalizer(),
+            PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceNormalizer::class => new PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceNormalizer(),
+            PostVirtualMachineNetworkInterfaceAttachPartVirtualMachineNormalizer::class => new PostVirtualMachineNetworkInterfaceAttachPartVirtualMachineNormalizer(),
+            PostVirtualMachineNetworkInterfaceAttachPartNetworkNormalizer::class => new PostVirtualMachineNetworkInterfaceAttachPartNetworkNormalizer(),
+            PostVirtualMachineNetworkInterfaceAttachPartVirtualNetworkNormalizer::class => new PostVirtualMachineNetworkInterfaceAttachPartVirtualNetworkNormalizer(),
+            PostVirtualMachineNetworkInterfaceAttachPartIPAddressesNormalizer::class => new PostVirtualMachineNetworkInterfaceAttachPartIPAddressesNormalizer(),
+            PostVirtualMachineNetworkInterfaceAttachPartSpeedProfileNormalizer::class => new PostVirtualMachineNetworkInterfaceAttachPartSpeedProfileNormalizer(),
+            PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceNormalizer::class => new PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceNormalizer(),
+            PostVirtualMachineNetworkInterfaceDetachPartVirtualMachineNormalizer::class => new PostVirtualMachineNetworkInterfaceDetachPartVirtualMachineNormalizer(),
+            PostVirtualMachineNetworkInterfaceDetachPartNetworkNormalizer::class => new PostVirtualMachineNetworkInterfaceDetachPartNetworkNormalizer(),
+            PostVirtualMachineNetworkInterfaceDetachPartVirtualNetworkNormalizer::class => new PostVirtualMachineNetworkInterfaceDetachPartVirtualNetworkNormalizer(),
+            PostVirtualMachineNetworkInterfaceDetachPartIPAddressesNormalizer::class => new PostVirtualMachineNetworkInterfaceDetachPartIPAddressesNormalizer(),
+            PostVirtualMachineNetworkInterfaceDetachPartSpeedProfileNormalizer::class => new PostVirtualMachineNetworkInterfaceDetachPartSpeedProfileNormalizer(),
+            GetOrganizationTags200ResponseTagsNormalizer::class => new GetOrganizationTags200ResponseTagsNormalizer(),
+            TagArgumentsNormalizer::class => new TagArgumentsNormalizer(),
+            TagLookupNormalizer::class => new TagLookupNormalizer(),
+            VirtualMachineGroupArgumentsNormalizer::class => new VirtualMachineGroupArgumentsNormalizer(),
+            GetOperatingSystems200ResponseOperatingSystemsNormalizer::class => new GetOperatingSystems200ResponseOperatingSystemsNormalizer(),
+            TrashPurgingDisabledSchemaNormalizer::class => new TrashPurgingDisabledSchemaNormalizer(),
+            TrashObjectLookupNormalizer::class => new TrashObjectLookupNormalizer(),
+            GetZones200ResponseZonesNormalizer::class => new GetZones200ResponseZonesNormalizer(),
+            GetZonesPartDataCenterNormalizer::class => new GetZonesPartDataCenterNormalizer(),
+            GetCountries200ResponseCountriesNormalizer::class => new GetCountries200ResponseCountriesNormalizer(),
+            GetCountryCountryStates200ResponseCountryStatesNormalizer::class => new GetCountryCountryStates200ResponseCountryStatesNormalizer(),
+            GetCurrencies200ResponseCurrenciesNormalizer::class => new GetCurrencies200ResponseCurrenciesNormalizer(),
+            GetUsersCurrent200ResponseOrganizationsNormalizer::class => new GetUsersCurrent200ResponseOrganizationsNormalizer(),
+            ObjectStorageClusterLookupNormalizer::class => new ObjectStorageClusterLookupNormalizer(),
+            ObjectStorageAccountNormalizer::class => new ObjectStorageAccountNormalizer(),
+            ObjectStorageClusterNotFoundSchemaNormalizer::class => new ObjectStorageClusterNotFoundSchemaNormalizer(),
+            ObjectStorageAccountNotProvisionedSchemaNormalizer::class => new ObjectStorageAccountNotProvisionedSchemaNormalizer(),
+            ObjectStorageAccountSuspendedSchemaNormalizer::class => new ObjectStorageAccountSuspendedSchemaNormalizer(),
+            ObjectStorageAccountNotFoundSchemaNormalizer::class => new ObjectStorageAccountNotFoundSchemaNormalizer(),
+            DeleteOrganizationObjectStorageObjectStorageCluster200ResponseTrashObjectNormalizer::class => new DeleteOrganizationObjectStorageObjectStorageCluster200ResponseTrashObjectNormalizer(),
+            ObjectStorageBucketArgumentsNormalizer::class => new ObjectStorageBucketArgumentsNormalizer(),
+            ObjectStorageBucketACLArgumentsNormalizer::class => new ObjectStorageBucketACLArgumentsNormalizer(),
+            ObjectStorageBucketNormalizer::class => new ObjectStorageBucketNormalizer(),
+            ObjectStorageBucketAccessControlListNormalizer::class => new ObjectStorageBucketAccessControlListNormalizer(),
+            ObjectStorageBucketLookupNormalizer::class => new ObjectStorageBucketLookupNormalizer(),
+            ObjectStorageBucketNotFoundSchemaNormalizer::class => new ObjectStorageBucketNotFoundSchemaNormalizer(),
+            ObjectStorageBucketDeletionErrorNormalizer::class => new ObjectStorageBucketDeletionErrorNormalizer(),
+            ObjectStorageBucketDeletionErrorSchemaNormalizer::class => new ObjectStorageBucketDeletionErrorSchemaNormalizer(),
+            ObjectStorageObjectNormalizer::class => new ObjectStorageObjectNormalizer(),
+            ObjectNotFoundSchemaNormalizer::class => new ObjectNotFoundSchemaNormalizer(),
+            ObjectStorageObjectPresignedURLArgumentsNormalizer::class => new ObjectStorageObjectPresignedURLArgumentsNormalizer(),
+            ObjectStorageAccessKeyArgumentsNormalizer::class => new ObjectStorageAccessKeyArgumentsNormalizer(),
+            ObjectStorageAccessKeyNormalizer::class => new ObjectStorageAccessKeyNormalizer(),
+            ObjectStorageAccessKeyLookupNormalizer::class => new ObjectStorageAccessKeyLookupNormalizer(),
+            ObjectStorageProvisioningErrorSchemaNormalizer::class => new ObjectStorageProvisioningErrorSchemaNormalizer(),
+            GetContainerRegistryRegions200ResponseRegionsNormalizer::class => new GetContainerRegistryRegions200ResponseRegionsNormalizer(),
+            GetContainerRegistryRegionsPartDataCenterNormalizer::class => new GetContainerRegistryRegionsPartDataCenterNormalizer(),
+            GetOrganizationContainerRegistryRepositories200ResponseRepositoriesNormalizer::class => new GetOrganizationContainerRegistryRepositories200ResponseRepositoriesNormalizer(),
+            GetOrganizationContainerRegistryRepositoriesPartRegionNormalizer::class => new GetOrganizationContainerRegistryRepositoriesPartRegionNormalizer(),
+            ContainerRegistryRegionNotFoundSchemaNormalizer::class => new ContainerRegistryRegionNotFoundSchemaNormalizer(),
+            ContainerRegistryArtifactNormalizer::class => new ContainerRegistryArtifactNormalizer(),
+            RepositoryNotFoundSchemaNormalizer::class => new RepositoryNotFoundSchemaNormalizer(),
+            ContainerRegistryBlobNormalizer::class => new ContainerRegistryBlobNormalizer(),
+            ContainerRegistryTagNormalizer::class => new ContainerRegistryTagNormalizer(),
+            ArtifactNotFoundSchemaNormalizer::class => new ArtifactNotFoundSchemaNormalizer(),
+            ContainerRegistryRegionLookupNormalizer::class => new ContainerRegistryRegionLookupNormalizer(),
+            ContainerRegistryRepositoryLookupNormalizer::class => new ContainerRegistryRepositoryLookupNormalizer(),
+            ContainerRegistryArtifactLookupNormalizer::class => new ContainerRegistryArtifactLookupNormalizer(),
+            DeleteContainerRegistryRepository200ResponseRepositoryNormalizer::class => new DeleteContainerRegistryRepository200ResponseRepositoryNormalizer(),
+            DeleteContainerRegistryRepositoryPartRegionNormalizer::class => new DeleteContainerRegistryRepositoryPartRegionNormalizer(),
+            ResponseAPIAuthenticator400ResponseNormalizer::class => new ResponseAPIAuthenticator400ResponseNormalizer(),
+            ResponseAPIAuthenticator429ResponseNormalizer::class => new ResponseAPIAuthenticator429ResponseNormalizer(),
+            ResponseAPIAuthenticator503ResponseNormalizer::class => new ResponseAPIAuthenticator503ResponseNormalizer(),
+            ResponseDataCenterNotFoundResponseNormalizer::class => new ResponseDataCenterNotFoundResponseNormalizer(),
+            ResponseOrganizationNotFoundResponseNormalizer::class => new ResponseOrganizationNotFoundResponseNormalizer(),
+            ResponseManagedOrganizationRequiredResponseNormalizer::class => new ResponseManagedOrganizationRequiredResponseNormalizer(),
+            ResponseValidationErrorResponseNormalizer::class => new ResponseValidationErrorResponseNormalizer(),
+            ResponseDeletionFailedResponseNormalizer::class => new ResponseDeletionFailedResponseNormalizer(),
+            ResponseTaskQueueingErrorResponseNormalizer::class => new ResponseTaskQueueingErrorResponseNormalizer(),
+            ResponseDiskNotFoundResponseNormalizer::class => new ResponseDiskNotFoundResponseNormalizer(),
+            ResponseObjectInTrashResponseNormalizer::class => new ResponseObjectInTrashResponseNormalizer(),
+            ResponseUnableToAssignResponseNormalizer::class => new ResponseUnableToAssignResponseNormalizer(),
+            ResponseUnableToUnassignResponseNormalizer::class => new ResponseUnableToUnassignResponseNormalizer(),
+            ResponseUnassignedDiskResponseNormalizer::class => new ResponseUnassignedDiskResponseNormalizer(),
+            ResponseVirtualMachineNotFoundResponseNormalizer::class => new ResponseVirtualMachineNotFoundResponseNormalizer(),
+            ResponseDiskTemplateNotFoundResponseNormalizer::class => new ResponseDiskTemplateNotFoundResponseNormalizer(),
+            ResponseDiskTemplateVersionNotFoundResponseNormalizer::class => new ResponseDiskTemplateVersionNotFoundResponseNormalizer(),
+            ResponseGPUTypeNotFoundResponseNormalizer::class => new ResponseGPUTypeNotFoundResponseNormalizer(),
+            ResponseNoVirtualMachineForAPITokenResponseNormalizer::class => new ResponseNoVirtualMachineForAPITokenResponseNormalizer(),
+            ResponseContinuousManagementDisabledResponseNormalizer::class => new ResponseContinuousManagementDisabledResponseNormalizer(),
+            ResponseVirtualMachineBuildNotFoundResponseNormalizer::class => new ResponseVirtualMachineBuildNotFoundResponseNormalizer(),
+            ResponseVirtualMachinePackageNotFoundResponseNormalizer::class => new ResponseVirtualMachinePackageNotFoundResponseNormalizer(),
+            ResponseSSHKeyNotFoundResponseNormalizer::class => new ResponseSSHKeyNotFoundResponseNormalizer(),
+            ResponseDeletionRestrictedResponseNormalizer::class => new ResponseDeletionRestrictedResponseNormalizer(),
+            ResponseAPITokenNotFoundResponseNormalizer::class => new ResponseAPITokenNotFoundResponseNormalizer(),
+            ResponseDiskBackupPolicyNotFoundResponseNormalizer::class => new ResponseDiskBackupPolicyNotFoundResponseNormalizer(),
+            ResponseDNSZoneNotFoundResponseNormalizer::class => new ResponseDNSZoneNotFoundResponseNormalizer(),
+            ResponseDNSZoneNotVerifiedResponseNormalizer::class => new ResponseDNSZoneNotVerifiedResponseNormalizer(),
+            ResponseDNSRecordNotFoundResponseNormalizer::class => new ResponseDNSRecordNotFoundResponseNormalizer(),
+            ResponseSecurityGroupNotFoundResponseNormalizer::class => new ResponseSecurityGroupNotFoundResponseNormalizer(),
+            ResponseSecurityGroupRuleNotFoundResponseNormalizer::class => new ResponseSecurityGroupRuleNotFoundResponseNormalizer(),
+            ResponseFileStorageVolumeNotFoundResponseNormalizer::class => new ResponseFileStorageVolumeNotFoundResponseNormalizer(),
+            ResponseNetworkNotFoundResponseNormalizer::class => new ResponseNetworkNotFoundResponseNormalizer(),
+            ResponseVirtualNetworkNotFoundResponseNormalizer::class => new ResponseVirtualNetworkNotFoundResponseNormalizer(),
+            ResponseAddressListNotFoundResponseNormalizer::class => new ResponseAddressListNotFoundResponseNormalizer(),
+            ResponseAddressListEntryNotFoundResponseNormalizer::class => new ResponseAddressListEntryNotFoundResponseNormalizer(),
+            ResponseCertificateNotFoundResponseNormalizer::class => new ResponseCertificateNotFoundResponseNormalizer(),
+            ResponseOperationNotSupportedResponseNormalizer::class => new ResponseOperationNotSupportedResponseNormalizer(),
+            ResponseLoadBalancerNotFoundResponseNormalizer::class => new ResponseLoadBalancerNotFoundResponseNormalizer(),
+            ResponseLoadBalancerRuleNotFoundResponseNormalizer::class => new ResponseLoadBalancerRuleNotFoundResponseNormalizer(),
+            ResponseIPAddressNotFoundResponseNormalizer::class => new ResponseIPAddressNotFoundResponseNormalizer(),
+            ResponseResourceDoesNotSupportUnallocationResponseNormalizer::class => new ResponseResourceDoesNotSupportUnallocationResponseNormalizer(),
+            ResponseNoAllocationResponseNormalizer::class => new ResponseNoAllocationResponseNormalizer(),
+            ResponseVirtualMachineNetworkInterfaceNotFoundResponseNormalizer::class => new ResponseVirtualMachineNetworkInterfaceNotFoundResponseNormalizer(),
+            ResponseSpeedProfileAlreadyAssignedResponseNormalizer::class => new ResponseSpeedProfileAlreadyAssignedResponseNormalizer(),
+            ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponseNormalizer::class => new ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponseNormalizer(),
+            ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponseNormalizer::class => new ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponseNormalizer(),
+            ResponseTagNotFoundResponseNormalizer::class => new ResponseTagNotFoundResponseNormalizer(),
+            ResponseVirtualMachineGroupNotFoundResponseNormalizer::class => new ResponseVirtualMachineGroupNotFoundResponseNormalizer(),
+            ResponseOperatingSystemNotFoundResponseNormalizer::class => new ResponseOperatingSystemNotFoundResponseNormalizer(),
+            ResponseTrashObjectNotFoundResponseNormalizer::class => new ResponseTrashObjectNotFoundResponseNormalizer(),
+            ResponseZoneNotFoundResponseNormalizer::class => new ResponseZoneNotFoundResponseNormalizer(),
+            ResponseCountryNotFoundResponseNormalizer::class => new ResponseCountryNotFoundResponseNormalizer(),
+            ResponseCountryStateNotFoundResponseNormalizer::class => new ResponseCountryStateNotFoundResponseNormalizer(),
+            ResponseCurrencyNotFoundResponseNormalizer::class => new ResponseCurrencyNotFoundResponseNormalizer(),
+            ResponseTaskNotFoundResponseNormalizer::class => new ResponseTaskNotFoundResponseNormalizer(),
+            ResponseNoUserAssociatedWithIdentityResponseNormalizer::class => new ResponseNoUserAssociatedWithIdentityResponseNormalizer(),
+            ResponseMultipleObjectStorageBucketsFoundResponseNormalizer::class => new ResponseMultipleObjectStorageBucketsFoundResponseNormalizer(),
+            ResponseNetworkErrorResponseNormalizer::class => new ResponseNetworkErrorResponseNormalizer(),
+            ResponseObjectStorageAccessKeyNotFoundResponseNormalizer::class => new ResponseObjectStorageAccessKeyNotFoundResponseNormalizer(),
+            ResponseObjectStorageProvisioningErrorResponseNormalizer::class => new ResponseObjectStorageProvisioningErrorResponseNormalizer(),
+            OrganizationsOrganizationApiTokensGetResponse200Normalizer::class => new OrganizationsOrganizationApiTokensGetResponse200Normalizer(),
+            OrganizationsOrganizationApiTokensPostBodyNormalizer::class => new OrganizationsOrganizationApiTokensPostBodyNormalizer(),
+            OrganizationsOrganizationApiTokensPostResponse200Normalizer::class => new OrganizationsOrganizationApiTokensPostResponse200Normalizer(),
+            ApiTokensApiTokenDeleteBodyNormalizer::class => new ApiTokensApiTokenDeleteBodyNormalizer(),
+            ApiTokensApiTokenDeleteResponse200Normalizer::class => new ApiTokensApiTokenDeleteResponse200Normalizer(),
+            ApiTokensApiTokenPatchBodyNormalizer::class => new ApiTokensApiTokenPatchBodyNormalizer(),
+            ApiTokensApiTokenPatchResponse200Normalizer::class => new ApiTokensApiTokenPatchResponse200Normalizer(),
+            ApiTokensApiTokenRegenerateSecretPostBodyNormalizer::class => new ApiTokensApiTokenRegenerateSecretPostBodyNormalizer(),
+            ApiTokensApiTokenRegenerateSecretPostResponse200Normalizer::class => new ApiTokensApiTokenRegenerateSecretPostResponse200Normalizer(),
+            OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostBodyNormalizer::class => new OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostBodyNormalizer(),
+            OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostResponse201Normalizer::class => new OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostResponse201Normalizer(),
+            OrganizationsOrganizationObjectStorageAccessKeysGetResponse200Normalizer::class => new OrganizationsOrganizationObjectStorageAccessKeysGetResponse200Normalizer(),
+            ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostBodyNormalizer::class => new ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostBodyNormalizer(),
+            ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200Normalizer::class => new ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200Normalizer(),
+            ObjectStorageAccessKeysAccessKeyDeleteBodyNormalizer::class => new ObjectStorageAccessKeysAccessKeyDeleteBodyNormalizer(),
+            ObjectStorageAccessKeysAccessKeyDeleteResponse200Normalizer::class => new ObjectStorageAccessKeysAccessKeyDeleteResponse200Normalizer(),
+            ObjectStorageAccessKeysAccessKeyGetResponse200Normalizer::class => new ObjectStorageAccessKeysAccessKeyGetResponse200Normalizer(),
+            ObjectStorageAccessKeysAccessKeyPatchBodyNormalizer::class => new ObjectStorageAccessKeysAccessKeyPatchBodyNormalizer(),
+            ObjectStorageAccessKeysAccessKeyPatchResponse200Normalizer::class => new ObjectStorageAccessKeysAccessKeyPatchResponse200Normalizer(),
+            AddressListsAddressListEntriesGetResponse200Normalizer::class => new AddressListsAddressListEntriesGetResponse200Normalizer(),
+            AddressListsAddressListEntriesPostBodyNormalizer::class => new AddressListsAddressListEntriesPostBodyNormalizer(),
+            AddressListsAddressListEntriesPostResponse201Normalizer::class => new AddressListsAddressListEntriesPostResponse201Normalizer(),
+            AddressListEntriesAddressListEntryDeleteBodyNormalizer::class => new AddressListEntriesAddressListEntryDeleteBodyNormalizer(),
+            AddressListEntriesAddressListEntryDeleteResponse200Normalizer::class => new AddressListEntriesAddressListEntryDeleteResponse200Normalizer(),
+            AddressListEntriesAddressListEntryGetResponse200Normalizer::class => new AddressListEntriesAddressListEntryGetResponse200Normalizer(),
+            AddressListEntriesAddressListEntryPatchBodyNormalizer::class => new AddressListEntriesAddressListEntryPatchBodyNormalizer(),
+            AddressListEntriesAddressListEntryPatchResponse200Normalizer::class => new AddressListEntriesAddressListEntryPatchResponse200Normalizer(),
+            AddressListsAddressListEntriesBulkPostBodyNormalizer::class => new AddressListsAddressListEntriesBulkPostBodyNormalizer(),
+            AddressListsAddressListEntriesBulkPostResponse200Normalizer::class => new AddressListsAddressListEntriesBulkPostResponse200Normalizer(),
+            AddressListsGetResponse200Normalizer::class => new AddressListsGetResponse200Normalizer(),
+            OrganizationsOrganizationAddressListsGetResponse200Normalizer::class => new OrganizationsOrganizationAddressListsGetResponse200Normalizer(),
+            OrganizationsOrganizationAddressListsPostBodyNormalizer::class => new OrganizationsOrganizationAddressListsPostBodyNormalizer(),
+            OrganizationsOrganizationAddressListsPostResponse201Normalizer::class => new OrganizationsOrganizationAddressListsPostResponse201Normalizer(),
+            AddressListsAddressListDeleteBodyNormalizer::class => new AddressListsAddressListDeleteBodyNormalizer(),
+            AddressListsAddressListDeleteResponse200Normalizer::class => new AddressListsAddressListDeleteResponse200Normalizer(),
+            AddressListsAddressListGetResponse200Normalizer::class => new AddressListsAddressListGetResponse200Normalizer(),
+            AddressListsAddressListPatchBodyNormalizer::class => new AddressListsAddressListPatchBodyNormalizer(),
+            AddressListsAddressListPatchResponse200Normalizer::class => new AddressListsAddressListPatchResponse200Normalizer(),
+            OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostBodyNormalizer::class => new OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostBodyNormalizer(),
+            OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostResponse201Normalizer::class => new OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostResponse201Normalizer(),
+            ObjectStorageObjectStorageClusterBucketsBucketDeleteBodyNormalizer::class => new ObjectStorageObjectStorageClusterBucketsBucketDeleteBodyNormalizer(),
+            ObjectStorageObjectStorageClusterBucketsBucketDeleteResponse200Normalizer::class => new ObjectStorageObjectStorageClusterBucketsBucketDeleteResponse200Normalizer(),
+            ObjectStorageObjectStorageClusterBucketsBucketGetResponse200Normalizer::class => new ObjectStorageObjectStorageClusterBucketsBucketGetResponse200Normalizer(),
+            ObjectStorageObjectStorageClusterBucketsBucketPatchBodyNormalizer::class => new ObjectStorageObjectStorageClusterBucketsBucketPatchBodyNormalizer(),
+            ObjectStorageObjectStorageClusterBucketsBucketPatchResponse200Normalizer::class => new ObjectStorageObjectStorageClusterBucketsBucketPatchResponse200Normalizer(),
+            ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostBodyNormalizer::class => new ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostBodyNormalizer(),
+            ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostResponse200Normalizer::class => new ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostResponse200Normalizer(),
+            ObjectStorageObjectStorageClusterBucketsBucketObjectGetResponse200Normalizer::class => new ObjectStorageObjectStorageClusterBucketsBucketObjectGetResponse200Normalizer(),
+            ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostBodyNormalizer::class => new ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostBodyNormalizer(),
+            ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostResponse200Normalizer::class => new ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostResponse200Normalizer(),
+            OrganizationsOrganizationVirtualMachinesBuildPostBodyNormalizer::class => new OrganizationsOrganizationVirtualMachinesBuildPostBodyNormalizer(),
+            OrganizationsOrganizationVirtualMachinesBuildPostResponse201Normalizer::class => new OrganizationsOrganizationVirtualMachinesBuildPostResponse201Normalizer(),
+            OrganizationsOrganizationVirtualMachinesBuildFromSpecPostBodyNormalizer::class => new OrganizationsOrganizationVirtualMachinesBuildFromSpecPostBodyNormalizer(),
+            OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201Normalizer::class => new OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201Normalizer(),
+            VirtualMachinesBuildsVirtualMachineBuildGetResponse200Normalizer::class => new VirtualMachinesBuildsVirtualMachineBuildGetResponse200Normalizer(),
+            OrganizationsOrganizationCertificatesGetResponse200Normalizer::class => new OrganizationsOrganizationCertificatesGetResponse200Normalizer(),
+            OrganizationsOrganizationCertificatesPostBodyNormalizer::class => new OrganizationsOrganizationCertificatesPostBodyNormalizer(),
+            OrganizationsOrganizationCertificatesPostResponse201Normalizer::class => new OrganizationsOrganizationCertificatesPostResponse201Normalizer(),
+            CertificatesCertificateDeleteBodyNormalizer::class => new CertificatesCertificateDeleteBodyNormalizer(),
+            CertificatesCertificateDeleteResponse200Normalizer::class => new CertificatesCertificateDeleteResponse200Normalizer(),
+            CertificatesCertificateGetResponse200Normalizer::class => new CertificatesCertificateGetResponse200Normalizer(),
+            CertificatesCertificateIssuePostBodyNormalizer::class => new CertificatesCertificateIssuePostBodyNormalizer(),
+            CertificatesCertificateIssuePostResponse200Normalizer::class => new CertificatesCertificateIssuePostResponse200Normalizer(),
+            CertificatesCertificateResetTokenPostBodyNormalizer::class => new CertificatesCertificateResetTokenPostBodyNormalizer(),
+            CertificatesCertificateResetTokenPostResponse200Normalizer::class => new CertificatesCertificateResetTokenPostResponse200Normalizer(),
+            VirtualMachinesVirtualMachineConsoleSessionsPostBodyNormalizer::class => new VirtualMachinesVirtualMachineConsoleSessionsPostBodyNormalizer(),
+            VirtualMachinesVirtualMachineConsoleSessionsPostResponse201Normalizer::class => new VirtualMachinesVirtualMachineConsoleSessionsPostResponse201Normalizer(),
+            ContainerRegistryRegionsGetResponse200Normalizer::class => new ContainerRegistryRegionsGetResponse200Normalizer(),
+            OrganizationsOrganizationContainerRegistryRepositoriesGetResponse200Normalizer::class => new OrganizationsOrganizationContainerRegistryRepositoriesGetResponse200Normalizer(),
+            ContainerRegistryRepositoriesRepositoryArtifactsGetResponse200Normalizer::class => new ContainerRegistryRepositoriesRepositoryArtifactsGetResponse200Normalizer(),
+            ContainerRegistryArtifactsArtifactDeleteBodyNormalizer::class => new ContainerRegistryArtifactsArtifactDeleteBodyNormalizer(),
+            ContainerRegistryArtifactsArtifactDeleteResponse200Normalizer::class => new ContainerRegistryArtifactsArtifactDeleteResponse200Normalizer(),
+            ContainerRegistryArtifactsArtifactGetResponse200Normalizer::class => new ContainerRegistryArtifactsArtifactGetResponse200Normalizer(),
+            ContainerRegistryRepositoriesRepositoryDeleteBodyNormalizer::class => new ContainerRegistryRepositoriesRepositoryDeleteBodyNormalizer(),
+            ContainerRegistryRepositoriesRepositoryDeleteResponse200Normalizer::class => new ContainerRegistryRepositoriesRepositoryDeleteResponse200Normalizer(),
+            CountriesGetResponse200Normalizer::class => new CountriesGetResponse200Normalizer(),
+            CountriesCountryGetResponse200Normalizer::class => new CountriesCountryGetResponse200Normalizer(),
+            CountriesCountryCountryStatesGetResponse200Normalizer::class => new CountriesCountryCountryStatesGetResponse200Normalizer(),
+            CountryStatesCountryStateGetResponse200Normalizer::class => new CountryStatesCountryStateGetResponse200Normalizer(),
+            CurrenciesGetResponse200Normalizer::class => new CurrenciesGetResponse200Normalizer(),
+            CurrenciesCurrencyGetResponse200Normalizer::class => new CurrenciesCurrencyGetResponse200Normalizer(),
+            OrganizationsOrganizationDnsZonesGetResponse200Normalizer::class => new OrganizationsOrganizationDnsZonesGetResponse200Normalizer(),
+            OrganizationsOrganizationDnsZonesPostBodyNormalizer::class => new OrganizationsOrganizationDnsZonesPostBodyNormalizer(),
+            OrganizationsOrganizationDnsZonesPostResponse201Normalizer::class => new OrganizationsOrganizationDnsZonesPostResponse201Normalizer(),
+            OrganizationsOrganizationDnsZonesNameserversGetResponse200Normalizer::class => new OrganizationsOrganizationDnsZonesNameserversGetResponse200Normalizer(),
+            DnsZonesDnsZoneDeleteBodyNormalizer::class => new DnsZonesDnsZoneDeleteBodyNormalizer(),
+            DnsZonesDnsZoneDeleteResponse200Normalizer::class => new DnsZonesDnsZoneDeleteResponse200Normalizer(),
+            DnsZonesDnsZoneGetResponse200Normalizer::class => new DnsZonesDnsZoneGetResponse200Normalizer(),
+            DnsZonesDnsZonePatchBodyNormalizer::class => new DnsZonesDnsZonePatchBodyNormalizer(),
+            DnsZonesDnsZonePatchResponse200Normalizer::class => new DnsZonesDnsZonePatchResponse200Normalizer(),
+            DnsZonesDnsZoneVerifyPostBodyNormalizer::class => new DnsZonesDnsZoneVerifyPostBodyNormalizer(),
+            DnsZonesDnsZoneVerifyPostResponse200Normalizer::class => new DnsZonesDnsZoneVerifyPostResponse200Normalizer(),
+            DataCentersGetResponse200Normalizer::class => new DataCentersGetResponse200Normalizer(),
+            DataCentersDataCenterGetResponse200Normalizer::class => new DataCentersDataCenterGetResponse200Normalizer(),
+            DataCentersDataCenterDefaultNetworkGetResponse200Normalizer::class => new DataCentersDataCenterDefaultNetworkGetResponse200Normalizer(),
+            OrganizationsOrganizationDiskIoProfilesGetResponse200Normalizer::class => new OrganizationsOrganizationDiskIoProfilesGetResponse200Normalizer(),
+            OrganizationsOrganizationDiskBackupPoliciesGetResponse200Normalizer::class => new OrganizationsOrganizationDiskBackupPoliciesGetResponse200Normalizer(),
+            OrganizationsOrganizationDiskBackupPoliciesPostBodyNormalizer::class => new OrganizationsOrganizationDiskBackupPoliciesPostBodyNormalizer(),
+            OrganizationsOrganizationDiskBackupPoliciesPostResponse200Normalizer::class => new OrganizationsOrganizationDiskBackupPoliciesPostResponse200Normalizer(),
+            VirtualMachinesVirtualMachineDiskBackupPoliciesGetResponse200Normalizer::class => new VirtualMachinesVirtualMachineDiskBackupPoliciesGetResponse200Normalizer(),
+            VirtualMachinesVirtualMachineDiskBackupPoliciesPostBodyNormalizer::class => new VirtualMachinesVirtualMachineDiskBackupPoliciesPostBodyNormalizer(),
+            VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200Normalizer::class => new VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200Normalizer(),
+            DisksDiskDiskBackupPoliciesGetResponse200Normalizer::class => new DisksDiskDiskBackupPoliciesGetResponse200Normalizer(),
+            DisksDiskDiskBackupPoliciesPostBodyNormalizer::class => new DisksDiskDiskBackupPoliciesPostBodyNormalizer(),
+            DisksDiskDiskBackupPoliciesPostResponse200Normalizer::class => new DisksDiskDiskBackupPoliciesPostResponse200Normalizer(),
+            DiskBackupPoliciesDiskBackupPolicyDeleteBodyNormalizer::class => new DiskBackupPoliciesDiskBackupPolicyDeleteBodyNormalizer(),
+            DiskBackupPoliciesDiskBackupPolicyDeleteResponse200Normalizer::class => new DiskBackupPoliciesDiskBackupPolicyDeleteResponse200Normalizer(),
+            DiskBackupPoliciesDiskBackupPolicyGetResponse200Normalizer::class => new DiskBackupPoliciesDiskBackupPolicyGetResponse200Normalizer(),
+            DiskBackupPoliciesDiskBackupPolicyPatchBodyNormalizer::class => new DiskBackupPoliciesDiskBackupPolicyPatchBodyNormalizer(),
+            DiskBackupPoliciesDiskBackupPolicyPatchResponse200Normalizer::class => new DiskBackupPoliciesDiskBackupPolicyPatchResponse200Normalizer(),
+            DiskBackupPoliciesDiskBackupPolicyScheduleDeleteBodyNormalizer::class => new DiskBackupPoliciesDiskBackupPolicyScheduleDeleteBodyNormalizer(),
+            DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200Normalizer::class => new DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200Normalizer(),
+            DiskTemplatesDiskTemplateVersionsGetResponse200Normalizer::class => new DiskTemplatesDiskTemplateVersionsGetResponse200Normalizer(),
+            DiskTemplateVersionsDiskTemplateVersionGetResponse200Normalizer::class => new DiskTemplateVersionsDiskTemplateVersionGetResponse200Normalizer(),
+            DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200Normalizer::class => new DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200Normalizer(),
+            OrganizationsOrganizationDiskTemplatesGetResponse200Normalizer::class => new OrganizationsOrganizationDiskTemplatesGetResponse200Normalizer(),
+            DiskTemplatesDiskTemplateGetResponse200Normalizer::class => new DiskTemplatesDiskTemplateGetResponse200Normalizer(),
+            OrganizationsOrganizationDisksGetResponse200Normalizer::class => new OrganizationsOrganizationDisksGetResponse200Normalizer(),
+            OrganizationsOrganizationDisksPostBodyNormalizer::class => new OrganizationsOrganizationDisksPostBodyNormalizer(),
+            OrganizationsOrganizationDisksPostResponse201Normalizer::class => new OrganizationsOrganizationDisksPostResponse201Normalizer(),
+            DisksDiskDeleteBodyNormalizer::class => new DisksDiskDeleteBodyNormalizer(),
+            DisksDiskDeleteResponse200Normalizer::class => new DisksDiskDeleteResponse200Normalizer(),
+            DisksDiskGetResponse200Normalizer::class => new DisksDiskGetResponse200Normalizer(),
+            DisksDiskPatchBodyNormalizer::class => new DisksDiskPatchBodyNormalizer(),
+            DisksDiskPatchResponse200Normalizer::class => new DisksDiskPatchResponse200Normalizer(),
+            DisksDiskAssignPostBodyNormalizer::class => new DisksDiskAssignPostBodyNormalizer(),
+            DisksDiskAssignPostResponse200Normalizer::class => new DisksDiskAssignPostResponse200Normalizer(),
+            DisksDiskUnassignPostBodyNormalizer::class => new DisksDiskUnassignPostBodyNormalizer(),
+            DisksDiskUnassignPostResponse200Normalizer::class => new DisksDiskUnassignPostResponse200Normalizer(),
+            DisksDiskAttachPostBodyNormalizer::class => new DisksDiskAttachPostBodyNormalizer(),
+            DisksDiskAttachPostResponse200Normalizer::class => new DisksDiskAttachPostResponse200Normalizer(),
+            DisksDiskDetachPostBodyNormalizer::class => new DisksDiskDetachPostBodyNormalizer(),
+            DisksDiskDetachPostResponse200Normalizer::class => new DisksDiskDetachPostResponse200Normalizer(),
+            DisksDiskResizePutBodyNormalizer::class => new DisksDiskResizePutBodyNormalizer(),
+            DisksDiskResizePutResponse200Normalizer::class => new DisksDiskResizePutResponse200Normalizer(),
+            DisksDiskIoProfilePutBodyNormalizer::class => new DisksDiskIoProfilePutBodyNormalizer(),
+            DisksDiskIoProfilePutResponse200Normalizer::class => new DisksDiskIoProfilePutResponse200Normalizer(),
+            VirtualMachinesVirtualMachineDisksGetResponse200Normalizer::class => new VirtualMachinesVirtualMachineDisksGetResponse200Normalizer(),
+            OrganizationsOrganizationFileStorageVolumesGetResponse200Normalizer::class => new OrganizationsOrganizationFileStorageVolumesGetResponse200Normalizer(),
+            OrganizationsOrganizationFileStorageVolumesPostBodyNormalizer::class => new OrganizationsOrganizationFileStorageVolumesPostBodyNormalizer(),
+            OrganizationsOrganizationFileStorageVolumesPostResponse201Normalizer::class => new OrganizationsOrganizationFileStorageVolumesPostResponse201Normalizer(),
+            FileStorageVolumesFileStorageVolumeDeleteBodyNormalizer::class => new FileStorageVolumesFileStorageVolumeDeleteBodyNormalizer(),
+            FileStorageVolumesFileStorageVolumeDeleteResponse200Normalizer::class => new FileStorageVolumesFileStorageVolumeDeleteResponse200Normalizer(),
+            FileStorageVolumesFileStorageVolumeGetResponse200Normalizer::class => new FileStorageVolumesFileStorageVolumeGetResponse200Normalizer(),
+            FileStorageVolumesFileStorageVolumePatchBodyNormalizer::class => new FileStorageVolumesFileStorageVolumePatchBodyNormalizer(),
+            FileStorageVolumesFileStorageVolumePatchResponse200Normalizer::class => new FileStorageVolumesFileStorageVolumePatchResponse200Normalizer(),
+            GpuTypesGetResponse200Normalizer::class => new GpuTypesGetResponse200Normalizer(),
+            GpuTypesGpuTypeGetResponse200Normalizer::class => new GpuTypesGpuTypeGetResponse200Normalizer(),
+            DataCentersDataCenterGpuTypesGetResponse200Normalizer::class => new DataCentersDataCenterGpuTypesGetResponse200Normalizer(),
+            OrganizationsOrganizationIpAddressesGetResponse200Normalizer::class => new OrganizationsOrganizationIpAddressesGetResponse200Normalizer(),
+            OrganizationsOrganizationIpAddressesPostBodyNormalizer::class => new OrganizationsOrganizationIpAddressesPostBodyNormalizer(),
+            OrganizationsOrganizationIpAddressesPostResponse200Normalizer::class => new OrganizationsOrganizationIpAddressesPostResponse200Normalizer(),
+            IpAddressesIpAddressDeleteBodyNormalizer::class => new IpAddressesIpAddressDeleteBodyNormalizer(),
+            IpAddressesIpAddressDeleteResponse200Normalizer::class => new IpAddressesIpAddressDeleteResponse200Normalizer(),
+            IpAddressesIpAddressGetResponse200Normalizer::class => new IpAddressesIpAddressGetResponse200Normalizer(),
+            IpAddressesIpAddressPatchBodyNormalizer::class => new IpAddressesIpAddressPatchBodyNormalizer(),
+            IpAddressesIpAddressPatchResponse200Normalizer::class => new IpAddressesIpAddressPatchResponse200Normalizer(),
+            IpAddressesIpAddressUnallocatePostBodyNormalizer::class => new IpAddressesIpAddressUnallocatePostBodyNormalizer(),
+            IpAddressesIpAddressUnallocatePostResponse200Normalizer::class => new IpAddressesIpAddressUnallocatePostResponse200Normalizer(),
+            LoadBalancersLoadBalancerRulesGetResponse200Normalizer::class => new LoadBalancersLoadBalancerRulesGetResponse200Normalizer(),
+            LoadBalancersLoadBalancerRulesPostBodyNormalizer::class => new LoadBalancersLoadBalancerRulesPostBodyNormalizer(),
+            LoadBalancersLoadBalancerRulesPostResponse200Normalizer::class => new LoadBalancersLoadBalancerRulesPostResponse200Normalizer(),
+            LoadBalancersRulesLoadBalancerRuleDeleteBodyNormalizer::class => new LoadBalancersRulesLoadBalancerRuleDeleteBodyNormalizer(),
+            LoadBalancersRulesLoadBalancerRuleDeleteResponse200Normalizer::class => new LoadBalancersRulesLoadBalancerRuleDeleteResponse200Normalizer(),
+            LoadBalancersRulesLoadBalancerRuleGetResponse200Normalizer::class => new LoadBalancersRulesLoadBalancerRuleGetResponse200Normalizer(),
+            LoadBalancersRulesLoadBalancerRulePatchBodyNormalizer::class => new LoadBalancersRulesLoadBalancerRulePatchBodyNormalizer(),
+            LoadBalancersRulesLoadBalancerRulePatchResponse200Normalizer::class => new LoadBalancersRulesLoadBalancerRulePatchResponse200Normalizer(),
+            OrganizationsOrganizationLoadBalancersGetResponse200Normalizer::class => new OrganizationsOrganizationLoadBalancersGetResponse200Normalizer(),
+            OrganizationsOrganizationLoadBalancersPostBodyNormalizer::class => new OrganizationsOrganizationLoadBalancersPostBodyNormalizer(),
+            OrganizationsOrganizationLoadBalancersPostResponse201Normalizer::class => new OrganizationsOrganizationLoadBalancersPostResponse201Normalizer(),
+            LoadBalancersLoadBalancerDeleteBodyNormalizer::class => new LoadBalancersLoadBalancerDeleteBodyNormalizer(),
+            LoadBalancersLoadBalancerDeleteResponse200Normalizer::class => new LoadBalancersLoadBalancerDeleteResponse200Normalizer(),
+            LoadBalancersLoadBalancerGetResponse200Normalizer::class => new LoadBalancersLoadBalancerGetResponse200Normalizer(),
+            LoadBalancersLoadBalancerPatchBodyNormalizer::class => new LoadBalancersLoadBalancerPatchBodyNormalizer(),
+            LoadBalancersLoadBalancerPatchResponse200Normalizer::class => new LoadBalancersLoadBalancerPatchResponse200Normalizer(),
+            OrganizationsOrganizationManagedGetResponse200Normalizer::class => new OrganizationsOrganizationManagedGetResponse200Normalizer(),
+            OrganizationsOrganizationManagedPostBodyNormalizer::class => new OrganizationsOrganizationManagedPostBodyNormalizer(),
+            OrganizationsOrganizationManagedPostResponse201Normalizer::class => new OrganizationsOrganizationManagedPostResponse201Normalizer(),
+            ManagedOrganizationsOrganizationDeleteBodyNormalizer::class => new ManagedOrganizationsOrganizationDeleteBodyNormalizer(),
+            ManagedOrganizationsOrganizationDeleteResponse200Normalizer::class => new ManagedOrganizationsOrganizationDeleteResponse200Normalizer(),
+            ManagedOrganizationsOrganizationPatchBodyNormalizer::class => new ManagedOrganizationsOrganizationPatchBodyNormalizer(),
+            ManagedOrganizationsOrganizationPatchResponse200Normalizer::class => new ManagedOrganizationsOrganizationPatchResponse200Normalizer(),
+            OrganizationsOrganizationNetworkSpeedProfilesGetResponse200Normalizer::class => new OrganizationsOrganizationNetworkSpeedProfilesGetResponse200Normalizer(),
+            OrganizationsOrganizationAvailableNetworksGetResponse200Normalizer::class => new OrganizationsOrganizationAvailableNetworksGetResponse200Normalizer(),
+            NetworksNetworkGetResponse200Normalizer::class => new NetworksNetworkGetResponse200Normalizer(),
+            OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteBodyNormalizer::class => new OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteBodyNormalizer(),
+            OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteResponse200Normalizer::class => new OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteResponse200Normalizer(),
+            OrganizationsOrganizationObjectStorageObjectStorageClusterGetResponse200Normalizer::class => new OrganizationsOrganizationObjectStorageObjectStorageClusterGetResponse200Normalizer(),
+            OrganizationsOrganizationObjectStorageObjectStorageClusterPostBodyNormalizer::class => new OrganizationsOrganizationObjectStorageObjectStorageClusterPostBodyNormalizer(),
+            OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201Normalizer::class => new OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201Normalizer(),
+            OperatingSystemsGetResponse200Normalizer::class => new OperatingSystemsGetResponse200Normalizer(),
+            OperatingSystemsOperatingSystemGetResponse200Normalizer::class => new OperatingSystemsOperatingSystemGetResponse200Normalizer(),
+            OrganizationsOrganizationUsersWithAccessGetResponse200Normalizer::class => new OrganizationsOrganizationUsersWithAccessGetResponse200Normalizer(),
+            OrganizationsGetResponse200Normalizer::class => new OrganizationsGetResponse200Normalizer(),
+            OrganizationsOrganizationGetResponse200Normalizer::class => new OrganizationsOrganizationGetResponse200Normalizer(),
+            OrganizationsOrganizationPolicyGetResponse200Normalizer::class => new OrganizationsOrganizationPolicyGetResponse200Normalizer(),
+            OrganizationsOrganizationPolicyLimitsGetResponse200Normalizer::class => new OrganizationsOrganizationPolicyLimitsGetResponse200Normalizer(),
+            OrganizationsOrganizationPricesGetResponse200Normalizer::class => new OrganizationsOrganizationPricesGetResponse200Normalizer(),
+            OrganizationsOrganizationDeletionStepsGetResponse200Normalizer::class => new OrganizationsOrganizationDeletionStepsGetResponse200Normalizer(),
+            VirtualMachinesVirtualMachineStartPostBodyNormalizer::class => new VirtualMachinesVirtualMachineStartPostBodyNormalizer(),
+            VirtualMachinesVirtualMachineStartPostResponse200Normalizer::class => new VirtualMachinesVirtualMachineStartPostResponse200Normalizer(),
+            VirtualMachinesVirtualMachineStopPostBodyNormalizer::class => new VirtualMachinesVirtualMachineStopPostBodyNormalizer(),
+            VirtualMachinesVirtualMachineStopPostResponse200Normalizer::class => new VirtualMachinesVirtualMachineStopPostResponse200Normalizer(),
+            VirtualMachinesVirtualMachineShutdownPostBodyNormalizer::class => new VirtualMachinesVirtualMachineShutdownPostBodyNormalizer(),
+            VirtualMachinesVirtualMachineShutdownPostResponse200Normalizer::class => new VirtualMachinesVirtualMachineShutdownPostResponse200Normalizer(),
+            VirtualMachinesVirtualMachineResetPostBodyNormalizer::class => new VirtualMachinesVirtualMachineResetPostBodyNormalizer(),
+            VirtualMachinesVirtualMachineResetPostResponse200Normalizer::class => new VirtualMachinesVirtualMachineResetPostResponse200Normalizer(),
+            DnsZonesDnsZoneRecordsGetResponse200Normalizer::class => new DnsZonesDnsZoneRecordsGetResponse200Normalizer(),
+            DnsZonesDnsZoneRecordsPostBodyNormalizer::class => new DnsZonesDnsZoneRecordsPostBodyNormalizer(),
+            DnsZonesDnsZoneRecordsPostResponse200Normalizer::class => new DnsZonesDnsZoneRecordsPostResponse200Normalizer(),
+            DnsRecordsDnsRecordDeleteBodyNormalizer::class => new DnsRecordsDnsRecordDeleteBodyNormalizer(),
+            DnsRecordsDnsRecordDeleteResponse200Normalizer::class => new DnsRecordsDnsRecordDeleteResponse200Normalizer(),
+            DnsRecordsDnsRecordGetResponse200Normalizer::class => new DnsRecordsDnsRecordGetResponse200Normalizer(),
+            DnsRecordsDnsRecordPatchBodyNormalizer::class => new DnsRecordsDnsRecordPatchBodyNormalizer(),
+            DnsRecordsDnsRecordPatchResponse200Normalizer::class => new DnsRecordsDnsRecordPatchResponse200Normalizer(),
+            OrganizationsOrganizationSshKeysGetResponse200Normalizer::class => new OrganizationsOrganizationSshKeysGetResponse200Normalizer(),
+            OrganizationsOrganizationSshKeysPostBodyNormalizer::class => new OrganizationsOrganizationSshKeysPostBodyNormalizer(),
+            OrganizationsOrganizationSshKeysPostResponse201Normalizer::class => new OrganizationsOrganizationSshKeysPostResponse201Normalizer(),
+            SshKeysSshKeyDeleteBodyNormalizer::class => new SshKeysSshKeyDeleteBodyNormalizer(),
+            SshKeysSshKeyDeleteResponse200Normalizer::class => new SshKeysSshKeyDeleteResponse200Normalizer(),
+            SecurityGroupsSecurityGroupRulesGetResponse200Normalizer::class => new SecurityGroupsSecurityGroupRulesGetResponse200Normalizer(),
+            SecurityGroupsSecurityGroupRulesPostBodyNormalizer::class => new SecurityGroupsSecurityGroupRulesPostBodyNormalizer(),
+            SecurityGroupsSecurityGroupRulesPostResponse200Normalizer::class => new SecurityGroupsSecurityGroupRulesPostResponse200Normalizer(),
+            SecurityGroupsRulesSecurityGroupRuleDeleteBodyNormalizer::class => new SecurityGroupsRulesSecurityGroupRuleDeleteBodyNormalizer(),
+            SecurityGroupsRulesSecurityGroupRuleDeleteResponse200Normalizer::class => new SecurityGroupsRulesSecurityGroupRuleDeleteResponse200Normalizer(),
+            SecurityGroupsRulesSecurityGroupRuleGetResponse200Normalizer::class => new SecurityGroupsRulesSecurityGroupRuleGetResponse200Normalizer(),
+            SecurityGroupsRulesSecurityGroupRulePatchBodyNormalizer::class => new SecurityGroupsRulesSecurityGroupRulePatchBodyNormalizer(),
+            SecurityGroupsRulesSecurityGroupRulePatchResponse200Normalizer::class => new SecurityGroupsRulesSecurityGroupRulePatchResponse200Normalizer(),
+            OrganizationsOrganizationSecurityGroupsGetResponse200Normalizer::class => new OrganizationsOrganizationSecurityGroupsGetResponse200Normalizer(),
+            OrganizationsOrganizationSecurityGroupsPostBodyNormalizer::class => new OrganizationsOrganizationSecurityGroupsPostBodyNormalizer(),
+            OrganizationsOrganizationSecurityGroupsPostResponse200Normalizer::class => new OrganizationsOrganizationSecurityGroupsPostResponse200Normalizer(),
+            SecurityGroupsSecurityGroupDeleteBodyNormalizer::class => new SecurityGroupsSecurityGroupDeleteBodyNormalizer(),
+            SecurityGroupsSecurityGroupDeleteResponse200Normalizer::class => new SecurityGroupsSecurityGroupDeleteResponse200Normalizer(),
+            SecurityGroupsSecurityGroupGetResponse200Normalizer::class => new SecurityGroupsSecurityGroupGetResponse200Normalizer(),
+            SecurityGroupsSecurityGroupPatchBodyNormalizer::class => new SecurityGroupsSecurityGroupPatchBodyNormalizer(),
+            SecurityGroupsSecurityGroupPatchResponse200Normalizer::class => new SecurityGroupsSecurityGroupPatchResponse200Normalizer(),
+            OrganizationsOrganizationTagsGetResponse200Normalizer::class => new OrganizationsOrganizationTagsGetResponse200Normalizer(),
+            OrganizationsOrganizationTagsPostBodyNormalizer::class => new OrganizationsOrganizationTagsPostBodyNormalizer(),
+            OrganizationsOrganizationTagsPostResponse200Normalizer::class => new OrganizationsOrganizationTagsPostResponse200Normalizer(),
+            TagsTagDeleteBodyNormalizer::class => new TagsTagDeleteBodyNormalizer(),
+            TagsTagDeleteResponse200Normalizer::class => new TagsTagDeleteResponse200Normalizer(),
+            TagsTagGetResponse200Normalizer::class => new TagsTagGetResponse200Normalizer(),
+            TagsTagPatchBodyNormalizer::class => new TagsTagPatchBodyNormalizer(),
+            TagsTagPatchResponse200Normalizer::class => new TagsTagPatchResponse200Normalizer(),
+            TasksTaskGetResponse200Normalizer::class => new TasksTaskGetResponse200Normalizer(),
+            OrganizationsOrganizationTrashObjectsGetResponse200Normalizer::class => new OrganizationsOrganizationTrashObjectsGetResponse200Normalizer(),
+            OrganizationsOrganizationTrashObjectsPurgeAllPostBodyNormalizer::class => new OrganizationsOrganizationTrashObjectsPurgeAllPostBodyNormalizer(),
+            OrganizationsOrganizationTrashObjectsPurgeAllPostResponse200Normalizer::class => new OrganizationsOrganizationTrashObjectsPurgeAllPostResponse200Normalizer(),
+            TrashObjectsTrashObjectDeleteBodyNormalizer::class => new TrashObjectsTrashObjectDeleteBodyNormalizer(),
+            TrashObjectsTrashObjectDeleteResponse200Normalizer::class => new TrashObjectsTrashObjectDeleteResponse200Normalizer(),
+            TrashObjectsTrashObjectGetResponse200Normalizer::class => new TrashObjectsTrashObjectGetResponse200Normalizer(),
+            TrashObjectsTrashObjectRestorePostBodyNormalizer::class => new TrashObjectsTrashObjectRestorePostBodyNormalizer(),
+            TrashObjectsTrashObjectRestorePostResponse200Normalizer::class => new TrashObjectsTrashObjectRestorePostResponse200Normalizer(),
+            UsersCurrentGetResponse200Normalizer::class => new UsersCurrentGetResponse200Normalizer(),
+            OrganizationsOrganizationVirtualNetworksGetResponse200Normalizer::class => new OrganizationsOrganizationVirtualNetworksGetResponse200Normalizer(),
+            OrganizationsOrganizationVirtualNetworksPostBodyNormalizer::class => new OrganizationsOrganizationVirtualNetworksPostBodyNormalizer(),
+            OrganizationsOrganizationVirtualNetworksPostResponse200Normalizer::class => new OrganizationsOrganizationVirtualNetworksPostResponse200Normalizer(),
+            VirtualNetworksVirtualNetworkDeleteBodyNormalizer::class => new VirtualNetworksVirtualNetworkDeleteBodyNormalizer(),
+            VirtualNetworksVirtualNetworkDeleteResponse200Normalizer::class => new VirtualNetworksVirtualNetworkDeleteResponse200Normalizer(),
+            VirtualNetworksVirtualNetworkGetResponse200Normalizer::class => new VirtualNetworksVirtualNetworkGetResponse200Normalizer(),
+            VirtualNetworksVirtualNetworkPatchBodyNormalizer::class => new VirtualNetworksVirtualNetworkPatchBodyNormalizer(),
+            VirtualNetworksVirtualNetworkPatchResponse200Normalizer::class => new VirtualNetworksVirtualNetworkPatchResponse200Normalizer(),
+            OrganizationsOrganizationVirtualMachineGroupsGetResponse200Normalizer::class => new OrganizationsOrganizationVirtualMachineGroupsGetResponse200Normalizer(),
+            OrganizationsOrganizationVirtualMachineGroupsPostBodyNormalizer::class => new OrganizationsOrganizationVirtualMachineGroupsPostBodyNormalizer(),
+            OrganizationsOrganizationVirtualMachineGroupsPostResponse200Normalizer::class => new OrganizationsOrganizationVirtualMachineGroupsPostResponse200Normalizer(),
+            VirtualMachineGroupsVirtualMachineGroupDeleteBodyNormalizer::class => new VirtualMachineGroupsVirtualMachineGroupDeleteBodyNormalizer(),
+            VirtualMachineGroupsVirtualMachineGroupDeleteResponse200Normalizer::class => new VirtualMachineGroupsVirtualMachineGroupDeleteResponse200Normalizer(),
+            VirtualMachineGroupsVirtualMachineGroupGetResponse200Normalizer::class => new VirtualMachineGroupsVirtualMachineGroupGetResponse200Normalizer(),
+            VirtualMachineGroupsVirtualMachineGroupPatchBodyNormalizer::class => new VirtualMachineGroupsVirtualMachineGroupPatchBodyNormalizer(),
+            VirtualMachineGroupsVirtualMachineGroupPatchResponse200Normalizer::class => new VirtualMachineGroupsVirtualMachineGroupPatchResponse200Normalizer(),
+            VirtualMachinesVirtualMachineNetworkInterfacesGetResponse200Normalizer::class => new VirtualMachinesVirtualMachineNetworkInterfacesGetResponse200Normalizer(),
+            VirtualMachinesVirtualMachineNetworkInterfacesPostBodyNormalizer::class => new VirtualMachinesVirtualMachineNetworkInterfacesPostBodyNormalizer(),
+            VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200Normalizer::class => new VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200Normalizer(),
+            VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200Normalizer::class => new VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200Normalizer(),
+            VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteBodyNormalizer::class => new VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteBodyNormalizer(),
+            VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200Normalizer::class => new VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200Normalizer(),
+            VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200Normalizer::class => new VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200Normalizer(),
+            VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAvailableIpsAddressVersionGetResponse200Normalizer::class => new VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAvailableIpsAddressVersionGetResponse200Normalizer(),
+            VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostBodyNormalizer::class => new VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostBodyNormalizer(),
+            VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200Normalizer::class => new VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200Normalizer(),
+            VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostBodyNormalizer::class => new VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostBodyNormalizer(),
+            VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200Normalizer::class => new VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200Normalizer(),
+            VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchBodyNormalizer::class => new VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchBodyNormalizer(),
+            VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200Normalizer::class => new VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200Normalizer(),
+            VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostBodyNormalizer::class => new VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostBodyNormalizer(),
+            VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200Normalizer::class => new VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200Normalizer(),
+            VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostBodyNormalizer::class => new VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostBodyNormalizer(),
+            VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200Normalizer::class => new VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200Normalizer(),
+            VirtualMachinePackagesGetResponse200Normalizer::class => new VirtualMachinePackagesGetResponse200Normalizer(),
+            VirtualMachinePackagesVirtualMachinePackageGetResponse200Normalizer::class => new VirtualMachinePackagesVirtualMachinePackageGetResponse200Normalizer(),
+            OrganizationsOrganizationVirtualMachinesGetResponse200Normalizer::class => new OrganizationsOrganizationVirtualMachinesGetResponse200Normalizer(),
+            VirtualMachinesVirtualMachineDeleteBodyNormalizer::class => new VirtualMachinesVirtualMachineDeleteBodyNormalizer(),
+            VirtualMachinesVirtualMachineDeleteResponse200Normalizer::class => new VirtualMachinesVirtualMachineDeleteResponse200Normalizer(),
+            VirtualMachinesVirtualMachineGetResponse200Normalizer::class => new VirtualMachinesVirtualMachineGetResponse200Normalizer(),
+            VirtualMachinesVirtualMachinePatchBodyNormalizer::class => new VirtualMachinesVirtualMachinePatchBodyNormalizer(),
+            VirtualMachinesVirtualMachinePatchResponse200Normalizer::class => new VirtualMachinesVirtualMachinePatchResponse200Normalizer(),
+            VirtualMachinesVirtualMachinePackagePutBodyNormalizer::class => new VirtualMachinesVirtualMachinePackagePutBodyNormalizer(),
+            VirtualMachinesVirtualMachinePackagePutResponse200Normalizer::class => new VirtualMachinesVirtualMachinePackagePutResponse200Normalizer(),
+            VirtualMachinesVirtualMachineFlexibleResourcesPutBodyNormalizer::class => new VirtualMachinesVirtualMachineFlexibleResourcesPutBodyNormalizer(),
+            VirtualMachinesVirtualMachineFlexibleResourcesPutResponse200Normalizer::class => new VirtualMachinesVirtualMachineFlexibleResourcesPutResponse200Normalizer(),
+            VirtualMachinesVirtualMachineAllocateIpPostBodyNormalizer::class => new VirtualMachinesVirtualMachineAllocateIpPostBodyNormalizer(),
+            VirtualMachinesVirtualMachineAllocateIpPostResponse200Normalizer::class => new VirtualMachinesVirtualMachineAllocateIpPostResponse200Normalizer(),
+            ZonesGetResponse200Normalizer::class => new ZonesGetResponse200Normalizer(),
+            ZonesZoneGetResponse200Normalizer::class => new ZonesZoneGetResponse200Normalizer(),
+            \KatapultAPI\Core\Runtime\Normalizer\ReferenceNormalizer::class => new \KatapultAPI\Core\Runtime\Normalizer\ReferenceNormalizer(),
+            default => throw new \InvalidArgumentException('Unknown normalizer class: ' . $normalizerClass),
+        };
+        if ($normalizer instanceof NormalizerAwareInterface) {
             $normalizer->setNormalizer($this->normalizer);
+        }
+        if ($normalizer instanceof DenormalizerAwareInterface) {
             $normalizer->setDenormalizer($this->denormalizer);
-            $this->normalizersCache[$normalizerClass] = $normalizer;
-
-            return $normalizer;
         }
+        $this->normalizersCache[$normalizerClass] = $normalizer;
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [
-                \KatapultAPI\Core\Model\GetDataCenters200ResponseDataCenters::class => false,
-                \KatapultAPI\Core\Model\GetDataCentersPartCountry::class => false,
-                \KatapultAPI\Core\Model\UnauthorizedNetworkForAPIToken::class => false,
-                \KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema::class => false,
-                \KatapultAPI\Core\Model\InvalidAPIToken::class => false,
-                \KatapultAPI\Core\Model\InvalidAPITokenSchema::class => false,
-                \KatapultAPI\Core\Model\TokenOwnerSuspendedSchema::class => false,
-                \KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema::class => false,
-                \KatapultAPI\Core\Model\ScopeNotGrantedError::class => false,
-                \KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema::class => false,
-                \KatapultAPI\Core\Model\RateLimitReached::class => false,
-                \KatapultAPI\Core\Model\GetDataCenter200ResponseDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetDataCenterPartCountry::class => false,
-                \KatapultAPI\Core\Model\GetDataCenterDefaultNetwork200ResponseNetwork::class => false,
-                \KatapultAPI\Core\Model\GetDataCenterDefaultNetworkPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class => false,
-                \KatapultAPI\Core\Model\Organization::class => false,
-                \KatapultAPI\Core\Model\OrganizationCountry::class => false,
-                \KatapultAPI\Core\Model\OrganizationCountryState::class => false,
-                \KatapultAPI\Core\Model\Currency::class => false,
-                \KatapultAPI\Core\Model\Country::class => false,
-                \KatapultAPI\Core\Model\CountryState::class => false,
-                \KatapultAPI\Core\Model\OrganizationSuspendedSchema::class => false,
-                \KatapultAPI\Core\Model\OrganizationNotActivatedSchema::class => false,
-                \KatapultAPI\Core\Model\PolicyLimits::class => false,
-                \KatapultAPI\Core\Model\FinancialPolicyLimit::class => false,
-                \KatapultAPI\Core\Model\PolicyLimit::class => false,
-                \KatapultAPI\Core\Model\PolicyLimitWithoutCurrent::class => false,
-                \KatapultAPI\Core\Model\PolicyFeatures::class => false,
-                \KatapultAPI\Core\Model\PolicyFeature::class => false,
-                \KatapultAPI\Core\Model\APIAuthenticator400Schema::class => false,
-                \KatapultAPI\Core\Model\PolicyNotAvailableForManagedOrganizationsSchema::class => false,
-                \KatapultAPI\Core\Model\OrganizationPolicy::class => false,
-                \KatapultAPI\Core\Model\DecimalOrUnlimited::class => false,
-                \KatapultAPI\Core\Model\IntegerOrUnlimited::class => false,
-                \KatapultAPI\Core\Model\IntegerValue::class => false,
-                \KatapultAPI\Core\Model\PriceResourceWithSinglePriceVariant::class => false,
-                \KatapultAPI\Core\Model\SinglePriceVariant::class => false,
-                \KatapultAPI\Core\Model\PricesNotAvailableForManagedOrganizationsSchema::class => false,
-                \KatapultAPI\Core\Model\OrganizationDeletionSteps::class => false,
-                \KatapultAPI\Core\Model\OrganizationDeletionStep::class => false,
-                \KatapultAPI\Core\Model\PermissionDenied::class => false,
-                \KatapultAPI\Core\Model\PermissionDeniedSchema::class => false,
-                \KatapultAPI\Core\Model\PaginationObject::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationUsersWithAccess200ResponseUsers::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationUsersWithAccess200ResponseUsersUser::class => false,
-                \KatapultAPI\Core\Model\User::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationManaged200ResponseOrganizations::class => false,
-                \KatapultAPI\Core\Model\OrganizationLookup::class => false,
-                \KatapultAPI\Core\Model\KeyValue::class => false,
-                \KatapultAPI\Core\Model\ResourceCreationRestricted::class => false,
-                \KatapultAPI\Core\Model\ResourceCreationRestrictedSchema::class => false,
-                \KatapultAPI\Core\Model\OrganizationLimitReachedSchema::class => false,
-                \KatapultAPI\Core\Model\ValidationError::class => false,
-                \KatapultAPI\Core\Model\ValidationErrorSchema::class => false,
-                \KatapultAPI\Core\Model\DeletionStepsNotSatisfied::class => false,
-                \KatapultAPI\Core\Model\DeletionStepsNotSatisfiedSchema::class => false,
-                \KatapultAPI\Core\Model\ManagedOrganizationRequiredSchema::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDisks200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDisks200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDisksPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDisksPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DiskArguments::class => false,
-                \KatapultAPI\Core\Model\DataCenterLookup::class => false,
-                \KatapultAPI\Core\Model\DiskIOProfileLookup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineDiskArguments::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineLookup::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDisks201ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\DiskIOProfile::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDisksPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDisksPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDisksPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DiskInstallation::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateVersion::class => false,
-                \KatapultAPI\Core\Model\DiskTemplate::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateLatestVersion::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateOperatingSystem::class => false,
-                \KatapultAPI\Core\Model\OperatingSystem::class => false,
-                \KatapultAPI\Core\Model\OperatingSystemBadge::class => false,
-                \KatapultAPI\Core\Model\Attachment::class => false,
-                \KatapultAPI\Core\Model\DiskInstallationAttribute::class => false,
-                \KatapultAPI\Core\Model\Task::class => false,
-                \KatapultAPI\Core\Model\TaskQueueingError::class => false,
-                \KatapultAPI\Core\Model\GetDisk200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\GetDisk200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\GetDisk200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\GetDisk200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\GetDiskPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetDiskPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\GetDiskPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\ObjectInTrash::class => false,
-                \KatapultAPI\Core\Model\ObjectInTrashTrashObject::class => false,
-                \KatapultAPI\Core\Model\TrashObject::class => false,
-                \KatapultAPI\Core\Model\DiskLookup::class => false,
-                \KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PatchDisk200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PatchDisk200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PatchDisk200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\PatchDiskPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PatchDiskPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PatchDiskPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\UnassignedDiskSchema::class => false,
-                \KatapultAPI\Core\Model\DeleteDisk200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\DeleteDisk200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\DeleteDisk200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\DeleteDisk200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\DeleteDiskPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\DeleteDiskPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\DeleteDiskPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PostDiskAssign200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskAssign200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PostDiskAssign200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskAssign200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\PostDiskAssignPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PostDiskAssignPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskAssignPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DiskNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\UnableToAssign::class => false,
-                \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskUnassign200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\PostDiskUnassignPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PostDiskUnassignPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskUnassignPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\UnableToUnassign::class => false,
-                \KatapultAPI\Core\Model\PostDiskAttach200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskAttach200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PostDiskAttach200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskAttach200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\PostDiskAttachPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PostDiskAttachPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskAttachPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineSuspendedSchema::class => false,
-                \KatapultAPI\Core\Model\ObjectInTrashSchema::class => false,
-                \KatapultAPI\Core\Model\TaskQueueingErrorSchema::class => false,
-                \KatapultAPI\Core\Model\PostDiskDetach200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskDetach200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PostDiskDetach200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskDetach200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\PostDiskDetachPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PostDiskDetachPartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PostDiskDetachPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PutDiskResize200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PutDiskResize200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PutDiskResize200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PutDiskResize200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\PutDiskResizePartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PutDiskResizePartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PutDiskResizePartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDisk::class => false,
-                \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PutDiskIOProfile200ResponseDiskInstallation::class => false,
-                \KatapultAPI\Core\Model\PutDiskIOProfilePartDataCenter::class => false,
-                \KatapultAPI\Core\Model\PutDiskIOProfilePartVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\PutDiskIOProfilePartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DiskIOProfileNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineDisks200ResponseDisks::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineDisksPartDisk::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplatesLatestVersion::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplatesOperatingSystem::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskTemplatesPartLatestVersion::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskTemplatesPartOperatingSystem::class => false,
-                \KatapultAPI\Core\Model\OrganizationNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\OperatingSystemNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplate200ResponseDiskTemplate::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplate200ResponseDiskTemplateLatestVersion::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplate200ResponseDiskTemplateOperatingSystem::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplatePartLatestVersion::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplateVersions200ResponseDiskTemplate::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplateVersions200ResponseDiskTemplateVersions::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplateVersion200ResponseDiskTemplateVersion::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplateVersionPartDiskTemplate::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplateVersionSpec200ResponseDiskTemplateVersion::class => false,
-                \KatapultAPI\Core\Model\GetDiskTemplateVersionSpecPartDiskTemplate::class => false,
-                \KatapultAPI\Core\Model\TemplateSpec::class => false,
-                \KatapultAPI\Core\Model\TemplateSpecField::class => false,
-                \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class => false,
-                \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypesDataCentersItem::class => false,
-                \KatapultAPI\Core\Model\GetGPUTypesPartDataCenters::class => false,
-                \KatapultAPI\Core\Model\GetGPUType200ResponseGPUType::class => false,
-                \KatapultAPI\Core\Model\GetGPUType200ResponseGPUTypeDataCentersItem::class => false,
-                \KatapultAPI\Core\Model\GetGPUTypePartDataCenters::class => false,
-                \KatapultAPI\Core\Model\GetDataCenterGPUTypes200ResponseGPUTypes::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachines::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachinesPackage::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachinesGpuType::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachines200ResponseVirtualMachinesHypervisor::class => false,
-                \KatapultAPI\Core\Model\Zone::class => false,
-                \KatapultAPI\Core\Model\DataCenter::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartPackage::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartGPUType::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationVirtualMachinesPartHypervisor::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachinePackage::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineAttachedIso::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineGpuType::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineHypervisor::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineCloudInit::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinePackage::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinePackageIcon::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinePackageGroup::class => false,
-                \KatapultAPI\Core\Model\ISO::class => false,
-                \KatapultAPI\Core\Model\ISOOperatingSystem::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachinePartGPUType::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGPU::class => false,
-                \KatapultAPI\Core\Model\GPUType::class => false,
-                \KatapultAPI\Core\Model\GPUTypeDataCentersItem::class => false,
-                \KatapultAPI\Core\Model\Tag::class => false,
-                \KatapultAPI\Core\Model\IPAddress::class => false,
-                \KatapultAPI\Core\Model\Network::class => false,
-                \KatapultAPI\Core\Model\Subnet::class => false,
-                \KatapultAPI\Core\Model\Hypervisor::class => false,
-                \KatapultAPI\Core\Model\CloudInit::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineArguments::class => false,
-                \KatapultAPI\Core\Model\GPUTypeLookup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupLookup::class => false,
-                \KatapultAPI\Core\Model\CloudInitArguments::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachinePackage::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineAttachedIso::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineGpuType::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineHypervisor::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachine200ResponseVirtualMachineCloudInit::class => false,
-                \KatapultAPI\Core\Model\PatchVirtualMachinePartGPUType::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachinePackage::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineAttachedIso::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineGpuType::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineHypervisor::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachine200ResponseVirtualMachineCloudInit::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachinePartGPUType::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinePackageLookup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinePackageNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineFlexibleResources::class => false,
-                \KatapultAPI\Core\Model\FlexibleResourcesUnavailableToOrganizationSchema::class => false,
-                \KatapultAPI\Core\Model\IPAddressLookup::class => false,
-                \KatapultAPI\Core\Model\IPAddressNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\NoInterfaceAvailableSchema::class => false,
-                \KatapultAPI\Core\Model\IPAlreadyAllocatedSchema::class => false,
-                \KatapultAPI\Core\Model\ZoneLookup::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateLookup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineBuildDiskArguments::class => false,
-                \KatapultAPI\Core\Model\NetworkLookup::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseTask::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseBuild::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuild201ResponseVirtualMachineBuild::class => false,
-                \KatapultAPI\Core\Model\ZoneNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\DataCenterNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\NetworkNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\LocationRequiredSchema::class => false,
-                \KatapultAPI\Core\Model\OneSystemDiskRequiredSchema::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseTask::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseBuild::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationVirtualMachinesBuildFromSpec201ResponseVirtualMachineBuild::class => false,
-                \KatapultAPI\Core\Model\InvalidSpecXML::class => false,
-                \KatapultAPI\Core\Model\InvalidSpecXMLSchema::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuild::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuildVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachinesBuildsVirtualMachineBuildPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineStart200ResponseTask::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineStop200ResponseTask::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineShutdown200ResponseTask::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineReset200ResponseTask::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineConsoleSessions201ResponseConsoleSession::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineConsoleSessionsPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\UserSuspendedSchema::class => false,
-                \KatapultAPI\Core\Model\UserNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineMustBeStarted::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineMustBeStartedSchema::class => false,
-                \KatapultAPI\Core\Model\APIAuthenticator503Schema::class => false,
-                \KatapultAPI\Core\Model\IdentityUnavailableSchema::class => false,
-                \KatapultAPI\Core\Model\AuthSSHKey::class => false,
-                \KatapultAPI\Core\Model\AuthSSHKeyProperties::class => false,
-                \KatapultAPI\Core\Model\AuthSSHKeyLookup::class => false,
-                \KatapultAPI\Core\Model\DeletionRestricted::class => false,
-                \KatapultAPI\Core\Model\APIToken::class => false,
-                \KatapultAPI\Core\Model\APITokenArguments::class => false,
-                \KatapultAPI\Core\Model\APITokenLookup::class => false,
-                \KatapultAPI\Core\Model\DeleteAPIToken200ResponseAPIToken::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskBackupPolicies200ResponseDiskBackupPolicies::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskBackupPolicies200ResponseDiskBackupPoliciesTarget::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPolicyTarget::class => false,
-                \KatapultAPI\Core\Model\VirtualMachine::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineAttachedIso::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGpuType::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineHypervisor::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineCloudInit::class => false,
-                \KatapultAPI\Core\Model\Disk::class => false,
-                \KatapultAPI\Core\Model\DiskIoProfile::class => false,
-                \KatapultAPI\Core\Model\DiskVirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineDisk::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationDiskBackupPoliciesPartSchedule::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPolicyTargetArguments::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPolicyArguments::class => false,
-                \KatapultAPI\Core\Model\ScheduleArguments::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationDiskBackupPolicies200ResponseDiskBackupPolicyTarget::class => false,
-                \KatapultAPI\Core\Model\Schedule::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicies::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPoliciesTarget::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineDiskBackupPoliciesPartSchedule::class => false,
-                \KatapultAPI\Core\Model\GetDiskDiskBackupPolicies200ResponseDiskBackupPolicies::class => false,
-                \KatapultAPI\Core\Model\GetDiskDiskBackupPolicies200ResponseDiskBackupPoliciesTarget::class => false,
-                \KatapultAPI\Core\Model\GetDiskDiskBackupPoliciesPartSchedule::class => false,
-                \KatapultAPI\Core\Model\GetDiskBackupPolicy200ResponseDiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\GetDiskBackupPolicy200ResponseDiskBackupPolicyTarget::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPolicyLookup::class => false,
-                \KatapultAPI\Core\Model\DeleteDiskBackupPolicy200ResponseDiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicyTarget::class => false,
-                \KatapultAPI\Core\Model\InvalidTimestampSchema::class => false,
-                \KatapultAPI\Core\Model\PatchDiskBackupPolicy200ResponseDiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\PatchDiskBackupPolicy200ResponseDiskBackupPolicyTarget::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicyTarget::class => false,
-                \KatapultAPI\Core\Model\PostDiskDiskBackupPolicies200ResponseDiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\PostDiskDiskBackupPolicies200ResponseDiskBackupPolicyTarget::class => false,
-                \KatapultAPI\Core\Model\DNSZone::class => false,
-                \KatapultAPI\Core\Model\DNSZoneArguments::class => false,
-                \KatapultAPI\Core\Model\DNSZoneLookup::class => false,
-                \KatapultAPI\Core\Model\DNSRecord::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributes::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesA::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesAAAA::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesALIAS::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesCAA::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesCNAME::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesHTTPRedirect::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesIPS::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesMX::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesNS::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesPTR::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesSRV::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesSSHFP::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesTXT::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentAttributesVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForA::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForAAAA::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForALIAS::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForCAA::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForCNAME::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForHTTPRedirect::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForIPS::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForMX::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForNS::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForPTR::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForSRV::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForSSHFP::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForTXT::class => false,
-                \KatapultAPI\Core\Model\RecordContentAttributesForVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DNSRecordArguments::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArguments::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForA::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForAAAA::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForALIAS::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForCAA::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForCNAME::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForHTTPRedirect::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForIPS::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForMX::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForNS::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForPTR::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForSRV::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForSSHFP::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForTXT::class => false,
-                \KatapultAPI\Core\Model\DNSRecordContentArgumentsForVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DNSRecordLookup::class => false,
-                \KatapultAPI\Core\Model\SecurityGroup::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupArguments::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupLookup::class => false,
-                \KatapultAPI\Core\Model\DeleteSecurityGroup200ResponseSecurityGroup::class => false,
-                \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupRuleArguments::class => false,
-                \KatapultAPI\Core\Model\PostSecurityGroupRules200ResponseSecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\PostSecurityGroupRulesPartSecurityGroup::class => false,
-                \KatapultAPI\Core\Model\GetSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\GetSecurityGroupsRulesSecurityGroupRulePartSecurityGroup::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupRuleLookup::class => false,
-                \KatapultAPI\Core\Model\PatchSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\PatchSecurityGroupsRulesSecurityGroupRulePartSecurityGroup::class => false,
-                \KatapultAPI\Core\Model\DeleteSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumesPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetFileStorageVolume200ResponseFileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\GetFileStorageVolumePartDataCenter::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumeArguments::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationFileStorageVolumes201ResponseFileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationFileStorageVolumesPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumeLookup::class => false,
-                \KatapultAPI\Core\Model\PatchFileStorageVolume200ResponseFileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\PatchFileStorageVolumePartDataCenter::class => false,
-                \KatapultAPI\Core\Model\DeleteFileStorageVolume200ResponseFileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\DeleteFileStorageVolumePartDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseNetworks::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationAvailableNetworksPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationAvailableNetworks200ResponseVirtualNetworks::class => false,
-                \KatapultAPI\Core\Model\NetworkSpeedProfile::class => false,
-                \KatapultAPI\Core\Model\VirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworkArguments::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworkLookup::class => false,
-                \KatapultAPI\Core\Model\GetAddressLists200ResponseAddressLists::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationAddressLists200ResponseAddressLists::class => false,
-                \KatapultAPI\Core\Model\AddressList::class => false,
-                \KatapultAPI\Core\Model\AddressListEntry::class => false,
-                \KatapultAPI\Core\Model\AddressListArguments::class => false,
-                \KatapultAPI\Core\Model\AddressListLookup::class => false,
-                \KatapultAPI\Core\Model\AddressListEntryArguments::class => false,
-                \KatapultAPI\Core\Model\AddressListEntryLookup::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationCertificates200ResponseCertificates::class => false,
-                \KatapultAPI\Core\Model\Certificate::class => false,
-                \KatapultAPI\Core\Model\CertificateArguments::class => false,
-                \KatapultAPI\Core\Model\CertificateLookup::class => false,
-                \KatapultAPI\Core\Model\OperationNotSupported::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class => false,
-                \KatapultAPI\Core\Model\LoadBalancerResource::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartIPAddress::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\LoadBalancerArguments::class => false,
-                \KatapultAPI\Core\Model\LoadBalancerWeightsArguments::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationLoadBalancers201ResponseLoadBalancer::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationLoadBalancersPartIPAddress::class => false,
-                \KatapultAPI\Core\Model\PostOrganizationLoadBalancersPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\LoadBalancerWeight::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancer200ResponseLoadBalancer::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancerPartIPAddress::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancerPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\LoadBalancerLookup::class => false,
-                \KatapultAPI\Core\Model\PatchLoadBalancer200ResponseLoadBalancer::class => false,
-                \KatapultAPI\Core\Model\PatchLoadBalancerPartIPAddress::class => false,
-                \KatapultAPI\Core\Model\PatchLoadBalancerPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\DeleteLoadBalancer200ResponseLoadBalancer::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancerRulesPartCertificates::class => false,
-                \KatapultAPI\Core\Model\LoadBalancerRuleArguments::class => false,
-                \KatapultAPI\Core\Model\PostLoadBalancerRules200ResponseLoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\PostLoadBalancerRulesPartCertificates::class => false,
-                \KatapultAPI\Core\Model\PostLoadBalancerRulesPartLoadBalancer::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRulePartCertificates::class => false,
-                \KatapultAPI\Core\Model\GetLoadBalancersRulesLoadBalancerRulePartLoadBalancer::class => false,
-                \KatapultAPI\Core\Model\LoadBalancerRuleLookup::class => false,
-                \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRulePartCertificates::class => false,
-                \KatapultAPI\Core\Model\PatchLoadBalancersRulesLoadBalancerRulePartLoadBalancer::class => false,
-                \KatapultAPI\Core\Model\DeleteLoadBalancersRulesLoadBalancerRule200ResponseLoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationIPAddresses200ResponseIPAddresses::class => false,
-                \KatapultAPI\Core\Model\NoAvailableAddressesSchema::class => false,
-                \KatapultAPI\Core\Model\GetIPAddress200ResponseAllocation::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaces::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacesPartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\NetworkSpeedProfileLookup::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfacesPartSpeedProfile::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworkNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\NetworkSpeedProfileNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVirtualMachineNetworkInterfacePartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\InterfaceNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNI200ResponseVirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNI200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNIPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNIPartNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNIPartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNIPartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\GetVMNIVMNIPartSpeedProfile::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfaceLookup::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceNetwork::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterface200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartNetwork::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\DeleteVirtualMachineNetworkInterfacePartSpeedProfile::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAllocateIPPartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfaceNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\InvalidIPSchema::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttach200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceAttachPartSpeedProfile::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartVirtualMachine::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartVirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartIPAddresses::class => false,
-                \KatapultAPI\Core\Model\PostVirtualMachineNetworkInterfaceDetachPartSpeedProfile::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationTags200ResponseTags::class => false,
-                \KatapultAPI\Core\Model\TagArguments::class => false,
-                \KatapultAPI\Core\Model\TagLookup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupArguments::class => false,
-                \KatapultAPI\Core\Model\GetOperatingSystems200ResponseOperatingSystems::class => false,
-                \KatapultAPI\Core\Model\TrashPurgingDisabledSchema::class => false,
-                \KatapultAPI\Core\Model\TrashObjectLookup::class => false,
-                \KatapultAPI\Core\Model\GetZones200ResponseZones::class => false,
-                \KatapultAPI\Core\Model\GetZonesPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetCountries200ResponseCountries::class => false,
-                \KatapultAPI\Core\Model\GetCountryCountryStates200ResponseCountryStates::class => false,
-                \KatapultAPI\Core\Model\GetCurrencies200ResponseCurrencies::class => false,
-                \KatapultAPI\Core\Model\GetUsersCurrent200ResponseOrganizations::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageClusterLookup::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccount::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageClusterNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccountNotProvisionedSchema::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccountSuspendedSchema::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccountNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\DeleteOrganizationObjectStorageObjectStorageCluster200ResponseTrashObject::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucketArguments::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucketACLArguments::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucket::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucketAccessControlList::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucketLookup::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucketNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucketDeletionError::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageBucketDeletionErrorSchema::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObject::class => false,
-                \KatapultAPI\Core\Model\ObjectNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectPresignedURLArguments::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeyArguments::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKey::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeyLookup::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageProvisioningErrorSchema::class => false,
-                \KatapultAPI\Core\Model\GetContainerRegistryRegions200ResponseRegions::class => false,
-                \KatapultAPI\Core\Model\GetContainerRegistryRegionsPartDataCenter::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class => false,
-                \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositoriesPartRegion::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRegionNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifact::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifactAnnotationsItem::class => false,
-                \KatapultAPI\Core\Model\RepositoryNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryBlob::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryTag::class => false,
-                \KatapultAPI\Core\Model\ArtifactNotFoundSchema::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRegionLookup::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRepositoryLookup::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifactLookup::class => false,
-                \KatapultAPI\Core\Model\DeleteContainerRegistryRepository200ResponseRepository::class => false,
-                \KatapultAPI\Core\Model\DeleteContainerRegistryRepositoryPartRegion::class => false,
-                \KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response::class => false,
-                \KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response::class => false,
-                \KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response::class => false,
-                \KatapultAPI\Core\Model\ResponseDataCenterNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseManagedOrganizationRequiredResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseValidationErrorResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDeletionFailedResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseTaskQueueingErrorResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDiskNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseObjectInTrashResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseUnableToAssignResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseUnableToUnassignResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseUnassignedDiskResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDiskTemplateNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDiskTemplateVersionNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseGPUTypeNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseNoVirtualMachineForAPITokenResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseContinuousManagementDisabledResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualMachineBuildNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualMachinePackageNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseSSHKeyNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDeletionRestrictedResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseAPITokenNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDiskBackupPolicyNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDNSZoneNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDNSZoneNotVerifiedResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseDNSRecordNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseSecurityGroupNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseSecurityGroupRuleNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseFileStorageVolumeNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseNetworkNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualNetworkNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseAddressListNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseAddressListEntryNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseCertificateNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseOperationNotSupportedResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseLoadBalancerNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseLoadBalancerRuleNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseIPAddressNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseResourceDoesNotSupportUnallocationResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseNoAllocationResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseSpeedProfileAlreadyAssignedResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseTagNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseVirtualMachineGroupNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseOperatingSystemNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseTrashObjectNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseZoneNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseCountryNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseCountryStateNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseCurrencyNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseTaskNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseNoUserAssociatedWithIdentityResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseMultipleObjectStorageBucketsFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseNetworkErrorResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseObjectStorageAccessKeyNotFoundResponse::class => false,
-                \KatapultAPI\Core\Model\ResponseObjectStorageProvisioningErrorResponse::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensPostResponse200ApiToken::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenDeleteBody::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenDeleteResponse200ApiToken::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenPatchBody::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenPatchResponse200ApiToken::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenRegenerateSecretPostBody::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenRegenerateSecretPostResponse200::class => false,
-                \KatapultAPI\Core\Model\ApiTokensApiTokenRegenerateSecretPostResponse200ApiToken::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageAccessKeysGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostBody::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200ObjectStorageAccessKey::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyDeleteBody::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyPatchBody::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageAccessKeysAccessKeyPatchResponse200ObjectStorageAccessKey::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListEntriesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListEntriesPostBody::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListEntriesPostResponse201::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListEntriesPostResponse201AddressListEntry::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryDeleteBody::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryDeleteResponse200AddressListEntry::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryGetResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryGetResponse200AddressListEntry::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryPatchBody::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListEntriesAddressListEntryPatchResponse200AddressListEntry::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListEntriesBulkPostBody::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListEntriesBulkPostResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationAddressListsPostResponse201AddressList::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListDeleteBody::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListDeleteResponse200AddressList::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListGetResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListGetResponse200AddressList::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListPatchBody::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\AddressListsAddressListPatchResponse200AddressList::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostResponse201::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketDeleteBody::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPatchBody::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostBody::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketObjectGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostBody::class => false,
-                \KatapultAPI\Core\Model\ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201Build::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201Build::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesBuildsVirtualMachineBuildGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationCertificatesPostResponse201Task::class => false,
-                \KatapultAPI\Core\Model\CertificatesCertificateDeleteBody::class => false,
-                \KatapultAPI\Core\Model\CertificatesCertificateDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\CertificatesCertificateGetResponse200::class => false,
-                \KatapultAPI\Core\Model\CertificatesCertificateIssuePostBody::class => false,
-                \KatapultAPI\Core\Model\CertificatesCertificateIssuePostResponse200::class => false,
-                \KatapultAPI\Core\Model\CertificatesCertificateResetTokenPostBody::class => false,
-                \KatapultAPI\Core\Model\CertificatesCertificateResetTokenPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineConsoleSessionsPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineConsoleSessionsPostResponse201::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRegionsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationContainerRegistryRepositoriesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryArtifactsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteBody::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteResponse200Artifact::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactGetResponse200Artifact::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryDeleteBody::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\ContainerRegistryRepositoriesRepositoryDeleteResponse200Repository::class => false,
-                \KatapultAPI\Core\Model\CountriesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\CountriesCountryGetResponse200::class => false,
-                \KatapultAPI\Core\Model\CountriesCountryGetResponse200Country::class => false,
-                \KatapultAPI\Core\Model\CountriesCountryCountryStatesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\CountryStatesCountryStateGetResponse200::class => false,
-                \KatapultAPI\Core\Model\CountryStatesCountryStateGetResponse200CountryState::class => false,
-                \KatapultAPI\Core\Model\CurrenciesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\CurrenciesCurrencyGetResponse200::class => false,
-                \KatapultAPI\Core\Model\CurrenciesCurrencyGetResponse200Currency::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesPostResponse201DnsZone::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDnsZonesNameserversGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneDeleteBody::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneGetResponse200DnsZone::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZonePatchBody::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZonePatchResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZonePatchResponse200DnsZone::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneVerifyPostBody::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneVerifyPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneVerifyPostResponse200DnsZone::class => false,
-                \KatapultAPI\Core\Model\DataCentersGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DataCentersDataCenterGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DataCentersDataCenterDefaultNetworkGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DataCentersDataCenterDefaultNetworkGetResponse200Network::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDiskIoProfilesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDiskBackupPoliciesPostResponse200DiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200DiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesPostBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDiskBackupPoliciesPostResponse200DiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyDeleteBody::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyDeleteResponse200DiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyGetResponse200DiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyPatchBody::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyPatchResponse200DiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteBody::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200DiskBackupPolicy::class => false,
-                \KatapultAPI\Core\Model\DiskTemplatesDiskTemplateVersionsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionGetResponse200DiskTemplateVersion::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200DiskTemplateVersion::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDiskTemplatesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskTemplatesDiskTemplateGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DiskTemplatesDiskTemplateGetResponse200DiskTemplate::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDisksGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostResponse201Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDeleteBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDeleteResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskGetResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskPatchBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskPatchResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskAssignPostBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskAssignPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskAssignPostResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskUnassignPostBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskUnassignPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskUnassignPostResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskAttachPostBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskAttachPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskAttachPostResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDetachPostBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDetachPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskDetachPostResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskResizePutBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskResizePutResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskResizePutResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\DisksDiskIoProfilePutBody::class => false,
-                \KatapultAPI\Core\Model\DisksDiskIoProfilePutResponse200::class => false,
-                \KatapultAPI\Core\Model\DisksDiskIoProfilePutResponse200Disk::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDisksGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationFileStorageVolumesPostResponse201FileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeDeleteBody::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeDeleteResponse200FileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeGetResponse200::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumeGetResponse200FileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumePatchBody::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumePatchResponse200::class => false,
-                \KatapultAPI\Core\Model\FileStorageVolumesFileStorageVolumePatchResponse200FileStorageVolume::class => false,
-                \KatapultAPI\Core\Model\GpuTypesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\GpuTypesGpuTypeGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DataCentersDataCenterGpuTypesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationIpAddressesPostResponse200IpAddress::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressDeleteBody::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressGetResponse200::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressGetResponse200IpAddress::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressGetResponse200Allocation::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressPatchBody::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressPatchResponse200IpAddress::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressUnallocatePostBody::class => false,
-                \KatapultAPI\Core\Model\IpAddressesIpAddressUnallocatePostResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesPostBody::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesPostResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerRulesPostResponse200LoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleDeleteBody::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleDeleteResponse200LoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleGetResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRuleGetResponse200LoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRulePatchBody::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRulePatchResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersRulesLoadBalancerRulePatchResponse200LoadBalancerRule::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationLoadBalancersPostResponse201LoadBalancer::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerDeleteBody::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerDeleteResponse200LoadBalancer::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerGetResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerGetResponse200LoadBalancer::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerPatchBody::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\LoadBalancersLoadBalancerPatchResponse200LoadBalancer::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationManagedGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationManagedPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationManagedPostResponse201::class => false,
-                \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationDeleteBody::class => false,
-                \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationPatchBody::class => false,
-                \KatapultAPI\Core\Model\ManagedOrganizationsOrganizationPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationNetworkSpeedProfilesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationAvailableNetworksGetResponse200::class => false,
-                \KatapultAPI\Core\Model\NetworksNetworkGetResponse200::class => false,
-                \KatapultAPI\Core\Model\NetworksNetworkGetResponse200Network::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201ObjectStorageAccount::class => false,
-                \KatapultAPI\Core\Model\OperatingSystemsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OperatingSystemsOperatingSystemGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OperatingSystemsOperatingSystemGetResponse200OperatingSystem::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationUsersWithAccessGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyLimitsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationPricesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationDeletionStepsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStartPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStartPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStopPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineStopPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineShutdownPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineShutdownPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineResetPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineResetPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsPostBody::class => false,
-                \KatapultAPI\Core\Model\DnsZonesDnsZoneRecordsPostResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsRecordsDnsRecordDeleteBody::class => false,
-                \KatapultAPI\Core\Model\DnsRecordsDnsRecordDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsRecordsDnsRecordGetResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsRecordsDnsRecordGetResponse200DnsRecord::class => false,
-                \KatapultAPI\Core\Model\DnsRecordsDnsRecordPatchBody::class => false,
-                \KatapultAPI\Core\Model\DnsRecordsDnsRecordPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\DnsRecordsDnsRecordPatchResponse200DnsRecord::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysPostResponse201::class => false,
-                \KatapultAPI\Core\Model\SshKeysSshKeyDeleteBody::class => false,
-                \KatapultAPI\Core\Model\SshKeysSshKeyDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesPostBody::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesPostResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupRulesPostResponse200SecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleDeleteBody::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleDeleteResponse200SecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleGetResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRuleGetResponse200SecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRulePatchBody::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRulePatchResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsRulesSecurityGroupRulePatchResponse200SecurityGroupRule::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationSecurityGroupsPostResponse200SecurityGroup::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupDeleteBody::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupDeleteResponse200SecurityGroup::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupGetResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupGetResponse200SecurityGroup::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupPatchBody::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupPatchResponse200SecurityGroup::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationTagsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationTagsPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationTagsPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationTagsPostResponse200Tag::class => false,
-                \KatapultAPI\Core\Model\TagsTagDeleteBody::class => false,
-                \KatapultAPI\Core\Model\TagsTagDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\TagsTagDeleteResponse200Tag::class => false,
-                \KatapultAPI\Core\Model\TagsTagGetResponse200::class => false,
-                \KatapultAPI\Core\Model\TagsTagGetResponse200Tag::class => false,
-                \KatapultAPI\Core\Model\TagsTagPatchBody::class => false,
-                \KatapultAPI\Core\Model\TagsTagPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\TagsTagPatchResponse200Tag::class => false,
-                \KatapultAPI\Core\Model\TasksTaskGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsPurgeAllPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationTrashObjectsPurgeAllPostResponse200::class => false,
-                \KatapultAPI\Core\Model\TrashObjectsTrashObjectDeleteBody::class => false,
-                \KatapultAPI\Core\Model\TrashObjectsTrashObjectDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\TrashObjectsTrashObjectGetResponse200::class => false,
-                \KatapultAPI\Core\Model\TrashObjectsTrashObjectGetResponse200TrashObject::class => false,
-                \KatapultAPI\Core\Model\TrashObjectsTrashObjectRestorePostBody::class => false,
-                \KatapultAPI\Core\Model\TrashObjectsTrashObjectRestorePostResponse200::class => false,
-                \KatapultAPI\Core\Model\TrashObjectsTrashObjectRestorePostResponse200TrashObject::class => false,
-                \KatapultAPI\Core\Model\UsersCurrentGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualNetworksPostResponse200VirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkDeleteBody::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkDeleteResponse200VirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkGetResponse200VirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkPatchBody::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualNetworksVirtualNetworkPatchResponse200VirtualNetwork::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsPostBody::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsPostResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachineGroupsPostResponse200VirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupDeleteBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupDeleteResponse200VirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupGetResponse200VirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupPatchBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupPatchResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineGroupsVirtualMachineGroupPatchResponse200VirtualMachineGroup::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200VirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200VirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200VirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200VirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAvailableIpsAddressVersionGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200VirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200IpAddress::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200Task::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200VirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200VirtualMachineNetworkInterface::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinePackagesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinePackagesVirtualMachinePackageGetResponse200::class => false,
-                \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDeleteBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDeleteResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineGetResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePatchBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePatchResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePatchResponse200VirtualMachine::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePackagePutBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachinePackagePutResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineFlexibleResourcesPutBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineFlexibleResourcesPutResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineAllocateIpPostBody::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineAllocateIpPostResponse200::class => false,
-                \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineAllocateIpPostResponse200IpAddress::class => false,
-                \KatapultAPI\Core\Model\ZonesGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ZonesZoneGetResponse200::class => false,
-                \KatapultAPI\Core\Model\ZonesZoneGetResponse200Zone::class => false,
-                \Jane\Component\JsonSchemaRuntime\Reference::class => false,
-            ];
-        }
+        return $normalizer;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return array_combine(array_keys($this->normalizers), array_fill(0, count($this->normalizers), false));
     }
 }

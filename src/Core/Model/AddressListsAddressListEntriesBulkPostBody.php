@@ -10,78 +10,24 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class AddressListsAddressListEntriesBulkPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class AddressListsAddressListEntriesBulkPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var AddressListLookup
-     */
-    protected $addressList;
+    use AdditionalAndPatternProperties;
+    public AddressListLookup $addressList;
     /**
      * @var list<AddressListEntryArguments>
      */
-    protected $add;
+    public array $add;
     /**
      * @var list<AddressListEntryArguments>
      */
-    protected $remove;
+    public array $remove;
 
-    public function getAddressList(): AddressListLookup
+    public function definedProperties(): array
     {
-        return $this->addressList;
-    }
-
-    public function setAddressList(AddressListLookup $addressList): self
-    {
-        $this->initialized['addressList'] = true;
-        $this->addressList = $addressList;
-
-        return $this;
-    }
-
-    /**
-     * @return list<AddressListEntryArguments>
-     */
-    public function getAdd(): array
-    {
-        return $this->add;
-    }
-
-    /**
-     * @param list<AddressListEntryArguments> $add
-     */
-    public function setAdd(array $add): self
-    {
-        $this->initialized['add'] = true;
-        $this->add = $add;
-
-        return $this;
-    }
-
-    /**
-     * @return list<AddressListEntryArguments>
-     */
-    public function getRemove(): array
-    {
-        return $this->remove;
-    }
-
-    /**
-     * @param list<AddressListEntryArguments> $remove
-     */
-    public function setRemove(array $remove): self
-    {
-        $this->initialized['remove'] = true;
-        $this->remove = $remove;
-
-        return $this;
+        return ['addressList' => 'address_list', 'add' => 'add', 'remove' => 'remove'];
     }
 }

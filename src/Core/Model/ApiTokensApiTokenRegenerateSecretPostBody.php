@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ApiTokensApiTokenRegenerateSecretPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ApiTokensApiTokenRegenerateSecretPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public APITokenLookup $apiToken;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var APITokenLookup
-     */
-    protected $apiToken;
-
-    public function getApiToken(): APITokenLookup
-    {
-        return $this->apiToken;
-    }
-
-    public function setApiToken(APITokenLookup $apiToken): self
-    {
-        $this->initialized['apiToken'] = true;
-        $this->apiToken = $apiToken;
-
-        return $this;
+        return ['apiToken' => 'api_token'];
     }
 }

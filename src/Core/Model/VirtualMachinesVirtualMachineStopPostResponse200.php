@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinesVirtualMachineStopPostResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachinesVirtualMachineStopPostResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public PostVirtualMachineStop200ResponseTask $task;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PostVirtualMachineStop200ResponseTask
-     */
-    protected $task;
-
-    public function getTask(): PostVirtualMachineStop200ResponseTask
-    {
-        return $this->task;
-    }
-
-    public function setTask(PostVirtualMachineStop200ResponseTask $task): self
-    {
-        $this->initialized['task'] = true;
-        $this->task = $task;
-
-        return $this;
+        return ['task' => 'task'];
     }
 }

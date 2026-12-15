@@ -10,63 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class LoadBalancersLoadBalancerGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class LoadBalancersLoadBalancerGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * The load balancer.
-     *
-     * @var LoadBalancersLoadBalancerGetResponse200LoadBalancer
      */
-    protected $loadBalancer;
+    public GetLoadBalancer200ResponseLoadBalancer $loadBalancer;
     /**
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    /**
-     * The load balancer.
-     */
-    public function getLoadBalancer(): LoadBalancersLoadBalancerGetResponse200LoadBalancer
+    public function definedProperties(): array
     {
-        return $this->loadBalancer;
-    }
-
-    /**
-     * The load balancer.
-     */
-    public function setLoadBalancer(LoadBalancersLoadBalancerGetResponse200LoadBalancer $loadBalancer): self
-    {
-        $this->initialized['loadBalancer'] = true;
-        $this->loadBalancer = $loadBalancer;
-
-        return $this;
-    }
-
-    /**
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['loadBalancer' => 'load_balancer', 'annotations' => 'annotations'];
     }
 }

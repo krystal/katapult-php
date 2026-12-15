@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PostVirtualMachineNetworkInterfaceDetachUnprocessableEntityException extends UnprocessableEntityException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponse
-     */
-    private $responseVirtualMachineNetworkInterfaceAlreadyDetachedResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponse $responseVirtualMachineNetworkInterfaceAlreadyDetachedResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponse $responseVirtualMachineNetworkInterfaceAlreadyDetachedResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('The virtual machine network interface is already detached from the virtual machine');
-        $this->responseVirtualMachineNetworkInterfaceAlreadyDetachedResponse = $responseVirtualMachineNetworkInterfaceAlreadyDetachedResponse;
-        $this->response = $response;
     }
 
     public function getResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponse(): \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyDetachedResponse
@@ -33,7 +30,7 @@ class PostVirtualMachineNetworkInterfaceDetachUnprocessableEntityException exten
         return $this->responseVirtualMachineNetworkInterfaceAlreadyDetachedResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

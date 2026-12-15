@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DisksDiskDetachPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DisksDiskDetachPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public DiskLookup $disk;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var DiskLookup
-     */
-    protected $disk;
-
-    public function getDisk(): DiskLookup
-    {
-        return $this->disk;
-    }
-
-    public function setDisk(DiskLookup $disk): self
-    {
-        $this->initialized['disk'] = true;
-        $this->disk = $disk;
-
-        return $this;
+        return ['disk' => 'disk'];
     }
 }

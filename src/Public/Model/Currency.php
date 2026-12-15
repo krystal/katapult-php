@@ -10,83 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Public\Model;
 
-class Currency extends \ArrayObject
+use KatapultAPI\Public\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Public\Runtime\AdditionalPropertiesInterface;
+
+class Currency implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
+    public string $isoCode;
+    public string $symbol;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var string
-     */
-    protected $isoCode;
-    /**
-     * @var string
-     */
-    protected $symbol;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getIsoCode(): string
-    {
-        return $this->isoCode;
-    }
-
-    public function setIsoCode(string $isoCode): self
-    {
-        $this->initialized['isoCode'] = true;
-        $this->isoCode = $isoCode;
-
-        return $this;
-    }
-
-    public function getSymbol(): string
-    {
-        return $this->symbol;
-    }
-
-    public function setSymbol(string $symbol): self
-    {
-        $this->initialized['symbol'] = true;
-        $this->symbol = $symbol;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'isoCode' => 'iso_code', 'symbol' => 'symbol'];
     }
 }

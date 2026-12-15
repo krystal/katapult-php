@@ -12,7 +12,6 @@ namespace KatapultAPI\Public\Normalizer;
 
 use KatapultAPI\Public\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Public\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -20,235 +19,130 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+    protected $normalizers = [
+        \KatapultAPI\Public\Model\InternalAuthError::class => InternalAuthErrorNormalizer::class,
+
+        \KatapultAPI\Public\Model\RateLimitReached::class => RateLimitReachedNormalizer::class,
+
+        \KatapultAPI\Public\Model\GetPricingPrices200ResponsePrices::class => GetPricingPrices200ResponsePricesNormalizer::class,
+
+        \KatapultAPI\Public\Model\PriceVariant::class => PriceVariantNormalizer::class,
+
+        \KatapultAPI\Public\Model\Price::class => PriceNormalizer::class,
+
+        \KatapultAPI\Public\Model\Currency::class => CurrencyNormalizer::class,
+
+        \KatapultAPI\Public\Model\PaginationObject::class => PaginationObjectNormalizer::class,
+
+        \KatapultAPI\Public\Model\VirtualMachinePackage::class => VirtualMachinePackageNormalizer::class,
+
+        \KatapultAPI\Public\Model\Attachment::class => AttachmentNormalizer::class,
+
+        \KatapultAPI\Public\Model\VirtualMachinePackageGroup::class => VirtualMachinePackageGroupNormalizer::class,
+
+        \KatapultAPI\Public\Model\DataCenter::class => DataCenterNormalizer::class,
+
+        \KatapultAPI\Public\Model\ResponseAPIAuthenticator403Response::class => ResponseAPIAuthenticator403ResponseNormalizer::class,
+
+        \KatapultAPI\Public\Model\ResponseAPIAuthenticator429Response::class => ResponseAPIAuthenticator429ResponseNormalizer::class,
+
+        \KatapultAPI\Public\Model\DataCentersGetResponse200::class => DataCentersGetResponse200Normalizer::class,
+
+        \KatapultAPI\Public\Model\PricingPricesGetResponse200::class => PricingPricesGetResponse200Normalizer::class,
+
+        \KatapultAPI\Public\Model\StatsGetResponse200::class => StatsGetResponse200Normalizer::class,
+
+        \KatapultAPI\Public\Model\VirtualMachinePackagesGetResponse200::class => VirtualMachinePackagesGetResponse200Normalizer::class,
+
+        \Jane\Component\JsonSchemaRuntime\Reference::class => \KatapultAPI\Public\Runtime\Normalizer\ReferenceNormalizer::class,
+    ];
+    protected $normalizersCache = [];
+
+    public function setNormalizer(NormalizerInterface $normalizer): void
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-        protected $normalizers = [
-            \KatapultAPI\Public\Model\InternalAuthError::class => InternalAuthErrorNormalizer::class,
-
-            \KatapultAPI\Public\Model\RateLimitReached::class => RateLimitReachedNormalizer::class,
-
-            \KatapultAPI\Public\Model\GetPricingPrices200ResponsePrices::class => GetPricingPrices200ResponsePricesNormalizer::class,
-
-            \KatapultAPI\Public\Model\PriceVariant::class => PriceVariantNormalizer::class,
-
-            \KatapultAPI\Public\Model\Price::class => PriceNormalizer::class,
-
-            \KatapultAPI\Public\Model\Currency::class => CurrencyNormalizer::class,
-
-            \KatapultAPI\Public\Model\PaginationObject::class => PaginationObjectNormalizer::class,
-
-            \KatapultAPI\Public\Model\VirtualMachinePackage::class => VirtualMachinePackageNormalizer::class,
-
-            \KatapultAPI\Public\Model\VirtualMachinePackageIcon::class => VirtualMachinePackageIconNormalizer::class,
-
-            \KatapultAPI\Public\Model\Attachment::class => AttachmentNormalizer::class,
-
-            \KatapultAPI\Public\Model\VirtualMachinePackageGroup::class => VirtualMachinePackageGroupNormalizer::class,
-
-            \KatapultAPI\Public\Model\DataCenter::class => DataCenterNormalizer::class,
-
-            \KatapultAPI\Public\Model\ResponseAPIAuthenticator403Response::class => ResponseAPIAuthenticator403ResponseNormalizer::class,
-
-            \KatapultAPI\Public\Model\ResponseAPIAuthenticator429Response::class => ResponseAPIAuthenticator429ResponseNormalizer::class,
-
-            \KatapultAPI\Public\Model\DataCentersGetResponse200::class => DataCentersGetResponse200Normalizer::class,
-
-            \KatapultAPI\Public\Model\PricingPricesGetResponse200::class => PricingPricesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Public\Model\StatsGetResponse200::class => StatsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Public\Model\VirtualMachinePackagesGetResponse200::class => VirtualMachinePackagesGetResponse200Normalizer::class,
-
-            \Jane\Component\JsonSchemaRuntime\Reference::class => \KatapultAPI\Public\Runtime\Normalizer\ReferenceNormalizer::class,
-        ];
-        protected $normalizersCache = [];
-
-        public function supportsDenormalization($data, $type, $format = null, array $context = []): bool
-        {
-            return array_key_exists($type, $this->normalizers);
-        }
-
-        public function supportsNormalization($data, $format = null, array $context = []): bool
-        {
-            return is_object($data) && array_key_exists(get_class($data), $this->normalizers);
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $normalizerClass = $this->normalizers[get_class($object)];
-            $normalizer = $this->getNormalizer($normalizerClass);
-
-            return $normalizer->normalize($object, $format, $context);
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            $denormalizerClass = $this->normalizers[$type];
-            $denormalizer = $this->getNormalizer($denormalizerClass);
-
-            return $denormalizer->denormalize($data, $type, $format, $context);
-        }
-
-        private function getNormalizer(string $normalizerClass)
-        {
-            return $this->normalizersCache[$normalizerClass] ?? $this->initNormalizer($normalizerClass);
-        }
-
-        private function initNormalizer(string $normalizerClass)
-        {
-            $normalizer = new $normalizerClass();
-            $normalizer->setNormalizer($this->normalizer);
-            $normalizer->setDenormalizer($this->denormalizer);
-            $this->normalizersCache[$normalizerClass] = $normalizer;
-
-            return $normalizer;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [
-                \KatapultAPI\Public\Model\InternalAuthError::class => false,
-                \KatapultAPI\Public\Model\RateLimitReached::class => false,
-                \KatapultAPI\Public\Model\GetPricingPrices200ResponsePrices::class => false,
-                \KatapultAPI\Public\Model\PriceVariant::class => false,
-                \KatapultAPI\Public\Model\Price::class => false,
-                \KatapultAPI\Public\Model\Currency::class => false,
-                \KatapultAPI\Public\Model\PaginationObject::class => false,
-                \KatapultAPI\Public\Model\VirtualMachinePackage::class => false,
-                \KatapultAPI\Public\Model\VirtualMachinePackageIcon::class => false,
-                \KatapultAPI\Public\Model\Attachment::class => false,
-                \KatapultAPI\Public\Model\VirtualMachinePackageGroup::class => false,
-                \KatapultAPI\Public\Model\DataCenter::class => false,
-                \KatapultAPI\Public\Model\ResponseAPIAuthenticator403Response::class => false,
-                \KatapultAPI\Public\Model\ResponseAPIAuthenticator429Response::class => false,
-                \KatapultAPI\Public\Model\DataCentersGetResponse200::class => false,
-                \KatapultAPI\Public\Model\PricingPricesGetResponse200::class => false,
-                \KatapultAPI\Public\Model\StatsGetResponse200::class => false,
-                \KatapultAPI\Public\Model\VirtualMachinePackagesGetResponse200::class => false,
-                \Jane\Component\JsonSchemaRuntime\Reference::class => false,
-            ];
-        }
+        $this->normalizer = $normalizer;
+        $this->normalizersCache = [];
     }
-} else {
-    class JaneObjectNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function setDenormalizer(DenormalizerInterface $denormalizer): void
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-        protected $normalizers = [
-            \KatapultAPI\Public\Model\InternalAuthError::class => InternalAuthErrorNormalizer::class,
+        $this->denormalizer = $denormalizer;
+        $this->normalizersCache = [];
+    }
 
-            \KatapultAPI\Public\Model\RateLimitReached::class => RateLimitReachedNormalizer::class,
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
+    {
+        return array_key_exists($type, $this->normalizers);
+    }
 
-            \KatapultAPI\Public\Model\GetPricingPrices200ResponsePrices::class => GetPricingPrices200ResponsePricesNormalizer::class,
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
+    {
+        return is_object($data) && array_key_exists(get_class($data), $this->normalizers);
+    }
 
-            \KatapultAPI\Public\Model\PriceVariant::class => PriceVariantNormalizer::class,
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $normalizerClass = $this->normalizers[get_class($data)];
+        $normalizer = $this->getNormalizer($normalizerClass);
 
-            \KatapultAPI\Public\Model\Price::class => PriceNormalizer::class,
+        return $normalizer->normalize($data, $format, $context);
+    }
 
-            \KatapultAPI\Public\Model\Currency::class => CurrencyNormalizer::class,
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $denormalizerClass = $this->normalizers[$type];
+        $denormalizer = $this->getNormalizer($denormalizerClass);
 
-            \KatapultAPI\Public\Model\PaginationObject::class => PaginationObjectNormalizer::class,
+        return $denormalizer->denormalize($data, $type, $format, $context);
+    }
 
-            \KatapultAPI\Public\Model\VirtualMachinePackage::class => VirtualMachinePackageNormalizer::class,
+    private function getNormalizer(string $normalizerClass)
+    {
+        return $this->normalizersCache[$normalizerClass] ?? $this->initNormalizer($normalizerClass);
+    }
 
-            \KatapultAPI\Public\Model\VirtualMachinePackageIcon::class => VirtualMachinePackageIconNormalizer::class,
-
-            \KatapultAPI\Public\Model\Attachment::class => AttachmentNormalizer::class,
-
-            \KatapultAPI\Public\Model\VirtualMachinePackageGroup::class => VirtualMachinePackageGroupNormalizer::class,
-
-            \KatapultAPI\Public\Model\DataCenter::class => DataCenterNormalizer::class,
-
-            \KatapultAPI\Public\Model\ResponseAPIAuthenticator403Response::class => ResponseAPIAuthenticator403ResponseNormalizer::class,
-
-            \KatapultAPI\Public\Model\ResponseAPIAuthenticator429Response::class => ResponseAPIAuthenticator429ResponseNormalizer::class,
-
-            \KatapultAPI\Public\Model\DataCentersGetResponse200::class => DataCentersGetResponse200Normalizer::class,
-
-            \KatapultAPI\Public\Model\PricingPricesGetResponse200::class => PricingPricesGetResponse200Normalizer::class,
-
-            \KatapultAPI\Public\Model\StatsGetResponse200::class => StatsGetResponse200Normalizer::class,
-
-            \KatapultAPI\Public\Model\VirtualMachinePackagesGetResponse200::class => VirtualMachinePackagesGetResponse200Normalizer::class,
-
-            \Jane\Component\JsonSchemaRuntime\Reference::class => \KatapultAPI\Public\Runtime\Normalizer\ReferenceNormalizer::class,
-        ];
-        protected $normalizersCache = [];
-
-        public function supportsDenormalization($data, $type, $format = null, array $context = []): bool
-        {
-            return array_key_exists($type, $this->normalizers);
-        }
-
-        public function supportsNormalization($data, $format = null, array $context = []): bool
-        {
-            return is_object($data) && array_key_exists(get_class($data), $this->normalizers);
-        }
-
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $normalizerClass = $this->normalizers[get_class($object)];
-            $normalizer = $this->getNormalizer($normalizerClass);
-
-            return $normalizer->normalize($object, $format, $context);
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            $denormalizerClass = $this->normalizers[$type];
-            $denormalizer = $this->getNormalizer($denormalizerClass);
-
-            return $denormalizer->denormalize($data, $type, $format, $context);
-        }
-
-        private function getNormalizer(string $normalizerClass)
-        {
-            return $this->normalizersCache[$normalizerClass] ?? $this->initNormalizer($normalizerClass);
-        }
-
-        private function initNormalizer(string $normalizerClass)
-        {
-            $normalizer = new $normalizerClass();
+    private function initNormalizer(string $normalizerClass)
+    {
+        $normalizer = match ($normalizerClass) {
+            InternalAuthErrorNormalizer::class => new InternalAuthErrorNormalizer(),
+            RateLimitReachedNormalizer::class => new RateLimitReachedNormalizer(),
+            GetPricingPrices200ResponsePricesNormalizer::class => new GetPricingPrices200ResponsePricesNormalizer(),
+            PriceVariantNormalizer::class => new PriceVariantNormalizer(),
+            PriceNormalizer::class => new PriceNormalizer(),
+            CurrencyNormalizer::class => new CurrencyNormalizer(),
+            PaginationObjectNormalizer::class => new PaginationObjectNormalizer(),
+            VirtualMachinePackageNormalizer::class => new VirtualMachinePackageNormalizer(),
+            AttachmentNormalizer::class => new AttachmentNormalizer(),
+            VirtualMachinePackageGroupNormalizer::class => new VirtualMachinePackageGroupNormalizer(),
+            DataCenterNormalizer::class => new DataCenterNormalizer(),
+            ResponseAPIAuthenticator403ResponseNormalizer::class => new ResponseAPIAuthenticator403ResponseNormalizer(),
+            ResponseAPIAuthenticator429ResponseNormalizer::class => new ResponseAPIAuthenticator429ResponseNormalizer(),
+            DataCentersGetResponse200Normalizer::class => new DataCentersGetResponse200Normalizer(),
+            PricingPricesGetResponse200Normalizer::class => new PricingPricesGetResponse200Normalizer(),
+            StatsGetResponse200Normalizer::class => new StatsGetResponse200Normalizer(),
+            VirtualMachinePackagesGetResponse200Normalizer::class => new VirtualMachinePackagesGetResponse200Normalizer(),
+            \KatapultAPI\Public\Runtime\Normalizer\ReferenceNormalizer::class => new \KatapultAPI\Public\Runtime\Normalizer\ReferenceNormalizer(),
+            default => throw new \InvalidArgumentException('Unknown normalizer class: ' . $normalizerClass),
+        };
+        if ($normalizer instanceof NormalizerAwareInterface) {
             $normalizer->setNormalizer($this->normalizer);
+        }
+        if ($normalizer instanceof DenormalizerAwareInterface) {
             $normalizer->setDenormalizer($this->denormalizer);
-            $this->normalizersCache[$normalizerClass] = $normalizer;
-
-            return $normalizer;
         }
+        $this->normalizersCache[$normalizerClass] = $normalizer;
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [
-                \KatapultAPI\Public\Model\InternalAuthError::class => false,
-                \KatapultAPI\Public\Model\RateLimitReached::class => false,
-                \KatapultAPI\Public\Model\GetPricingPrices200ResponsePrices::class => false,
-                \KatapultAPI\Public\Model\PriceVariant::class => false,
-                \KatapultAPI\Public\Model\Price::class => false,
-                \KatapultAPI\Public\Model\Currency::class => false,
-                \KatapultAPI\Public\Model\PaginationObject::class => false,
-                \KatapultAPI\Public\Model\VirtualMachinePackage::class => false,
-                \KatapultAPI\Public\Model\VirtualMachinePackageIcon::class => false,
-                \KatapultAPI\Public\Model\Attachment::class => false,
-                \KatapultAPI\Public\Model\VirtualMachinePackageGroup::class => false,
-                \KatapultAPI\Public\Model\DataCenter::class => false,
-                \KatapultAPI\Public\Model\ResponseAPIAuthenticator403Response::class => false,
-                \KatapultAPI\Public\Model\ResponseAPIAuthenticator429Response::class => false,
-                \KatapultAPI\Public\Model\DataCentersGetResponse200::class => false,
-                \KatapultAPI\Public\Model\PricingPricesGetResponse200::class => false,
-                \KatapultAPI\Public\Model\StatsGetResponse200::class => false,
-                \KatapultAPI\Public\Model\VirtualMachinePackagesGetResponse200::class => false,
-                \Jane\Component\JsonSchemaRuntime\Reference::class => false,
-            ];
-        }
+        return $normalizer;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return array_combine(array_keys($this->normalizers), array_fill(0, count($this->normalizers), false));
     }
 }

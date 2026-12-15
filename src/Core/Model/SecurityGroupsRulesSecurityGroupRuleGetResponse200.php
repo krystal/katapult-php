@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class SecurityGroupsRulesSecurityGroupRuleGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class SecurityGroupsRulesSecurityGroupRuleGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The resolved security group rule.
-     *
-     * @var SecurityGroupsRulesSecurityGroupRuleGetResponse200SecurityGroupRule
-     */
-    protected $securityGroupRule;
-
+    use AdditionalAndPatternProperties;
     /**
      * The resolved security group rule.
      */
-    public function getSecurityGroupRule(): SecurityGroupsRulesSecurityGroupRuleGetResponse200SecurityGroupRule
-    {
-        return $this->securityGroupRule;
-    }
+    public GetSecurityGroupsRulesSecurityGroupRule200ResponseSecurityGroupRule $securityGroupRule;
 
-    /**
-     * The resolved security group rule.
-     */
-    public function setSecurityGroupRule(SecurityGroupsRulesSecurityGroupRuleGetResponse200SecurityGroupRule $securityGroupRule): self
+    public function definedProperties(): array
     {
-        $this->initialized['securityGroupRule'] = true;
-        $this->securityGroupRule = $securityGroupRule;
-
-        return $this;
+        return ['securityGroupRule' => 'security_group_rule'];
     }
 }

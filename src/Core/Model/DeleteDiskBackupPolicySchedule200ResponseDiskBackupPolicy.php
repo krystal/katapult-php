@@ -10,66 +10,18 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicy extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicy implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public ?DiskBackupPolicyTarget $target;
+    public ?int $autoMoveToTrashAt;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicyTarget|null
-     */
-    protected $target;
-    /**
-     * @var int|null
-     */
-    protected $autoMoveToTrashAt;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getTarget(): ?DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicyTarget
-    {
-        return $this->target;
-    }
-
-    public function setTarget(?DeleteDiskBackupPolicySchedule200ResponseDiskBackupPolicyTarget $target): self
-    {
-        $this->initialized['target'] = true;
-        $this->target = $target;
-
-        return $this;
-    }
-
-    public function getAutoMoveToTrashAt(): ?int
-    {
-        return $this->autoMoveToTrashAt;
-    }
-
-    public function setAutoMoveToTrashAt(?int $autoMoveToTrashAt): self
-    {
-        $this->initialized['autoMoveToTrashAt'] = true;
-        $this->autoMoveToTrashAt = $autoMoveToTrashAt;
-
-        return $this;
+        return ['id' => 'id', 'target' => 'target', 'autoMoveToTrashAt' => 'auto_move_to_trash_at'];
     }
 }

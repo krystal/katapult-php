@@ -10,107 +10,28 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ScheduleArguments extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ScheduleArguments implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * How often the schedule repeats within the given interval (e.g. every 2 hours for hourly).
-     *
-     * @var int
-     */
-    protected $frequency;
-    /**
-     * @var string
-     */
-    protected $interval;
-    /**
-     * The minute within the hour at which the schedule triggers (0–59). When omitted the server assigns a random value to spread load; read the value back from the response to avoid state drift.
-     *
-     * @var int
-     */
-    protected $minute;
-    /**
-     * The sub-interval offset whose meaning depends on the chosen interval: unused for hourly; hour of day (0–23) for daily; day of week (0 = Sunday, 6 = Saturday) for weekly; day of month (1–28) for monthly.
-     *
-     * @var int
-     */
-    protected $time;
-
+    use AdditionalAndPatternProperties;
     /**
      * How often the schedule repeats within the given interval (e.g. every 2 hours for hourly).
      */
-    public function getFrequency(): int
-    {
-        return $this->frequency;
-    }
-
-    /**
-     * How often the schedule repeats within the given interval (e.g. every 2 hours for hourly).
-     */
-    public function setFrequency(int $frequency): self
-    {
-        $this->initialized['frequency'] = true;
-        $this->frequency = $frequency;
-
-        return $this;
-    }
-
-    public function getInterval(): string
-    {
-        return $this->interval;
-    }
-
-    public function setInterval(string $interval): self
-    {
-        $this->initialized['interval'] = true;
-        $this->interval = $interval;
-
-        return $this;
-    }
-
+    public int $frequency;
+    public string $interval;
     /**
      * The minute within the hour at which the schedule triggers (0–59). When omitted the server assigns a random value to spread load; read the value back from the response to avoid state drift.
      */
-    public function getMinute(): int
-    {
-        return $this->minute;
-    }
-
-    /**
-     * The minute within the hour at which the schedule triggers (0–59). When omitted the server assigns a random value to spread load; read the value back from the response to avoid state drift.
-     */
-    public function setMinute(int $minute): self
-    {
-        $this->initialized['minute'] = true;
-        $this->minute = $minute;
-
-        return $this;
-    }
-
+    public int $minute;
     /**
      * The sub-interval offset whose meaning depends on the chosen interval: unused for hourly; hour of day (0–23) for daily; day of week (0 = Sunday, 6 = Saturday) for weekly; day of month (1–28) for monthly.
      */
-    public function getTime(): int
-    {
-        return $this->time;
-    }
+    public int $time;
 
-    /**
-     * The sub-interval offset whose meaning depends on the chosen interval: unused for hourly; hour of day (0–23) for daily; day of week (0 = Sunday, 6 = Saturday) for weekly; day of month (1–28) for monthly.
-     */
-    public function setTime(int $time): self
+    public function definedProperties(): array
     {
-        $this->initialized['time'] = true;
-        $this->time = $time;
-
-        return $this;
+        return ['frequency' => 'frequency', 'interval' => 'interval', 'minute' => 'minute', 'time' => 'time'];
     }
 }

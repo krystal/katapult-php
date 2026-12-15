@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class LoadBalancerWeightsArguments extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class LoadBalancerWeightsArguments implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $virtualMachineId;
+    public int $weight;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $virtualMachineId;
-    /**
-     * @var int
-     */
-    protected $weight;
-
-    public function getVirtualMachineId(): string
-    {
-        return $this->virtualMachineId;
-    }
-
-    public function setVirtualMachineId(string $virtualMachineId): self
-    {
-        $this->initialized['virtualMachineId'] = true;
-        $this->virtualMachineId = $virtualMachineId;
-
-        return $this;
-    }
-
-    public function getWeight(): int
-    {
-        return $this->weight;
-    }
-
-    public function setWeight(int $weight): self
-    {
-        $this->initialized['weight'] = true;
-        $this->weight = $weight;
-
-        return $this;
+        return ['virtualMachineId' => 'virtual_machine_id', 'weight' => 'weight'];
     }
 }

@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class CountriesCountryCountryStatesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class CountriesCountryCountryStatesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The list of country states for the given country.
      *
      * @var list<GetCountryCountryStates200ResponseCountryStates>
      */
-    protected $countryStates;
+    public array $countryStates;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The list of country states for the given country.
-     *
-     * @return list<GetCountryCountryStates200ResponseCountryStates>
-     */
-    public function getCountryStates(): array
-    {
-        return $this->countryStates;
-    }
-
-    /**
-     * The list of country states for the given country.
-     *
-     * @param list<GetCountryCountryStates200ResponseCountryStates> $countryStates
-     */
-    public function setCountryStates(array $countryStates): self
-    {
-        $this->initialized['countryStates'] = true;
-        $this->countryStates = $countryStates;
-
-        return $this;
+        return ['pagination' => 'pagination', 'countryStates' => 'country_states'];
     }
 }

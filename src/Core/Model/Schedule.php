@@ -10,132 +10,32 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class Schedule extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class Schedule implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * How often the schedule repeats within the given interval.
-     *
-     * @var int
-     */
-    protected $frequency;
-    /**
-     * @var string
-     */
-    protected $interval;
-    /**
-     * The minute within the hour at which the schedule triggers (0–59). This value is server-assigned when not provided at creation time.
-     *
-     * @var int
-     */
-    protected $minute;
-    /**
-     * When this schedule will next fire.
-     *
-     * @var int
-     */
-    protected $nextInvocationAt;
-    /**
-     * The sub-interval offset whose meaning depends on the interval: unused for hourly; hour of day (0–23) for daily; day of week (0 = Sunday, 6 = Saturday) for weekly; day of month (1–28) for monthly.
-     *
-     * @var int
-     */
-    protected $time;
-
+    use AdditionalAndPatternProperties;
     /**
      * How often the schedule repeats within the given interval.
      */
-    public function getFrequency(): int
-    {
-        return $this->frequency;
-    }
-
-    /**
-     * How often the schedule repeats within the given interval.
-     */
-    public function setFrequency(int $frequency): self
-    {
-        $this->initialized['frequency'] = true;
-        $this->frequency = $frequency;
-
-        return $this;
-    }
-
-    public function getInterval(): string
-    {
-        return $this->interval;
-    }
-
-    public function setInterval(string $interval): self
-    {
-        $this->initialized['interval'] = true;
-        $this->interval = $interval;
-
-        return $this;
-    }
-
+    public int $frequency;
+    public string $interval;
     /**
      * The minute within the hour at which the schedule triggers (0–59). This value is server-assigned when not provided at creation time.
      */
-    public function getMinute(): int
-    {
-        return $this->minute;
-    }
-
-    /**
-     * The minute within the hour at which the schedule triggers (0–59). This value is server-assigned when not provided at creation time.
-     */
-    public function setMinute(int $minute): self
-    {
-        $this->initialized['minute'] = true;
-        $this->minute = $minute;
-
-        return $this;
-    }
-
+    public int $minute;
     /**
      * When this schedule will next fire.
      */
-    public function getNextInvocationAt(): int
-    {
-        return $this->nextInvocationAt;
-    }
-
-    /**
-     * When this schedule will next fire.
-     */
-    public function setNextInvocationAt(int $nextInvocationAt): self
-    {
-        $this->initialized['nextInvocationAt'] = true;
-        $this->nextInvocationAt = $nextInvocationAt;
-
-        return $this;
-    }
-
+    public int $nextInvocationAt;
     /**
      * The sub-interval offset whose meaning depends on the interval: unused for hourly; hour of day (0–23) for daily; day of week (0 = Sunday, 6 = Saturday) for weekly; day of month (1–28) for monthly.
      */
-    public function getTime(): int
-    {
-        return $this->time;
-    }
+    public int $time;
 
-    /**
-     * The sub-interval offset whose meaning depends on the interval: unused for hourly; hour of day (0–23) for daily; day of week (0 = Sunday, 6 = Saturday) for weekly; day of month (1–28) for monthly.
-     */
-    public function setTime(int $time): self
+    public function definedProperties(): array
     {
-        $this->initialized['time'] = true;
-        $this->time = $time;
-
-        return $this;
+        return ['frequency' => 'frequency', 'interval' => 'interval', 'minute' => 'minute', 'nextInvocationAt' => 'next_invocation_at', 'time' => 'time'];
     }
 }

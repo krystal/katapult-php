@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ContainerRegistryArtifactsArtifactDeleteResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ContainerRegistryArtifactsArtifactDeleteResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The deleted artifact.
-     *
-     * @var ContainerRegistryArtifactsArtifactDeleteResponse200Artifact
-     */
-    protected $artifact;
-
+    use AdditionalAndPatternProperties;
     /**
      * The deleted artifact.
      */
-    public function getArtifact(): ContainerRegistryArtifactsArtifactDeleteResponse200Artifact
-    {
-        return $this->artifact;
-    }
+    public ContainerRegistryArtifact $artifact;
 
-    /**
-     * The deleted artifact.
-     */
-    public function setArtifact(ContainerRegistryArtifactsArtifactDeleteResponse200Artifact $artifact): self
+    public function definedProperties(): array
     {
-        $this->initialized['artifact'] = true;
-        $this->artifact = $artifact;
-
-        return $this;
+        return ['artifact' => 'artifact'];
     }
 }

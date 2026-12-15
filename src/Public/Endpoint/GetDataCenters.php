@@ -24,7 +24,7 @@ class GetDataCenters extends \KatapultAPI\Public\Runtime\Client\BaseEndpoint imp
         return '/data_centers';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -35,28 +35,40 @@ class GetDataCenters extends \KatapultAPI\Public\Runtime\Client\BaseEndpoint imp
     }
 
     /**
-     * @return \KatapultAPI\Public\Model\DataCentersGetResponse200|null
+     * @return \KatapultAPI\Public\Model\DataCentersGetResponse200
      *
      * @throws \KatapultAPI\Public\Exception\GetDataCentersForbiddenException
      * @throws \KatapultAPI\Public\Exception\GetDataCentersTooManyRequestsException
+     * @throws \KatapultAPI\Public\Exception\BadResponseException
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'KatapultAPI\Public\Model\DataCentersGetResponse200', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'KatapultAPI\Public\Model\DataCentersGetResponse200', 'json');
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Public\Exception\GetDataCentersForbiddenException($serializer->deserialize($body, 'KatapultAPI\Public\Model\ResponseAPIAuthenticator403Response', 'json'), $response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Public\Exception\GetDataCentersForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Public\Model\ResponseAPIAuthenticator403Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Public\Exception\GetDataCentersTooManyRequestsException($serializer->deserialize($body, 'KatapultAPI\Public\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Public\Exception\GetDataCentersTooManyRequestsException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Public\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
         }
+        throw new \KatapultAPI\Public\Exception\BadResponseException($status, $body, $response);
     }
 
     public function getAuthenticationScopes(): array
     {
         return [];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return \KatapultAPI\Public\Model\DataCentersGetResponse200::class;
     }
 }

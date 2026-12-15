@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Public\Model;
 
-class RateLimitReached extends \ArrayObject
+use KatapultAPI\Public\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Public\Runtime\AdditionalPropertiesInterface;
+
+class RateLimitReached implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The total number of requests per minute that are permitted.
-     *
-     * @var int
-     */
-    protected $totalPermitted;
-
+    use AdditionalAndPatternProperties;
     /**
      * The total number of requests per minute that are permitted.
      */
-    public function getTotalPermitted(): int
-    {
-        return $this->totalPermitted;
-    }
+    public int $totalPermitted;
 
-    /**
-     * The total number of requests per minute that are permitted.
-     */
-    public function setTotalPermitted(int $totalPermitted): self
+    public function definedProperties(): array
     {
-        $this->initialized['totalPermitted'] = true;
-        $this->totalPermitted = $totalPermitted;
-
-        return $this;
+        return ['totalPermitted' => 'total_permitted'];
     }
 }

@@ -10,108 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DiskInstallationAttribute extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DiskInstallationAttribute implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $key;
-    /**
-     * @var string
-     */
-    protected $label;
-    /**
-     * For a protected attribute, only returned for 24 hours after the installation.
-     *
-     * @var string|null
-     */
-    protected $value;
-    /**
-     * @var string|null
-     */
-    protected $description;
-    /**
-     * @var bool
-     */
-    protected $protect;
-
-    public function getKey(): string
-    {
-        return $this->key;
-    }
-
-    public function setKey(string $key): self
-    {
-        $this->initialized['key'] = true;
-        $this->key = $key;
-
-        return $this;
-    }
-
-    public function getLabel(): string
-    {
-        return $this->label;
-    }
-
-    public function setLabel(string $label): self
-    {
-        $this->initialized['label'] = true;
-        $this->label = $label;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public string $key;
+    public string $label;
     /**
      * For a protected attribute, only returned for 24 hours after the installation.
      */
-    public function getValue(): ?string
+    public ?string $value;
+    public ?string $description;
+    public bool $protect;
+
+    public function definedProperties(): array
     {
-        return $this->value;
-    }
-
-    /**
-     * For a protected attribute, only returned for 24 hours after the installation.
-     */
-    public function setValue(?string $value): self
-    {
-        $this->initialized['value'] = true;
-        $this->value = $value;
-
-        return $this;
-    }
-
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(?string $description): self
-    {
-        $this->initialized['description'] = true;
-        $this->description = $description;
-
-        return $this;
-    }
-
-    public function getProtect(): bool
-    {
-        return $this->protect;
-    }
-
-    public function setProtect(bool $protect): self
-    {
-        $this->initialized['protect'] = true;
-        $this->protect = $protect;
-
-        return $this;
+        return ['key' => 'key', 'label' => 'label', 'value' => 'value', 'description' => 'description', 'protect' => 'protect'];
     }
 }

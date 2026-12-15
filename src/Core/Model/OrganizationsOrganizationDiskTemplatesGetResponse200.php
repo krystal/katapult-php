@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationDiskTemplatesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OrganizationsOrganizationDiskTemplatesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The list of disk templates.
      *
      * @var list<GetOrganizationDiskTemplates200ResponseDiskTemplates>
      */
-    protected $diskTemplates;
+    public array $diskTemplates;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The list of disk templates.
-     *
-     * @return list<GetOrganizationDiskTemplates200ResponseDiskTemplates>
-     */
-    public function getDiskTemplates(): array
-    {
-        return $this->diskTemplates;
-    }
-
-    /**
-     * The list of disk templates.
-     *
-     * @param list<GetOrganizationDiskTemplates200ResponseDiskTemplates> $diskTemplates
-     */
-    public function setDiskTemplates(array $diskTemplates): self
-    {
-        $this->initialized['diskTemplates'] = true;
-        $this->diskTemplates = $diskTemplates;
-
-        return $this;
+        return ['pagination' => 'pagination', 'diskTemplates' => 'disk_templates'];
     }
 }

@@ -10,98 +10,31 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ContainerRegistryArtifactsArtifactGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class ContainerRegistryArtifactsArtifactGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * The container registry artifact.
-     *
-     * @var ContainerRegistryArtifactsArtifactGetResponse200Artifact
      */
-    protected $artifact;
+    public ContainerRegistryArtifact $artifact;
     /**
      * The blobs for the artifact.
      *
      * @var list<ContainerRegistryBlob>
      */
-    protected $blobs;
+    public array $blobs;
     /**
      * The tags for the artifact.
      *
      * @var list<ContainerRegistryTag>
      */
-    protected $tags;
+    public array $tags;
 
-    /**
-     * The container registry artifact.
-     */
-    public function getArtifact(): ContainerRegistryArtifactsArtifactGetResponse200Artifact
+    public function definedProperties(): array
     {
-        return $this->artifact;
-    }
-
-    /**
-     * The container registry artifact.
-     */
-    public function setArtifact(ContainerRegistryArtifactsArtifactGetResponse200Artifact $artifact): self
-    {
-        $this->initialized['artifact'] = true;
-        $this->artifact = $artifact;
-
-        return $this;
-    }
-
-    /**
-     * The blobs for the artifact.
-     *
-     * @return list<ContainerRegistryBlob>
-     */
-    public function getBlobs(): array
-    {
-        return $this->blobs;
-    }
-
-    /**
-     * The blobs for the artifact.
-     *
-     * @param list<ContainerRegistryBlob> $blobs
-     */
-    public function setBlobs(array $blobs): self
-    {
-        $this->initialized['blobs'] = true;
-        $this->blobs = $blobs;
-
-        return $this;
-    }
-
-    /**
-     * The tags for the artifact.
-     *
-     * @return list<ContainerRegistryTag>
-     */
-    public function getTags(): array
-    {
-        return $this->tags;
-    }
-
-    /**
-     * The tags for the artifact.
-     *
-     * @param list<ContainerRegistryTag> $tags
-     */
-    public function setTags(array $tags): self
-    {
-        $this->initialized['tags'] = true;
-        $this->tags = $tags;
-
-        return $this;
+        return ['artifact' => 'artifact', 'blobs' => 'blobs', 'tags' => 'tags'];
     }
 }

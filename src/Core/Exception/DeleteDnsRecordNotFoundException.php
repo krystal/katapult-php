@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class DeleteDnsRecordNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseDNSRecordNotFoundResponse
-     */
-    private $responseDNSRecordNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseDNSRecordNotFoundResponse $responseDNSRecordNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseDNSRecordNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseDNSRecordNotFoundResponse $responseDNSRecordNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No DNS record was found matching any of the criteria provided in the arguments');
-        $this->responseDNSRecordNotFoundResponse = $responseDNSRecordNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseDNSRecordNotFoundResponse(): \KatapultAPI\Core\Model\ResponseDNSRecordNotFoundResponse
@@ -33,7 +30,7 @@ class DeleteDnsRecordNotFoundException extends NotFoundException
         return $this->responseDNSRecordNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

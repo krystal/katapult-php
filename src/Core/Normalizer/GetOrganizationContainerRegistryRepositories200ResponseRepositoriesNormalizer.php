@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,227 +20,118 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class GetOrganizationContainerRegistryRepositories200ResponseRepositoriesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class GetOrganizationContainerRegistryRepositories200ResponseRepositoriesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('region', $data)) {
-                $object->setRegion($this->denormalizer->denormalize($data['region'], \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositoriesPartRegion::class, 'json', $context));
-                unset($data['region']);
-            }
-            if (\array_key_exists('total_size', $data) && $data['total_size'] !== null) {
-                $object->setTotalSize($data['total_size']);
-                unset($data['total_size']);
-            } elseif (\array_key_exists('total_size', $data) && $data['total_size'] === null) {
-                $object->setTotalSize(null);
-            }
-            if (\array_key_exists('last_reconciled_at', $data) && $data['last_reconciled_at'] !== null) {
-                $object->setLastReconciledAt($data['last_reconciled_at']);
-                unset($data['last_reconciled_at']);
-            } elseif (\array_key_exists('last_reconciled_at', $data) && $data['last_reconciled_at'] === null) {
-                $object->setLastReconciledAt(null);
-            }
-            if (\array_key_exists('artifact_ids', $data)) {
-                $values = [];
-                foreach ($data['artifact_ids'] as $value) {
-                    $values[] = $value;
-                }
-                $object->setArtifactIds($values);
-                unset($data['artifact_ids']);
-            }
-            foreach ($data as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('region') && null !== $object->getRegion()) {
-                $data['region'] = $this->normalizer->normalize($object->getRegion(), 'json', $context);
-            }
-            if ($object->isInitialized('totalSize') && null !== $object->getTotalSize()) {
-                $data['total_size'] = $object->getTotalSize();
-            }
-            if ($object->isInitialized('lastReconciledAt') && null !== $object->getLastReconciledAt()) {
-                $data['last_reconciled_at'] = $object->getLastReconciledAt();
-            }
-            if ($object->isInitialized('artifactIds') && null !== $object->getArtifactIds()) {
-                $values = [];
-                foreach ($object->getArtifactIds() as $value) {
-                    $values[] = $value;
-                }
-                $data['artifact_ids'] = $values;
-            }
-            foreach ($object as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class;
     }
-} else {
-    class GetOrganizationContainerRegistryRepositories200ResponseRepositoriesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
+            unset($data['id']);
+        }
+        if (\array_key_exists('name', $data)) {
+            $object->name = $data['name'];
+            unset($data['name']);
+        }
+        if (\array_key_exists('region', $data)) {
+            $object->region = $this->denormalizer->denormalize($data['region'], \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositoriesPartRegion::class, 'json', $context);
+            unset($data['region']);
+        }
+        if (\array_key_exists('total_size', $data) && $data['total_size'] !== null) {
+            $object->totalSize = $data['total_size'];
+            unset($data['total_size']);
+        } elseif (\array_key_exists('total_size', $data)) {
+            $object->totalSize = null;
+            unset($data['total_size']);
+        }
+        if (\array_key_exists('last_reconciled_at', $data) && $data['last_reconciled_at'] !== null) {
+            $object->lastReconciledAt = $data['last_reconciled_at'];
+            unset($data['last_reconciled_at']);
+        } elseif (\array_key_exists('last_reconciled_at', $data)) {
+            $object->lastReconciledAt = null;
+            unset($data['last_reconciled_at']);
+        }
+        if (\array_key_exists('artifact_ids', $data)) {
+            $values = [];
+            foreach ($data['artifact_ids'] as $value) {
+                $values[] = $value;
             }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
+            $object->artifactIds = $values;
+            unset($data['artifact_ids']);
+        }
+        foreach ($data as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_1;
             }
-            if (\array_key_exists('region', $data)) {
-                $object->setRegion($this->denormalizer->denormalize($data['region'], \KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositoriesPartRegion::class, 'json', $context));
-                unset($data['region']);
-            }
-            if (\array_key_exists('total_size', $data) && $data['total_size'] !== null) {
-                $object->setTotalSize($data['total_size']);
-                unset($data['total_size']);
-            } elseif (\array_key_exists('total_size', $data) && $data['total_size'] === null) {
-                $object->setTotalSize(null);
-            }
-            if (\array_key_exists('last_reconciled_at', $data) && $data['last_reconciled_at'] !== null) {
-                $object->setLastReconciledAt($data['last_reconciled_at']);
-                unset($data['last_reconciled_at']);
-            } elseif (\array_key_exists('last_reconciled_at', $data) && $data['last_reconciled_at'] === null) {
-                $object->setLastReconciledAt(null);
-            }
-            if (\array_key_exists('artifact_ids', $data)) {
-                $values = [];
-                foreach ($data['artifact_ids'] as $value) {
-                    $values[] = $value;
-                }
-                $object->setArtifactIds($values);
-                unset($data['artifact_ids']);
-            }
-            foreach ($data as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('region') && null !== $object->getRegion()) {
-                $data['region'] = $this->normalizer->normalize($object->getRegion(), 'json', $context);
-            }
-            if ($object->isInitialized('totalSize') && null !== $object->getTotalSize()) {
-                $data['total_size'] = $object->getTotalSize();
-            }
-            if ($object->isInitialized('lastReconciledAt') && null !== $object->getLastReconciledAt()) {
-                $data['last_reconciled_at'] = $object->getLastReconciledAt();
-            }
-            if ($object->isInitialized('artifactIds') && null !== $object->getArtifactIds()) {
-                $values = [];
-                foreach ($object->getArtifactIds() as $value) {
-                    $values[] = $value;
-                }
-                $data['artifact_ids'] = $values;
-            }
-            foreach ($object as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
+            $dataArray['id'] = $data->id;
+        }
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['name'] = $data->name;
+        }
+        if (array_key_exists('region', get_object_vars($data)) && null !== ($data->region ?? null)) {
+            $normalized = $this->normalizer->normalize($data->region, 'json', $context);
+            $dataArray['region'] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+        }
+        if (array_key_exists('totalSize', get_object_vars($data)) && null !== ($data->totalSize ?? null)) {
+            $dataArray['total_size'] = $data->totalSize;
+        }
+        if (array_key_exists('lastReconciledAt', get_object_vars($data)) && null !== ($data->lastReconciledAt ?? null)) {
+            $dataArray['last_reconciled_at'] = $data->lastReconciledAt;
+        }
+        if (array_key_exists('artifactIds', get_object_vars($data)) && null !== ($data->artifactIds ?? null)) {
+            $values = [];
+            foreach ($data->artifactIds as $value) {
+                $values[] = $value;
+            }
+            $dataArray['artifact_ids'] = $values;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_1;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\GetOrganizationContainerRegistryRepositories200ResponseRepositories::class => false];
     }
 }

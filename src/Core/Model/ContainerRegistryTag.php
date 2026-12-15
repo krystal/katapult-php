@@ -10,66 +10,18 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ContainerRegistryTag extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ContainerRegistryTag implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $name;
+    public ?int $lastPushedAt;
+    public ?int $lastPulledAt;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var int|null
-     */
-    protected $lastPushedAt;
-    /**
-     * @var int|null
-     */
-    protected $lastPulledAt;
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getLastPushedAt(): ?int
-    {
-        return $this->lastPushedAt;
-    }
-
-    public function setLastPushedAt(?int $lastPushedAt): self
-    {
-        $this->initialized['lastPushedAt'] = true;
-        $this->lastPushedAt = $lastPushedAt;
-
-        return $this;
-    }
-
-    public function getLastPulledAt(): ?int
-    {
-        return $this->lastPulledAt;
-    }
-
-    public function setLastPulledAt(?int $lastPulledAt): self
-    {
-        $this->initialized['lastPulledAt'] = true;
-        $this->lastPulledAt = $lastPulledAt;
-
-        return $this;
+        return ['name' => 'name', 'lastPushedAt' => 'last_pushed_at', 'lastPulledAt' => 'last_pulled_at'];
     }
 }

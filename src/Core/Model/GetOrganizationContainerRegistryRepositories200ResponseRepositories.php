@@ -10,131 +10,27 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetOrganizationContainerRegistryRepositories200ResponseRepositories extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var GetOrganizationContainerRegistryRepositoriesPartRegion
-     */
-    protected $region;
+class GetOrganizationContainerRegistryRepositories200ResponseRepositories implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
+    public GetOrganizationContainerRegistryRepositoriesPartRegion $region;
     /**
      * Total size of the repository and all its artifacts and blobs in bytes.
-     *
-     * @var int|null
      */
-    protected $totalSize;
-    /**
-     * @var int|null
-     */
-    protected $lastReconciledAt;
+    public ?int $totalSize;
+    public ?int $lastReconciledAt;
     /**
      * @var list<string>
      */
-    protected $artifactIds;
+    public array $artifactIds;
 
-    public function getId(): string
+    public function definedProperties(): array
     {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getRegion(): GetOrganizationContainerRegistryRepositoriesPartRegion
-    {
-        return $this->region;
-    }
-
-    public function setRegion(GetOrganizationContainerRegistryRepositoriesPartRegion $region): self
-    {
-        $this->initialized['region'] = true;
-        $this->region = $region;
-
-        return $this;
-    }
-
-    /**
-     * Total size of the repository and all its artifacts and blobs in bytes.
-     */
-    public function getTotalSize(): ?int
-    {
-        return $this->totalSize;
-    }
-
-    /**
-     * Total size of the repository and all its artifacts and blobs in bytes.
-     */
-    public function setTotalSize(?int $totalSize): self
-    {
-        $this->initialized['totalSize'] = true;
-        $this->totalSize = $totalSize;
-
-        return $this;
-    }
-
-    public function getLastReconciledAt(): ?int
-    {
-        return $this->lastReconciledAt;
-    }
-
-    public function setLastReconciledAt(?int $lastReconciledAt): self
-    {
-        $this->initialized['lastReconciledAt'] = true;
-        $this->lastReconciledAt = $lastReconciledAt;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getArtifactIds(): array
-    {
-        return $this->artifactIds;
-    }
-
-    /**
-     * @param list<string> $artifactIds
-     */
-    public function setArtifactIds(array $artifactIds): self
-    {
-        $this->initialized['artifactIds'] = true;
-        $this->artifactIds = $artifactIds;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'region' => 'region', 'totalSize' => 'total_size', 'lastReconciledAt' => 'last_reconciled_at', 'artifactIds' => 'artifact_ids'];
     }
 }

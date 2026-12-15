@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetVirtualMachineAuthorizedKeysConflictException extends ConflictException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseContinuousManagementDisabledResponse
-     */
-    private $responseContinuousManagementDisabledResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseContinuousManagementDisabledResponse $responseContinuousManagementDisabledResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseContinuousManagementDisabledResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseContinuousManagementDisabledResponse $responseContinuousManagementDisabledResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('SSH Key Continuous management is not enabled for this virtual machine');
-        $this->responseContinuousManagementDisabledResponse = $responseContinuousManagementDisabledResponse;
-        $this->response = $response;
     }
 
     public function getResponseContinuousManagementDisabledResponse(): \KatapultAPI\Core\Model\ResponseContinuousManagementDisabledResponse
@@ -33,7 +30,7 @@ class GetVirtualMachineAuthorizedKeysConflictException extends ConflictException
         return $this->responseContinuousManagementDisabledResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

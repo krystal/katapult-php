@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualNetworksVirtualNetworkDeleteResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualNetworksVirtualNetworkDeleteResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The details for the deleted virtual network.
-     *
-     * @var VirtualNetworksVirtualNetworkDeleteResponse200VirtualNetwork
-     */
-    protected $virtualNetwork;
-
+    use AdditionalAndPatternProperties;
     /**
      * The details for the deleted virtual network.
      */
-    public function getVirtualNetwork(): VirtualNetworksVirtualNetworkDeleteResponse200VirtualNetwork
-    {
-        return $this->virtualNetwork;
-    }
+    public VirtualNetwork $virtualNetwork;
 
-    /**
-     * The details for the deleted virtual network.
-     */
-    public function setVirtualNetwork(VirtualNetworksVirtualNetworkDeleteResponse200VirtualNetwork $virtualNetwork): self
+    public function definedProperties(): array
     {
-        $this->initialized['virtualNetwork'] = true;
-        $this->virtualNetwork = $virtualNetwork;
-
-        return $this;
+        return ['virtualNetwork' => 'virtual_network'];
     }
 }

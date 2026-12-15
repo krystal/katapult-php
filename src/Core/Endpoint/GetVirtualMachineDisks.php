@@ -15,24 +15,25 @@ class GetVirtualMachineDisks extends \KatapultAPI\Core\Runtime\Client\BaseEndpoi
     use \KatapultAPI\Core\Runtime\Client\EndpointTrait;
 
     /**
+     * List virtual machine disks.
+     *
      * Return a list of all disks for a given virtual machine
      * ## Scopes
      * - `disks`
-     * - `disks:read`.
-     *
+     * - `disks:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'virtual_machine[id]': string, The virtual machine to find disks for.
-     *
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *      'virtual_machine[fqdn]': string, The virtual machine to find disks for.
-     *
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
+     * @param array{
+     *    "virtual_machine[id]"?: string, //The virtual machine to find disks for.
+     *                                    //
+     *                                    // All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
+     *    "virtual_machine[fqdn]"?: string, //The virtual machine to find disks for.
+     *                                      //
+     *                                      // All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
     {
@@ -49,7 +50,7 @@ class GetVirtualMachineDisks extends \KatapultAPI\Core\Runtime\Client\BaseEndpoi
         return '/virtual_machines/virtual_machine/disks';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -74,7 +75,7 @@ class GetVirtualMachineDisks extends \KatapultAPI\Core\Runtime\Client\BaseEndpoi
     }
 
     /**
-     * @return \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDisksGetResponse200|null
+     * @return \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDisksGetResponse200
      *
      * @throws \KatapultAPI\Core\Exception\GetVirtualMachineDisksBadRequestException
      * @throws \KatapultAPI\Core\Exception\GetVirtualMachineDisksForbiddenException
@@ -82,36 +83,67 @@ class GetVirtualMachineDisks extends \KatapultAPI\Core\Runtime\Client\BaseEndpoi
      * @throws \KatapultAPI\Core\Exception\GetVirtualMachineDisksNotAcceptableException
      * @throws \KatapultAPI\Core\Exception\GetVirtualMachineDisksTooManyRequestsException
      * @throws \KatapultAPI\Core\Exception\GetVirtualMachineDisksServiceUnavailableException
+     * @throws \KatapultAPI\Core\Exception\BadResponseException
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDisksGetResponse200', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDisksGetResponse200', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksBadRequestException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksBadRequestException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksForbiddenException($response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'unauthorized_network_for_api_token':
+                            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+                        case 'invalid_api_token':
+                            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidAPITokenSchema', 'json'), $response);
+                        case 'token_owner_suspended':
+                            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\TokenOwnerSuspendedSchema', 'json'), $response);
+                        case 'invalid_capabilities_token':
+                            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema', 'json'), $response);
+                        case 'scope_not_granted':
+                            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (404 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksNotFoundException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse', 'json'), $response);
+        if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (406 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksNotAcceptableException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseObjectInTrashResponse', 'json'), $response);
+        if ($contentType !== null && (406 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksNotAcceptableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseObjectInTrashResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksTooManyRequestsException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksTooManyRequestsException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksServiceUnavailableException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetVirtualMachineDisksServiceUnavailableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
         }
+        throw new \KatapultAPI\Core\Exception\BadResponseException($status, $body, $response);
     }
 
     public function getAuthenticationScopes(): array
     {
-        return ['OAuth2', 'Authenticator'];
+        return [['OAuth2'], ['Authenticator']];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return \KatapultAPI\Core\Model\VirtualMachinesVirtualMachineDisksGetResponse200::class;
     }
 }

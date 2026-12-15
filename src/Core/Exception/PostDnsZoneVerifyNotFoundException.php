@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PostDnsZoneVerifyNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseDNSZoneNotFoundResponse
-     */
-    private $responseDNSZoneNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseDNSZoneNotFoundResponse $responseDNSZoneNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseDNSZoneNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseDNSZoneNotFoundResponse $responseDNSZoneNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No DNS zone was found matching any of the criteria provided in the arguments');
-        $this->responseDNSZoneNotFoundResponse = $responseDNSZoneNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseDNSZoneNotFoundResponse(): \KatapultAPI\Core\Model\ResponseDNSZoneNotFoundResponse
@@ -33,7 +30,7 @@ class PostDnsZoneVerifyNotFoundException extends NotFoundException
         return $this->responseDNSZoneNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

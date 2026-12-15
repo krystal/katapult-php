@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class CertificatesCertificateIssuePostResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class CertificatesCertificateIssuePostResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public Certificate $certificate;
+    public Task $task;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var Certificate
-     */
-    protected $certificate;
-    /**
-     * @var Task
-     */
-    protected $task;
-
-    public function getCertificate(): Certificate
-    {
-        return $this->certificate;
-    }
-
-    public function setCertificate(Certificate $certificate): self
-    {
-        $this->initialized['certificate'] = true;
-        $this->certificate = $certificate;
-
-        return $this;
-    }
-
-    public function getTask(): Task
-    {
-        return $this->task;
-    }
-
-    public function setTask(Task $task): self
-    {
-        $this->initialized['task'] = true;
-        $this->task = $task;
-
-        return $this;
+        return ['certificate' => 'certificate', 'task' => 'task'];
     }
 }

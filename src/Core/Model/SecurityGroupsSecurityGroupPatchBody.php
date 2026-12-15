@@ -10,72 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class SecurityGroupsSecurityGroupPatchBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var SecurityGroupLookup
-     */
-    protected $securityGroup;
-    /**
-     * @var SecurityGroupArguments
-     */
-    protected $properties;
+class SecurityGroupsSecurityGroupPatchBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public SecurityGroupLookup $securityGroup;
+    public SecurityGroupArguments $properties;
     /**
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    public function getSecurityGroup(): SecurityGroupLookup
+    public function definedProperties(): array
     {
-        return $this->securityGroup;
-    }
-
-    public function setSecurityGroup(SecurityGroupLookup $securityGroup): self
-    {
-        $this->initialized['securityGroup'] = true;
-        $this->securityGroup = $securityGroup;
-
-        return $this;
-    }
-
-    public function getProperties(): SecurityGroupArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(SecurityGroupArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
-    }
-
-    /**
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['securityGroup' => 'security_group', 'properties' => 'properties', 'annotations' => 'annotations'];
     }
 }

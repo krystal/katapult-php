@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class CertificatesCertificateResetTokenPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class CertificatesCertificateResetTokenPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public CertificateLookup $certificate;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var CertificateLookup
-     */
-    protected $certificate;
-
-    public function getCertificate(): CertificateLookup
-    {
-        return $this->certificate;
-    }
-
-    public function setCertificate(CertificateLookup $certificate): self
-    {
-        $this->initialized['certificate'] = true;
-        $this->certificate = $certificate;
-
-        return $this;
+        return ['certificate' => 'certificate'];
     }
 }

@@ -10,74 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ManagedOrganizationsOrganizationPatchBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ManagedOrganizationsOrganizationPatchBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var OrganizationLookup
-     */
-    protected $organization;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var string
-     */
-    protected $subDomain;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'organization[]' params are mutually exclusive, only one can be provided.
      */
-    public function getOrganization(): OrganizationLookup
+    public OrganizationLookup $organization;
+    public string $name;
+    public string $subDomain;
+
+    public function definedProperties(): array
     {
-        return $this->organization;
-    }
-
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setOrganization(OrganizationLookup $organization): self
-    {
-        $this->initialized['organization'] = true;
-        $this->organization = $organization;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getSubDomain(): string
-    {
-        return $this->subDomain;
-    }
-
-    public function setSubDomain(string $subDomain): self
-    {
-        $this->initialized['subDomain'] = true;
-        $this->subDomain = $subDomain;
-
-        return $this;
+        return ['organization' => 'organization', 'name' => 'name', 'subDomain' => 'sub_domain'];
     }
 }

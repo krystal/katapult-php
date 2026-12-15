@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetCountryNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseCountryNotFoundResponse
-     */
-    private $responseCountryNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseCountryNotFoundResponse $responseCountryNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseCountryNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseCountryNotFoundResponse $responseCountryNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No country was found matching any of the criteria provided in the arguments');
-        $this->responseCountryNotFoundResponse = $responseCountryNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseCountryNotFoundResponse(): \KatapultAPI\Core\Model\ResponseCountryNotFoundResponse
@@ -33,7 +30,7 @@ class GetCountryNotFoundException extends NotFoundException
         return $this->responseCountryNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

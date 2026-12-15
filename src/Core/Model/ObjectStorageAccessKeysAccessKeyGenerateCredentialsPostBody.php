@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public ObjectStorageAccessKeyLookup $accessKey;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var ObjectStorageAccessKeyLookup
-     */
-    protected $accessKey;
-
-    public function getAccessKey(): ObjectStorageAccessKeyLookup
-    {
-        return $this->accessKey;
-    }
-
-    public function setAccessKey(ObjectStorageAccessKeyLookup $accessKey): self
-    {
-        $this->initialized['accessKey'] = true;
-        $this->accessKey = $accessKey;
-
-        return $this;
+        return ['accessKey' => 'access_key'];
     }
 }

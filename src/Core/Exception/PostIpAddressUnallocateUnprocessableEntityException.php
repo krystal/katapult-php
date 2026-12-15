@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PostIpAddressUnallocateUnprocessableEntityException extends UnprocessableEntityException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseNoAllocationResponse
-     */
-    private $responseNoAllocationResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseNoAllocationResponse $responseNoAllocationResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseNoAllocationResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseNoAllocationResponse $responseNoAllocationResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('This IP address is not currently allocated to any object, and cannot be unallocated.');
-        $this->responseNoAllocationResponse = $responseNoAllocationResponse;
-        $this->response = $response;
     }
 
     public function getResponseNoAllocationResponse(): \KatapultAPI\Core\Model\ResponseNoAllocationResponse
@@ -33,7 +30,7 @@ class PostIpAddressUnallocateUnprocessableEntityException extends UnprocessableE
         return $this->responseNoAllocationResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

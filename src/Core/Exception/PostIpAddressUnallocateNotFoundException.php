@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PostIpAddressUnallocateNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseIPAddressNotFoundResponse
-     */
-    private $responseIPAddressNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseIPAddressNotFoundResponse $responseIPAddressNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseIPAddressNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseIPAddressNotFoundResponse $responseIPAddressNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No IP addresses were found matching any of the criteria provided in the arguments');
-        $this->responseIPAddressNotFoundResponse = $responseIPAddressNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseIPAddressNotFoundResponse(): \KatapultAPI\Core\Model\ResponseIPAddressNotFoundResponse
@@ -33,7 +30,7 @@ class PostIpAddressUnallocateNotFoundException extends NotFoundException
         return $this->responseIPAddressNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

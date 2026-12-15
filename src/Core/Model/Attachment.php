@@ -10,117 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class Attachment extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class Attachment implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $url;
+    public string $fileName;
+    public string $fileType;
+    public int $fileSize;
+    public string $digest;
+    public string $token;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $url;
-    /**
-     * @var string
-     */
-    protected $fileName;
-    /**
-     * @var string
-     */
-    protected $fileType;
-    /**
-     * @var int
-     */
-    protected $fileSize;
-    /**
-     * @var string
-     */
-    protected $digest;
-    /**
-     * @var string
-     */
-    protected $token;
-
-    public function getUrl(): string
-    {
-        return $this->url;
-    }
-
-    public function setUrl(string $url): self
-    {
-        $this->initialized['url'] = true;
-        $this->url = $url;
-
-        return $this;
-    }
-
-    public function getFileName(): string
-    {
-        return $this->fileName;
-    }
-
-    public function setFileName(string $fileName): self
-    {
-        $this->initialized['fileName'] = true;
-        $this->fileName = $fileName;
-
-        return $this;
-    }
-
-    public function getFileType(): string
-    {
-        return $this->fileType;
-    }
-
-    public function setFileType(string $fileType): self
-    {
-        $this->initialized['fileType'] = true;
-        $this->fileType = $fileType;
-
-        return $this;
-    }
-
-    public function getFileSize(): int
-    {
-        return $this->fileSize;
-    }
-
-    public function setFileSize(int $fileSize): self
-    {
-        $this->initialized['fileSize'] = true;
-        $this->fileSize = $fileSize;
-
-        return $this;
-    }
-
-    public function getDigest(): string
-    {
-        return $this->digest;
-    }
-
-    public function setDigest(string $digest): self
-    {
-        $this->initialized['digest'] = true;
-        $this->digest = $digest;
-
-        return $this;
-    }
-
-    public function getToken(): string
-    {
-        return $this->token;
-    }
-
-    public function setToken(string $token): self
-    {
-        $this->initialized['token'] = true;
-        $this->token = $token;
-
-        return $this;
+        return ['url' => 'url', 'fileName' => 'file_name', 'fileType' => 'file_type', 'fileSize' => 'file_size', 'digest' => 'digest', 'token' => 'token'];
     }
 }

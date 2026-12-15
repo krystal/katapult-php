@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetVirtualMachineNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse
-     */
-    private $responseVirtualMachineNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse $responseVirtualMachineNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse $responseVirtualMachineNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No virtual machine was found matching any of the criteria provided in the arguments');
-        $this->responseVirtualMachineNotFoundResponse = $responseVirtualMachineNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseVirtualMachineNotFoundResponse(): \KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse
@@ -33,7 +30,7 @@ class GetVirtualMachineNotFoundException extends NotFoundException
         return $this->responseVirtualMachineNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

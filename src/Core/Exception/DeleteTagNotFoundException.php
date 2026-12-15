@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class DeleteTagNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseTagNotFoundResponse
-     */
-    private $responseTagNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseTagNotFoundResponse $responseTagNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseTagNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseTagNotFoundResponse $responseTagNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No tag was found matching any of the criteria provided in the arguments');
-        $this->responseTagNotFoundResponse = $responseTagNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseTagNotFoundResponse(): \KatapultAPI\Core\Model\ResponseTagNotFoundResponse
@@ -33,7 +30,7 @@ class DeleteTagNotFoundException extends NotFoundException
         return $this->responseTagNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

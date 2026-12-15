@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinesVirtualMachineNetworkInterfacesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class VirtualMachinesVirtualMachineNetworkInterfacesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The network interfaces for this virtual machine.
      *
      * @var list<GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaces>
      */
-    protected $virtualMachineNetworkInterfaces;
+    public array $virtualMachineNetworkInterfaces;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The network interfaces for this virtual machine.
-     *
-     * @return list<GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaces>
-     */
-    public function getVirtualMachineNetworkInterfaces(): array
-    {
-        return $this->virtualMachineNetworkInterfaces;
-    }
-
-    /**
-     * The network interfaces for this virtual machine.
-     *
-     * @param list<GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaces> $virtualMachineNetworkInterfaces
-     */
-    public function setVirtualMachineNetworkInterfaces(array $virtualMachineNetworkInterfaces): self
-    {
-        $this->initialized['virtualMachineNetworkInterfaces'] = true;
-        $this->virtualMachineNetworkInterfaces = $virtualMachineNetworkInterfaces;
-
-        return $this;
+        return ['pagination' => 'pagination', 'virtualMachineNetworkInterfaces' => 'virtual_machine_network_interfaces'];
     }
 }

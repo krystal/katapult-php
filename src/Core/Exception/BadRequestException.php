@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Exception;
 
-class BadRequestException extends \RuntimeException implements ClientException
+abstract class BadRequestException extends \RuntimeException implements ClientException, WithResponseInterface
 {
     public function __construct(string $message)
     {

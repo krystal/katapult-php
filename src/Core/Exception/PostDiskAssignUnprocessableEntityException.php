@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PostDiskAssignUnprocessableEntityException extends UnprocessableEntityException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseUnableToAssignResponse
-     */
-    private $responseUnableToAssignResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseUnableToAssignResponse $responseUnableToAssignResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseUnableToAssignResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseUnableToAssignResponse $responseUnableToAssignResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('The disk can not be assigned to the virtual machine.');
-        $this->responseUnableToAssignResponse = $responseUnableToAssignResponse;
-        $this->response = $response;
     }
 
     public function getResponseUnableToAssignResponse(): \KatapultAPI\Core\Model\ResponseUnableToAssignResponse
@@ -33,7 +30,7 @@ class PostDiskAssignUnprocessableEntityException extends UnprocessableEntityExce
         return $this->responseUnableToAssignResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

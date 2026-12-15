@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationLoadBalancersGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OrganizationsOrganizationLoadBalancersGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The load balancers owned by this organization.
      *
      * @var list<GetOrganizationLoadBalancers200ResponseLoadBalancers>
      */
-    protected $loadBalancers;
+    public array $loadBalancers;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The load balancers owned by this organization.
-     *
-     * @return list<GetOrganizationLoadBalancers200ResponseLoadBalancers>
-     */
-    public function getLoadBalancers(): array
-    {
-        return $this->loadBalancers;
-    }
-
-    /**
-     * The load balancers owned by this organization.
-     *
-     * @param list<GetOrganizationLoadBalancers200ResponseLoadBalancers> $loadBalancers
-     */
-    public function setLoadBalancers(array $loadBalancers): self
-    {
-        $this->initialized['loadBalancers'] = true;
-        $this->loadBalancers = $loadBalancers;
-
-        return $this;
+        return ['pagination' => 'pagination', 'loadBalancers' => 'load_balancers'];
     }
 }

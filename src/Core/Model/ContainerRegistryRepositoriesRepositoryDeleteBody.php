@@ -10,65 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ContainerRegistryRepositoriesRepositoryDeleteBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ContainerRegistryRepositoriesRepositoryDeleteBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'region[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var ContainerRegistryRegionLookup
-     */
-    protected $region;
-    /**
-     * All 'repository[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var ContainerRegistryRepositoryLookup
-     */
-    protected $repository;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'region[]' params are mutually exclusive, only one can be provided.
      */
-    public function getRegion(): ContainerRegistryRegionLookup
-    {
-        return $this->region;
-    }
-
-    /**
-     * All 'region[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setRegion(ContainerRegistryRegionLookup $region): self
-    {
-        $this->initialized['region'] = true;
-        $this->region = $region;
-
-        return $this;
-    }
-
+    public ContainerRegistryRegionLookup $region;
     /**
      * All 'repository[]' params are mutually exclusive, only one can be provided.
      */
-    public function getRepository(): ContainerRegistryRepositoryLookup
-    {
-        return $this->repository;
-    }
+    public ContainerRegistryRepositoryLookup $repository;
 
-    /**
-     * All 'repository[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setRepository(ContainerRegistryRepositoryLookup $repository): self
+    public function definedProperties(): array
     {
-        $this->initialized['repository'] = true;
-        $this->repository = $repository;
-
-        return $this;
+        return ['region' => 'region', 'repository' => 'repository'];
     }
 }

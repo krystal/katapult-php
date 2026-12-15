@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class UnauthorizedNetworkForAPIToken extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class UnauthorizedNetworkForAPIToken implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The IP address the request was received from.
-     *
-     * @var string
-     */
-    protected $ipAddress;
-
+    use AdditionalAndPatternProperties;
     /**
      * The IP address the request was received from.
      */
-    public function getIpAddress(): string
-    {
-        return $this->ipAddress;
-    }
+    public string $ipAddress;
 
-    /**
-     * The IP address the request was received from.
-     */
-    public function setIpAddress(string $ipAddress): self
+    public function definedProperties(): array
     {
-        $this->initialized['ipAddress'] = true;
-        $this->ipAddress = $ipAddress;
-
-        return $this;
+        return ['ipAddress' => 'ip_address'];
     }
 }

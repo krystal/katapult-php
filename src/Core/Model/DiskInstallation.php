@@ -10,72 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DiskInstallation extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var DiskTemplateVersion
-     */
-    protected $diskTemplateVersion;
+class DiskInstallation implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public DiskTemplateVersion $diskTemplateVersion;
     /**
      * @var list<DiskInstallationAttribute>
      */
-    protected $attributes;
+    public array $attributes;
 
-    public function getId(): string
+    public function definedProperties(): array
     {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getDiskTemplateVersion(): DiskTemplateVersion
-    {
-        return $this->diskTemplateVersion;
-    }
-
-    public function setDiskTemplateVersion(DiskTemplateVersion $diskTemplateVersion): self
-    {
-        $this->initialized['diskTemplateVersion'] = true;
-        $this->diskTemplateVersion = $diskTemplateVersion;
-
-        return $this;
-    }
-
-    /**
-     * @return list<DiskInstallationAttribute>
-     */
-    public function getAttributes(): array
-    {
-        return $this->attributes;
-    }
-
-    /**
-     * @param list<DiskInstallationAttribute> $attributes
-     */
-    public function setAttributes(array $attributes): self
-    {
-        $this->initialized['attributes'] = true;
-        $this->attributes = $attributes;
-
-        return $this;
+        return ['id' => 'id', 'diskTemplateVersion' => 'disk_template_version', 'attributes' => 'attributes'];
     }
 }

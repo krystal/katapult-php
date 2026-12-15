@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PostObjectStorageAccessKeyGenerateCredentialsUnprocessableEntityException extends UnprocessableEntityException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseObjectStorageProvisioningErrorResponse
-     */
-    private $responseObjectStorageProvisioningErrorResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseObjectStorageProvisioningErrorResponse $responseObjectStorageProvisioningErrorResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseObjectStorageProvisioningErrorResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseObjectStorageProvisioningErrorResponse $responseObjectStorageProvisioningErrorResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('Provisioning is in progress. Please try again later.');
-        $this->responseObjectStorageProvisioningErrorResponse = $responseObjectStorageProvisioningErrorResponse;
-        $this->response = $response;
     }
 
     public function getResponseObjectStorageProvisioningErrorResponse(): \KatapultAPI\Core\Model\ResponseObjectStorageProvisioningErrorResponse
@@ -33,7 +30,7 @@ class PostObjectStorageAccessKeyGenerateCredentialsUnprocessableEntityException 
         return $this->responseObjectStorageProvisioningErrorResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

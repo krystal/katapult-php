@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetDiskTemplateNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseDiskTemplateNotFoundResponse
-     */
-    private $responseDiskTemplateNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseDiskTemplateNotFoundResponse $responseDiskTemplateNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseDiskTemplateNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseDiskTemplateNotFoundResponse $responseDiskTemplateNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No disk template was found matching any of the criteria provided in the arguments');
-        $this->responseDiskTemplateNotFoundResponse = $responseDiskTemplateNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseDiskTemplateNotFoundResponse(): \KatapultAPI\Core\Model\ResponseDiskTemplateNotFoundResponse
@@ -33,7 +30,7 @@ class GetDiskTemplateNotFoundException extends NotFoundException
         return $this->responseDiskTemplateNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationPolicyLimitsGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationsOrganizationPolicyLimitsGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public OrganizationPolicy $policyLimits;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var OrganizationPolicy
-     */
-    protected $policyLimits;
-
-    public function getPolicyLimits(): OrganizationPolicy
-    {
-        return $this->policyLimits;
-    }
-
-    public function setPolicyLimits(OrganizationPolicy $policyLimits): self
-    {
-        $this->initialized['policyLimits'] = true;
-        $this->policyLimits = $policyLimits;
-
-        return $this;
+        return ['policyLimits' => 'policy_limits'];
     }
 }

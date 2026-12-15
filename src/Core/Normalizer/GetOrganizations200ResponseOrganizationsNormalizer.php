@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,235 +20,126 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class GetOrganizations200ResponseOrganizationsNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class GetOrganizations200ResponseOrganizationsNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('sub_domain', $data)) {
-                $object->setSubDomain($data['sub_domain']);
-                unset($data['sub_domain']);
-            }
-            if (\array_key_exists('infrastructure_domain', $data)) {
-                $object->setInfrastructureDomain($data['infrastructure_domain']);
-                unset($data['infrastructure_domain']);
-            }
-            if (\array_key_exists('created_at', $data)) {
-                $object->setCreatedAt($data['created_at']);
-                unset($data['created_at']);
-            }
-            if (\array_key_exists('activated_at', $data) && $data['activated_at'] !== null) {
-                $object->setActivatedAt($data['activated_at']);
-                unset($data['activated_at']);
-            } elseif (\array_key_exists('activated_at', $data) && $data['activated_at'] === null) {
-                $object->setActivatedAt(null);
-            }
-            if (\array_key_exists('suspended', $data)) {
-                $object->setSuspended($data['suspended']);
-                unset($data['suspended']);
-            }
-            if (\array_key_exists('managed', $data)) {
-                $object->setManaged($data['managed']);
-                unset($data['managed']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('subDomain') && null !== $object->getSubDomain()) {
-                $data['sub_domain'] = $object->getSubDomain();
-            }
-            if ($object->isInitialized('infrastructureDomain') && null !== $object->getInfrastructureDomain()) {
-                $data['infrastructure_domain'] = $object->getInfrastructureDomain();
-            }
-            if ($object->isInitialized('createdAt') && null !== $object->getCreatedAt()) {
-                $data['created_at'] = $object->getCreatedAt();
-            }
-            if ($object->isInitialized('activatedAt') && null !== $object->getActivatedAt()) {
-                $data['activated_at'] = $object->getActivatedAt();
-            }
-            if ($object->isInitialized('suspended') && null !== $object->getSuspended()) {
-                $data['suspended'] = $object->getSuspended();
-            }
-            if ($object->isInitialized('managed') && null !== $object->getManaged()) {
-                $data['managed'] = $object->getManaged();
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class;
     }
-} else {
-    class GetOrganizations200ResponseOrganizationsNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('suspended', $data) && \is_int($data['suspended'])) {
+            $data['suspended'] = (bool) $data['suspended'];
+        }
+        if (\array_key_exists('managed', $data) && \is_int($data['managed'])) {
+            $data['managed'] = (bool) $data['managed'];
+        }
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
+            unset($data['id']);
+        }
+        if (\array_key_exists('name', $data)) {
+            $object->name = $data['name'];
+            unset($data['name']);
+        }
+        if (\array_key_exists('sub_domain', $data)) {
+            $object->subDomain = $data['sub_domain'];
+            unset($data['sub_domain']);
+        }
+        if (\array_key_exists('infrastructure_domain', $data)) {
+            $object->infrastructureDomain = $data['infrastructure_domain'];
+            unset($data['infrastructure_domain']);
+        }
+        if (\array_key_exists('created_at', $data)) {
+            $object->createdAt = $data['created_at'];
+            unset($data['created_at']);
+        }
+        if (\array_key_exists('activated_at', $data) && $data['activated_at'] !== null) {
+            $object->activatedAt = $data['activated_at'];
+            unset($data['activated_at']);
+        } elseif (\array_key_exists('activated_at', $data)) {
+            $object->activatedAt = null;
+            unset($data['activated_at']);
+        }
+        if (\array_key_exists('suspended', $data)) {
+            $object->suspended = $data['suspended'];
+            unset($data['suspended']);
+        }
+        if (\array_key_exists('managed', $data)) {
+            $object->managed = $data['managed'];
+            unset($data['managed']);
+        }
+        foreach ($data as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value;
             }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('sub_domain', $data)) {
-                $object->setSubDomain($data['sub_domain']);
-                unset($data['sub_domain']);
-            }
-            if (\array_key_exists('infrastructure_domain', $data)) {
-                $object->setInfrastructureDomain($data['infrastructure_domain']);
-                unset($data['infrastructure_domain']);
-            }
-            if (\array_key_exists('created_at', $data)) {
-                $object->setCreatedAt($data['created_at']);
-                unset($data['created_at']);
-            }
-            if (\array_key_exists('activated_at', $data) && $data['activated_at'] !== null) {
-                $object->setActivatedAt($data['activated_at']);
-                unset($data['activated_at']);
-            } elseif (\array_key_exists('activated_at', $data) && $data['activated_at'] === null) {
-                $object->setActivatedAt(null);
-            }
-            if (\array_key_exists('suspended', $data)) {
-                $object->setSuspended($data['suspended']);
-                unset($data['suspended']);
-            }
-            if (\array_key_exists('managed', $data)) {
-                $object->setManaged($data['managed']);
-                unset($data['managed']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('subDomain') && null !== $object->getSubDomain()) {
-                $data['sub_domain'] = $object->getSubDomain();
-            }
-            if ($object->isInitialized('infrastructureDomain') && null !== $object->getInfrastructureDomain()) {
-                $data['infrastructure_domain'] = $object->getInfrastructureDomain();
-            }
-            if ($object->isInitialized('createdAt') && null !== $object->getCreatedAt()) {
-                $data['created_at'] = $object->getCreatedAt();
-            }
-            if ($object->isInitialized('activatedAt') && null !== $object->getActivatedAt()) {
-                $data['activated_at'] = $object->getActivatedAt();
-            }
-            if ($object->isInitialized('suspended') && null !== $object->getSuspended()) {
-                $data['suspended'] = $object->getSuspended();
-            }
-            if ($object->isInitialized('managed') && null !== $object->getManaged()) {
-                $data['managed'] = $object->getManaged();
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
+            $dataArray['id'] = $data->id;
+        }
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['name'] = $data->name;
+        }
+        if (array_key_exists('subDomain', get_object_vars($data)) && null !== ($data->subDomain ?? null)) {
+            $dataArray['sub_domain'] = $data->subDomain;
+        }
+        if (array_key_exists('infrastructureDomain', get_object_vars($data)) && null !== ($data->infrastructureDomain ?? null)) {
+            $dataArray['infrastructure_domain'] = $data->infrastructureDomain;
+        }
+        if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
+            $dataArray['created_at'] = $data->createdAt;
+        }
+        if (array_key_exists('activatedAt', get_object_vars($data)) && null !== ($data->activatedAt ?? null)) {
+            $dataArray['activated_at'] = $data->activatedAt;
+        }
+        if (array_key_exists('suspended', get_object_vars($data)) && null !== ($data->suspended ?? null)) {
+            $dataArray['suspended'] = $data->suspended;
+        }
+        if (array_key_exists('managed', get_object_vars($data)) && null !== ($data->managed ?? null)) {
+            $dataArray['managed'] = $data->managed;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\GetOrganizations200ResponseOrganizations::class => false];
     }
 }

@@ -10,108 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class TrashObject extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class TrashObject implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var int
-     */
-    protected $keepUntil;
-    /**
-     * When the item becomes eligible for automatic purging under the current retention setting: the later of keep_until and the time it was trashed plus the retention period. Actual removal may be up to an hour later.
-     *
-     * @var int
-     */
-    protected $purgeAfter;
-    /**
-     * @var string
-     */
-    protected $objectId;
-    /**
-     * @var string
-     */
-    protected $objectType;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getKeepUntil(): int
-    {
-        return $this->keepUntil;
-    }
-
-    public function setKeepUntil(int $keepUntil): self
-    {
-        $this->initialized['keepUntil'] = true;
-        $this->keepUntil = $keepUntil;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public int $keepUntil;
     /**
      * When the item becomes eligible for automatic purging under the current retention setting: the later of keep_until and the time it was trashed plus the retention period. Actual removal may be up to an hour later.
      */
-    public function getPurgeAfter(): int
+    public int $purgeAfter;
+    public string $objectId;
+    public string $objectType;
+
+    public function definedProperties(): array
     {
-        return $this->purgeAfter;
-    }
-
-    /**
-     * When the item becomes eligible for automatic purging under the current retention setting: the later of keep_until and the time it was trashed plus the retention period. Actual removal may be up to an hour later.
-     */
-    public function setPurgeAfter(int $purgeAfter): self
-    {
-        $this->initialized['purgeAfter'] = true;
-        $this->purgeAfter = $purgeAfter;
-
-        return $this;
-    }
-
-    public function getObjectId(): string
-    {
-        return $this->objectId;
-    }
-
-    public function setObjectId(string $objectId): self
-    {
-        $this->initialized['objectId'] = true;
-        $this->objectId = $objectId;
-
-        return $this;
-    }
-
-    public function getObjectType(): string
-    {
-        return $this->objectType;
-    }
-
-    public function setObjectType(string $objectType): self
-    {
-        $this->initialized['objectType'] = true;
-        $this->objectType = $objectType;
-
-        return $this;
+        return ['id' => 'id', 'keepUntil' => 'keep_until', 'purgeAfter' => 'purge_after', 'objectId' => 'object_id', 'objectType' => 'object_type'];
     }
 }

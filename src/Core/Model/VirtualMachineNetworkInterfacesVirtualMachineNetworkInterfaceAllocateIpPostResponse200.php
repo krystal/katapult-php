@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The network interface details.
-     *
-     * @var VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200VirtualMachineNetworkInterface
-     */
-    protected $virtualMachineNetworkInterface;
-
+    use AdditionalAndPatternProperties;
     /**
      * The network interface details.
      */
-    public function getVirtualMachineNetworkInterface(): VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200VirtualMachineNetworkInterface
-    {
-        return $this->virtualMachineNetworkInterface;
-    }
+    public PostVirtualMachineNetworkInterfaceAllocateIP200ResponseVirtualMachineNetworkInterface $virtualMachineNetworkInterface;
 
-    /**
-     * The network interface details.
-     */
-    public function setVirtualMachineNetworkInterface(VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200VirtualMachineNetworkInterface $virtualMachineNetworkInterface): self
+    public function definedProperties(): array
     {
-        $this->initialized['virtualMachineNetworkInterface'] = true;
-        $this->virtualMachineNetworkInterface = $virtualMachineNetworkInterface;
-
-        return $this;
+        return ['virtualMachineNetworkInterface' => 'virtual_machine_network_interface'];
     }
 }

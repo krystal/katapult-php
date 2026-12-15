@@ -10,80 +10,24 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class LoadBalancersLoadBalancerPatchBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class LoadBalancersLoadBalancerPatchBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * All 'load_balancer[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var LoadBalancerLookup
      */
-    protected $loadBalancer;
-    /**
-     * @var LoadBalancerArguments
-     */
-    protected $properties;
+    public LoadBalancerLookup $loadBalancer;
+    public LoadBalancerArguments $properties;
     /**
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    /**
-     * All 'load_balancer[]' params are mutually exclusive, only one can be provided.
-     */
-    public function getLoadBalancer(): LoadBalancerLookup
+    public function definedProperties(): array
     {
-        return $this->loadBalancer;
-    }
-
-    /**
-     * All 'load_balancer[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setLoadBalancer(LoadBalancerLookup $loadBalancer): self
-    {
-        $this->initialized['loadBalancer'] = true;
-        $this->loadBalancer = $loadBalancer;
-
-        return $this;
-    }
-
-    public function getProperties(): LoadBalancerArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(LoadBalancerArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
-    }
-
-    /**
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['loadBalancer' => 'load_balancer', 'properties' => 'properties', 'annotations' => 'annotations'];
     }
 }

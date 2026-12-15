@@ -10,108 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DNSRecordArguments extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DNSRecordArguments implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The name of the record.
-     *
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var string
-     */
-    protected $type;
-    /**
-     * @var int
-     */
-    protected $ttl;
-    /**
-     * @var int
-     */
-    protected $priority;
-    /**
-     * @var DNSRecordContentArguments
-     */
-    protected $content;
-
+    use AdditionalAndPatternProperties;
     /**
      * The name of the record.
      */
-    public function getName(): string
+    public string $name;
+    public string $type;
+    public int $ttl;
+    public int $priority;
+    public DNSRecordContentArguments $content;
+
+    public function definedProperties(): array
     {
-        return $this->name;
-    }
-
-    /**
-     * The name of the record.
-     */
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getType(): string
-    {
-        return $this->type;
-    }
-
-    public function setType(string $type): self
-    {
-        $this->initialized['type'] = true;
-        $this->type = $type;
-
-        return $this;
-    }
-
-    public function getTtl(): int
-    {
-        return $this->ttl;
-    }
-
-    public function setTtl(int $ttl): self
-    {
-        $this->initialized['ttl'] = true;
-        $this->ttl = $ttl;
-
-        return $this;
-    }
-
-    public function getPriority(): int
-    {
-        return $this->priority;
-    }
-
-    public function setPriority(int $priority): self
-    {
-        $this->initialized['priority'] = true;
-        $this->priority = $priority;
-
-        return $this;
-    }
-
-    public function getContent(): DNSRecordContentArguments
-    {
-        return $this->content;
-    }
-
-    public function setContent(DNSRecordContentArguments $content): self
-    {
-        $this->initialized['content'] = true;
-        $this->content = $content;
-
-        return $this;
+        return ['name' => 'name', 'type' => 'type', 'ttl' => 'ttl', 'priority' => 'priority', 'content' => 'content'];
     }
 }

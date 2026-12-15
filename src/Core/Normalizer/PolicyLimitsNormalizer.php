@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,371 +20,205 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class PolicyLimitsNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class PolicyLimitsNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\PolicyLimits::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\PolicyLimits::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\PolicyLimits();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('uninvoiced_balance', $data)) {
-                $object->setUninvoicedBalance($this->denormalizer->denormalize($data['uninvoiced_balance'], \KatapultAPI\Core\Model\FinancialPolicyLimit::class, 'json', $context));
-                unset($data['uninvoiced_balance']);
-            }
-            if (\array_key_exists('credit_balance', $data)) {
-                $object->setCreditBalance($this->denormalizer->denormalize($data['credit_balance'], \KatapultAPI\Core\Model\FinancialPolicyLimit::class, 'json', $context));
-                unset($data['credit_balance']);
-            }
-            if (\array_key_exists('debt_on_resource_creation', $data)) {
-                $object->setDebtOnResourceCreation($this->denormalizer->denormalize($data['debt_on_resource_creation'], \KatapultAPI\Core\Model\FinancialPolicyLimit::class, 'json', $context));
-                unset($data['debt_on_resource_creation']);
-            }
-            if (\array_key_exists('virtual_machines', $data)) {
-                $object->setVirtualMachines($this->denormalizer->denormalize($data['virtual_machines'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['virtual_machines']);
-            }
-            if (\array_key_exists('virtual_machine_memory', $data)) {
-                $object->setVirtualMachineMemory($this->denormalizer->denormalize($data['virtual_machine_memory'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['virtual_machine_memory']);
-            }
-            if (\array_key_exists('managed_organizations', $data)) {
-                $object->setManagedOrganizations($this->denormalizer->denormalize($data['managed_organizations'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['managed_organizations']);
-            }
-            if (\array_key_exists('unallocated_ip_addresses', $data)) {
-                $object->setUnallocatedIpAddresses($this->denormalizer->denormalize($data['unallocated_ip_addresses'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['unallocated_ip_addresses']);
-            }
-            if (\array_key_exists('disk_space', $data)) {
-                $object->setDiskSpace($this->denormalizer->denormalize($data['disk_space'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['disk_space']);
-            }
-            if (\array_key_exists('security_groups', $data)) {
-                $object->setSecurityGroups($this->denormalizer->denormalize($data['security_groups'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['security_groups']);
-            }
-            if (\array_key_exists('virtual_networks', $data)) {
-                $object->setVirtualNetworks($this->denormalizer->denormalize($data['virtual_networks'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['virtual_networks']);
-            }
-            if (\array_key_exists('load_balancers', $data)) {
-                $object->setLoadBalancers($this->denormalizer->denormalize($data['load_balancers'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['load_balancers']);
-            }
-            if (\array_key_exists('dns_zones', $data)) {
-                $object->setDnsZones($this->denormalizer->denormalize($data['dns_zones'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['dns_zones']);
-            }
-            if (\array_key_exists('certificates', $data)) {
-                $object->setCertificates($this->denormalizer->denormalize($data['certificates'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['certificates']);
-            }
-            if (\array_key_exists('file_storage_volumes', $data)) {
-                $object->setFileStorageVolumes($this->denormalizer->denormalize($data['file_storage_volumes'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['file_storage_volumes']);
-            }
-            if (\array_key_exists('isos', $data)) {
-                $object->setIsos($this->denormalizer->denormalize($data['isos'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['isos']);
-            }
-            if (\array_key_exists('disk_iops', $data)) {
-                $object->setDiskIops($this->denormalizer->denormalize($data['disk_iops'], \KatapultAPI\Core\Model\PolicyLimitWithoutCurrent::class, 'json', $context));
-                unset($data['disk_iops']);
-            }
-            if (\array_key_exists('network_speed', $data)) {
-                $object->setNetworkSpeed($this->denormalizer->denormalize($data['network_speed'], \KatapultAPI\Core\Model\PolicyLimitWithoutCurrent::class, 'json', $context));
-                unset($data['network_speed']);
-            }
-            if (\array_key_exists('maximum_container_registry_space', $data)) {
-                $object->setMaximumContainerRegistrySpace($this->denormalizer->denormalize($data['maximum_container_registry_space'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['maximum_container_registry_space']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('uninvoicedBalance') && null !== $object->getUninvoicedBalance()) {
-                $data['uninvoiced_balance'] = $this->normalizer->normalize($object->getUninvoicedBalance(), 'json', $context);
-            }
-            if ($object->isInitialized('creditBalance') && null !== $object->getCreditBalance()) {
-                $data['credit_balance'] = $this->normalizer->normalize($object->getCreditBalance(), 'json', $context);
-            }
-            if ($object->isInitialized('debtOnResourceCreation') && null !== $object->getDebtOnResourceCreation()) {
-                $data['debt_on_resource_creation'] = $this->normalizer->normalize($object->getDebtOnResourceCreation(), 'json', $context);
-            }
-            if ($object->isInitialized('virtualMachines') && null !== $object->getVirtualMachines()) {
-                $data['virtual_machines'] = $this->normalizer->normalize($object->getVirtualMachines(), 'json', $context);
-            }
-            if ($object->isInitialized('virtualMachineMemory') && null !== $object->getVirtualMachineMemory()) {
-                $data['virtual_machine_memory'] = $this->normalizer->normalize($object->getVirtualMachineMemory(), 'json', $context);
-            }
-            if ($object->isInitialized('managedOrganizations') && null !== $object->getManagedOrganizations()) {
-                $data['managed_organizations'] = $this->normalizer->normalize($object->getManagedOrganizations(), 'json', $context);
-            }
-            if ($object->isInitialized('unallocatedIpAddresses') && null !== $object->getUnallocatedIpAddresses()) {
-                $data['unallocated_ip_addresses'] = $this->normalizer->normalize($object->getUnallocatedIpAddresses(), 'json', $context);
-            }
-            if ($object->isInitialized('diskSpace') && null !== $object->getDiskSpace()) {
-                $data['disk_space'] = $this->normalizer->normalize($object->getDiskSpace(), 'json', $context);
-            }
-            if ($object->isInitialized('securityGroups') && null !== $object->getSecurityGroups()) {
-                $data['security_groups'] = $this->normalizer->normalize($object->getSecurityGroups(), 'json', $context);
-            }
-            if ($object->isInitialized('virtualNetworks') && null !== $object->getVirtualNetworks()) {
-                $data['virtual_networks'] = $this->normalizer->normalize($object->getVirtualNetworks(), 'json', $context);
-            }
-            if ($object->isInitialized('loadBalancers') && null !== $object->getLoadBalancers()) {
-                $data['load_balancers'] = $this->normalizer->normalize($object->getLoadBalancers(), 'json', $context);
-            }
-            if ($object->isInitialized('dnsZones') && null !== $object->getDnsZones()) {
-                $data['dns_zones'] = $this->normalizer->normalize($object->getDnsZones(), 'json', $context);
-            }
-            if ($object->isInitialized('certificates') && null !== $object->getCertificates()) {
-                $data['certificates'] = $this->normalizer->normalize($object->getCertificates(), 'json', $context);
-            }
-            if ($object->isInitialized('fileStorageVolumes') && null !== $object->getFileStorageVolumes()) {
-                $data['file_storage_volumes'] = $this->normalizer->normalize($object->getFileStorageVolumes(), 'json', $context);
-            }
-            if ($object->isInitialized('isos') && null !== $object->getIsos()) {
-                $data['isos'] = $this->normalizer->normalize($object->getIsos(), 'json', $context);
-            }
-            if ($object->isInitialized('diskIops') && null !== $object->getDiskIops()) {
-                $data['disk_iops'] = $this->normalizer->normalize($object->getDiskIops(), 'json', $context);
-            }
-            if ($object->isInitialized('networkSpeed') && null !== $object->getNetworkSpeed()) {
-                $data['network_speed'] = $this->normalizer->normalize($object->getNetworkSpeed(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumContainerRegistrySpace') && null !== $object->getMaximumContainerRegistrySpace()) {
-                $data['maximum_container_registry_space'] = $this->normalizer->normalize($object->getMaximumContainerRegistrySpace(), 'json', $context);
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\PolicyLimits::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\PolicyLimits::class;
     }
-} else {
-    class PolicyLimitsNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\PolicyLimits::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\PolicyLimits::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\PolicyLimits::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\PolicyLimits();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\PolicyLimits();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('uninvoiced_balance', $data)) {
-                $object->setUninvoicedBalance($this->denormalizer->denormalize($data['uninvoiced_balance'], \KatapultAPI\Core\Model\FinancialPolicyLimit::class, 'json', $context));
-                unset($data['uninvoiced_balance']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\PolicyLimits::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('uninvoiced_balance', $data)) {
+            $object->uninvoicedBalance = $this->denormalizer->denormalize($data['uninvoiced_balance'], \KatapultAPI\Core\Model\FinancialPolicyLimit::class, 'json', $context);
+            unset($data['uninvoiced_balance']);
+        }
+        if (\array_key_exists('credit_balance', $data)) {
+            $object->creditBalance = $this->denormalizer->denormalize($data['credit_balance'], \KatapultAPI\Core\Model\FinancialPolicyLimit::class, 'json', $context);
+            unset($data['credit_balance']);
+        }
+        if (\array_key_exists('debt_on_resource_creation', $data)) {
+            $object->debtOnResourceCreation = $this->denormalizer->denormalize($data['debt_on_resource_creation'], \KatapultAPI\Core\Model\FinancialPolicyLimit::class, 'json', $context);
+            unset($data['debt_on_resource_creation']);
+        }
+        if (\array_key_exists('virtual_machines', $data)) {
+            $object->virtualMachines = $this->denormalizer->denormalize($data['virtual_machines'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context);
+            unset($data['virtual_machines']);
+        }
+        if (\array_key_exists('virtual_machine_memory', $data)) {
+            $object->virtualMachineMemory = $this->denormalizer->denormalize($data['virtual_machine_memory'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context);
+            unset($data['virtual_machine_memory']);
+        }
+        if (\array_key_exists('managed_organizations', $data)) {
+            $object->managedOrganizations = $this->denormalizer->denormalize($data['managed_organizations'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context);
+            unset($data['managed_organizations']);
+        }
+        if (\array_key_exists('unallocated_ip_addresses', $data)) {
+            $object->unallocatedIpAddresses = $this->denormalizer->denormalize($data['unallocated_ip_addresses'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context);
+            unset($data['unallocated_ip_addresses']);
+        }
+        if (\array_key_exists('disk_space', $data)) {
+            $object->diskSpace = $this->denormalizer->denormalize($data['disk_space'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context);
+            unset($data['disk_space']);
+        }
+        if (\array_key_exists('security_groups', $data)) {
+            $object->securityGroups = $this->denormalizer->denormalize($data['security_groups'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context);
+            unset($data['security_groups']);
+        }
+        if (\array_key_exists('virtual_networks', $data)) {
+            $object->virtualNetworks = $this->denormalizer->denormalize($data['virtual_networks'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context);
+            unset($data['virtual_networks']);
+        }
+        if (\array_key_exists('load_balancers', $data)) {
+            $object->loadBalancers = $this->denormalizer->denormalize($data['load_balancers'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context);
+            unset($data['load_balancers']);
+        }
+        if (\array_key_exists('dns_zones', $data)) {
+            $object->dnsZones = $this->denormalizer->denormalize($data['dns_zones'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context);
+            unset($data['dns_zones']);
+        }
+        if (\array_key_exists('certificates', $data)) {
+            $object->certificates = $this->denormalizer->denormalize($data['certificates'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context);
+            unset($data['certificates']);
+        }
+        if (\array_key_exists('file_storage_volumes', $data)) {
+            $object->fileStorageVolumes = $this->denormalizer->denormalize($data['file_storage_volumes'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context);
+            unset($data['file_storage_volumes']);
+        }
+        if (\array_key_exists('isos', $data)) {
+            $object->isos = $this->denormalizer->denormalize($data['isos'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context);
+            unset($data['isos']);
+        }
+        if (\array_key_exists('disk_iops', $data)) {
+            $object->diskIops = $this->denormalizer->denormalize($data['disk_iops'], \KatapultAPI\Core\Model\PolicyLimitWithoutCurrent::class, 'json', $context);
+            unset($data['disk_iops']);
+        }
+        if (\array_key_exists('network_speed', $data)) {
+            $object->networkSpeed = $this->denormalizer->denormalize($data['network_speed'], \KatapultAPI\Core\Model\PolicyLimitWithoutCurrent::class, 'json', $context);
+            unset($data['network_speed']);
+        }
+        if (\array_key_exists('maximum_container_registry_space', $data)) {
+            $object->maximumContainerRegistrySpace = $this->denormalizer->denormalize($data['maximum_container_registry_space'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context);
+            unset($data['maximum_container_registry_space']);
+        }
+        foreach ($data as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value;
             }
-            if (\array_key_exists('credit_balance', $data)) {
-                $object->setCreditBalance($this->denormalizer->denormalize($data['credit_balance'], \KatapultAPI\Core\Model\FinancialPolicyLimit::class, 'json', $context));
-                unset($data['credit_balance']);
-            }
-            if (\array_key_exists('debt_on_resource_creation', $data)) {
-                $object->setDebtOnResourceCreation($this->denormalizer->denormalize($data['debt_on_resource_creation'], \KatapultAPI\Core\Model\FinancialPolicyLimit::class, 'json', $context));
-                unset($data['debt_on_resource_creation']);
-            }
-            if (\array_key_exists('virtual_machines', $data)) {
-                $object->setVirtualMachines($this->denormalizer->denormalize($data['virtual_machines'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['virtual_machines']);
-            }
-            if (\array_key_exists('virtual_machine_memory', $data)) {
-                $object->setVirtualMachineMemory($this->denormalizer->denormalize($data['virtual_machine_memory'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['virtual_machine_memory']);
-            }
-            if (\array_key_exists('managed_organizations', $data)) {
-                $object->setManagedOrganizations($this->denormalizer->denormalize($data['managed_organizations'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['managed_organizations']);
-            }
-            if (\array_key_exists('unallocated_ip_addresses', $data)) {
-                $object->setUnallocatedIpAddresses($this->denormalizer->denormalize($data['unallocated_ip_addresses'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['unallocated_ip_addresses']);
-            }
-            if (\array_key_exists('disk_space', $data)) {
-                $object->setDiskSpace($this->denormalizer->denormalize($data['disk_space'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['disk_space']);
-            }
-            if (\array_key_exists('security_groups', $data)) {
-                $object->setSecurityGroups($this->denormalizer->denormalize($data['security_groups'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['security_groups']);
-            }
-            if (\array_key_exists('virtual_networks', $data)) {
-                $object->setVirtualNetworks($this->denormalizer->denormalize($data['virtual_networks'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['virtual_networks']);
-            }
-            if (\array_key_exists('load_balancers', $data)) {
-                $object->setLoadBalancers($this->denormalizer->denormalize($data['load_balancers'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['load_balancers']);
-            }
-            if (\array_key_exists('dns_zones', $data)) {
-                $object->setDnsZones($this->denormalizer->denormalize($data['dns_zones'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['dns_zones']);
-            }
-            if (\array_key_exists('certificates', $data)) {
-                $object->setCertificates($this->denormalizer->denormalize($data['certificates'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['certificates']);
-            }
-            if (\array_key_exists('file_storage_volumes', $data)) {
-                $object->setFileStorageVolumes($this->denormalizer->denormalize($data['file_storage_volumes'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['file_storage_volumes']);
-            }
-            if (\array_key_exists('isos', $data)) {
-                $object->setIsos($this->denormalizer->denormalize($data['isos'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['isos']);
-            }
-            if (\array_key_exists('disk_iops', $data)) {
-                $object->setDiskIops($this->denormalizer->denormalize($data['disk_iops'], \KatapultAPI\Core\Model\PolicyLimitWithoutCurrent::class, 'json', $context));
-                unset($data['disk_iops']);
-            }
-            if (\array_key_exists('network_speed', $data)) {
-                $object->setNetworkSpeed($this->denormalizer->denormalize($data['network_speed'], \KatapultAPI\Core\Model\PolicyLimitWithoutCurrent::class, 'json', $context));
-                unset($data['network_speed']);
-            }
-            if (\array_key_exists('maximum_container_registry_space', $data)) {
-                $object->setMaximumContainerRegistrySpace($this->denormalizer->denormalize($data['maximum_container_registry_space'], \KatapultAPI\Core\Model\PolicyLimit::class, 'json', $context));
-                unset($data['maximum_container_registry_space']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('uninvoicedBalance') && null !== $object->getUninvoicedBalance()) {
-                $data['uninvoiced_balance'] = $this->normalizer->normalize($object->getUninvoicedBalance(), 'json', $context);
-            }
-            if ($object->isInitialized('creditBalance') && null !== $object->getCreditBalance()) {
-                $data['credit_balance'] = $this->normalizer->normalize($object->getCreditBalance(), 'json', $context);
-            }
-            if ($object->isInitialized('debtOnResourceCreation') && null !== $object->getDebtOnResourceCreation()) {
-                $data['debt_on_resource_creation'] = $this->normalizer->normalize($object->getDebtOnResourceCreation(), 'json', $context);
-            }
-            if ($object->isInitialized('virtualMachines') && null !== $object->getVirtualMachines()) {
-                $data['virtual_machines'] = $this->normalizer->normalize($object->getVirtualMachines(), 'json', $context);
-            }
-            if ($object->isInitialized('virtualMachineMemory') && null !== $object->getVirtualMachineMemory()) {
-                $data['virtual_machine_memory'] = $this->normalizer->normalize($object->getVirtualMachineMemory(), 'json', $context);
-            }
-            if ($object->isInitialized('managedOrganizations') && null !== $object->getManagedOrganizations()) {
-                $data['managed_organizations'] = $this->normalizer->normalize($object->getManagedOrganizations(), 'json', $context);
-            }
-            if ($object->isInitialized('unallocatedIpAddresses') && null !== $object->getUnallocatedIpAddresses()) {
-                $data['unallocated_ip_addresses'] = $this->normalizer->normalize($object->getUnallocatedIpAddresses(), 'json', $context);
-            }
-            if ($object->isInitialized('diskSpace') && null !== $object->getDiskSpace()) {
-                $data['disk_space'] = $this->normalizer->normalize($object->getDiskSpace(), 'json', $context);
-            }
-            if ($object->isInitialized('securityGroups') && null !== $object->getSecurityGroups()) {
-                $data['security_groups'] = $this->normalizer->normalize($object->getSecurityGroups(), 'json', $context);
-            }
-            if ($object->isInitialized('virtualNetworks') && null !== $object->getVirtualNetworks()) {
-                $data['virtual_networks'] = $this->normalizer->normalize($object->getVirtualNetworks(), 'json', $context);
-            }
-            if ($object->isInitialized('loadBalancers') && null !== $object->getLoadBalancers()) {
-                $data['load_balancers'] = $this->normalizer->normalize($object->getLoadBalancers(), 'json', $context);
-            }
-            if ($object->isInitialized('dnsZones') && null !== $object->getDnsZones()) {
-                $data['dns_zones'] = $this->normalizer->normalize($object->getDnsZones(), 'json', $context);
-            }
-            if ($object->isInitialized('certificates') && null !== $object->getCertificates()) {
-                $data['certificates'] = $this->normalizer->normalize($object->getCertificates(), 'json', $context);
-            }
-            if ($object->isInitialized('fileStorageVolumes') && null !== $object->getFileStorageVolumes()) {
-                $data['file_storage_volumes'] = $this->normalizer->normalize($object->getFileStorageVolumes(), 'json', $context);
-            }
-            if ($object->isInitialized('isos') && null !== $object->getIsos()) {
-                $data['isos'] = $this->normalizer->normalize($object->getIsos(), 'json', $context);
-            }
-            if ($object->isInitialized('diskIops') && null !== $object->getDiskIops()) {
-                $data['disk_iops'] = $this->normalizer->normalize($object->getDiskIops(), 'json', $context);
-            }
-            if ($object->isInitialized('networkSpeed') && null !== $object->getNetworkSpeed()) {
-                $data['network_speed'] = $this->normalizer->normalize($object->getNetworkSpeed(), 'json', $context);
-            }
-            if ($object->isInitialized('maximumContainerRegistrySpace') && null !== $object->getMaximumContainerRegistrySpace()) {
-                $data['maximum_container_registry_space'] = $this->normalizer->normalize($object->getMaximumContainerRegistrySpace(), 'json', $context);
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('uninvoicedBalance', get_object_vars($data)) && null !== ($data->uninvoicedBalance ?? null)) {
+            $normalized = $this->normalizer->normalize($data->uninvoicedBalance, 'json', $context);
+            $dataArray['uninvoiced_balance'] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+        }
+        if (array_key_exists('creditBalance', get_object_vars($data)) && null !== ($data->creditBalance ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->creditBalance, 'json', $context);
+            $dataArray['credit_balance'] = \is_iterable($normalized_1) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        if (array_key_exists('debtOnResourceCreation', get_object_vars($data)) && null !== ($data->debtOnResourceCreation ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->debtOnResourceCreation, 'json', $context);
+            $dataArray['debt_on_resource_creation'] = \is_iterable($normalized_2) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        if (array_key_exists('virtualMachines', get_object_vars($data)) && null !== ($data->virtualMachines ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->virtualMachines, 'json', $context);
+            $dataArray['virtual_machines'] = \is_iterable($normalized_3) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        if (array_key_exists('virtualMachineMemory', get_object_vars($data)) && null !== ($data->virtualMachineMemory ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->virtualMachineMemory, 'json', $context);
+            $dataArray['virtual_machine_memory'] = \is_iterable($normalized_4) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_4) : $normalized_4;
+        }
+        if (array_key_exists('managedOrganizations', get_object_vars($data)) && null !== ($data->managedOrganizations ?? null)) {
+            $normalized_5 = $this->normalizer->normalize($data->managedOrganizations, 'json', $context);
+            $dataArray['managed_organizations'] = \is_iterable($normalized_5) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_5) : $normalized_5;
+        }
+        if (array_key_exists('unallocatedIpAddresses', get_object_vars($data)) && null !== ($data->unallocatedIpAddresses ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->unallocatedIpAddresses, 'json', $context);
+            $dataArray['unallocated_ip_addresses'] = \is_iterable($normalized_6) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_6) : $normalized_6;
+        }
+        if (array_key_exists('diskSpace', get_object_vars($data)) && null !== ($data->diskSpace ?? null)) {
+            $normalized_7 = $this->normalizer->normalize($data->diskSpace, 'json', $context);
+            $dataArray['disk_space'] = \is_iterable($normalized_7) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_7) : $normalized_7;
+        }
+        if (array_key_exists('securityGroups', get_object_vars($data)) && null !== ($data->securityGroups ?? null)) {
+            $normalized_8 = $this->normalizer->normalize($data->securityGroups, 'json', $context);
+            $dataArray['security_groups'] = \is_iterable($normalized_8) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_8) : $normalized_8;
+        }
+        if (array_key_exists('virtualNetworks', get_object_vars($data)) && null !== ($data->virtualNetworks ?? null)) {
+            $normalized_9 = $this->normalizer->normalize($data->virtualNetworks, 'json', $context);
+            $dataArray['virtual_networks'] = \is_iterable($normalized_9) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_9) : $normalized_9;
+        }
+        if (array_key_exists('loadBalancers', get_object_vars($data)) && null !== ($data->loadBalancers ?? null)) {
+            $normalized_10 = $this->normalizer->normalize($data->loadBalancers, 'json', $context);
+            $dataArray['load_balancers'] = \is_iterable($normalized_10) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_10) : $normalized_10;
+        }
+        if (array_key_exists('dnsZones', get_object_vars($data)) && null !== ($data->dnsZones ?? null)) {
+            $normalized_11 = $this->normalizer->normalize($data->dnsZones, 'json', $context);
+            $dataArray['dns_zones'] = \is_iterable($normalized_11) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_11) : $normalized_11;
+        }
+        if (array_key_exists('certificates', get_object_vars($data)) && null !== ($data->certificates ?? null)) {
+            $normalized_12 = $this->normalizer->normalize($data->certificates, 'json', $context);
+            $dataArray['certificates'] = \is_iterable($normalized_12) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_12) : $normalized_12;
+        }
+        if (array_key_exists('fileStorageVolumes', get_object_vars($data)) && null !== ($data->fileStorageVolumes ?? null)) {
+            $normalized_13 = $this->normalizer->normalize($data->fileStorageVolumes, 'json', $context);
+            $dataArray['file_storage_volumes'] = \is_iterable($normalized_13) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_13) : $normalized_13;
+        }
+        if (array_key_exists('isos', get_object_vars($data)) && null !== ($data->isos ?? null)) {
+            $normalized_14 = $this->normalizer->normalize($data->isos, 'json', $context);
+            $dataArray['isos'] = \is_iterable($normalized_14) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_14) : $normalized_14;
+        }
+        if (array_key_exists('diskIops', get_object_vars($data)) && null !== ($data->diskIops ?? null)) {
+            $normalized_15 = $this->normalizer->normalize($data->diskIops, 'json', $context);
+            $dataArray['disk_iops'] = \is_iterable($normalized_15) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_15) : $normalized_15;
+        }
+        if (array_key_exists('networkSpeed', get_object_vars($data)) && null !== ($data->networkSpeed ?? null)) {
+            $normalized_16 = $this->normalizer->normalize($data->networkSpeed, 'json', $context);
+            $dataArray['network_speed'] = \is_iterable($normalized_16) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_16) : $normalized_16;
+        }
+        if (array_key_exists('maximumContainerRegistrySpace', get_object_vars($data)) && null !== ($data->maximumContainerRegistrySpace ?? null)) {
+            $normalized_17 = $this->normalizer->normalize($data->maximumContainerRegistrySpace, 'json', $context);
+            $dataArray['maximum_container_registry_space'] = \is_iterable($normalized_17) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_17) : $normalized_17;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\PolicyLimits::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\PolicyLimits::class => false];
     }
 }

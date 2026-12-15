@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class LoadBalancersLoadBalancerRulesPostResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class LoadBalancersLoadBalancerRulesPostResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The load balancer rule that has been created.
-     *
-     * @var LoadBalancersLoadBalancerRulesPostResponse200LoadBalancerRule
-     */
-    protected $loadBalancerRule;
-
+    use AdditionalAndPatternProperties;
     /**
      * The load balancer rule that has been created.
      */
-    public function getLoadBalancerRule(): LoadBalancersLoadBalancerRulesPostResponse200LoadBalancerRule
-    {
-        return $this->loadBalancerRule;
-    }
+    public PostLoadBalancerRules200ResponseLoadBalancerRule $loadBalancerRule;
 
-    /**
-     * The load balancer rule that has been created.
-     */
-    public function setLoadBalancerRule(LoadBalancersLoadBalancerRulesPostResponse200LoadBalancerRule $loadBalancerRule): self
+    public function definedProperties(): array
     {
-        $this->initialized['loadBalancerRule'] = true;
-        $this->loadBalancerRule = $loadBalancerRule;
-
-        return $this;
+        return ['loadBalancerRule' => 'load_balancer_rule'];
     }
 }

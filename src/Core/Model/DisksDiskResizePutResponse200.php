@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DisksDiskResizePutResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DisksDiskResizePutResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The disk that has been resized.
-     *
-     * @var DisksDiskResizePutResponse200Disk
-     */
-    protected $disk;
-    /**
-     * @var Task
-     */
-    protected $task;
-
+    use AdditionalAndPatternProperties;
     /**
      * The disk that has been resized.
      */
-    public function getDisk(): DisksDiskResizePutResponse200Disk
+    public PutDiskResize200ResponseDisk $disk;
+    public Task $task;
+
+    public function definedProperties(): array
     {
-        return $this->disk;
-    }
-
-    /**
-     * The disk that has been resized.
-     */
-    public function setDisk(DisksDiskResizePutResponse200Disk $disk): self
-    {
-        $this->initialized['disk'] = true;
-        $this->disk = $disk;
-
-        return $this;
-    }
-
-    public function getTask(): Task
-    {
-        return $this->task;
-    }
-
-    public function setTask(Task $task): self
-    {
-        $this->initialized['task'] = true;
-        $this->task = $task;
-
-        return $this;
+        return ['disk' => 'disk', 'task' => 'task'];
     }
 }

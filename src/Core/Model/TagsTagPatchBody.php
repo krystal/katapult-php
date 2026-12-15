@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class TagsTagPatchBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class TagsTagPatchBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public TagLookup $tag;
+    public TagArguments $properties;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var TagLookup
-     */
-    protected $tag;
-    /**
-     * @var TagArguments
-     */
-    protected $properties;
-
-    public function getTag(): TagLookup
-    {
-        return $this->tag;
-    }
-
-    public function setTag(TagLookup $tag): self
-    {
-        $this->initialized['tag'] = true;
-        $this->tag = $tag;
-
-        return $this;
-    }
-
-    public function getProperties(): TagArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(TagArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
+        return ['tag' => 'tag', 'properties' => 'properties'];
     }
 }

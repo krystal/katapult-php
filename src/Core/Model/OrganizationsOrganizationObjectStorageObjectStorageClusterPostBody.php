@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationObjectStorageObjectStorageClusterPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationsOrganizationObjectStorageObjectStorageClusterPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var OrganizationLookup
-     */
-    protected $organization;
-    /**
-     * @var ObjectStorageClusterLookup
-     */
-    protected $objectStorageCluster;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'organization[]' params are mutually exclusive, only one can be provided.
      */
-    public function getOrganization(): OrganizationLookup
+    public OrganizationLookup $organization;
+    public ObjectStorageClusterLookup $objectStorageCluster;
+
+    public function definedProperties(): array
     {
-        return $this->organization;
-    }
-
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setOrganization(OrganizationLookup $organization): self
-    {
-        $this->initialized['organization'] = true;
-        $this->organization = $organization;
-
-        return $this;
-    }
-
-    public function getObjectStorageCluster(): ObjectStorageClusterLookup
-    {
-        return $this->objectStorageCluster;
-    }
-
-    public function setObjectStorageCluster(ObjectStorageClusterLookup $objectStorageCluster): self
-    {
-        $this->initialized['objectStorageCluster'] = true;
-        $this->objectStorageCluster = $objectStorageCluster;
-
-        return $this;
+        return ['organization' => 'organization', 'objectStorageCluster' => 'object_storage_cluster'];
     }
 }

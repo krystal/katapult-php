@@ -10,83 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetVirtualMachineNetworkInterfacesPartIPAddresses extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GetVirtualMachineNetworkInterfacesPartIPAddresses implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $address;
+    public string $reverseDns;
+    public string $addressWithMask;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $address;
-    /**
-     * @var string
-     */
-    protected $reverseDns;
-    /**
-     * @var string
-     */
-    protected $addressWithMask;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getAddress(): string
-    {
-        return $this->address;
-    }
-
-    public function setAddress(string $address): self
-    {
-        $this->initialized['address'] = true;
-        $this->address = $address;
-
-        return $this;
-    }
-
-    public function getReverseDns(): string
-    {
-        return $this->reverseDns;
-    }
-
-    public function setReverseDns(string $reverseDns): self
-    {
-        $this->initialized['reverseDns'] = true;
-        $this->reverseDns = $reverseDns;
-
-        return $this;
-    }
-
-    public function getAddressWithMask(): string
-    {
-        return $this->addressWithMask;
-    }
-
-    public function setAddressWithMask(string $addressWithMask): self
-    {
-        $this->initialized['addressWithMask'] = true;
-        $this->addressWithMask = $addressWithMask;
-
-        return $this;
+        return ['id' => 'id', 'address' => 'address', 'reverseDns' => 'reverse_dns', 'addressWithMask' => 'address_with_mask'];
     }
 }

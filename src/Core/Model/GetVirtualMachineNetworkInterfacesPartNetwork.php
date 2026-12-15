@@ -10,74 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetVirtualMachineNetworkInterfacesPartNetwork extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GetVirtualMachineNetworkInterfacesPartNetwork implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * The underlying VLAN ID given to this network. Internal use only.
-     *
-     * @var int|null
-     */
-    protected $vlan;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
     /**
      * The underlying VLAN ID given to this network. Internal use only.
      */
-    public function getVlan(): ?int
-    {
-        return $this->vlan;
-    }
+    public ?int $vlan;
 
-    /**
-     * The underlying VLAN ID given to this network. Internal use only.
-     */
-    public function setVlan(?int $vlan): self
+    public function definedProperties(): array
     {
-        $this->initialized['vlan'] = true;
-        $this->vlan = $vlan;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'vlan' => 'vlan'];
     }
 }

@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ContainerRegistryRepositoriesRepositoryDeleteResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ContainerRegistryRepositoriesRepositoryDeleteResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The repository being deleted.
-     *
-     * @var ContainerRegistryRepositoriesRepositoryDeleteResponse200Repository
-     */
-    protected $repository;
-    /**
-     * @var Task
-     */
-    protected $task;
-
+    use AdditionalAndPatternProperties;
     /**
      * The repository being deleted.
      */
-    public function getRepository(): ContainerRegistryRepositoriesRepositoryDeleteResponse200Repository
+    public DeleteContainerRegistryRepository200ResponseRepository $repository;
+    public Task $task;
+
+    public function definedProperties(): array
     {
-        return $this->repository;
-    }
-
-    /**
-     * The repository being deleted.
-     */
-    public function setRepository(ContainerRegistryRepositoriesRepositoryDeleteResponse200Repository $repository): self
-    {
-        $this->initialized['repository'] = true;
-        $this->repository = $repository;
-
-        return $this;
-    }
-
-    public function getTask(): Task
-    {
-        return $this->task;
-    }
-
-    public function setTask(Task $task): self
-    {
-        $this->initialized['task'] = true;
-        $this->task = $task;
-
-        return $this;
+        return ['repository' => 'repository', 'task' => 'task'];
     }
 }

@@ -10,74 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationDiskBackupPoliciesPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationsOrganizationDiskBackupPoliciesPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var OrganizationLookup
-     */
-    protected $organization;
-    /**
-     * @var DiskBackupPolicyTargetArguments
-     */
-    protected $target;
-    /**
-     * @var DiskBackupPolicyArguments
-     */
-    protected $properties;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'organization[]' params are mutually exclusive, only one can be provided.
      */
-    public function getOrganization(): OrganizationLookup
+    public OrganizationLookup $organization;
+    public DiskBackupPolicyTargetArguments $target;
+    public DiskBackupPolicyArguments $properties;
+
+    public function definedProperties(): array
     {
-        return $this->organization;
-    }
-
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setOrganization(OrganizationLookup $organization): self
-    {
-        $this->initialized['organization'] = true;
-        $this->organization = $organization;
-
-        return $this;
-    }
-
-    public function getTarget(): DiskBackupPolicyTargetArguments
-    {
-        return $this->target;
-    }
-
-    public function setTarget(DiskBackupPolicyTargetArguments $target): self
-    {
-        $this->initialized['target'] = true;
-        $this->target = $target;
-
-        return $this;
-    }
-
-    public function getProperties(): DiskBackupPolicyArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(DiskBackupPolicyArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
+        return ['organization' => 'organization', 'target' => 'target', 'properties' => 'properties'];
     }
 }

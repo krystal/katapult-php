@@ -10,86 +10,26 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationDisksPostResponse201 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class OrganizationsOrganizationDisksPostResponse201 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * The disk that has been created.
-     *
-     * @var OrganizationsOrganizationDisksPostResponse201Disk
      */
-    protected $disk;
-    /**
-     * @var Task
-     */
-    protected $task;
+    public PostOrganizationDisks201ResponseDisk $disk;
+    public Task $task;
     /**
      * Annotations for this disk.
      *
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    /**
-     * The disk that has been created.
-     */
-    public function getDisk(): OrganizationsOrganizationDisksPostResponse201Disk
+    public function definedProperties(): array
     {
-        return $this->disk;
-    }
-
-    /**
-     * The disk that has been created.
-     */
-    public function setDisk(OrganizationsOrganizationDisksPostResponse201Disk $disk): self
-    {
-        $this->initialized['disk'] = true;
-        $this->disk = $disk;
-
-        return $this;
-    }
-
-    public function getTask(): Task
-    {
-        return $this->task;
-    }
-
-    public function setTask(Task $task): self
-    {
-        $this->initialized['task'] = true;
-        $this->task = $task;
-
-        return $this;
-    }
-
-    /**
-     * Annotations for this disk.
-     *
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * Annotations for this disk.
-     *
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['disk' => 'disk', 'task' => 'task', 'annotations' => 'annotations'];
     }
 }

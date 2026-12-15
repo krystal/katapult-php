@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class PermissionDenied extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class PermissionDenied implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Additional information regarding the reason why permission was denied.
-     *
-     * @var string|null
-     */
-    protected $details;
-
+    use AdditionalAndPatternProperties;
     /**
      * Additional information regarding the reason why permission was denied.
      */
-    public function getDetails(): ?string
-    {
-        return $this->details;
-    }
+    public ?string $details;
 
-    /**
-     * Additional information regarding the reason why permission was denied.
-     */
-    public function setDetails(?string $details): self
+    public function definedProperties(): array
     {
-        $this->initialized['details'] = true;
-        $this->details = $details;
-
-        return $this;
+        return ['details' => 'details'];
     }
 }

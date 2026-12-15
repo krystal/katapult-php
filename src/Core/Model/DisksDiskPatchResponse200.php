@@ -10,69 +10,25 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DisksDiskPatchResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class DisksDiskPatchResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * The disk that has been updated.
-     *
-     * @var DisksDiskPatchResponse200Disk
      */
-    protected $disk;
+    public PatchDisk200ResponseDisk $disk;
     /**
      * Annotations for this disk.
      *
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    /**
-     * The disk that has been updated.
-     */
-    public function getDisk(): DisksDiskPatchResponse200Disk
+    public function definedProperties(): array
     {
-        return $this->disk;
-    }
-
-    /**
-     * The disk that has been updated.
-     */
-    public function setDisk(DisksDiskPatchResponse200Disk $disk): self
-    {
-        $this->initialized['disk'] = true;
-        $this->disk = $disk;
-
-        return $this;
-    }
-
-    /**
-     * Annotations for this disk.
-     *
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * Annotations for this disk.
-     *
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['disk' => 'disk', 'annotations' => 'annotations'];
     }
 }

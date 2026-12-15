@@ -10,140 +10,25 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class CertificateArguments extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $issuer;
-    /**
-     * @var string
-     */
-    protected $name;
+class CertificateArguments implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $issuer;
+    public string $name;
     /**
      * @var list<string>
      */
-    protected $additionalNames;
-    /**
-     * @var string
-     */
-    protected $authorizationMethod;
-    /**
-     * @var string
-     */
-    protected $certificate;
-    /**
-     * @var string
-     */
-    protected $chain;
-    /**
-     * @var string
-     */
-    protected $privateKey;
+    public array $additionalNames;
+    public string $authorizationMethod;
+    public string $certificate;
+    public string $chain;
+    public string $privateKey;
 
-    public function getIssuer(): string
+    public function definedProperties(): array
     {
-        return $this->issuer;
-    }
-
-    public function setIssuer(string $issuer): self
-    {
-        $this->initialized['issuer'] = true;
-        $this->issuer = $issuer;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getAdditionalNames(): array
-    {
-        return $this->additionalNames;
-    }
-
-    /**
-     * @param list<string> $additionalNames
-     */
-    public function setAdditionalNames(array $additionalNames): self
-    {
-        $this->initialized['additionalNames'] = true;
-        $this->additionalNames = $additionalNames;
-
-        return $this;
-    }
-
-    public function getAuthorizationMethod(): string
-    {
-        return $this->authorizationMethod;
-    }
-
-    public function setAuthorizationMethod(string $authorizationMethod): self
-    {
-        $this->initialized['authorizationMethod'] = true;
-        $this->authorizationMethod = $authorizationMethod;
-
-        return $this;
-    }
-
-    public function getCertificate(): string
-    {
-        return $this->certificate;
-    }
-
-    public function setCertificate(string $certificate): self
-    {
-        $this->initialized['certificate'] = true;
-        $this->certificate = $certificate;
-
-        return $this;
-    }
-
-    public function getChain(): string
-    {
-        return $this->chain;
-    }
-
-    public function setChain(string $chain): self
-    {
-        $this->initialized['chain'] = true;
-        $this->chain = $chain;
-
-        return $this;
-    }
-
-    public function getPrivateKey(): string
-    {
-        return $this->privateKey;
-    }
-
-    public function setPrivateKey(string $privateKey): self
-    {
-        $this->initialized['privateKey'] = true;
-        $this->privateKey = $privateKey;
-
-        return $this;
+        return ['issuer' => 'issuer', 'name' => 'name', 'additionalNames' => 'additional_names', 'authorizationMethod' => 'authorization_method', 'certificate' => 'certificate', 'chain' => 'chain', 'privateKey' => 'private_key'];
     }
 }

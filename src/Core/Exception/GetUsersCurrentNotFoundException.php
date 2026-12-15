@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetUsersCurrentNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseNoUserAssociatedWithIdentityResponse
-     */
-    private $responseNoUserAssociatedWithIdentityResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseNoUserAssociatedWithIdentityResponse $responseNoUserAssociatedWithIdentityResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseNoUserAssociatedWithIdentityResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseNoUserAssociatedWithIdentityResponse $responseNoUserAssociatedWithIdentityResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('There is no user associated with this API token');
-        $this->responseNoUserAssociatedWithIdentityResponse = $responseNoUserAssociatedWithIdentityResponse;
-        $this->response = $response;
     }
 
     public function getResponseNoUserAssociatedWithIdentityResponse(): \KatapultAPI\Core\Model\ResponseNoUserAssociatedWithIdentityResponse
@@ -33,7 +30,7 @@ class GetUsersCurrentNotFoundException extends NotFoundException
         return $this->responseNoUserAssociatedWithIdentityResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

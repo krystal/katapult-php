@@ -10,99 +10,25 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DiskBackupPolicyArguments extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DiskBackupPolicyArguments implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Optional description to help identify the backup policy.
-     *
-     * @var string
-     */
-    protected $description;
-    /**
-     * When true the policy applies to all disks in the organisation. The target argument becomes optional when this is set.
-     *
-     * @var bool
-     */
-    protected $globalPolicy;
-    /**
-     * @var int
-     */
-    protected $retention;
-    /**
-     * @var ScheduleArguments
-     */
-    protected $schedule;
-
+    use AdditionalAndPatternProperties;
     /**
      * Optional description to help identify the backup policy.
      */
-    public function getDescription(): string
-    {
-        return $this->description;
-    }
-
-    /**
-     * Optional description to help identify the backup policy.
-     */
-    public function setDescription(string $description): self
-    {
-        $this->initialized['description'] = true;
-        $this->description = $description;
-
-        return $this;
-    }
-
+    public string $description;
     /**
      * When true the policy applies to all disks in the organisation. The target argument becomes optional when this is set.
      */
-    public function getGlobalPolicy(): bool
+    public bool $globalPolicy;
+    public int $retention;
+    public ScheduleArguments $schedule;
+
+    public function definedProperties(): array
     {
-        return $this->globalPolicy;
-    }
-
-    /**
-     * When true the policy applies to all disks in the organisation. The target argument becomes optional when this is set.
-     */
-    public function setGlobalPolicy(bool $globalPolicy): self
-    {
-        $this->initialized['globalPolicy'] = true;
-        $this->globalPolicy = $globalPolicy;
-
-        return $this;
-    }
-
-    public function getRetention(): int
-    {
-        return $this->retention;
-    }
-
-    public function setRetention(int $retention): self
-    {
-        $this->initialized['retention'] = true;
-        $this->retention = $retention;
-
-        return $this;
-    }
-
-    public function getSchedule(): ScheduleArguments
-    {
-        return $this->schedule;
-    }
-
-    public function setSchedule(ScheduleArguments $schedule): self
-    {
-        $this->initialized['schedule'] = true;
-        $this->schedule = $schedule;
-
-        return $this;
+        return ['description' => 'description', 'globalPolicy' => 'global_policy', 'retention' => 'retention', 'schedule' => 'schedule'];
     }
 }

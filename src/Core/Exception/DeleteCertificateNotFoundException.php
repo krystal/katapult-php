@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class DeleteCertificateNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseCertificateNotFoundResponse
-     */
-    private $responseCertificateNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseCertificateNotFoundResponse $responseCertificateNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseCertificateNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseCertificateNotFoundResponse $responseCertificateNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No certificate was found matching any of the criteria provided in the arguments');
-        $this->responseCertificateNotFoundResponse = $responseCertificateNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseCertificateNotFoundResponse(): \KatapultAPI\Core\Model\ResponseCertificateNotFoundResponse
@@ -33,7 +30,7 @@ class DeleteCertificateNotFoundException extends NotFoundException
         return $this->responseCertificateNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

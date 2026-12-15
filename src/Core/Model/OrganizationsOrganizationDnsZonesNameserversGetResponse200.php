@@ -10,38 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationDnsZonesNameserversGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class OrganizationsOrganizationDnsZonesNameserversGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<string>
      */
-    protected $nameservers;
+    public array $nameservers;
 
-    /**
-     * @return list<string>
-     */
-    public function getNameservers(): array
+    public function definedProperties(): array
     {
-        return $this->nameservers;
-    }
-
-    /**
-     * @param list<string> $nameservers
-     */
-    public function setNameservers(array $nameservers): self
-    {
-        $this->initialized['nameservers'] = true;
-        $this->nameservers = $nameservers;
-
-        return $this;
+        return ['nameservers' => 'nameservers'];
     }
 }

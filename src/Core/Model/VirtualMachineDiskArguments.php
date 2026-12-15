@@ -10,107 +10,28 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachineDiskArguments extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachineDiskArguments implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var bool
-     */
-    protected $boot;
-    /**
-     * Attach the disk during virtual machine start up. Default is true.
-     *
-     * @var bool
-     */
-    protected $attachOnBoot;
-    /**
-     * Attach the disk once built. If the virtual machine is not running the disk will attach when started. Only available when creating disk, existing disks must use the attach endpoint.
-     *
-     * @var bool
-     */
-    protected $attach;
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var VirtualMachineLookup
-     */
-    protected $virtualMachine;
-
-    public function getBoot(): bool
-    {
-        return $this->boot;
-    }
-
-    public function setBoot(bool $boot): self
-    {
-        $this->initialized['boot'] = true;
-        $this->boot = $boot;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public bool $boot;
     /**
      * Attach the disk during virtual machine start up. Default is true.
      */
-    public function getAttachOnBoot(): bool
-    {
-        return $this->attachOnBoot;
-    }
-
-    /**
-     * Attach the disk during virtual machine start up. Default is true.
-     */
-    public function setAttachOnBoot(bool $attachOnBoot): self
-    {
-        $this->initialized['attachOnBoot'] = true;
-        $this->attachOnBoot = $attachOnBoot;
-
-        return $this;
-    }
-
+    public bool $attachOnBoot;
     /**
      * Attach the disk once built. If the virtual machine is not running the disk will attach when started. Only available when creating disk, existing disks must use the attach endpoint.
      */
-    public function getAttach(): bool
-    {
-        return $this->attach;
-    }
-
-    /**
-     * Attach the disk once built. If the virtual machine is not running the disk will attach when started. Only available when creating disk, existing disks must use the attach endpoint.
-     */
-    public function setAttach(bool $attach): self
-    {
-        $this->initialized['attach'] = true;
-        $this->attach = $attach;
-
-        return $this;
-    }
-
+    public bool $attach;
     /**
      * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
      */
-    public function getVirtualMachine(): VirtualMachineLookup
-    {
-        return $this->virtualMachine;
-    }
+    public VirtualMachineLookup $virtualMachine;
 
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setVirtualMachine(VirtualMachineLookup $virtualMachine): self
+    public function definedProperties(): array
     {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
+        return ['boot' => 'boot', 'attachOnBoot' => 'attach_on_boot', 'attach' => 'attach', 'virtualMachine' => 'virtual_machine'];
     }
 }

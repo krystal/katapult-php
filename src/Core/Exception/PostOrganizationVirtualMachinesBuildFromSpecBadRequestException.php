@@ -12,18 +12,25 @@ namespace KatapultAPI\Core\Exception;
 
 class PostOrganizationVirtualMachinesBuildFromSpecBadRequestException extends BadRequestException
 {
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(?\Psr\Http\Message\ResponseInterface $response = null)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\APIAuthenticator400Schema|\KatapultAPI\Core\Model\InvalidSpecXMLSchema
+         */
+        private readonly \KatapultAPI\Core\Model\APIAuthenticator400Schema|\KatapultAPI\Core\Model\InvalidSpecXMLSchema $model,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('400 error response');
-        $this->response = $response;
     }
 
-    public function getResponse(): ?\Psr\Http\Message\ResponseInterface
+    public function getModel(): \KatapultAPI\Core\Model\APIAuthenticator400Schema|\KatapultAPI\Core\Model\InvalidSpecXMLSchema
+    {
+        return $this->model;
+    }
+
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

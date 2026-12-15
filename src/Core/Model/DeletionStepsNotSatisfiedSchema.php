@@ -10,66 +10,18 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DeletionStepsNotSatisfiedSchema extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DeletionStepsNotSatisfiedSchema implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $code;
+    public string $description;
+    public DeletionStepsNotSatisfied $detail;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $code;
-    /**
-     * @var string
-     */
-    protected $description;
-    /**
-     * @var DeletionStepsNotSatisfied
-     */
-    protected $detail;
-
-    public function getCode(): string
-    {
-        return $this->code;
-    }
-
-    public function setCode(string $code): self
-    {
-        $this->initialized['code'] = true;
-        $this->code = $code;
-
-        return $this;
-    }
-
-    public function getDescription(): string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(string $description): self
-    {
-        $this->initialized['description'] = true;
-        $this->description = $description;
-
-        return $this;
-    }
-
-    public function getDetail(): DeletionStepsNotSatisfied
-    {
-        return $this->detail;
-    }
-
-    public function setDetail(DeletionStepsNotSatisfied $detail): self
-    {
-        $this->initialized['detail'] = true;
-        $this->detail = $detail;
-
-        return $this;
+        return ['code' => 'code', 'description' => 'description', 'detail' => 'detail'];
     }
 }

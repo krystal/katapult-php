@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationNetworkSpeedProfilesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OrganizationsOrganizationNetworkSpeedProfilesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The network speed profiles available to this organization.
      *
      * @var list<NetworkSpeedProfile>
      */
-    protected $networkSpeedProfiles;
+    public array $networkSpeedProfiles;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The network speed profiles available to this organization.
-     *
-     * @return list<NetworkSpeedProfile>
-     */
-    public function getNetworkSpeedProfiles(): array
-    {
-        return $this->networkSpeedProfiles;
-    }
-
-    /**
-     * The network speed profiles available to this organization.
-     *
-     * @param list<NetworkSpeedProfile> $networkSpeedProfiles
-     */
-    public function setNetworkSpeedProfiles(array $networkSpeedProfiles): self
-    {
-        $this->initialized['networkSpeedProfiles'] = true;
-        $this->networkSpeedProfiles = $networkSpeedProfiles;
-
-        return $this;
+        return ['pagination' => 'pagination', 'networkSpeedProfiles' => 'network_speed_profiles'];
     }
 }

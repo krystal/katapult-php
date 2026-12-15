@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DiskBackupPoliciesDiskBackupPolicyPatchBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DiskBackupPoliciesDiskBackupPolicyPatchBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public DiskBackupPolicyLookup $diskBackupPolicy;
+    public DiskBackupPolicyArguments $properties;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var DiskBackupPolicyLookup
-     */
-    protected $diskBackupPolicy;
-    /**
-     * @var DiskBackupPolicyArguments
-     */
-    protected $properties;
-
-    public function getDiskBackupPolicy(): DiskBackupPolicyLookup
-    {
-        return $this->diskBackupPolicy;
-    }
-
-    public function setDiskBackupPolicy(DiskBackupPolicyLookup $diskBackupPolicy): self
-    {
-        $this->initialized['diskBackupPolicy'] = true;
-        $this->diskBackupPolicy = $diskBackupPolicy;
-
-        return $this;
-    }
-
-    public function getProperties(): DiskBackupPolicyArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(DiskBackupPolicyArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
+        return ['diskBackupPolicy' => 'disk_backup_policy', 'properties' => 'properties'];
     }
 }

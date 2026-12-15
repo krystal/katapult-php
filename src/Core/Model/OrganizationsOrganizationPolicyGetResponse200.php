@@ -10,106 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationPolicyGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $policyType;
-    /**
-     * @var string|null
-     */
-    protected $policyName;
-    /**
-     * @var PolicyLimits
-     */
-    protected $limits;
-    /**
-     * @var PolicyFeatures
-     */
-    protected $features;
+class OrganizationsOrganizationPolicyGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $policyType;
+    public ?string $policyName;
+    public PolicyLimits $limits;
+    public PolicyFeatures $features;
     /**
      * @var list<string>
      */
-    protected $reasonsForDisallowingResourceCreation;
+    public array $reasonsForDisallowingResourceCreation;
 
-    public function getPolicyType(): string
+    public function definedProperties(): array
     {
-        return $this->policyType;
-    }
-
-    public function setPolicyType(string $policyType): self
-    {
-        $this->initialized['policyType'] = true;
-        $this->policyType = $policyType;
-
-        return $this;
-    }
-
-    public function getPolicyName(): ?string
-    {
-        return $this->policyName;
-    }
-
-    public function setPolicyName(?string $policyName): self
-    {
-        $this->initialized['policyName'] = true;
-        $this->policyName = $policyName;
-
-        return $this;
-    }
-
-    public function getLimits(): PolicyLimits
-    {
-        return $this->limits;
-    }
-
-    public function setLimits(PolicyLimits $limits): self
-    {
-        $this->initialized['limits'] = true;
-        $this->limits = $limits;
-
-        return $this;
-    }
-
-    public function getFeatures(): PolicyFeatures
-    {
-        return $this->features;
-    }
-
-    public function setFeatures(PolicyFeatures $features): self
-    {
-        $this->initialized['features'] = true;
-        $this->features = $features;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getReasonsForDisallowingResourceCreation(): array
-    {
-        return $this->reasonsForDisallowingResourceCreation;
-    }
-
-    /**
-     * @param list<string> $reasonsForDisallowingResourceCreation
-     */
-    public function setReasonsForDisallowingResourceCreation(array $reasonsForDisallowingResourceCreation): self
-    {
-        $this->initialized['reasonsForDisallowingResourceCreation'] = true;
-        $this->reasonsForDisallowingResourceCreation = $reasonsForDisallowingResourceCreation;
-
-        return $this;
+        return ['policyType' => 'policy_type', 'policyName' => 'policy_name', 'limits' => 'limits', 'features' => 'features', 'reasonsForDisallowingResourceCreation' => 'reasons_for_disallowing_resource_creation'];
     }
 }

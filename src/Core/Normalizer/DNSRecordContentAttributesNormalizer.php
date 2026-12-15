@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,405 +20,233 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class DNSRecordContentAttributesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class DNSRecordContentAttributesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\DNSRecordContentAttributes::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\DNSRecordContentAttributes::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\DNSRecordContentAttributes();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('A', $data) && $data['A'] !== null) {
-                $object->setA($this->denormalizer->denormalize($data['A'], \KatapultAPI\Core\Model\DNSRecordContentAttributesA::class, 'json', $context));
-                unset($data['A']);
-            } elseif (\array_key_exists('A', $data) && $data['A'] === null) {
-                $object->setA(null);
-            }
-            if (\array_key_exists('AAAA', $data) && $data['AAAA'] !== null) {
-                $object->setAAAA($this->denormalizer->denormalize($data['AAAA'], \KatapultAPI\Core\Model\DNSRecordContentAttributesAAAA::class, 'json', $context));
-                unset($data['AAAA']);
-            } elseif (\array_key_exists('AAAA', $data) && $data['AAAA'] === null) {
-                $object->setAAAA(null);
-            }
-            if (\array_key_exists('ALIAS', $data) && $data['ALIAS'] !== null) {
-                $object->setALIAS($this->denormalizer->denormalize($data['ALIAS'], \KatapultAPI\Core\Model\DNSRecordContentAttributesALIAS::class, 'json', $context));
-                unset($data['ALIAS']);
-            } elseif (\array_key_exists('ALIAS', $data) && $data['ALIAS'] === null) {
-                $object->setALIAS(null);
-            }
-            if (\array_key_exists('CAA', $data) && $data['CAA'] !== null) {
-                $object->setCAA($this->denormalizer->denormalize($data['CAA'], \KatapultAPI\Core\Model\DNSRecordContentAttributesCAA::class, 'json', $context));
-                unset($data['CAA']);
-            } elseif (\array_key_exists('CAA', $data) && $data['CAA'] === null) {
-                $object->setCAA(null);
-            }
-            if (\array_key_exists('CNAME', $data) && $data['CNAME'] !== null) {
-                $object->setCNAME($this->denormalizer->denormalize($data['CNAME'], \KatapultAPI\Core\Model\DNSRecordContentAttributesCNAME::class, 'json', $context));
-                unset($data['CNAME']);
-            } elseif (\array_key_exists('CNAME', $data) && $data['CNAME'] === null) {
-                $object->setCNAME(null);
-            }
-            if (\array_key_exists('HTTPRedirect', $data) && $data['HTTPRedirect'] !== null) {
-                $object->setHTTPRedirect($this->denormalizer->denormalize($data['HTTPRedirect'], \KatapultAPI\Core\Model\DNSRecordContentAttributesHTTPRedirect::class, 'json', $context));
-                unset($data['HTTPRedirect']);
-            } elseif (\array_key_exists('HTTPRedirect', $data) && $data['HTTPRedirect'] === null) {
-                $object->setHTTPRedirect(null);
-            }
-            if (\array_key_exists('IPS', $data) && $data['IPS'] !== null) {
-                $object->setIPS($this->denormalizer->denormalize($data['IPS'], \KatapultAPI\Core\Model\DNSRecordContentAttributesIPS::class, 'json', $context));
-                unset($data['IPS']);
-            } elseif (\array_key_exists('IPS', $data) && $data['IPS'] === null) {
-                $object->setIPS(null);
-            }
-            if (\array_key_exists('MX', $data) && $data['MX'] !== null) {
-                $object->setMX($this->denormalizer->denormalize($data['MX'], \KatapultAPI\Core\Model\DNSRecordContentAttributesMX::class, 'json', $context));
-                unset($data['MX']);
-            } elseif (\array_key_exists('MX', $data) && $data['MX'] === null) {
-                $object->setMX(null);
-            }
-            if (\array_key_exists('NS', $data) && $data['NS'] !== null) {
-                $object->setNS($this->denormalizer->denormalize($data['NS'], \KatapultAPI\Core\Model\DNSRecordContentAttributesNS::class, 'json', $context));
-                unset($data['NS']);
-            } elseif (\array_key_exists('NS', $data) && $data['NS'] === null) {
-                $object->setNS(null);
-            }
-            if (\array_key_exists('PTR', $data) && $data['PTR'] !== null) {
-                $object->setPTR($this->denormalizer->denormalize($data['PTR'], \KatapultAPI\Core\Model\DNSRecordContentAttributesPTR::class, 'json', $context));
-                unset($data['PTR']);
-            } elseif (\array_key_exists('PTR', $data) && $data['PTR'] === null) {
-                $object->setPTR(null);
-            }
-            if (\array_key_exists('SOA', $data) && $data['SOA'] !== null) {
-                $values = new \ArrayObject([], \ArrayObject::ARRAY_AS_PROPS);
-                foreach ($data['SOA'] as $key => $value) {
-                    $values[$key] = $value;
-                }
-                $object->setSOA($values);
-                unset($data['SOA']);
-            } elseif (\array_key_exists('SOA', $data) && $data['SOA'] === null) {
-                $object->setSOA(null);
-            }
-            if (\array_key_exists('SRV', $data) && $data['SRV'] !== null) {
-                $object->setSRV($this->denormalizer->denormalize($data['SRV'], \KatapultAPI\Core\Model\DNSRecordContentAttributesSRV::class, 'json', $context));
-                unset($data['SRV']);
-            } elseif (\array_key_exists('SRV', $data) && $data['SRV'] === null) {
-                $object->setSRV(null);
-            }
-            if (\array_key_exists('SSHFP', $data) && $data['SSHFP'] !== null) {
-                $object->setSSHFP($this->denormalizer->denormalize($data['SSHFP'], \KatapultAPI\Core\Model\DNSRecordContentAttributesSSHFP::class, 'json', $context));
-                unset($data['SSHFP']);
-            } elseif (\array_key_exists('SSHFP', $data) && $data['SSHFP'] === null) {
-                $object->setSSHFP(null);
-            }
-            if (\array_key_exists('TXT', $data) && $data['TXT'] !== null) {
-                $object->setTXT($this->denormalizer->denormalize($data['TXT'], \KatapultAPI\Core\Model\DNSRecordContentAttributesTXT::class, 'json', $context));
-                unset($data['TXT']);
-            } elseif (\array_key_exists('TXT', $data) && $data['TXT'] === null) {
-                $object->setTXT(null);
-            }
-            if (\array_key_exists('VirtualMachine', $data) && $data['VirtualMachine'] !== null) {
-                $object->setVirtualMachine($this->denormalizer->denormalize($data['VirtualMachine'], \KatapultAPI\Core\Model\DNSRecordContentAttributesVirtualMachine::class, 'json', $context));
-                unset($data['VirtualMachine']);
-            } elseif (\array_key_exists('VirtualMachine', $data) && $data['VirtualMachine'] === null) {
-                $object->setVirtualMachine(null);
-            }
-            foreach ($data as $key_1 => $value_1) {
-                if (preg_match('/.*/', (string) $key_1)) {
-                    $object[$key_1] = $value_1;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('a') && null !== $object->getA()) {
-                $data['A'] = $this->normalizer->normalize($object->getA(), 'json', $context);
-            }
-            if ($object->isInitialized('aAAA') && null !== $object->getAAAA()) {
-                $data['AAAA'] = $this->normalizer->normalize($object->getAAAA(), 'json', $context);
-            }
-            if ($object->isInitialized('aLIAS') && null !== $object->getALIAS()) {
-                $data['ALIAS'] = $this->normalizer->normalize($object->getALIAS(), 'json', $context);
-            }
-            if ($object->isInitialized('cAA') && null !== $object->getCAA()) {
-                $data['CAA'] = $this->normalizer->normalize($object->getCAA(), 'json', $context);
-            }
-            if ($object->isInitialized('cNAME') && null !== $object->getCNAME()) {
-                $data['CNAME'] = $this->normalizer->normalize($object->getCNAME(), 'json', $context);
-            }
-            if ($object->isInitialized('hTTPRedirect') && null !== $object->getHTTPRedirect()) {
-                $data['HTTPRedirect'] = $this->normalizer->normalize($object->getHTTPRedirect(), 'json', $context);
-            }
-            if ($object->isInitialized('iPS') && null !== $object->getIPS()) {
-                $data['IPS'] = $this->normalizer->normalize($object->getIPS(), 'json', $context);
-            }
-            if ($object->isInitialized('mX') && null !== $object->getMX()) {
-                $data['MX'] = $this->normalizer->normalize($object->getMX(), 'json', $context);
-            }
-            if ($object->isInitialized('nS') && null !== $object->getNS()) {
-                $data['NS'] = $this->normalizer->normalize($object->getNS(), 'json', $context);
-            }
-            if ($object->isInitialized('pTR') && null !== $object->getPTR()) {
-                $data['PTR'] = $this->normalizer->normalize($object->getPTR(), 'json', $context);
-            }
-            if ($object->isInitialized('sOA') && null !== $object->getSOA()) {
-                $values = [];
-                foreach ($object->getSOA() as $key => $value) {
-                    $values[$key] = $value;
-                }
-                $data['SOA'] = $values;
-            }
-            if ($object->isInitialized('sRV') && null !== $object->getSRV()) {
-                $data['SRV'] = $this->normalizer->normalize($object->getSRV(), 'json', $context);
-            }
-            if ($object->isInitialized('sSHFP') && null !== $object->getSSHFP()) {
-                $data['SSHFP'] = $this->normalizer->normalize($object->getSSHFP(), 'json', $context);
-            }
-            if ($object->isInitialized('tXT') && null !== $object->getTXT()) {
-                $data['TXT'] = $this->normalizer->normalize($object->getTXT(), 'json', $context);
-            }
-            if ($object->isInitialized('virtualMachine') && null !== $object->getVirtualMachine()) {
-                $data['VirtualMachine'] = $this->normalizer->normalize($object->getVirtualMachine(), 'json', $context);
-            }
-            foreach ($object as $key_1 => $value_1) {
-                if (preg_match('/.*/', (string) $key_1)) {
-                    $data[$key_1] = $value_1;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\DNSRecordContentAttributes::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\DNSRecordContentAttributes::class;
     }
-} else {
-    class DNSRecordContentAttributesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\DNSRecordContentAttributes::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\DNSRecordContentAttributes::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\DNSRecordContentAttributes::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\DNSRecordContentAttributes();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\DNSRecordContentAttributes();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('A', $data) && $data['A'] !== null) {
-                $object->setA($this->denormalizer->denormalize($data['A'], \KatapultAPI\Core\Model\DNSRecordContentAttributesA::class, 'json', $context));
-                unset($data['A']);
-            } elseif (\array_key_exists('A', $data) && $data['A'] === null) {
-                $object->setA(null);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\DNSRecordContentAttributes::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('A', $data) && $data['A'] !== null) {
+            $object->a = $this->denormalizer->denormalize($data['A'], \KatapultAPI\Core\Model\RecordContentAttributesForA::class, 'json', $context);
+            unset($data['A']);
+        } elseif (\array_key_exists('A', $data)) {
+            $object->a = null;
+            unset($data['A']);
+        }
+        if (\array_key_exists('AAAA', $data) && $data['AAAA'] !== null) {
+            $object->aAAA = $this->denormalizer->denormalize($data['AAAA'], \KatapultAPI\Core\Model\RecordContentAttributesForAAAA::class, 'json', $context);
+            unset($data['AAAA']);
+        } elseif (\array_key_exists('AAAA', $data)) {
+            $object->aAAA = null;
+            unset($data['AAAA']);
+        }
+        if (\array_key_exists('ALIAS', $data) && $data['ALIAS'] !== null) {
+            $object->aLIAS = $this->denormalizer->denormalize($data['ALIAS'], \KatapultAPI\Core\Model\RecordContentAttributesForALIAS::class, 'json', $context);
+            unset($data['ALIAS']);
+        } elseif (\array_key_exists('ALIAS', $data)) {
+            $object->aLIAS = null;
+            unset($data['ALIAS']);
+        }
+        if (\array_key_exists('CAA', $data) && $data['CAA'] !== null) {
+            $object->cAA = $this->denormalizer->denormalize($data['CAA'], \KatapultAPI\Core\Model\RecordContentAttributesForCAA::class, 'json', $context);
+            unset($data['CAA']);
+        } elseif (\array_key_exists('CAA', $data)) {
+            $object->cAA = null;
+            unset($data['CAA']);
+        }
+        if (\array_key_exists('CNAME', $data) && $data['CNAME'] !== null) {
+            $object->cNAME = $this->denormalizer->denormalize($data['CNAME'], \KatapultAPI\Core\Model\RecordContentAttributesForCNAME::class, 'json', $context);
+            unset($data['CNAME']);
+        } elseif (\array_key_exists('CNAME', $data)) {
+            $object->cNAME = null;
+            unset($data['CNAME']);
+        }
+        if (\array_key_exists('HTTPRedirect', $data) && $data['HTTPRedirect'] !== null) {
+            $object->hTTPRedirect = $this->denormalizer->denormalize($data['HTTPRedirect'], \KatapultAPI\Core\Model\RecordContentAttributesForHTTPRedirect::class, 'json', $context);
+            unset($data['HTTPRedirect']);
+        } elseif (\array_key_exists('HTTPRedirect', $data)) {
+            $object->hTTPRedirect = null;
+            unset($data['HTTPRedirect']);
+        }
+        if (\array_key_exists('IPS', $data) && $data['IPS'] !== null) {
+            $object->iPS = $this->denormalizer->denormalize($data['IPS'], \KatapultAPI\Core\Model\RecordContentAttributesForIPS::class, 'json', $context);
+            unset($data['IPS']);
+        } elseif (\array_key_exists('IPS', $data)) {
+            $object->iPS = null;
+            unset($data['IPS']);
+        }
+        if (\array_key_exists('MX', $data) && $data['MX'] !== null) {
+            $object->mX = $this->denormalizer->denormalize($data['MX'], \KatapultAPI\Core\Model\RecordContentAttributesForMX::class, 'json', $context);
+            unset($data['MX']);
+        } elseif (\array_key_exists('MX', $data)) {
+            $object->mX = null;
+            unset($data['MX']);
+        }
+        if (\array_key_exists('NS', $data) && $data['NS'] !== null) {
+            $object->nS = $this->denormalizer->denormalize($data['NS'], \KatapultAPI\Core\Model\RecordContentAttributesForNS::class, 'json', $context);
+            unset($data['NS']);
+        } elseif (\array_key_exists('NS', $data)) {
+            $object->nS = null;
+            unset($data['NS']);
+        }
+        if (\array_key_exists('PTR', $data) && $data['PTR'] !== null) {
+            $object->pTR = $this->denormalizer->denormalize($data['PTR'], \KatapultAPI\Core\Model\RecordContentAttributesForPTR::class, 'json', $context);
+            unset($data['PTR']);
+        } elseif (\array_key_exists('PTR', $data)) {
+            $object->pTR = null;
+            unset($data['PTR']);
+        }
+        if (\array_key_exists('SOA', $data) && $data['SOA'] !== null) {
+            $values = new \KatapultAPI\Core\Runtime\JsonObject();
+            foreach ($data['SOA'] as $key => $value) {
+                $values[$key] = $value;
             }
-            if (\array_key_exists('AAAA', $data) && $data['AAAA'] !== null) {
-                $object->setAAAA($this->denormalizer->denormalize($data['AAAA'], \KatapultAPI\Core\Model\DNSRecordContentAttributesAAAA::class, 'json', $context));
-                unset($data['AAAA']);
-            } elseif (\array_key_exists('AAAA', $data) && $data['AAAA'] === null) {
-                $object->setAAAA(null);
+            $object->sOA = $values;
+            unset($data['SOA']);
+        } elseif (\array_key_exists('SOA', $data)) {
+            $object->sOA = null;
+            unset($data['SOA']);
+        }
+        if (\array_key_exists('SRV', $data) && $data['SRV'] !== null) {
+            $object->sRV = $this->denormalizer->denormalize($data['SRV'], \KatapultAPI\Core\Model\RecordContentAttributesForSRV::class, 'json', $context);
+            unset($data['SRV']);
+        } elseif (\array_key_exists('SRV', $data)) {
+            $object->sRV = null;
+            unset($data['SRV']);
+        }
+        if (\array_key_exists('SSHFP', $data) && $data['SSHFP'] !== null) {
+            $object->sSHFP = $this->denormalizer->denormalize($data['SSHFP'], \KatapultAPI\Core\Model\RecordContentAttributesForSSHFP::class, 'json', $context);
+            unset($data['SSHFP']);
+        } elseif (\array_key_exists('SSHFP', $data)) {
+            $object->sSHFP = null;
+            unset($data['SSHFP']);
+        }
+        if (\array_key_exists('TXT', $data) && $data['TXT'] !== null) {
+            $object->tXT = $this->denormalizer->denormalize($data['TXT'], \KatapultAPI\Core\Model\RecordContentAttributesForTXT::class, 'json', $context);
+            unset($data['TXT']);
+        } elseif (\array_key_exists('TXT', $data)) {
+            $object->tXT = null;
+            unset($data['TXT']);
+        }
+        if (\array_key_exists('VirtualMachine', $data) && $data['VirtualMachine'] !== null) {
+            $object->virtualMachine = $this->denormalizer->denormalize($data['VirtualMachine'], \KatapultAPI\Core\Model\RecordContentAttributesForVirtualMachine::class, 'json', $context);
+            unset($data['VirtualMachine']);
+        } elseif (\array_key_exists('VirtualMachine', $data)) {
+            $object->virtualMachine = null;
+            unset($data['VirtualMachine']);
+        }
+        foreach ($data as $key_1 => $value_1) {
+            if (preg_match('/.*/', (string) $key_1)) {
+                $object[$key_1] = $value_1;
             }
-            if (\array_key_exists('ALIAS', $data) && $data['ALIAS'] !== null) {
-                $object->setALIAS($this->denormalizer->denormalize($data['ALIAS'], \KatapultAPI\Core\Model\DNSRecordContentAttributesALIAS::class, 'json', $context));
-                unset($data['ALIAS']);
-            } elseif (\array_key_exists('ALIAS', $data) && $data['ALIAS'] === null) {
-                $object->setALIAS(null);
-            }
-            if (\array_key_exists('CAA', $data) && $data['CAA'] !== null) {
-                $object->setCAA($this->denormalizer->denormalize($data['CAA'], \KatapultAPI\Core\Model\DNSRecordContentAttributesCAA::class, 'json', $context));
-                unset($data['CAA']);
-            } elseif (\array_key_exists('CAA', $data) && $data['CAA'] === null) {
-                $object->setCAA(null);
-            }
-            if (\array_key_exists('CNAME', $data) && $data['CNAME'] !== null) {
-                $object->setCNAME($this->denormalizer->denormalize($data['CNAME'], \KatapultAPI\Core\Model\DNSRecordContentAttributesCNAME::class, 'json', $context));
-                unset($data['CNAME']);
-            } elseif (\array_key_exists('CNAME', $data) && $data['CNAME'] === null) {
-                $object->setCNAME(null);
-            }
-            if (\array_key_exists('HTTPRedirect', $data) && $data['HTTPRedirect'] !== null) {
-                $object->setHTTPRedirect($this->denormalizer->denormalize($data['HTTPRedirect'], \KatapultAPI\Core\Model\DNSRecordContentAttributesHTTPRedirect::class, 'json', $context));
-                unset($data['HTTPRedirect']);
-            } elseif (\array_key_exists('HTTPRedirect', $data) && $data['HTTPRedirect'] === null) {
-                $object->setHTTPRedirect(null);
-            }
-            if (\array_key_exists('IPS', $data) && $data['IPS'] !== null) {
-                $object->setIPS($this->denormalizer->denormalize($data['IPS'], \KatapultAPI\Core\Model\DNSRecordContentAttributesIPS::class, 'json', $context));
-                unset($data['IPS']);
-            } elseif (\array_key_exists('IPS', $data) && $data['IPS'] === null) {
-                $object->setIPS(null);
-            }
-            if (\array_key_exists('MX', $data) && $data['MX'] !== null) {
-                $object->setMX($this->denormalizer->denormalize($data['MX'], \KatapultAPI\Core\Model\DNSRecordContentAttributesMX::class, 'json', $context));
-                unset($data['MX']);
-            } elseif (\array_key_exists('MX', $data) && $data['MX'] === null) {
-                $object->setMX(null);
-            }
-            if (\array_key_exists('NS', $data) && $data['NS'] !== null) {
-                $object->setNS($this->denormalizer->denormalize($data['NS'], \KatapultAPI\Core\Model\DNSRecordContentAttributesNS::class, 'json', $context));
-                unset($data['NS']);
-            } elseif (\array_key_exists('NS', $data) && $data['NS'] === null) {
-                $object->setNS(null);
-            }
-            if (\array_key_exists('PTR', $data) && $data['PTR'] !== null) {
-                $object->setPTR($this->denormalizer->denormalize($data['PTR'], \KatapultAPI\Core\Model\DNSRecordContentAttributesPTR::class, 'json', $context));
-                unset($data['PTR']);
-            } elseif (\array_key_exists('PTR', $data) && $data['PTR'] === null) {
-                $object->setPTR(null);
-            }
-            if (\array_key_exists('SOA', $data) && $data['SOA'] !== null) {
-                $values = new \ArrayObject([], \ArrayObject::ARRAY_AS_PROPS);
-                foreach ($data['SOA'] as $key => $value) {
-                    $values[$key] = $value;
-                }
-                $object->setSOA($values);
-                unset($data['SOA']);
-            } elseif (\array_key_exists('SOA', $data) && $data['SOA'] === null) {
-                $object->setSOA(null);
-            }
-            if (\array_key_exists('SRV', $data) && $data['SRV'] !== null) {
-                $object->setSRV($this->denormalizer->denormalize($data['SRV'], \KatapultAPI\Core\Model\DNSRecordContentAttributesSRV::class, 'json', $context));
-                unset($data['SRV']);
-            } elseif (\array_key_exists('SRV', $data) && $data['SRV'] === null) {
-                $object->setSRV(null);
-            }
-            if (\array_key_exists('SSHFP', $data) && $data['SSHFP'] !== null) {
-                $object->setSSHFP($this->denormalizer->denormalize($data['SSHFP'], \KatapultAPI\Core\Model\DNSRecordContentAttributesSSHFP::class, 'json', $context));
-                unset($data['SSHFP']);
-            } elseif (\array_key_exists('SSHFP', $data) && $data['SSHFP'] === null) {
-                $object->setSSHFP(null);
-            }
-            if (\array_key_exists('TXT', $data) && $data['TXT'] !== null) {
-                $object->setTXT($this->denormalizer->denormalize($data['TXT'], \KatapultAPI\Core\Model\DNSRecordContentAttributesTXT::class, 'json', $context));
-                unset($data['TXT']);
-            } elseif (\array_key_exists('TXT', $data) && $data['TXT'] === null) {
-                $object->setTXT(null);
-            }
-            if (\array_key_exists('VirtualMachine', $data) && $data['VirtualMachine'] !== null) {
-                $object->setVirtualMachine($this->denormalizer->denormalize($data['VirtualMachine'], \KatapultAPI\Core\Model\DNSRecordContentAttributesVirtualMachine::class, 'json', $context));
-                unset($data['VirtualMachine']);
-            } elseif (\array_key_exists('VirtualMachine', $data) && $data['VirtualMachine'] === null) {
-                $object->setVirtualMachine(null);
-            }
-            foreach ($data as $key_1 => $value_1) {
-                if (preg_match('/.*/', (string) $key_1)) {
-                    $object[$key_1] = $value_1;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('a') && null !== $object->getA()) {
-                $data['A'] = $this->normalizer->normalize($object->getA(), 'json', $context);
-            }
-            if ($object->isInitialized('aAAA') && null !== $object->getAAAA()) {
-                $data['AAAA'] = $this->normalizer->normalize($object->getAAAA(), 'json', $context);
-            }
-            if ($object->isInitialized('aLIAS') && null !== $object->getALIAS()) {
-                $data['ALIAS'] = $this->normalizer->normalize($object->getALIAS(), 'json', $context);
-            }
-            if ($object->isInitialized('cAA') && null !== $object->getCAA()) {
-                $data['CAA'] = $this->normalizer->normalize($object->getCAA(), 'json', $context);
-            }
-            if ($object->isInitialized('cNAME') && null !== $object->getCNAME()) {
-                $data['CNAME'] = $this->normalizer->normalize($object->getCNAME(), 'json', $context);
-            }
-            if ($object->isInitialized('hTTPRedirect') && null !== $object->getHTTPRedirect()) {
-                $data['HTTPRedirect'] = $this->normalizer->normalize($object->getHTTPRedirect(), 'json', $context);
-            }
-            if ($object->isInitialized('iPS') && null !== $object->getIPS()) {
-                $data['IPS'] = $this->normalizer->normalize($object->getIPS(), 'json', $context);
-            }
-            if ($object->isInitialized('mX') && null !== $object->getMX()) {
-                $data['MX'] = $this->normalizer->normalize($object->getMX(), 'json', $context);
-            }
-            if ($object->isInitialized('nS') && null !== $object->getNS()) {
-                $data['NS'] = $this->normalizer->normalize($object->getNS(), 'json', $context);
-            }
-            if ($object->isInitialized('pTR') && null !== $object->getPTR()) {
-                $data['PTR'] = $this->normalizer->normalize($object->getPTR(), 'json', $context);
-            }
-            if ($object->isInitialized('sOA') && null !== $object->getSOA()) {
-                $values = [];
-                foreach ($object->getSOA() as $key => $value) {
-                    $values[$key] = $value;
-                }
-                $data['SOA'] = $values;
-            }
-            if ($object->isInitialized('sRV') && null !== $object->getSRV()) {
-                $data['SRV'] = $this->normalizer->normalize($object->getSRV(), 'json', $context);
-            }
-            if ($object->isInitialized('sSHFP') && null !== $object->getSSHFP()) {
-                $data['SSHFP'] = $this->normalizer->normalize($object->getSSHFP(), 'json', $context);
-            }
-            if ($object->isInitialized('tXT') && null !== $object->getTXT()) {
-                $data['TXT'] = $this->normalizer->normalize($object->getTXT(), 'json', $context);
-            }
-            if ($object->isInitialized('virtualMachine') && null !== $object->getVirtualMachine()) {
-                $data['VirtualMachine'] = $this->normalizer->normalize($object->getVirtualMachine(), 'json', $context);
-            }
-            foreach ($object as $key_1 => $value_1) {
-                if (preg_match('/.*/', (string) $key_1)) {
-                    $data[$key_1] = $value_1;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('a', get_object_vars($data)) && null !== ($data->a ?? null)) {
+            $normalized = $this->normalizer->normalize($data->a, 'json', $context);
+            $dataArray['A'] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+        }
+        if (array_key_exists('aAAA', get_object_vars($data)) && null !== ($data->aAAA ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->aAAA, 'json', $context);
+            $dataArray['AAAA'] = \is_iterable($normalized_1) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        if (array_key_exists('aLIAS', get_object_vars($data)) && null !== ($data->aLIAS ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->aLIAS, 'json', $context);
+            $dataArray['ALIAS'] = \is_iterable($normalized_2) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        if (array_key_exists('cAA', get_object_vars($data)) && null !== ($data->cAA ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->cAA, 'json', $context);
+            $dataArray['CAA'] = \is_iterable($normalized_3) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        if (array_key_exists('cNAME', get_object_vars($data)) && null !== ($data->cNAME ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->cNAME, 'json', $context);
+            $dataArray['CNAME'] = \is_iterable($normalized_4) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_4) : $normalized_4;
+        }
+        if (array_key_exists('hTTPRedirect', get_object_vars($data)) && null !== ($data->hTTPRedirect ?? null)) {
+            $normalized_5 = $this->normalizer->normalize($data->hTTPRedirect, 'json', $context);
+            $dataArray['HTTPRedirect'] = \is_iterable($normalized_5) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_5) : $normalized_5;
+        }
+        if (array_key_exists('iPS', get_object_vars($data)) && null !== ($data->iPS ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->iPS, 'json', $context);
+            $dataArray['IPS'] = \is_iterable($normalized_6) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_6) : $normalized_6;
+        }
+        if (array_key_exists('mX', get_object_vars($data)) && null !== ($data->mX ?? null)) {
+            $normalized_7 = $this->normalizer->normalize($data->mX, 'json', $context);
+            $dataArray['MX'] = \is_iterable($normalized_7) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_7) : $normalized_7;
+        }
+        if (array_key_exists('nS', get_object_vars($data)) && null !== ($data->nS ?? null)) {
+            $normalized_8 = $this->normalizer->normalize($data->nS, 'json', $context);
+            $dataArray['NS'] = \is_iterable($normalized_8) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_8) : $normalized_8;
+        }
+        if (array_key_exists('pTR', get_object_vars($data)) && null !== ($data->pTR ?? null)) {
+            $normalized_9 = $this->normalizer->normalize($data->pTR, 'json', $context);
+            $dataArray['PTR'] = \is_iterable($normalized_9) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_9) : $normalized_9;
+        }
+        if (array_key_exists('sOA', get_object_vars($data)) && null !== ($data->sOA ?? null)) {
+            $values = new \KatapultAPI\Core\Runtime\JsonObject();
+            foreach ($data->sOA as $key => $value) {
+                $values[$key] = $value;
+            }
+            $dataArray['SOA'] = $values;
+        }
+        if (array_key_exists('sRV', get_object_vars($data)) && null !== ($data->sRV ?? null)) {
+            $normalized_10 = $this->normalizer->normalize($data->sRV, 'json', $context);
+            $dataArray['SRV'] = \is_iterable($normalized_10) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_10) : $normalized_10;
+        }
+        if (array_key_exists('sSHFP', get_object_vars($data)) && null !== ($data->sSHFP ?? null)) {
+            $normalized_11 = $this->normalizer->normalize($data->sSHFP, 'json', $context);
+            $dataArray['SSHFP'] = \is_iterable($normalized_11) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_11) : $normalized_11;
+        }
+        if (array_key_exists('tXT', get_object_vars($data)) && null !== ($data->tXT ?? null)) {
+            $normalized_12 = $this->normalizer->normalize($data->tXT, 'json', $context);
+            $dataArray['TXT'] = \is_iterable($normalized_12) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_12) : $normalized_12;
+        }
+        if (array_key_exists('virtualMachine', get_object_vars($data)) && null !== ($data->virtualMachine ?? null)) {
+            $normalized_13 = $this->normalizer->normalize($data->virtualMachine, 'json', $context);
+            $dataArray['VirtualMachine'] = \is_iterable($normalized_13) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_13) : $normalized_13;
+        }
+        foreach ($data->additionalPropertyEntries() as $key_1 => $value_1) {
+            if (preg_match('/.*/', (string) $key_1)) {
+                $dataArray[$key_1] = $value_1;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\DNSRecordContentAttributes::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\DNSRecordContentAttributes::class => false];
     }
 }

@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PatchOrganizationConflictException extends ConflictException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseManagedOrganizationRequiredResponse
-     */
-    private $responseManagedOrganizationRequiredResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseManagedOrganizationRequiredResponse $responseManagedOrganizationRequiredResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseManagedOrganizationRequiredResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseManagedOrganizationRequiredResponse $responseManagedOrganizationRequiredResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('Only managed organizations can be updated using this endpoint');
-        $this->responseManagedOrganizationRequiredResponse = $responseManagedOrganizationRequiredResponse;
-        $this->response = $response;
     }
 
     public function getResponseManagedOrganizationRequiredResponse(): \KatapultAPI\Core\Model\ResponseManagedOrganizationRequiredResponse
@@ -33,7 +30,7 @@ class PatchOrganizationConflictException extends ConflictException
         return $this->responseManagedOrganizationRequiredResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

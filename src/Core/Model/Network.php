@@ -10,133 +10,27 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class Network extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class Network implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var string|null
-     */
-    protected $permalink;
-    /**
-     * Indicates if this network is the default network for the data center.
-     *
-     * @var bool
-     */
-    protected $default;
-    /**
-     * @var DataCenter
-     */
-    protected $dataCenter;
-    /**
-     * The underlying VLAN ID given to this network. Internal use only.
-     *
-     * @var int|null
-     */
-    protected $vlan;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getPermalink(): ?string
-    {
-        return $this->permalink;
-    }
-
-    public function setPermalink(?string $permalink): self
-    {
-        $this->initialized['permalink'] = true;
-        $this->permalink = $permalink;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
+    public ?string $permalink;
     /**
      * Indicates if this network is the default network for the data center.
      */
-    public function getDefault(): bool
-    {
-        return $this->default;
-    }
-
-    /**
-     * Indicates if this network is the default network for the data center.
-     */
-    public function setDefault(bool $default): self
-    {
-        $this->initialized['default'] = true;
-        $this->default = $default;
-
-        return $this;
-    }
-
-    public function getDataCenter(): DataCenter
-    {
-        return $this->dataCenter;
-    }
-
-    public function setDataCenter(DataCenter $dataCenter): self
-    {
-        $this->initialized['dataCenter'] = true;
-        $this->dataCenter = $dataCenter;
-
-        return $this;
-    }
-
+    public bool $default;
+    public DataCenter $dataCenter;
     /**
      * The underlying VLAN ID given to this network. Internal use only.
      */
-    public function getVlan(): ?int
-    {
-        return $this->vlan;
-    }
+    public ?int $vlan;
 
-    /**
-     * The underlying VLAN ID given to this network. Internal use only.
-     */
-    public function setVlan(?int $vlan): self
+    public function definedProperties(): array
     {
-        $this->initialized['vlan'] = true;
-        $this->vlan = $vlan;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'permalink' => 'permalink', 'default' => 'default', 'dataCenter' => 'data_center', 'vlan' => 'vlan'];
     }
 }

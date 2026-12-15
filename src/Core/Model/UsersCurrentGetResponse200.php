@@ -10,72 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class UsersCurrentGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var User
-     */
-    protected $user;
+class UsersCurrentGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public User $user;
     /**
      * @var list<GetUsersCurrent200ResponseOrganizations>
      */
-    protected $organizations;
-    /**
-     * @var string|null
-     */
-    protected $apiTokenId;
+    public array $organizations;
+    public ?string $apiTokenId;
 
-    public function getUser(): User
+    public function definedProperties(): array
     {
-        return $this->user;
-    }
-
-    public function setUser(User $user): self
-    {
-        $this->initialized['user'] = true;
-        $this->user = $user;
-
-        return $this;
-    }
-
-    /**
-     * @return list<GetUsersCurrent200ResponseOrganizations>
-     */
-    public function getOrganizations(): array
-    {
-        return $this->organizations;
-    }
-
-    /**
-     * @param list<GetUsersCurrent200ResponseOrganizations> $organizations
-     */
-    public function setOrganizations(array $organizations): self
-    {
-        $this->initialized['organizations'] = true;
-        $this->organizations = $organizations;
-
-        return $this;
-    }
-
-    public function getApiTokenId(): ?string
-    {
-        return $this->apiTokenId;
-    }
-
-    public function setApiTokenId(?string $apiTokenId): self
-    {
-        $this->initialized['apiTokenId'] = true;
-        $this->apiTokenId = $apiTokenId;
-
-        return $this;
+        return ['user' => 'user', 'organizations' => 'organizations', 'apiTokenId' => 'api_token_id'];
     }
 }

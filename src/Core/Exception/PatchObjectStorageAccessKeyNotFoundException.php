@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PatchObjectStorageAccessKeyNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseObjectStorageAccessKeyNotFoundResponse
-     */
-    private $responseObjectStorageAccessKeyNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseObjectStorageAccessKeyNotFoundResponse $responseObjectStorageAccessKeyNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseObjectStorageAccessKeyNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseObjectStorageAccessKeyNotFoundResponse $responseObjectStorageAccessKeyNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No object storage access key was found matching any of the criteria provided in the arguments.');
-        $this->responseObjectStorageAccessKeyNotFoundResponse = $responseObjectStorageAccessKeyNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseObjectStorageAccessKeyNotFoundResponse(): \KatapultAPI\Core\Model\ResponseObjectStorageAccessKeyNotFoundResponse
@@ -33,7 +30,7 @@ class PatchObjectStorageAccessKeyNotFoundException extends NotFoundException
         return $this->responseObjectStorageAccessKeyNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

@@ -15,10 +15,11 @@ class PostOrganizationObjectStorageObjectStorageCluster extends \KatapultAPI\Cor
     use \KatapultAPI\Core\Runtime\Client\EndpointTrait;
 
     /**
+     * Create object storage account.
+     *
      * Create a new object storage account for an organization. Provisioning will be started in the background and can be monitored via the GET account endpoint.
      * ## Scopes
-     * - `object_storage`.
-     *
+     * - `object_storage`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      */
@@ -37,10 +38,10 @@ class PostOrganizationObjectStorageObjectStorageCluster extends \KatapultAPI\Cor
         return '/organizations/organization/object_storage/object_storage_cluster';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostBody) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+            return [['Content-Type' => ['application/json']], \KatapultAPI\Core\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
 
         return [[], null];
@@ -52,7 +53,7 @@ class PostOrganizationObjectStorageObjectStorageCluster extends \KatapultAPI\Cor
     }
 
     /**
-     * @return \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201|null
+     * @return \KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201
      *
      * @throws \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterBadRequestException
      * @throws \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterForbiddenException
@@ -61,39 +62,104 @@ class PostOrganizationObjectStorageObjectStorageCluster extends \KatapultAPI\Cor
      * @throws \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterUnprocessableEntityException
      * @throws \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterTooManyRequestsException
      * @throws \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterServiceUnavailableException
+     * @throws \KatapultAPI\Core\Exception\BadResponseException
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (201 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (201 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterBadRequestException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterBadRequestException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterForbiddenException($response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'unauthorized_network_for_api_token':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+                        case 'invalid_api_token':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidAPITokenSchema', 'json'), $response);
+                        case 'token_owner_suspended':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\TokenOwnerSuspendedSchema', 'json'), $response);
+                        case 'invalid_capabilities_token':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema', 'json'), $response);
+                        case 'scope_not_granted':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema', 'json'), $response);
+                        case 'organization_suspended':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationSuspendedSchema', 'json'), $response);
+                        case 'organization_not_activated':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationNotActivatedSchema', 'json'), $response);
+                        case 'permission_denied':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\PermissionDeniedSchema', 'json'), $response);
+                        case 'resource_creation_restricted':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResourceCreationRestrictedSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (404 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterNotFoundException($response);
+        if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'organization_not_found':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationNotFoundSchema', 'json'), $response);
+                        case 'object_storage_cluster_not_found':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ObjectStorageClusterNotFoundSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationNotFoundSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (406 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterNotAcceptableException($response);
+        if ($contentType !== null && (406 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'object_in_trash':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterNotAcceptableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ObjectInTrashSchema', 'json'), $response);
+                        case 'task_queueing_error':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterNotAcceptableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\TaskQueueingErrorSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterNotAcceptableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ObjectInTrashSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (422 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterUnprocessableEntityException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseValidationErrorResponse', 'json'), $response);
+        if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseValidationErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterTooManyRequestsException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterTooManyRequestsException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterServiceUnavailableException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\PostOrganizationObjectStorageObjectStorageClusterServiceUnavailableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
         }
+        throw new \KatapultAPI\Core\Exception\BadResponseException($status, $body, $response);
     }
 
     public function getAuthenticationScopes(): array
     {
-        return ['OAuth2', 'Authenticator'];
+        return [['OAuth2'], ['Authenticator']];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

@@ -10,63 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationFileStorageVolumesPostResponse201 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class OrganizationsOrganizationFileStorageVolumesPostResponse201 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * The file storage volume.
-     *
-     * @var OrganizationsOrganizationFileStorageVolumesPostResponse201FileStorageVolume
      */
-    protected $fileStorageVolume;
+    public PostOrganizationFileStorageVolumes201ResponseFileStorageVolume $fileStorageVolume;
     /**
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    /**
-     * The file storage volume.
-     */
-    public function getFileStorageVolume(): OrganizationsOrganizationFileStorageVolumesPostResponse201FileStorageVolume
+    public function definedProperties(): array
     {
-        return $this->fileStorageVolume;
-    }
-
-    /**
-     * The file storage volume.
-     */
-    public function setFileStorageVolume(OrganizationsOrganizationFileStorageVolumesPostResponse201FileStorageVolume $fileStorageVolume): self
-    {
-        $this->initialized['fileStorageVolume'] = true;
-        $this->fileStorageVolume = $fileStorageVolume;
-
-        return $this;
-    }
-
-    /**
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['fileStorageVolume' => 'file_storage_volume', 'annotations' => 'annotations'];
     }
 }

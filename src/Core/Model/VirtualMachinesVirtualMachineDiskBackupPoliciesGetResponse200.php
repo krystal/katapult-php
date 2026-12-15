@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinesVirtualMachineDiskBackupPoliciesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class VirtualMachinesVirtualMachineDiskBackupPoliciesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The disk backup policies for the provided virtual machine.
      *
      * @var list<GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicies>
      */
-    protected $diskBackupPolicies;
+    public array $diskBackupPolicies;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The disk backup policies for the provided virtual machine.
-     *
-     * @return list<GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicies>
-     */
-    public function getDiskBackupPolicies(): array
-    {
-        return $this->diskBackupPolicies;
-    }
-
-    /**
-     * The disk backup policies for the provided virtual machine.
-     *
-     * @param list<GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicies> $diskBackupPolicies
-     */
-    public function setDiskBackupPolicies(array $diskBackupPolicies): self
-    {
-        $this->initialized['diskBackupPolicies'] = true;
-        $this->diskBackupPolicies = $diskBackupPolicies;
-
-        return $this;
+        return ['pagination' => 'pagination', 'diskBackupPolicies' => 'disk_backup_policies'];
     }
 }

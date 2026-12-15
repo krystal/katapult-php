@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,345 +20,191 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class GetOrganizationFileStorageVolumes200ResponseFileStorageVolumesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class GetOrganizationFileStorageVolumes200ResponseFileStorageVolumesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('data_center', $data)) {
-                $object->setDataCenter($this->denormalizer->denormalize($data['data_center'], \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumesPartDataCenter::class, 'json', $context));
-                unset($data['data_center']);
-            }
-            if (\array_key_exists('associations', $data)) {
-                $values = [];
-                foreach ($data['associations'] as $value) {
-                    $values[] = $value;
-                }
-                $object->setAssociations($values);
-                unset($data['associations']);
-            }
-            if (\array_key_exists('state', $data)) {
-                $object->setState($data['state']);
-                unset($data['state']);
-            }
-            if (\array_key_exists('nfs_location', $data) && $data['nfs_location'] !== null) {
-                $object->setNfsLocation($data['nfs_location']);
-                unset($data['nfs_location']);
-            } elseif (\array_key_exists('nfs_location', $data) && $data['nfs_location'] === null) {
-                $object->setNfsLocation(null);
-            }
-            if (\array_key_exists('size', $data) && $data['size'] !== null) {
-                $object->setSize($data['size']);
-                unset($data['size']);
-            } elseif (\array_key_exists('size', $data) && $data['size'] === null) {
-                $object->setSize(null);
-            }
-            if (\array_key_exists('technology_generation', $data)) {
-                $object->setTechnologyGeneration($data['technology_generation']);
-                unset($data['technology_generation']);
-            }
-            if (\array_key_exists('atime_update', $data) && $data['atime_update'] !== null) {
-                $object->setAtimeUpdate($data['atime_update']);
-                unset($data['atime_update']);
-            } elseif (\array_key_exists('atime_update', $data) && $data['atime_update'] === null) {
-                $object->setAtimeUpdate(null);
-            }
-            if (\array_key_exists('nfs_root_squash', $data) && $data['nfs_root_squash'] !== null) {
-                $object->setNfsRootSquash($data['nfs_root_squash']);
-                unset($data['nfs_root_squash']);
-            } elseif (\array_key_exists('nfs_root_squash', $data) && $data['nfs_root_squash'] === null) {
-                $object->setNfsRootSquash(null);
-            }
-            if (\array_key_exists('nfs_all_squash', $data) && $data['nfs_all_squash'] !== null) {
-                $object->setNfsAllSquash($data['nfs_all_squash']);
-                unset($data['nfs_all_squash']);
-            } elseif (\array_key_exists('nfs_all_squash', $data) && $data['nfs_all_squash'] === null) {
-                $object->setNfsAllSquash(null);
-            }
-            if (\array_key_exists('nfs_anon_uid', $data) && $data['nfs_anon_uid'] !== null) {
-                $object->setNfsAnonUid($data['nfs_anon_uid']);
-                unset($data['nfs_anon_uid']);
-            } elseif (\array_key_exists('nfs_anon_uid', $data) && $data['nfs_anon_uid'] === null) {
-                $object->setNfsAnonUid(null);
-            }
-            if (\array_key_exists('nfs_anon_gid', $data) && $data['nfs_anon_gid'] !== null) {
-                $object->setNfsAnonGid($data['nfs_anon_gid']);
-                unset($data['nfs_anon_gid']);
-            } elseif (\array_key_exists('nfs_anon_gid', $data) && $data['nfs_anon_gid'] === null) {
-                $object->setNfsAnonGid(null);
-            }
-            foreach ($data as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('dataCenter') && null !== $object->getDataCenter()) {
-                $data['data_center'] = $this->normalizer->normalize($object->getDataCenter(), 'json', $context);
-            }
-            if ($object->isInitialized('associations') && null !== $object->getAssociations()) {
-                $values = [];
-                foreach ($object->getAssociations() as $value) {
-                    $values[] = $value;
-                }
-                $data['associations'] = $values;
-            }
-            if ($object->isInitialized('state') && null !== $object->getState()) {
-                $data['state'] = $object->getState();
-            }
-            if ($object->isInitialized('nfsLocation') && null !== $object->getNfsLocation()) {
-                $data['nfs_location'] = $object->getNfsLocation();
-            }
-            if ($object->isInitialized('size') && null !== $object->getSize()) {
-                $data['size'] = $object->getSize();
-            }
-            if ($object->isInitialized('technologyGeneration') && null !== $object->getTechnologyGeneration()) {
-                $data['technology_generation'] = $object->getTechnologyGeneration();
-            }
-            if ($object->isInitialized('atimeUpdate') && null !== $object->getAtimeUpdate()) {
-                $data['atime_update'] = $object->getAtimeUpdate();
-            }
-            if ($object->isInitialized('nfsRootSquash') && null !== $object->getNfsRootSquash()) {
-                $data['nfs_root_squash'] = $object->getNfsRootSquash();
-            }
-            if ($object->isInitialized('nfsAllSquash') && null !== $object->getNfsAllSquash()) {
-                $data['nfs_all_squash'] = $object->getNfsAllSquash();
-            }
-            if ($object->isInitialized('nfsAnonUid') && null !== $object->getNfsAnonUid()) {
-                $data['nfs_anon_uid'] = $object->getNfsAnonUid();
-            }
-            if ($object->isInitialized('nfsAnonGid') && null !== $object->getNfsAnonGid()) {
-                $data['nfs_anon_gid'] = $object->getNfsAnonGid();
-            }
-            foreach ($object as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class;
     }
-} else {
-    class GetOrganizationFileStorageVolumes200ResponseFileStorageVolumesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('atime_update', $data) && \is_int($data['atime_update'])) {
+            $data['atime_update'] = (bool) $data['atime_update'];
+        }
+        if (\array_key_exists('nfs_root_squash', $data) && \is_int($data['nfs_root_squash'])) {
+            $data['nfs_root_squash'] = (bool) $data['nfs_root_squash'];
+        }
+        if (\array_key_exists('nfs_all_squash', $data) && \is_int($data['nfs_all_squash'])) {
+            $data['nfs_all_squash'] = (bool) $data['nfs_all_squash'];
+        }
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
+            unset($data['id']);
+        }
+        if (\array_key_exists('name', $data)) {
+            $object->name = $data['name'];
+            unset($data['name']);
+        }
+        if (\array_key_exists('data_center', $data)) {
+            $object->dataCenter = $this->denormalizer->denormalize($data['data_center'], \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumesPartDataCenter::class, 'json', $context);
+            unset($data['data_center']);
+        }
+        if (\array_key_exists('associations', $data)) {
+            $values = [];
+            foreach ($data['associations'] as $value) {
+                $values[] = $value;
             }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
+            $object->associations = $values;
+            unset($data['associations']);
+        }
+        if (\array_key_exists('state', $data)) {
+            $object->state = $data['state'];
+            unset($data['state']);
+        }
+        if (\array_key_exists('nfs_location', $data) && $data['nfs_location'] !== null) {
+            $object->nfsLocation = $data['nfs_location'];
+            unset($data['nfs_location']);
+        } elseif (\array_key_exists('nfs_location', $data)) {
+            $object->nfsLocation = null;
+            unset($data['nfs_location']);
+        }
+        if (\array_key_exists('size', $data) && $data['size'] !== null) {
+            $object->size = $data['size'];
+            unset($data['size']);
+        } elseif (\array_key_exists('size', $data)) {
+            $object->size = null;
+            unset($data['size']);
+        }
+        if (\array_key_exists('technology_generation', $data)) {
+            $object->technologyGeneration = $data['technology_generation'];
+            unset($data['technology_generation']);
+        }
+        if (\array_key_exists('atime_update', $data) && $data['atime_update'] !== null) {
+            $object->atimeUpdate = $data['atime_update'];
+            unset($data['atime_update']);
+        } elseif (\array_key_exists('atime_update', $data)) {
+            $object->atimeUpdate = null;
+            unset($data['atime_update']);
+        }
+        if (\array_key_exists('nfs_root_squash', $data) && $data['nfs_root_squash'] !== null) {
+            $object->nfsRootSquash = $data['nfs_root_squash'];
+            unset($data['nfs_root_squash']);
+        } elseif (\array_key_exists('nfs_root_squash', $data)) {
+            $object->nfsRootSquash = null;
+            unset($data['nfs_root_squash']);
+        }
+        if (\array_key_exists('nfs_all_squash', $data) && $data['nfs_all_squash'] !== null) {
+            $object->nfsAllSquash = $data['nfs_all_squash'];
+            unset($data['nfs_all_squash']);
+        } elseif (\array_key_exists('nfs_all_squash', $data)) {
+            $object->nfsAllSquash = null;
+            unset($data['nfs_all_squash']);
+        }
+        if (\array_key_exists('nfs_anon_uid', $data) && $data['nfs_anon_uid'] !== null) {
+            $object->nfsAnonUid = $data['nfs_anon_uid'];
+            unset($data['nfs_anon_uid']);
+        } elseif (\array_key_exists('nfs_anon_uid', $data)) {
+            $object->nfsAnonUid = null;
+            unset($data['nfs_anon_uid']);
+        }
+        if (\array_key_exists('nfs_anon_gid', $data) && $data['nfs_anon_gid'] !== null) {
+            $object->nfsAnonGid = $data['nfs_anon_gid'];
+            unset($data['nfs_anon_gid']);
+        } elseif (\array_key_exists('nfs_anon_gid', $data)) {
+            $object->nfsAnonGid = null;
+            unset($data['nfs_anon_gid']);
+        }
+        foreach ($data as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_1;
             }
-            if (\array_key_exists('data_center', $data)) {
-                $object->setDataCenter($this->denormalizer->denormalize($data['data_center'], \KatapultAPI\Core\Model\GetOrganizationFileStorageVolumesPartDataCenter::class, 'json', $context));
-                unset($data['data_center']);
-            }
-            if (\array_key_exists('associations', $data)) {
-                $values = [];
-                foreach ($data['associations'] as $value) {
-                    $values[] = $value;
-                }
-                $object->setAssociations($values);
-                unset($data['associations']);
-            }
-            if (\array_key_exists('state', $data)) {
-                $object->setState($data['state']);
-                unset($data['state']);
-            }
-            if (\array_key_exists('nfs_location', $data) && $data['nfs_location'] !== null) {
-                $object->setNfsLocation($data['nfs_location']);
-                unset($data['nfs_location']);
-            } elseif (\array_key_exists('nfs_location', $data) && $data['nfs_location'] === null) {
-                $object->setNfsLocation(null);
-            }
-            if (\array_key_exists('size', $data) && $data['size'] !== null) {
-                $object->setSize($data['size']);
-                unset($data['size']);
-            } elseif (\array_key_exists('size', $data) && $data['size'] === null) {
-                $object->setSize(null);
-            }
-            if (\array_key_exists('technology_generation', $data)) {
-                $object->setTechnologyGeneration($data['technology_generation']);
-                unset($data['technology_generation']);
-            }
-            if (\array_key_exists('atime_update', $data) && $data['atime_update'] !== null) {
-                $object->setAtimeUpdate($data['atime_update']);
-                unset($data['atime_update']);
-            } elseif (\array_key_exists('atime_update', $data) && $data['atime_update'] === null) {
-                $object->setAtimeUpdate(null);
-            }
-            if (\array_key_exists('nfs_root_squash', $data) && $data['nfs_root_squash'] !== null) {
-                $object->setNfsRootSquash($data['nfs_root_squash']);
-                unset($data['nfs_root_squash']);
-            } elseif (\array_key_exists('nfs_root_squash', $data) && $data['nfs_root_squash'] === null) {
-                $object->setNfsRootSquash(null);
-            }
-            if (\array_key_exists('nfs_all_squash', $data) && $data['nfs_all_squash'] !== null) {
-                $object->setNfsAllSquash($data['nfs_all_squash']);
-                unset($data['nfs_all_squash']);
-            } elseif (\array_key_exists('nfs_all_squash', $data) && $data['nfs_all_squash'] === null) {
-                $object->setNfsAllSquash(null);
-            }
-            if (\array_key_exists('nfs_anon_uid', $data) && $data['nfs_anon_uid'] !== null) {
-                $object->setNfsAnonUid($data['nfs_anon_uid']);
-                unset($data['nfs_anon_uid']);
-            } elseif (\array_key_exists('nfs_anon_uid', $data) && $data['nfs_anon_uid'] === null) {
-                $object->setNfsAnonUid(null);
-            }
-            if (\array_key_exists('nfs_anon_gid', $data) && $data['nfs_anon_gid'] !== null) {
-                $object->setNfsAnonGid($data['nfs_anon_gid']);
-                unset($data['nfs_anon_gid']);
-            } elseif (\array_key_exists('nfs_anon_gid', $data) && $data['nfs_anon_gid'] === null) {
-                $object->setNfsAnonGid(null);
-            }
-            foreach ($data as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('dataCenter') && null !== $object->getDataCenter()) {
-                $data['data_center'] = $this->normalizer->normalize($object->getDataCenter(), 'json', $context);
-            }
-            if ($object->isInitialized('associations') && null !== $object->getAssociations()) {
-                $values = [];
-                foreach ($object->getAssociations() as $value) {
-                    $values[] = $value;
-                }
-                $data['associations'] = $values;
-            }
-            if ($object->isInitialized('state') && null !== $object->getState()) {
-                $data['state'] = $object->getState();
-            }
-            if ($object->isInitialized('nfsLocation') && null !== $object->getNfsLocation()) {
-                $data['nfs_location'] = $object->getNfsLocation();
-            }
-            if ($object->isInitialized('size') && null !== $object->getSize()) {
-                $data['size'] = $object->getSize();
-            }
-            if ($object->isInitialized('technologyGeneration') && null !== $object->getTechnologyGeneration()) {
-                $data['technology_generation'] = $object->getTechnologyGeneration();
-            }
-            if ($object->isInitialized('atimeUpdate') && null !== $object->getAtimeUpdate()) {
-                $data['atime_update'] = $object->getAtimeUpdate();
-            }
-            if ($object->isInitialized('nfsRootSquash') && null !== $object->getNfsRootSquash()) {
-                $data['nfs_root_squash'] = $object->getNfsRootSquash();
-            }
-            if ($object->isInitialized('nfsAllSquash') && null !== $object->getNfsAllSquash()) {
-                $data['nfs_all_squash'] = $object->getNfsAllSquash();
-            }
-            if ($object->isInitialized('nfsAnonUid') && null !== $object->getNfsAnonUid()) {
-                $data['nfs_anon_uid'] = $object->getNfsAnonUid();
-            }
-            if ($object->isInitialized('nfsAnonGid') && null !== $object->getNfsAnonGid()) {
-                $data['nfs_anon_gid'] = $object->getNfsAnonGid();
-            }
-            foreach ($object as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
+            $dataArray['id'] = $data->id;
+        }
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['name'] = $data->name;
+        }
+        if (array_key_exists('dataCenter', get_object_vars($data)) && null !== ($data->dataCenter ?? null)) {
+            $normalized = $this->normalizer->normalize($data->dataCenter, 'json', $context);
+            $dataArray['data_center'] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+        }
+        if (array_key_exists('associations', get_object_vars($data)) && null !== ($data->associations ?? null)) {
+            $values = [];
+            foreach ($data->associations as $value) {
+                $values[] = $value;
+            }
+            $dataArray['associations'] = $values;
+        }
+        if (array_key_exists('state', get_object_vars($data)) && null !== ($data->state ?? null)) {
+            $dataArray['state'] = $data->state;
+        }
+        if (array_key_exists('nfsLocation', get_object_vars($data)) && null !== ($data->nfsLocation ?? null)) {
+            $dataArray['nfs_location'] = $data->nfsLocation;
+        }
+        if (array_key_exists('size', get_object_vars($data)) && null !== ($data->size ?? null)) {
+            $dataArray['size'] = $data->size;
+        }
+        if (array_key_exists('technologyGeneration', get_object_vars($data)) && null !== ($data->technologyGeneration ?? null)) {
+            $dataArray['technology_generation'] = $data->technologyGeneration;
+        }
+        if (array_key_exists('atimeUpdate', get_object_vars($data)) && null !== ($data->atimeUpdate ?? null)) {
+            $dataArray['atime_update'] = $data->atimeUpdate;
+        }
+        if (array_key_exists('nfsRootSquash', get_object_vars($data)) && null !== ($data->nfsRootSquash ?? null)) {
+            $dataArray['nfs_root_squash'] = $data->nfsRootSquash;
+        }
+        if (array_key_exists('nfsAllSquash', get_object_vars($data)) && null !== ($data->nfsAllSquash ?? null)) {
+            $dataArray['nfs_all_squash'] = $data->nfsAllSquash;
+        }
+        if (array_key_exists('nfsAnonUid', get_object_vars($data)) && null !== ($data->nfsAnonUid ?? null)) {
+            $dataArray['nfs_anon_uid'] = $data->nfsAnonUid;
+        }
+        if (array_key_exists('nfsAnonGid', get_object_vars($data)) && null !== ($data->nfsAnonGid ?? null)) {
+            $dataArray['nfs_anon_gid'] = $data->nfsAnonGid;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_1;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\GetOrganizationFileStorageVolumes200ResponseFileStorageVolumes::class => false];
     }
 }

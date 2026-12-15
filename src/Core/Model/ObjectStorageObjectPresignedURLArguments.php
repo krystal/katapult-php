@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ObjectStorageObjectPresignedURLArguments extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ObjectStorageObjectPresignedURLArguments implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The number of seconds the url should be valid for.
-     *
-     * @var int
-     */
-    protected $expirySeconds;
-
+    use AdditionalAndPatternProperties;
     /**
      * The number of seconds the url should be valid for.
      */
-    public function getExpirySeconds(): int
-    {
-        return $this->expirySeconds;
-    }
+    public int $expirySeconds;
 
-    /**
-     * The number of seconds the url should be valid for.
-     */
-    public function setExpirySeconds(int $expirySeconds): self
+    public function definedProperties(): array
     {
-        $this->initialized['expirySeconds'] = true;
-        $this->expirySeconds = $expirySeconds;
-
-        return $this;
+        return ['expirySeconds' => 'expiry_seconds'];
     }
 }

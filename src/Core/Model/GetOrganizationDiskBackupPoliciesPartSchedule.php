@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetOrganizationDiskBackupPoliciesPartSchedule extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GetOrganizationDiskBackupPoliciesPartSchedule implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $interval;
-    /**
-     * When this schedule will next fire.
-     *
-     * @var int
-     */
-    protected $nextInvocationAt;
-
-    public function getInterval(): string
-    {
-        return $this->interval;
-    }
-
-    public function setInterval(string $interval): self
-    {
-        $this->initialized['interval'] = true;
-        $this->interval = $interval;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public string $interval;
     /**
      * When this schedule will next fire.
      */
-    public function getNextInvocationAt(): int
-    {
-        return $this->nextInvocationAt;
-    }
+    public int $nextInvocationAt;
 
-    /**
-     * When this schedule will next fire.
-     */
-    public function setNextInvocationAt(int $nextInvocationAt): self
+    public function definedProperties(): array
     {
-        $this->initialized['nextInvocationAt'] = true;
-        $this->nextInvocationAt = $nextInvocationAt;
-
-        return $this;
+        return ['interval' => 'interval', 'nextInvocationAt' => 'next_invocation_at'];
     }
 }

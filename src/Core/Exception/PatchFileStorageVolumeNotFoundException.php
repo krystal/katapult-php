@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PatchFileStorageVolumeNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseFileStorageVolumeNotFoundResponse
-     */
-    private $responseFileStorageVolumeNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseFileStorageVolumeNotFoundResponse $responseFileStorageVolumeNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseFileStorageVolumeNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseFileStorageVolumeNotFoundResponse $responseFileStorageVolumeNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No file storage volume was found matching any of the criteria provided in the arguments.');
-        $this->responseFileStorageVolumeNotFoundResponse = $responseFileStorageVolumeNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseFileStorageVolumeNotFoundResponse(): \KatapultAPI\Core\Model\ResponseFileStorageVolumeNotFoundResponse
@@ -33,7 +30,7 @@ class PatchFileStorageVolumeNotFoundException extends NotFoundException
         return $this->responseFileStorageVolumeNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

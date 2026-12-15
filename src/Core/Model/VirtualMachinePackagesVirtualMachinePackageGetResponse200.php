@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinePackagesVirtualMachinePackageGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachinePackagesVirtualMachinePackageGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public VirtualMachinePackage $virtualMachinePackage;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var VirtualMachinePackage
-     */
-    protected $virtualMachinePackage;
-
-    public function getVirtualMachinePackage(): VirtualMachinePackage
-    {
-        return $this->virtualMachinePackage;
-    }
-
-    public function setVirtualMachinePackage(VirtualMachinePackage $virtualMachinePackage): self
-    {
-        $this->initialized['virtualMachinePackage'] = true;
-        $this->virtualMachinePackage = $virtualMachinePackage;
-
-        return $this;
+        return ['virtualMachinePackage' => 'virtual_machine_package'];
     }
 }

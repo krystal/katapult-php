@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,233 +20,122 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class GetLoadBalancerRules200ResponseLoadBalancerRulesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class GetLoadBalancerRules200ResponseLoadBalancerRulesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('algorithm', $data)) {
-                $object->setAlgorithm($data['algorithm']);
-                unset($data['algorithm']);
-            }
-            if (\array_key_exists('destination_port', $data)) {
-                $object->setDestinationPort($data['destination_port']);
-                unset($data['destination_port']);
-            }
-            if (\array_key_exists('listen_port', $data)) {
-                $object->setListenPort($data['listen_port']);
-                unset($data['listen_port']);
-            }
-            if (\array_key_exists('protocol', $data)) {
-                $object->setProtocol($data['protocol']);
-                unset($data['protocol']);
-            }
-            if (\array_key_exists('certificates', $data)) {
-                $values = [];
-                foreach ($data['certificates'] as $value) {
-                    $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\GetLoadBalancerRulesPartCertificates::class, 'json', $context);
-                }
-                $object->setCertificates($values);
-                unset($data['certificates']);
-            }
-            if (\array_key_exists('check_enabled', $data)) {
-                $object->setCheckEnabled($data['check_enabled']);
-                unset($data['check_enabled']);
-            }
-            foreach ($data as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('algorithm') && null !== $object->getAlgorithm()) {
-                $data['algorithm'] = $object->getAlgorithm();
-            }
-            if ($object->isInitialized('destinationPort') && null !== $object->getDestinationPort()) {
-                $data['destination_port'] = $object->getDestinationPort();
-            }
-            if ($object->isInitialized('listenPort') && null !== $object->getListenPort()) {
-                $data['listen_port'] = $object->getListenPort();
-            }
-            if ($object->isInitialized('protocol') && null !== $object->getProtocol()) {
-                $data['protocol'] = $object->getProtocol();
-            }
-            if ($object->isInitialized('certificates') && null !== $object->getCertificates()) {
-                $values = [];
-                foreach ($object->getCertificates() as $value) {
-                    $values[] = $this->normalizer->normalize($value, 'json', $context);
-                }
-                $data['certificates'] = $values;
-            }
-            if ($object->isInitialized('checkEnabled') && null !== $object->getCheckEnabled()) {
-                $data['check_enabled'] = $object->getCheckEnabled();
-            }
-            foreach ($object as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class;
     }
-} else {
-    class GetLoadBalancerRules200ResponseLoadBalancerRulesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('check_enabled', $data) && \is_int($data['check_enabled'])) {
+            $data['check_enabled'] = (bool) $data['check_enabled'];
+        }
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
+            unset($data['id']);
+        }
+        if (\array_key_exists('algorithm', $data)) {
+            $object->algorithm = $data['algorithm'];
+            unset($data['algorithm']);
+        }
+        if (\array_key_exists('destination_port', $data)) {
+            $object->destinationPort = $data['destination_port'];
+            unset($data['destination_port']);
+        }
+        if (\array_key_exists('listen_port', $data)) {
+            $object->listenPort = $data['listen_port'];
+            unset($data['listen_port']);
+        }
+        if (\array_key_exists('protocol', $data)) {
+            $object->protocol = $data['protocol'];
+            unset($data['protocol']);
+        }
+        if (\array_key_exists('certificates', $data)) {
+            $values = [];
+            foreach ($data['certificates'] as $value) {
+                $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\GetLoadBalancerRulesPartCertificates::class, 'json', $context);
             }
-            if (\array_key_exists('algorithm', $data)) {
-                $object->setAlgorithm($data['algorithm']);
-                unset($data['algorithm']);
+            $object->certificates = $values;
+            unset($data['certificates']);
+        }
+        if (\array_key_exists('check_enabled', $data)) {
+            $object->checkEnabled = $data['check_enabled'];
+            unset($data['check_enabled']);
+        }
+        foreach ($data as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_1;
             }
-            if (\array_key_exists('destination_port', $data)) {
-                $object->setDestinationPort($data['destination_port']);
-                unset($data['destination_port']);
-            }
-            if (\array_key_exists('listen_port', $data)) {
-                $object->setListenPort($data['listen_port']);
-                unset($data['listen_port']);
-            }
-            if (\array_key_exists('protocol', $data)) {
-                $object->setProtocol($data['protocol']);
-                unset($data['protocol']);
-            }
-            if (\array_key_exists('certificates', $data)) {
-                $values = [];
-                foreach ($data['certificates'] as $value) {
-                    $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\GetLoadBalancerRulesPartCertificates::class, 'json', $context);
-                }
-                $object->setCertificates($values);
-                unset($data['certificates']);
-            }
-            if (\array_key_exists('check_enabled', $data)) {
-                $object->setCheckEnabled($data['check_enabled']);
-                unset($data['check_enabled']);
-            }
-            foreach ($data as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('algorithm') && null !== $object->getAlgorithm()) {
-                $data['algorithm'] = $object->getAlgorithm();
-            }
-            if ($object->isInitialized('destinationPort') && null !== $object->getDestinationPort()) {
-                $data['destination_port'] = $object->getDestinationPort();
-            }
-            if ($object->isInitialized('listenPort') && null !== $object->getListenPort()) {
-                $data['listen_port'] = $object->getListenPort();
-            }
-            if ($object->isInitialized('protocol') && null !== $object->getProtocol()) {
-                $data['protocol'] = $object->getProtocol();
-            }
-            if ($object->isInitialized('certificates') && null !== $object->getCertificates()) {
-                $values = [];
-                foreach ($object->getCertificates() as $value) {
-                    $values[] = $this->normalizer->normalize($value, 'json', $context);
-                }
-                $data['certificates'] = $values;
-            }
-            if ($object->isInitialized('checkEnabled') && null !== $object->getCheckEnabled()) {
-                $data['check_enabled'] = $object->getCheckEnabled();
-            }
-            foreach ($object as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
+            $dataArray['id'] = $data->id;
+        }
+        if (array_key_exists('algorithm', get_object_vars($data)) && null !== ($data->algorithm ?? null)) {
+            $dataArray['algorithm'] = $data->algorithm;
+        }
+        if (array_key_exists('destinationPort', get_object_vars($data)) && null !== ($data->destinationPort ?? null)) {
+            $dataArray['destination_port'] = $data->destinationPort;
+        }
+        if (array_key_exists('listenPort', get_object_vars($data)) && null !== ($data->listenPort ?? null)) {
+            $dataArray['listen_port'] = $data->listenPort;
+        }
+        if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null)) {
+            $dataArray['protocol'] = $data->protocol;
+        }
+        if (array_key_exists('certificates', get_object_vars($data)) && null !== ($data->certificates ?? null)) {
+            $values = [];
+            foreach ($data->certificates as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['certificates'] = $values;
+        }
+        if (array_key_exists('checkEnabled', get_object_vars($data)) && null !== ($data->checkEnabled ?? null)) {
+            $dataArray['check_enabled'] = $data->checkEnabled;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_1;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\GetLoadBalancerRules200ResponseLoadBalancerRules::class => false];
     }
 }

@@ -10,134 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class TemplateSpecField extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class TemplateSpecField implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $name;
+    public string $type;
+    public string $label;
+    public ?string $description;
+    public bool $required;
+    public ?string $placeholder;
+    public ?string $prefill;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var string
-     */
-    protected $type;
-    /**
-     * @var string
-     */
-    protected $label;
-    /**
-     * @var string|null
-     */
-    protected $description;
-    /**
-     * @var bool
-     */
-    protected $required;
-    /**
-     * @var string|null
-     */
-    protected $placeholder;
-    /**
-     * @var string|null
-     */
-    protected $prefill;
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getType(): string
-    {
-        return $this->type;
-    }
-
-    public function setType(string $type): self
-    {
-        $this->initialized['type'] = true;
-        $this->type = $type;
-
-        return $this;
-    }
-
-    public function getLabel(): string
-    {
-        return $this->label;
-    }
-
-    public function setLabel(string $label): self
-    {
-        $this->initialized['label'] = true;
-        $this->label = $label;
-
-        return $this;
-    }
-
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(?string $description): self
-    {
-        $this->initialized['description'] = true;
-        $this->description = $description;
-
-        return $this;
-    }
-
-    public function getRequired(): bool
-    {
-        return $this->required;
-    }
-
-    public function setRequired(bool $required): self
-    {
-        $this->initialized['required'] = true;
-        $this->required = $required;
-
-        return $this;
-    }
-
-    public function getPlaceholder(): ?string
-    {
-        return $this->placeholder;
-    }
-
-    public function setPlaceholder(?string $placeholder): self
-    {
-        $this->initialized['placeholder'] = true;
-        $this->placeholder = $placeholder;
-
-        return $this;
-    }
-
-    public function getPrefill(): ?string
-    {
-        return $this->prefill;
-    }
-
-    public function setPrefill(?string $prefill): self
-    {
-        $this->initialized['prefill'] = true;
-        $this->prefill = $prefill;
-
-        return $this;
+        return ['name' => 'name', 'type' => 'type', 'label' => 'label', 'description' => 'description', 'required' => 'required', 'placeholder' => 'placeholder', 'prefill' => 'prefill'];
     }
 }

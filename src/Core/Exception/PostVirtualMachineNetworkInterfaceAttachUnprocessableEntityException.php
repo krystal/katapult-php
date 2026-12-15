@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PostVirtualMachineNetworkInterfaceAttachUnprocessableEntityException extends UnprocessableEntityException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponse
-     */
-    private $responseVirtualMachineNetworkInterfaceAlreadyAttachedResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponse $responseVirtualMachineNetworkInterfaceAlreadyAttachedResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponse $responseVirtualMachineNetworkInterfaceAlreadyAttachedResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('The virtual machine network interface is already attached to the virtual machine');
-        $this->responseVirtualMachineNetworkInterfaceAlreadyAttachedResponse = $responseVirtualMachineNetworkInterfaceAlreadyAttachedResponse;
-        $this->response = $response;
     }
 
     public function getResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponse(): \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceAlreadyAttachedResponse
@@ -33,7 +30,7 @@ class PostVirtualMachineNetworkInterfaceAttachUnprocessableEntityException exten
         return $this->responseVirtualMachineNetworkInterfaceAlreadyAttachedResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

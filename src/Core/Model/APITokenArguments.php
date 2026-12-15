@@ -10,95 +10,25 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class APITokenArguments extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class APITokenArguments implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $name;
+    use AdditionalAndPatternProperties;
+    public string $name;
     /**
      * @var list<string>
      */
-    protected $authorizedIpAddresses;
-    /**
-     * @var int
-     */
-    protected $expiresAt;
+    public array $authorizedIpAddresses;
+    public int $expiresAt;
     /**
      * @var list<string>
      */
-    protected $scopes;
+    public array $scopes;
 
-    public function getName(): string
+    public function definedProperties(): array
     {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getAuthorizedIpAddresses(): array
-    {
-        return $this->authorizedIpAddresses;
-    }
-
-    /**
-     * @param list<string> $authorizedIpAddresses
-     */
-    public function setAuthorizedIpAddresses(array $authorizedIpAddresses): self
-    {
-        $this->initialized['authorizedIpAddresses'] = true;
-        $this->authorizedIpAddresses = $authorizedIpAddresses;
-
-        return $this;
-    }
-
-    public function getExpiresAt(): int
-    {
-        return $this->expiresAt;
-    }
-
-    public function setExpiresAt(int $expiresAt): self
-    {
-        $this->initialized['expiresAt'] = true;
-        $this->expiresAt = $expiresAt;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getScopes(): array
-    {
-        return $this->scopes;
-    }
-
-    /**
-     * @param list<string> $scopes
-     */
-    public function setScopes(array $scopes): self
-    {
-        $this->initialized['scopes'] = true;
-        $this->scopes = $scopes;
-
-        return $this;
+        return ['name' => 'name', 'authorizedIpAddresses' => 'authorized_ip_addresses', 'expiresAt' => 'expires_at', 'scopes' => 'scopes'];
     }
 }

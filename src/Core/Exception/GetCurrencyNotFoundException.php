@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetCurrencyNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseCurrencyNotFoundResponse
-     */
-    private $responseCurrencyNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseCurrencyNotFoundResponse $responseCurrencyNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseCurrencyNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseCurrencyNotFoundResponse $responseCurrencyNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No currency was found matching any of the criteria provided in the arguments');
-        $this->responseCurrencyNotFoundResponse = $responseCurrencyNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseCurrencyNotFoundResponse(): \KatapultAPI\Core\Model\ResponseCurrencyNotFoundResponse
@@ -33,7 +30,7 @@ class GetCurrencyNotFoundException extends NotFoundException
         return $this->responseCurrencyNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

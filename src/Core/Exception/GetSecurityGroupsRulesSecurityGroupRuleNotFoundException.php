@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetSecurityGroupsRulesSecurityGroupRuleNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseSecurityGroupRuleNotFoundResponse
-     */
-    private $responseSecurityGroupRuleNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseSecurityGroupRuleNotFoundResponse $responseSecurityGroupRuleNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseSecurityGroupRuleNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseSecurityGroupRuleNotFoundResponse $responseSecurityGroupRuleNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No security group rule was found matching any of the criteria provided in the arguments');
-        $this->responseSecurityGroupRuleNotFoundResponse = $responseSecurityGroupRuleNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseSecurityGroupRuleNotFoundResponse(): \KatapultAPI\Core\Model\ResponseSecurityGroupRuleNotFoundResponse
@@ -33,7 +30,7 @@ class GetSecurityGroupsRulesSecurityGroupRuleNotFoundException extends NotFoundE
         return $this->responseSecurityGroupRuleNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

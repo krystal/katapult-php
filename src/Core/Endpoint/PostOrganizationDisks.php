@@ -15,10 +15,11 @@ class PostOrganizationDisks extends \KatapultAPI\Core\Runtime\Client\BaseEndpoin
     use \KatapultAPI\Core\Runtime\Client\EndpointTrait;
 
     /**
+     * Create disk.
+     *
      * Create a new disk for a given organization.
      * ## Scopes
-     * - `disks`.
-     *
+     * - `disks`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      */
@@ -37,10 +38,10 @@ class PostOrganizationDisks extends \KatapultAPI\Core\Runtime\Client\BaseEndpoin
         return '/organizations/organization/disks';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostBody) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+            return [['Content-Type' => ['application/json']], \KatapultAPI\Core\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
 
         return [[], null];
@@ -52,7 +53,7 @@ class PostOrganizationDisks extends \KatapultAPI\Core\Runtime\Client\BaseEndpoin
     }
 
     /**
-     * @return \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostResponse201|null
+     * @return \KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostResponse201
      *
      * @throws \KatapultAPI\Core\Exception\PostOrganizationDisksBadRequestException
      * @throws \KatapultAPI\Core\Exception\PostOrganizationDisksForbiddenException
@@ -61,39 +62,78 @@ class PostOrganizationDisks extends \KatapultAPI\Core\Runtime\Client\BaseEndpoin
      * @throws \KatapultAPI\Core\Exception\PostOrganizationDisksUnprocessableEntityException
      * @throws \KatapultAPI\Core\Exception\PostOrganizationDisksTooManyRequestsException
      * @throws \KatapultAPI\Core\Exception\PostOrganizationDisksServiceUnavailableException
+     * @throws \KatapultAPI\Core\Exception\BadResponseException
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (201 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostResponse201', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (201 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationsOrganizationDisksPostResponse201', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksBadRequestException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksBadRequestException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksForbiddenException($response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'unauthorized_network_for_api_token':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+                        case 'invalid_api_token':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidAPITokenSchema', 'json'), $response);
+                        case 'token_owner_suspended':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\TokenOwnerSuspendedSchema', 'json'), $response);
+                        case 'invalid_capabilities_token':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema', 'json'), $response);
+                        case 'scope_not_granted':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema', 'json'), $response);
+                        case 'organization_suspended':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationSuspendedSchema', 'json'), $response);
+                        case 'organization_not_activated':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationNotActivatedSchema', 'json'), $response);
+                        case 'permission_denied':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\PermissionDeniedSchema', 'json'), $response);
+                        case 'resource_creation_restricted':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResourceCreationRestrictedSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\PostOrganizationDisksForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (404 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksNotFoundException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse', 'json'), $response);
+        if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (406 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksNotAcceptableException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseTaskQueueingErrorResponse', 'json'), $response);
+        if ($contentType !== null && (406 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksNotAcceptableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseTaskQueueingErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (422 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksUnprocessableEntityException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseValidationErrorResponse', 'json'), $response);
+        if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseValidationErrorResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksTooManyRequestsException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksTooManyRequestsException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksServiceUnavailableException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\PostOrganizationDisksServiceUnavailableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
         }
+        throw new \KatapultAPI\Core\Exception\BadResponseException($status, $body, $response);
     }
 
     public function getAuthenticationScopes(): array
     {
-        return ['OAuth2', 'Authenticator'];
+        return [['OAuth2'], ['Authenticator']];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

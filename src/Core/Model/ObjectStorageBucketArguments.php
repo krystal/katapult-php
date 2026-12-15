@@ -10,180 +10,40 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ObjectStorageBucketArguments extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class ObjectStorageBucketArguments implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * Can only include lowercase alphanumeric characters and hyphens, has to be globally unique.
-     *
-     * @var string
      */
-    protected $name;
+    public string $name;
     /**
      * Optional alternative name/comment.
-     *
-     * @var string
      */
-    protected $label;
+    public string $label;
     /**
      * Whether to serve the bucket as a static website, defaults to false.
-     *
-     * @var bool
      */
-    protected $serveStaticSite;
+    public bool $serveStaticSite;
     /**
      * Optional name of the index html page for a static website (requires public_read).
-     *
-     * @var string
      */
-    protected $staticSiteIndex;
+    public string $staticSiteIndex;
     /**
      * Optional name of the error html page for a static website (requires public_read).
-     *
-     * @var string
      */
-    protected $staticSiteError;
+    public string $staticSiteError;
     /**
      * @var list<string>
      */
-    protected $corsOrigins;
-    /**
-     * @var ObjectStorageBucketACLArguments
-     */
-    protected $accessControlList;
+    public array $corsOrigins;
+    public ObjectStorageBucketACLArguments $accessControlList;
 
-    /**
-     * Can only include lowercase alphanumeric characters and hyphens, has to be globally unique.
-     */
-    public function getName(): string
+    public function definedProperties(): array
     {
-        return $this->name;
-    }
-
-    /**
-     * Can only include lowercase alphanumeric characters and hyphens, has to be globally unique.
-     */
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    /**
-     * Optional alternative name/comment.
-     */
-    public function getLabel(): string
-    {
-        return $this->label;
-    }
-
-    /**
-     * Optional alternative name/comment.
-     */
-    public function setLabel(string $label): self
-    {
-        $this->initialized['label'] = true;
-        $this->label = $label;
-
-        return $this;
-    }
-
-    /**
-     * Whether to serve the bucket as a static website, defaults to false.
-     */
-    public function getServeStaticSite(): bool
-    {
-        return $this->serveStaticSite;
-    }
-
-    /**
-     * Whether to serve the bucket as a static website, defaults to false.
-     */
-    public function setServeStaticSite(bool $serveStaticSite): self
-    {
-        $this->initialized['serveStaticSite'] = true;
-        $this->serveStaticSite = $serveStaticSite;
-
-        return $this;
-    }
-
-    /**
-     * Optional name of the index html page for a static website (requires public_read).
-     */
-    public function getStaticSiteIndex(): string
-    {
-        return $this->staticSiteIndex;
-    }
-
-    /**
-     * Optional name of the index html page for a static website (requires public_read).
-     */
-    public function setStaticSiteIndex(string $staticSiteIndex): self
-    {
-        $this->initialized['staticSiteIndex'] = true;
-        $this->staticSiteIndex = $staticSiteIndex;
-
-        return $this;
-    }
-
-    /**
-     * Optional name of the error html page for a static website (requires public_read).
-     */
-    public function getStaticSiteError(): string
-    {
-        return $this->staticSiteError;
-    }
-
-    /**
-     * Optional name of the error html page for a static website (requires public_read).
-     */
-    public function setStaticSiteError(string $staticSiteError): self
-    {
-        $this->initialized['staticSiteError'] = true;
-        $this->staticSiteError = $staticSiteError;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getCorsOrigins(): array
-    {
-        return $this->corsOrigins;
-    }
-
-    /**
-     * @param list<string> $corsOrigins
-     */
-    public function setCorsOrigins(array $corsOrigins): self
-    {
-        $this->initialized['corsOrigins'] = true;
-        $this->corsOrigins = $corsOrigins;
-
-        return $this;
-    }
-
-    public function getAccessControlList(): ObjectStorageBucketACLArguments
-    {
-        return $this->accessControlList;
-    }
-
-    public function setAccessControlList(ObjectStorageBucketACLArguments $accessControlList): self
-    {
-        $this->initialized['accessControlList'] = true;
-        $this->accessControlList = $accessControlList;
-
-        return $this;
+        return ['name' => 'name', 'label' => 'label', 'serveStaticSite' => 'serve_static_site', 'staticSiteIndex' => 'static_site_index', 'staticSiteError' => 'static_site_error', 'corsOrigins' => 'cors_origins', 'accessControlList' => 'access_control_list'];
     }
 }

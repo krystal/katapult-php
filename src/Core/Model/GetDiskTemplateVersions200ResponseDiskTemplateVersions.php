@@ -10,83 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetDiskTemplateVersions200ResponseDiskTemplateVersions extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GetDiskTemplateVersions200ResponseDiskTemplateVersions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public int $number;
+    public bool $stable;
+    public int $sizeInGb;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var int
-     */
-    protected $number;
-    /**
-     * @var bool
-     */
-    protected $stable;
-    /**
-     * @var int
-     */
-    protected $sizeInGb;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getNumber(): int
-    {
-        return $this->number;
-    }
-
-    public function setNumber(int $number): self
-    {
-        $this->initialized['number'] = true;
-        $this->number = $number;
-
-        return $this;
-    }
-
-    public function getStable(): bool
-    {
-        return $this->stable;
-    }
-
-    public function setStable(bool $stable): self
-    {
-        $this->initialized['stable'] = true;
-        $this->stable = $stable;
-
-        return $this;
-    }
-
-    public function getSizeInGb(): int
-    {
-        return $this->sizeInGb;
-    }
-
-    public function setSizeInGb(int $sizeInGb): self
-    {
-        $this->initialized['sizeInGb'] = true;
-        $this->sizeInGb = $sizeInGb;
-
-        return $this;
+        return ['id' => 'id', 'number' => 'number', 'stable' => 'stable', 'sizeInGb' => 'size_in_gb'];
     }
 }

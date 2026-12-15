@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetVirtualMachinePackageNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseVirtualMachinePackageNotFoundResponse
-     */
-    private $responseVirtualMachinePackageNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseVirtualMachinePackageNotFoundResponse $responseVirtualMachinePackageNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseVirtualMachinePackageNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseVirtualMachinePackageNotFoundResponse $responseVirtualMachinePackageNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No package was found matching any of the criteria provided in the arguments');
-        $this->responseVirtualMachinePackageNotFoundResponse = $responseVirtualMachinePackageNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseVirtualMachinePackageNotFoundResponse(): \KatapultAPI\Core\Model\ResponseVirtualMachinePackageNotFoundResponse
@@ -33,7 +30,7 @@ class GetVirtualMachinePackageNotFoundException extends NotFoundException
         return $this->responseVirtualMachinePackageNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

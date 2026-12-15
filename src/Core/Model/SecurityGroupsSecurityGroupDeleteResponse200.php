@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class SecurityGroupsSecurityGroupDeleteResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class SecurityGroupsSecurityGroupDeleteResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The security group that has been destroyed.
-     *
-     * @var SecurityGroupsSecurityGroupDeleteResponse200SecurityGroup
-     */
-    protected $securityGroup;
-
+    use AdditionalAndPatternProperties;
     /**
      * The security group that has been destroyed.
      */
-    public function getSecurityGroup(): SecurityGroupsSecurityGroupDeleteResponse200SecurityGroup
-    {
-        return $this->securityGroup;
-    }
+    public DeleteSecurityGroup200ResponseSecurityGroup $securityGroup;
 
-    /**
-     * The security group that has been destroyed.
-     */
-    public function setSecurityGroup(SecurityGroupsSecurityGroupDeleteResponse200SecurityGroup $securityGroup): self
+    public function definedProperties(): array
     {
-        $this->initialized['securityGroup'] = true;
-        $this->securityGroup = $securityGroup;
-
-        return $this;
+        return ['securityGroup' => 'security_group'];
     }
 }

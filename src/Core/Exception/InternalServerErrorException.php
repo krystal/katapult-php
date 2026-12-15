@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Exception;
 
-class InternalServerErrorException extends \RuntimeException implements ServerException
+abstract class InternalServerErrorException extends \RuntimeException implements ServerException, WithResponseInterface
 {
     public function __construct(string $message)
     {

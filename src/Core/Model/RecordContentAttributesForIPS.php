@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class RecordContentAttributesForIPS extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class RecordContentAttributesForIPS implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public ?string $ipAddresses;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string|null
-     */
-    protected $ipAddresses;
-
-    public function getIpAddresses(): ?string
-    {
-        return $this->ipAddresses;
-    }
-
-    public function setIpAddresses(?string $ipAddresses): self
-    {
-        $this->initialized['ipAddresses'] = true;
-        $this->ipAddresses = $ipAddresses;
-
-        return $this;
+        return ['ipAddresses' => 'ip_addresses'];
     }
 }

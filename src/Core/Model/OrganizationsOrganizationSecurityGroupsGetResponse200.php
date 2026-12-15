@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationSecurityGroupsGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OrganizationsOrganizationSecurityGroupsGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The security groups owned by this organization.
      *
      * @var list<SecurityGroup>
      */
-    protected $securityGroups;
+    public array $securityGroups;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The security groups owned by this organization.
-     *
-     * @return list<SecurityGroup>
-     */
-    public function getSecurityGroups(): array
-    {
-        return $this->securityGroups;
-    }
-
-    /**
-     * The security groups owned by this organization.
-     *
-     * @param list<SecurityGroup> $securityGroups
-     */
-    public function setSecurityGroups(array $securityGroups): self
-    {
-        $this->initialized['securityGroups'] = true;
-        $this->securityGroups = $securityGroups;
-
-        return $this;
+        return ['pagination' => 'pagination', 'securityGroups' => 'security_groups'];
     }
 }

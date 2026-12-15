@@ -10,472 +10,55 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class PatchVirtualMachine200ResponseVirtualMachine extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var string
-     */
-    protected $hostname;
-    /**
-     * @var string
-     */
-    protected $fqdn;
-    /**
-     * @var string|null
-     */
-    protected $description;
-    /**
-     * @var int
-     */
-    protected $createdAt;
+class PatchVirtualMachine200ResponseVirtualMachine implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
+    public string $hostname;
+    public string $fqdn;
+    public ?string $description;
+    public int $createdAt;
     /**
      * Only returned for 24 hours after the boot disk's installation.
-     *
-     * @var string|null
      */
-    protected $initialRootPassword;
-    /**
-     * @var string
-     */
-    protected $state;
-    /**
-     * @var bool
-     */
-    protected $suspended;
-    /**
-     * @var int|null
-     */
-    protected $suspendedAt;
-    /**
-     * @var Zone
-     */
-    protected $zone;
-    /**
-     * @var Organization
-     */
-    protected $organization;
-    /**
-     * @var PatchVirtualMachine200ResponseVirtualMachineGroup|null
-     */
-    protected $group;
-    /**
-     * @var PatchVirtualMachine200ResponseVirtualMachinePackage|null
-     */
-    protected $package;
-    /**
-     * @var PatchVirtualMachine200ResponseVirtualMachineAttachedIso|null
-     */
-    protected $attachedIso;
-    /**
-     * @var int|null
-     */
-    protected $memoryInGb;
-    /**
-     * @var int|null
-     */
-    protected $cpuCores;
-    /**
-     * @var bool|null
-     */
-    protected $useDedicatedCpus;
-    /**
-     * @var PatchVirtualMachine200ResponseVirtualMachineGpuType|null
-     */
-    protected $gpuType;
+    public ?string $initialRootPassword;
+    public string $state;
+    public bool $suspended;
+    public ?int $suspendedAt;
+    public Zone $zone;
+    public Organization $organization;
+    public ?VirtualMachineGroup $group;
+    public ?VirtualMachinePackage $package;
+    public ?ISO $attachedIso;
+    public ?int $memoryInGb;
+    public ?int $cpuCores;
+    public ?bool $useDedicatedCpus;
+    public ?PatchVirtualMachinePartGPUType $gpuType;
     /**
      * @var list<VirtualMachineGPU>
      */
-    protected $gpus;
+    public array $gpus;
     /**
      * @var list<Tag>
      */
-    protected $tags;
+    public array $tags;
     /**
      * @var list<string>
      */
-    protected $tagNames;
+    public array $tagNames;
     /**
      * @var list<IPAddress>
      */
-    protected $ipAddresses;
-    /**
-     * @var PatchVirtualMachine200ResponseVirtualMachineHypervisor|null
-     */
-    protected $hypervisor;
-    /**
-     * @var PatchVirtualMachine200ResponseVirtualMachineCloudInit|null
-     */
-    protected $cloudInit;
+    public array $ipAddresses;
+    public ?Hypervisor $hypervisor;
+    public ?CloudInit $cloudInit;
 
-    public function getId(): string
+    public function definedProperties(): array
     {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getHostname(): string
-    {
-        return $this->hostname;
-    }
-
-    public function setHostname(string $hostname): self
-    {
-        $this->initialized['hostname'] = true;
-        $this->hostname = $hostname;
-
-        return $this;
-    }
-
-    public function getFqdn(): string
-    {
-        return $this->fqdn;
-    }
-
-    public function setFqdn(string $fqdn): self
-    {
-        $this->initialized['fqdn'] = true;
-        $this->fqdn = $fqdn;
-
-        return $this;
-    }
-
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(?string $description): self
-    {
-        $this->initialized['description'] = true;
-        $this->description = $description;
-
-        return $this;
-    }
-
-    public function getCreatedAt(): int
-    {
-        return $this->createdAt;
-    }
-
-    public function setCreatedAt(int $createdAt): self
-    {
-        $this->initialized['createdAt'] = true;
-        $this->createdAt = $createdAt;
-
-        return $this;
-    }
-
-    /**
-     * Only returned for 24 hours after the boot disk's installation.
-     */
-    public function getInitialRootPassword(): ?string
-    {
-        return $this->initialRootPassword;
-    }
-
-    /**
-     * Only returned for 24 hours after the boot disk's installation.
-     */
-    public function setInitialRootPassword(?string $initialRootPassword): self
-    {
-        $this->initialized['initialRootPassword'] = true;
-        $this->initialRootPassword = $initialRootPassword;
-
-        return $this;
-    }
-
-    public function getState(): string
-    {
-        return $this->state;
-    }
-
-    public function setState(string $state): self
-    {
-        $this->initialized['state'] = true;
-        $this->state = $state;
-
-        return $this;
-    }
-
-    public function getSuspended(): bool
-    {
-        return $this->suspended;
-    }
-
-    public function setSuspended(bool $suspended): self
-    {
-        $this->initialized['suspended'] = true;
-        $this->suspended = $suspended;
-
-        return $this;
-    }
-
-    public function getSuspendedAt(): ?int
-    {
-        return $this->suspendedAt;
-    }
-
-    public function setSuspendedAt(?int $suspendedAt): self
-    {
-        $this->initialized['suspendedAt'] = true;
-        $this->suspendedAt = $suspendedAt;
-
-        return $this;
-    }
-
-    public function getZone(): Zone
-    {
-        return $this->zone;
-    }
-
-    public function setZone(Zone $zone): self
-    {
-        $this->initialized['zone'] = true;
-        $this->zone = $zone;
-
-        return $this;
-    }
-
-    public function getOrganization(): Organization
-    {
-        return $this->organization;
-    }
-
-    public function setOrganization(Organization $organization): self
-    {
-        $this->initialized['organization'] = true;
-        $this->organization = $organization;
-
-        return $this;
-    }
-
-    public function getGroup(): ?PatchVirtualMachine200ResponseVirtualMachineGroup
-    {
-        return $this->group;
-    }
-
-    public function setGroup(?PatchVirtualMachine200ResponseVirtualMachineGroup $group): self
-    {
-        $this->initialized['group'] = true;
-        $this->group = $group;
-
-        return $this;
-    }
-
-    public function getPackage(): ?PatchVirtualMachine200ResponseVirtualMachinePackage
-    {
-        return $this->package;
-    }
-
-    public function setPackage(?PatchVirtualMachine200ResponseVirtualMachinePackage $package): self
-    {
-        $this->initialized['package'] = true;
-        $this->package = $package;
-
-        return $this;
-    }
-
-    public function getAttachedIso(): ?PatchVirtualMachine200ResponseVirtualMachineAttachedIso
-    {
-        return $this->attachedIso;
-    }
-
-    public function setAttachedIso(?PatchVirtualMachine200ResponseVirtualMachineAttachedIso $attachedIso): self
-    {
-        $this->initialized['attachedIso'] = true;
-        $this->attachedIso = $attachedIso;
-
-        return $this;
-    }
-
-    public function getMemoryInGb(): ?int
-    {
-        return $this->memoryInGb;
-    }
-
-    public function setMemoryInGb(?int $memoryInGb): self
-    {
-        $this->initialized['memoryInGb'] = true;
-        $this->memoryInGb = $memoryInGb;
-
-        return $this;
-    }
-
-    public function getCpuCores(): ?int
-    {
-        return $this->cpuCores;
-    }
-
-    public function setCpuCores(?int $cpuCores): self
-    {
-        $this->initialized['cpuCores'] = true;
-        $this->cpuCores = $cpuCores;
-
-        return $this;
-    }
-
-    public function getUseDedicatedCpus(): ?bool
-    {
-        return $this->useDedicatedCpus;
-    }
-
-    public function setUseDedicatedCpus(?bool $useDedicatedCpus): self
-    {
-        $this->initialized['useDedicatedCpus'] = true;
-        $this->useDedicatedCpus = $useDedicatedCpus;
-
-        return $this;
-    }
-
-    public function getGpuType(): ?PatchVirtualMachine200ResponseVirtualMachineGpuType
-    {
-        return $this->gpuType;
-    }
-
-    public function setGpuType(?PatchVirtualMachine200ResponseVirtualMachineGpuType $gpuType): self
-    {
-        $this->initialized['gpuType'] = true;
-        $this->gpuType = $gpuType;
-
-        return $this;
-    }
-
-    /**
-     * @return list<VirtualMachineGPU>
-     */
-    public function getGpus(): array
-    {
-        return $this->gpus;
-    }
-
-    /**
-     * @param list<VirtualMachineGPU> $gpus
-     */
-    public function setGpus(array $gpus): self
-    {
-        $this->initialized['gpus'] = true;
-        $this->gpus = $gpus;
-
-        return $this;
-    }
-
-    /**
-     * @return list<Tag>
-     */
-    public function getTags(): array
-    {
-        return $this->tags;
-    }
-
-    /**
-     * @param list<Tag> $tags
-     */
-    public function setTags(array $tags): self
-    {
-        $this->initialized['tags'] = true;
-        $this->tags = $tags;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getTagNames(): array
-    {
-        return $this->tagNames;
-    }
-
-    /**
-     * @param list<string> $tagNames
-     */
-    public function setTagNames(array $tagNames): self
-    {
-        $this->initialized['tagNames'] = true;
-        $this->tagNames = $tagNames;
-
-        return $this;
-    }
-
-    /**
-     * @return list<IPAddress>
-     */
-    public function getIpAddresses(): array
-    {
-        return $this->ipAddresses;
-    }
-
-    /**
-     * @param list<IPAddress> $ipAddresses
-     */
-    public function setIpAddresses(array $ipAddresses): self
-    {
-        $this->initialized['ipAddresses'] = true;
-        $this->ipAddresses = $ipAddresses;
-
-        return $this;
-    }
-
-    public function getHypervisor(): ?PatchVirtualMachine200ResponseVirtualMachineHypervisor
-    {
-        return $this->hypervisor;
-    }
-
-    public function setHypervisor(?PatchVirtualMachine200ResponseVirtualMachineHypervisor $hypervisor): self
-    {
-        $this->initialized['hypervisor'] = true;
-        $this->hypervisor = $hypervisor;
-
-        return $this;
-    }
-
-    public function getCloudInit(): ?PatchVirtualMachine200ResponseVirtualMachineCloudInit
-    {
-        return $this->cloudInit;
-    }
-
-    public function setCloudInit(?PatchVirtualMachine200ResponseVirtualMachineCloudInit $cloudInit): self
-    {
-        $this->initialized['cloudInit'] = true;
-        $this->cloudInit = $cloudInit;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'hostname' => 'hostname', 'fqdn' => 'fqdn', 'description' => 'description', 'createdAt' => 'created_at', 'initialRootPassword' => 'initial_root_password', 'state' => 'state', 'suspended' => 'suspended', 'suspendedAt' => 'suspended_at', 'zone' => 'zone', 'organization' => 'organization', 'group' => 'group', 'package' => 'package', 'attachedIso' => 'attached_iso', 'memoryInGb' => 'memory_in_gb', 'cpuCores' => 'cpu_cores', 'useDedicatedCpus' => 'use_dedicated_cpus', 'gpuType' => 'gpu_type', 'gpus' => 'gpus', 'tags' => 'tags', 'tagNames' => 'tag_names', 'ipAddresses' => 'ip_addresses', 'hypervisor' => 'hypervisor', 'cloudInit' => 'cloud_init'];
     }
 }

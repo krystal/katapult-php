@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class LoadBalancersLoadBalancerRulesPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class LoadBalancersLoadBalancerRulesPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'load_balancer[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var LoadBalancerLookup
-     */
-    protected $loadBalancer;
-    /**
-     * @var LoadBalancerRuleArguments
-     */
-    protected $properties;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'load_balancer[]' params are mutually exclusive, only one can be provided.
      */
-    public function getLoadBalancer(): LoadBalancerLookup
+    public LoadBalancerLookup $loadBalancer;
+    public LoadBalancerRuleArguments $properties;
+
+    public function definedProperties(): array
     {
-        return $this->loadBalancer;
-    }
-
-    /**
-     * All 'load_balancer[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setLoadBalancer(LoadBalancerLookup $loadBalancer): self
-    {
-        $this->initialized['loadBalancer'] = true;
-        $this->loadBalancer = $loadBalancer;
-
-        return $this;
-    }
-
-    public function getProperties(): LoadBalancerRuleArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(LoadBalancerRuleArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
+        return ['loadBalancer' => 'load_balancer', 'properties' => 'properties'];
     }
 }

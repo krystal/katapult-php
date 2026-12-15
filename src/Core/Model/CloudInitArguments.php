@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class CloudInitArguments extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class CloudInitArguments implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The configuration data provided to the instance by the user.
-     *
-     * @var string
-     */
-    protected $userData;
-
+    use AdditionalAndPatternProperties;
     /**
      * The configuration data provided to the instance by the user.
      */
-    public function getUserData(): string
-    {
-        return $this->userData;
-    }
+    public string $userData;
 
-    /**
-     * The configuration data provided to the instance by the user.
-     */
-    public function setUserData(string $userData): self
+    public function definedProperties(): array
     {
-        $this->initialized['userData'] = true;
-        $this->userData = $userData;
-
-        return $this;
+        return ['userData' => 'user_data'];
     }
 }

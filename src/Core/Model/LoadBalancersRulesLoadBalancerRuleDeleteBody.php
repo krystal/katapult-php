@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class LoadBalancersRulesLoadBalancerRuleDeleteBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class LoadBalancersRulesLoadBalancerRuleDeleteBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public LoadBalancerRuleLookup $loadBalancerRule;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var LoadBalancerRuleLookup
-     */
-    protected $loadBalancerRule;
-
-    public function getLoadBalancerRule(): LoadBalancerRuleLookup
-    {
-        return $this->loadBalancerRule;
-    }
-
-    public function setLoadBalancerRule(LoadBalancerRuleLookup $loadBalancerRule): self
-    {
-        $this->initialized['loadBalancerRule'] = true;
-        $this->loadBalancerRule = $loadBalancerRule;
-
-        return $this;
+        return ['loadBalancerRule' => 'load_balancer_rule'];
     }
 }

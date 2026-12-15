@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,241 +20,124 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class GetSecurityGroupRules200ResponseSecurityGroupRulesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class GetSecurityGroupRules200ResponseSecurityGroupRulesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('direction', $data)) {
-                $object->setDirection($data['direction']);
-                unset($data['direction']);
-            }
-            if (\array_key_exists('protocol', $data)) {
-                $object->setProtocol($data['protocol']);
-                unset($data['protocol']);
-            }
-            if (\array_key_exists('action', $data)) {
-                $object->setAction($data['action']);
-                unset($data['action']);
-            }
-            if (\array_key_exists('ports', $data) && $data['ports'] !== null) {
-                $object->setPorts($data['ports']);
-                unset($data['ports']);
-            } elseif (\array_key_exists('ports', $data) && $data['ports'] === null) {
-                $object->setPorts(null);
-            }
-            if (\array_key_exists('targets', $data)) {
-                $values = [];
-                foreach ($data['targets'] as $value) {
-                    $values[] = $value;
-                }
-                $object->setTargets($values);
-                unset($data['targets']);
-            }
-            if (\array_key_exists('notes', $data) && $data['notes'] !== null) {
-                $object->setNotes($data['notes']);
-                unset($data['notes']);
-            } elseif (\array_key_exists('notes', $data) && $data['notes'] === null) {
-                $object->setNotes(null);
-            }
-            foreach ($data as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('direction') && null !== $object->getDirection()) {
-                $data['direction'] = $object->getDirection();
-            }
-            if ($object->isInitialized('protocol') && null !== $object->getProtocol()) {
-                $data['protocol'] = $object->getProtocol();
-            }
-            if ($object->isInitialized('action') && null !== $object->getAction()) {
-                $data['action'] = $object->getAction();
-            }
-            if ($object->isInitialized('ports') && null !== $object->getPorts()) {
-                $data['ports'] = $object->getPorts();
-            }
-            if ($object->isInitialized('targets') && null !== $object->getTargets()) {
-                $values = [];
-                foreach ($object->getTargets() as $value) {
-                    $values[] = $value;
-                }
-                $data['targets'] = $values;
-            }
-            if ($object->isInitialized('notes') && null !== $object->getNotes()) {
-                $data['notes'] = $object->getNotes();
-            }
-            foreach ($object as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class;
     }
-} else {
-    class GetSecurityGroupRules200ResponseSecurityGroupRulesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
+            unset($data['id']);
+        }
+        if (\array_key_exists('direction', $data)) {
+            $object->direction = $data['direction'];
+            unset($data['direction']);
+        }
+        if (\array_key_exists('protocol', $data)) {
+            $object->protocol = $data['protocol'];
+            unset($data['protocol']);
+        }
+        if (\array_key_exists('action', $data)) {
+            $object->action = $data['action'];
+            unset($data['action']);
+        }
+        if (\array_key_exists('ports', $data) && $data['ports'] !== null) {
+            $object->ports = $data['ports'];
+            unset($data['ports']);
+        } elseif (\array_key_exists('ports', $data)) {
+            $object->ports = null;
+            unset($data['ports']);
+        }
+        if (\array_key_exists('targets', $data)) {
+            $values = [];
+            foreach ($data['targets'] as $value) {
+                $values[] = $value;
             }
-            if (\array_key_exists('direction', $data)) {
-                $object->setDirection($data['direction']);
-                unset($data['direction']);
+            $object->targets = $values;
+            unset($data['targets']);
+        }
+        if (\array_key_exists('notes', $data) && $data['notes'] !== null) {
+            $object->notes = $data['notes'];
+            unset($data['notes']);
+        } elseif (\array_key_exists('notes', $data)) {
+            $object->notes = null;
+            unset($data['notes']);
+        }
+        foreach ($data as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_1;
             }
-            if (\array_key_exists('protocol', $data)) {
-                $object->setProtocol($data['protocol']);
-                unset($data['protocol']);
-            }
-            if (\array_key_exists('action', $data)) {
-                $object->setAction($data['action']);
-                unset($data['action']);
-            }
-            if (\array_key_exists('ports', $data) && $data['ports'] !== null) {
-                $object->setPorts($data['ports']);
-                unset($data['ports']);
-            } elseif (\array_key_exists('ports', $data) && $data['ports'] === null) {
-                $object->setPorts(null);
-            }
-            if (\array_key_exists('targets', $data)) {
-                $values = [];
-                foreach ($data['targets'] as $value) {
-                    $values[] = $value;
-                }
-                $object->setTargets($values);
-                unset($data['targets']);
-            }
-            if (\array_key_exists('notes', $data) && $data['notes'] !== null) {
-                $object->setNotes($data['notes']);
-                unset($data['notes']);
-            } elseif (\array_key_exists('notes', $data) && $data['notes'] === null) {
-                $object->setNotes(null);
-            }
-            foreach ($data as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('direction') && null !== $object->getDirection()) {
-                $data['direction'] = $object->getDirection();
-            }
-            if ($object->isInitialized('protocol') && null !== $object->getProtocol()) {
-                $data['protocol'] = $object->getProtocol();
-            }
-            if ($object->isInitialized('action') && null !== $object->getAction()) {
-                $data['action'] = $object->getAction();
-            }
-            if ($object->isInitialized('ports') && null !== $object->getPorts()) {
-                $data['ports'] = $object->getPorts();
-            }
-            if ($object->isInitialized('targets') && null !== $object->getTargets()) {
-                $values = [];
-                foreach ($object->getTargets() as $value) {
-                    $values[] = $value;
-                }
-                $data['targets'] = $values;
-            }
-            if ($object->isInitialized('notes') && null !== $object->getNotes()) {
-                $data['notes'] = $object->getNotes();
-            }
-            foreach ($object as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
+            $dataArray['id'] = $data->id;
+        }
+        if (array_key_exists('direction', get_object_vars($data)) && null !== ($data->direction ?? null)) {
+            $dataArray['direction'] = $data->direction;
+        }
+        if (array_key_exists('protocol', get_object_vars($data)) && null !== ($data->protocol ?? null)) {
+            $dataArray['protocol'] = $data->protocol;
+        }
+        if (array_key_exists('action', get_object_vars($data)) && null !== ($data->action ?? null)) {
+            $dataArray['action'] = $data->action;
+        }
+        if (array_key_exists('ports', get_object_vars($data)) && null !== ($data->ports ?? null)) {
+            $dataArray['ports'] = $data->ports;
+        }
+        if (array_key_exists('targets', get_object_vars($data)) && null !== ($data->targets ?? null)) {
+            $values = [];
+            foreach ($data->targets as $value) {
+                $values[] = $value;
+            }
+            $dataArray['targets'] = $values;
+        }
+        if (array_key_exists('notes', get_object_vars($data)) && null !== ($data->notes ?? null)) {
+            $dataArray['notes'] = $data->notes;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_1;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\GetSecurityGroupRules200ResponseSecurityGroupRules::class => false];
     }
 }

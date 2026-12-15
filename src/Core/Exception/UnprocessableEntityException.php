@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Exception;
 
-class UnprocessableEntityException extends \RuntimeException implements ClientException
+abstract class UnprocessableEntityException extends \RuntimeException implements ClientException, WithResponseInterface
 {
     public function __construct(string $message)
     {

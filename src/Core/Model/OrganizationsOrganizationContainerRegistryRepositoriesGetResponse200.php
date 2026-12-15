@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationContainerRegistryRepositoriesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OrganizationsOrganizationContainerRegistryRepositoriesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The container registry repositories for the organization.
      *
      * @var list<GetOrganizationContainerRegistryRepositories200ResponseRepositories>
      */
-    protected $repositories;
+    public array $repositories;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The container registry repositories for the organization.
-     *
-     * @return list<GetOrganizationContainerRegistryRepositories200ResponseRepositories>
-     */
-    public function getRepositories(): array
-    {
-        return $this->repositories;
-    }
-
-    /**
-     * The container registry repositories for the organization.
-     *
-     * @param list<GetOrganizationContainerRegistryRepositories200ResponseRepositories> $repositories
-     */
-    public function setRepositories(array $repositories): self
-    {
-        $this->initialized['repositories'] = true;
-        $this->repositories = $repositories;
-
-        return $this;
+        return ['pagination' => 'pagination', 'repositories' => 'repositories'];
     }
 }

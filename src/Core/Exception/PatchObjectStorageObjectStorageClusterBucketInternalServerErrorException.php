@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PatchObjectStorageObjectStorageClusterBucketInternalServerErrorException extends InternalServerErrorException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseMultipleObjectStorageBucketsFoundResponse
-     */
-    private $responseMultipleObjectStorageBucketsFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseMultipleObjectStorageBucketsFoundResponse $responseMultipleObjectStorageBucketsFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseMultipleObjectStorageBucketsFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseMultipleObjectStorageBucketsFoundResponse $responseMultipleObjectStorageBucketsFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('Multiple object storage buckets were found matching the criteria provided in the arguments');
-        $this->responseMultipleObjectStorageBucketsFoundResponse = $responseMultipleObjectStorageBucketsFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseMultipleObjectStorageBucketsFoundResponse(): \KatapultAPI\Core\Model\ResponseMultipleObjectStorageBucketsFoundResponse
@@ -33,7 +30,7 @@ class PatchObjectStorageObjectStorageClusterBucketInternalServerErrorException e
         return $this->responseMultipleObjectStorageBucketsFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

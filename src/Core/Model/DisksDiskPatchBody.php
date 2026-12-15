@@ -10,72 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DisksDiskPatchBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var DiskLookup
-     */
-    protected $disk;
-    /**
-     * @var DiskArguments
-     */
-    protected $properties;
+class DisksDiskPatchBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public DiskLookup $disk;
+    public DiskArguments $properties;
     /**
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    public function getDisk(): DiskLookup
+    public function definedProperties(): array
     {
-        return $this->disk;
-    }
-
-    public function setDisk(DiskLookup $disk): self
-    {
-        $this->initialized['disk'] = true;
-        $this->disk = $disk;
-
-        return $this;
-    }
-
-    public function getProperties(): DiskArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(DiskArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
-    }
-
-    /**
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['disk' => 'disk', 'properties' => 'properties', 'annotations' => 'annotations'];
     }
 }

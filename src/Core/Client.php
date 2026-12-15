@@ -13,56 +13,56 @@ namespace KatapultAPI\Core;
 class Client extends Runtime\Client\Client
 {
     /**
+     * List organization API tokens.
+     *
      * Returns a list of all API tokens for an organization
      * ## Scopes
      * - `api_tokens`
-     * - `api_tokens:read`.
-     *
+     * - `api_tokens:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to list API tokens for.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to list API tokens for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to list API tokens for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "annotations[][key]"?: array, //An array of annotations to filter by.
+     *                                  //
+     *                                  // All `annotations[]` params should have the same amount of elements.
+     *    "annotations[][value]"?: array, //An array of annotations to filter by.
+     *                                    //
+     *                                    // All `annotations[]` params should have the same amount of elements.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to list API tokens for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'annotations[][key]': array, An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'annotations[][value]': array, An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationApiTokensGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationApiTokensGetResponse200
      *
      * @throws Exception\GetOrganizationApiTokensBadRequestException
      * @throws Exception\GetOrganizationApiTokensForbiddenException
      * @throws Exception\GetOrganizationApiTokensNotFoundException
      * @throws Exception\GetOrganizationApiTokensTooManyRequestsException
      * @throws Exception\GetOrganizationApiTokensServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationApiTokens(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationApiTokens(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationApiTokens($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationApiTokens($queryParameters));
     }
 
     /**
+     * Create API token for organization.
+     *
      * Create a new API token for a given organization
      * ## Scopes
-     * - `api_tokens`.
-     *
+     * - `api_tokens`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationApiTokensPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationApiTokensPostResponse200
      *
      * @throws Exception\PostOrganizationApiTokensBadRequestException
      * @throws Exception\PostOrganizationApiTokensForbiddenException
@@ -70,23 +70,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationApiTokensUnprocessableEntityException
      * @throws Exception\PostOrganizationApiTokensTooManyRequestsException
      * @throws Exception\PostOrganizationApiTokensServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationApiTokens(?Model\OrganizationsOrganizationApiTokensPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationApiTokens(?Model\OrganizationsOrganizationApiTokensPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationApiTokens($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationApiTokens($requestBody));
     }
 
     /**
+     * Delete organization API token.
+     *
      * Delete an organization API token
      * ## Scopes
-     * - `api_tokens`.
-     *
+     * - `api_tokens`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ApiTokensApiTokenDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ApiTokensApiTokenDeleteResponse200
      *
      * @throws Exception\DeleteApiTokenBadRequestException
      * @throws Exception\DeleteApiTokenForbiddenException
@@ -94,23 +94,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteApiTokenUnprocessableEntityException
      * @throws Exception\DeleteApiTokenTooManyRequestsException
      * @throws Exception\DeleteApiTokenServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteApiToken(?Model\ApiTokensApiTokenDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteApiToken(?Model\ApiTokensApiTokenDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteApiToken($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteApiToken($requestBody));
     }
 
     /**
+     * Update organization API token.
+     *
      * Updates an organization API token with new properties
      * ## Scopes
-     * - `api_tokens`.
-     *
+     * - `api_tokens`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ApiTokensApiTokenPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ApiTokensApiTokenPatchResponse200
      *
      * @throws Exception\PatchApiTokenBadRequestException
      * @throws Exception\PatchApiTokenForbiddenException
@@ -118,23 +118,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchApiTokenUnprocessableEntityException
      * @throws Exception\PatchApiTokenTooManyRequestsException
      * @throws Exception\PatchApiTokenServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchApiToken(?Model\ApiTokensApiTokenPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchApiToken(?Model\ApiTokensApiTokenPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchApiToken($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchApiToken($requestBody));
     }
 
     /**
+     * Regenerate organization API token secret.
+     *
      * Regenerates the secret for an organization API token
      * ## Scopes
-     * - `api_tokens`.
-     *
+     * - `api_tokens`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ApiTokensApiTokenRegenerateSecretPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ApiTokensApiTokenRegenerateSecretPostResponse200
      *
      * @throws Exception\PostApiTokenRegenerateSecretBadRequestException
      * @throws Exception\PostApiTokenRegenerateSecretForbiddenException
@@ -142,23 +142,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostApiTokenRegenerateSecretUnprocessableEntityException
      * @throws Exception\PostApiTokenRegenerateSecretTooManyRequestsException
      * @throws Exception\PostApiTokenRegenerateSecretServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postApiTokenRegenerateSecret(?Model\ApiTokensApiTokenRegenerateSecretPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postApiTokenRegenerateSecret(?Model\ApiTokensApiTokenRegenerateSecretPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostApiTokenRegenerateSecret($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostApiTokenRegenerateSecret($requestBody));
     }
 
     /**
+     * Create object storage access key.
+     *
      * Create a new access key in an object storage account
      * ## Scopes
-     * - `object_storage`.
-     *
+     * - `object_storage`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostResponse201
      *
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterAccessKeysBadRequestException
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterAccessKeysForbiddenException
@@ -167,56 +167,57 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterAccessKeysUnprocessableEntityException
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterAccessKeysTooManyRequestsException
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterAccessKeysServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationObjectStorageObjectStorageClusterAccessKeys(?Model\OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationObjectStorageObjectStorageClusterAccessKeys(?Model\OrganizationsOrganizationObjectStorageObjectStorageClusterAccessKeysPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationObjectStorageObjectStorageClusterAccessKeys($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationObjectStorageObjectStorageClusterAccessKeys($requestBody));
     }
 
     /**
+     * List object storage access keys.
+     *
      * Returns a list of all object storage access keys for a given organization
      * ## Scopes
-     * - `object_storage`.
-     *
+     * - `object_storage`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to return access keys for.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to return access keys for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to return access keys for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to return access keys for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationObjectStorageAccessKeysGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationObjectStorageAccessKeysGetResponse200
      *
      * @throws Exception\GetOrganizationObjectStorageAccessKeysBadRequestException
      * @throws Exception\GetOrganizationObjectStorageAccessKeysForbiddenException
      * @throws Exception\GetOrganizationObjectStorageAccessKeysNotFoundException
      * @throws Exception\GetOrganizationObjectStorageAccessKeysTooManyRequestsException
      * @throws Exception\GetOrganizationObjectStorageAccessKeysServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationObjectStorageAccessKeys(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationObjectStorageAccessKeys(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationObjectStorageAccessKeys($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationObjectStorageAccessKeys($queryParameters));
     }
 
     /**
+     * Generate object storage S3 access key credentials.
+     *
      * Returns new S3 credentials for an object storage access key. Existing credentials cannot be retrieved. Credentials may take a few minutes to become active.
      * ## Scopes
-     * - `object_storage`.
-     *
+     * - `object_storage`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostResponse200
      *
      * @throws Exception\PostObjectStorageAccessKeyGenerateCredentialsBadRequestException
      * @throws Exception\PostObjectStorageAccessKeyGenerateCredentialsForbiddenException
@@ -225,23 +226,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostObjectStorageAccessKeyGenerateCredentialsUnprocessableEntityException
      * @throws Exception\PostObjectStorageAccessKeyGenerateCredentialsTooManyRequestsException
      * @throws Exception\PostObjectStorageAccessKeyGenerateCredentialsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postObjectStorageAccessKeyGenerateCredentials(?Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postObjectStorageAccessKeyGenerateCredentials(?Model\ObjectStorageAccessKeysAccessKeyGenerateCredentialsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostObjectStorageAccessKeyGenerateCredentials($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostObjectStorageAccessKeyGenerateCredentials($requestBody));
     }
 
     /**
+     * Delete object storage access key.
+     *
      * Delete an object storage access key
      * ## Scopes
-     * - `object_storage`.
-     *
+     * - `object_storage`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ObjectStorageAccessKeysAccessKeyDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ObjectStorageAccessKeysAccessKeyDeleteResponse200
      *
      * @throws Exception\DeleteObjectStorageAccessKeyBadRequestException
      * @throws Exception\DeleteObjectStorageAccessKeyForbiddenException
@@ -249,49 +250,50 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteObjectStorageAccessKeyTooManyRequestsException
      * @throws Exception\DeleteObjectStorageAccessKeyServiceUnavailableException
      * @throws Exception\DeleteObjectStorageAccessKeyGatewayTimeoutException
+     * @throws Exception\BadResponseException
      */
-    public function deleteObjectStorageAccessKey(?Model\ObjectStorageAccessKeysAccessKeyDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteObjectStorageAccessKey(?Model\ObjectStorageAccessKeysAccessKeyDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteObjectStorageAccessKey($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteObjectStorageAccessKey($requestBody));
     }
 
     /**
+     * Get object storage access key details.
+     *
      * Returns object storage access key details.
      * ## Scopes
-     * - `object_storage`.
-     *
+     * - `object_storage`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'access_key[id]': string, The object storage access key to find.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "access_key[id]"?: string, //The object storage access key to find.
+     * } $queryParameters
      *
-     * @return Model\ObjectStorageAccessKeysAccessKeyGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ObjectStorageAccessKeysAccessKeyGetResponse200
      *
      * @throws Exception\GetObjectStorageAccessKeyBadRequestException
      * @throws Exception\GetObjectStorageAccessKeyForbiddenException
      * @throws Exception\GetObjectStorageAccessKeyNotFoundException
      * @throws Exception\GetObjectStorageAccessKeyTooManyRequestsException
      * @throws Exception\GetObjectStorageAccessKeyServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getObjectStorageAccessKey(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getObjectStorageAccessKey(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetObjectStorageAccessKey($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetObjectStorageAccessKey($queryParameters));
     }
 
     /**
+     * Update object storage access key.
+     *
      * Updates an object storage access key with new properties
      * ## Scopes
-     * - `object_storage`.
-     *
+     * - `object_storage`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ObjectStorageAccessKeysAccessKeyPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ObjectStorageAccessKeysAccessKeyPatchResponse200
      *
      * @throws Exception\PatchObjectStorageAccessKeyBadRequestException
      * @throws Exception\PatchObjectStorageAccessKeyForbiddenException
@@ -300,52 +302,53 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchObjectStorageAccessKeyUnprocessableEntityException
      * @throws Exception\PatchObjectStorageAccessKeyTooManyRequestsException
      * @throws Exception\PatchObjectStorageAccessKeyServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchObjectStorageAccessKey(?Model\ObjectStorageAccessKeysAccessKeyPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchObjectStorageAccessKey(?Model\ObjectStorageAccessKeysAccessKeyPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchObjectStorageAccessKey($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchObjectStorageAccessKey($requestBody));
     }
 
     /**
+     * List address list entries.
+     *
      * Returns a list of all address list entries for a given address list
      * ## Scopes
      * - `address_lists`
-     * - `address_lists:read`.
-     *
+     * - `address_lists:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'address_list[id]': string, The address list for which the entries should be returned.
-     *                                'page': int, The page number to request. If not provided, the first page will be returned.
-     *                                'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "address_list[id]"?: string, //The address list for which the entries should be returned.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * @return Model\AddressListsAddressListEntriesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\AddressListsAddressListEntriesGetResponse200
      *
      * @throws Exception\GetAddressListEntriesBadRequestException
      * @throws Exception\GetAddressListEntriesForbiddenException
      * @throws Exception\GetAddressListEntriesNotFoundException
      * @throws Exception\GetAddressListEntriesTooManyRequestsException
      * @throws Exception\GetAddressListEntriesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getAddressListEntries(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getAddressListEntries(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetAddressListEntries($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetAddressListEntries($queryParameters));
     }
 
     /**
+     * Create address list entry.
+     *
      * Create a new address list entry for a given address list.
      * ## Scopes
-     * - `address_lists`.
-     *
+     * - `address_lists`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\AddressListsAddressListEntriesPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\AddressListsAddressListEntriesPostResponse201
      *
      * @throws Exception\PostAddressListEntriesBadRequestException
      * @throws Exception\PostAddressListEntriesForbiddenException
@@ -353,73 +356,74 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostAddressListEntriesUnprocessableEntityException
      * @throws Exception\PostAddressListEntriesTooManyRequestsException
      * @throws Exception\PostAddressListEntriesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postAddressListEntries(?Model\AddressListsAddressListEntriesPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postAddressListEntries(?Model\AddressListsAddressListEntriesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostAddressListEntries($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostAddressListEntries($requestBody));
     }
 
     /**
+     * Delete address list entry.
+     *
      * Delete an address list entry.
      * ## Scopes
-     * - `address_lists`.
-     *
+     * - `address_lists`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\AddressListEntriesAddressListEntryDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\AddressListEntriesAddressListEntryDeleteResponse200
      *
      * @throws Exception\DeleteAddressListEntryBadRequestException
      * @throws Exception\DeleteAddressListEntryForbiddenException
      * @throws Exception\DeleteAddressListEntryNotFoundException
      * @throws Exception\DeleteAddressListEntryTooManyRequestsException
      * @throws Exception\DeleteAddressListEntryServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteAddressListEntry(?Model\AddressListEntriesAddressListEntryDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteAddressListEntry(?Model\AddressListEntriesAddressListEntryDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteAddressListEntry($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteAddressListEntry($requestBody));
     }
 
     /**
+     * Get address list entry.
+     *
      * Returns details for an address list entry.
      * ## Scopes
      * - `address_lists`
-     * - `address_lists:read`.
-     *
+     * - `address_lists:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'address_list_entry[id]': string, The address list entry to return.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "address_list_entry[id]"?: string, //The address list entry to return.
+     * } $queryParameters
      *
-     * @return Model\AddressListEntriesAddressListEntryGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\AddressListEntriesAddressListEntryGetResponse200
      *
      * @throws Exception\GetAddressListEntryBadRequestException
      * @throws Exception\GetAddressListEntryForbiddenException
      * @throws Exception\GetAddressListEntryNotFoundException
      * @throws Exception\GetAddressListEntryTooManyRequestsException
      * @throws Exception\GetAddressListEntryServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getAddressListEntry(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getAddressListEntry(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetAddressListEntry($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetAddressListEntry($queryParameters));
     }
 
     /**
+     * Update address list entry.
+     *
      * Update an address list entry with new properties.
      * ## Scopes
-     * - `address_lists`.
-     *
+     * - `address_lists`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\AddressListEntriesAddressListEntryPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\AddressListEntriesAddressListEntryPatchResponse200
      *
      * @throws Exception\PatchAddressListEntryBadRequestException
      * @throws Exception\PatchAddressListEntryForbiddenException
@@ -427,23 +431,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchAddressListEntryUnprocessableEntityException
      * @throws Exception\PatchAddressListEntryTooManyRequestsException
      * @throws Exception\PatchAddressListEntryServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchAddressListEntry(?Model\AddressListEntriesAddressListEntryPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchAddressListEntry(?Model\AddressListEntriesAddressListEntryPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchAddressListEntry($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchAddressListEntry($requestBody));
     }
 
     /**
+     * Bulk change address list entries.
+     *
      * Create or delete multiple address list entries for a given address list.
      * ## Scopes
-     * - `address_lists`.
-     *
+     * - `address_lists`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\AddressListsAddressListEntriesBulkPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\AddressListsAddressListEntriesBulkPostResponse200
      *
      * @throws Exception\PostAddressListEntriesBulkBadRequestException
      * @throws Exception\PostAddressListEntriesBulkForbiddenException
@@ -451,90 +455,92 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostAddressListEntriesBulkUnprocessableEntityException
      * @throws Exception\PostAddressListEntriesBulkTooManyRequestsException
      * @throws Exception\PostAddressListEntriesBulkServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postAddressListEntriesBulk(?Model\AddressListsAddressListEntriesBulkPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postAddressListEntriesBulk(?Model\AddressListsAddressListEntriesBulkPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostAddressListEntriesBulk($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostAddressListEntriesBulk($requestBody));
     }
 
     /**
+     * List global address lists.
+     *
      * Returns a list of all global address lists.
      * ## Scopes
      * - `address_lists`
-     * - `address_lists:read`.
-     *
+     * - `address_lists:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'page': int, The page number to request. If not provided, the first page will be returned.
-     *                                'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * @return Model\AddressListsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\AddressListsGetResponse200
      *
      * @throws Exception\GetAddressListsBadRequestException
      * @throws Exception\GetAddressListsForbiddenException
      * @throws Exception\GetAddressListsTooManyRequestsException
      * @throws Exception\GetAddressListsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getAddressLists(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getAddressLists(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetAddressLists($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetAddressLists($queryParameters));
     }
 
     /**
+     * List address lists.
+     *
      * Returns a list of all address lists for a given organization
      * ## Scopes
      * - `address_lists`
-     * - `address_lists:read`.
-     *
+     * - `address_lists:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization for which the address lists should be returned.
+     * @param array{
+     *    "organization[id]"?: string, //The organization for which the address lists should be returned.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization for which the address lists should be returned.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "annotations[][key]"?: array, //An array of annotations to filter by.
+     *                                  //
+     *                                  // All `annotations[]` params should have the same amount of elements.
+     *    "annotations[][value]"?: array, //An array of annotations to filter by.
+     *                                    //
+     *                                    // All `annotations[]` params should have the same amount of elements.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization for which the address lists should be returned.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'annotations[][key]': array, An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'annotations[][value]': array, An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationAddressListsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationAddressListsGetResponse200
      *
      * @throws Exception\GetOrganizationAddressListsBadRequestException
      * @throws Exception\GetOrganizationAddressListsForbiddenException
      * @throws Exception\GetOrganizationAddressListsNotFoundException
      * @throws Exception\GetOrganizationAddressListsTooManyRequestsException
      * @throws Exception\GetOrganizationAddressListsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationAddressLists(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationAddressLists(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationAddressLists($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationAddressLists($queryParameters));
     }
 
     /**
+     * Create address list.
+     *
      * Create a new address list for a given organization.
      * ## Scopes
-     * - `address_lists`.
-     *
+     * - `address_lists`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationAddressListsPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationAddressListsPostResponse201
      *
      * @throws Exception\PostOrganizationAddressListsBadRequestException
      * @throws Exception\PostOrganizationAddressListsForbiddenException
@@ -542,73 +548,74 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationAddressListsUnprocessableEntityException
      * @throws Exception\PostOrganizationAddressListsTooManyRequestsException
      * @throws Exception\PostOrganizationAddressListsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationAddressLists(?Model\OrganizationsOrganizationAddressListsPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationAddressLists(?Model\OrganizationsOrganizationAddressListsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationAddressLists($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationAddressLists($requestBody));
     }
 
     /**
+     * Delete address list.
+     *
      * Delete a address list.
      * ## Scopes
-     * - `address_lists`.
-     *
+     * - `address_lists`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\AddressListsAddressListDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\AddressListsAddressListDeleteResponse200
      *
      * @throws Exception\DeleteAddressListBadRequestException
      * @throws Exception\DeleteAddressListForbiddenException
      * @throws Exception\DeleteAddressListNotFoundException
      * @throws Exception\DeleteAddressListTooManyRequestsException
      * @throws Exception\DeleteAddressListServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteAddressList(?Model\AddressListsAddressListDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteAddressList(?Model\AddressListsAddressListDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteAddressList($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteAddressList($requestBody));
     }
 
     /**
+     * Get address list.
+     *
      * Returns details for a address list.
      * ## Scopes
      * - `address_lists`
-     * - `address_lists:read`.
-     *
+     * - `address_lists:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'address_list[id]': string, The address list to return.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "address_list[id]"?: string, //The address list to return.
+     * } $queryParameters
      *
-     * @return Model\AddressListsAddressListGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\AddressListsAddressListGetResponse200
      *
      * @throws Exception\GetAddressListBadRequestException
      * @throws Exception\GetAddressListForbiddenException
      * @throws Exception\GetAddressListNotFoundException
      * @throws Exception\GetAddressListTooManyRequestsException
      * @throws Exception\GetAddressListServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getAddressList(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getAddressList(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetAddressList($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetAddressList($queryParameters));
     }
 
     /**
+     * Update address list.
+     *
      * Update a address list with new properties.
      * ## Scopes
-     * - `address_lists`.
-     *
+     * - `address_lists`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\AddressListsAddressListPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\AddressListsAddressListPatchResponse200
      *
      * @throws Exception\PatchAddressListBadRequestException
      * @throws Exception\PatchAddressListForbiddenException
@@ -616,23 +623,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchAddressListUnprocessableEntityException
      * @throws Exception\PatchAddressListTooManyRequestsException
      * @throws Exception\PatchAddressListServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchAddressList(?Model\AddressListsAddressListPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchAddressList(?Model\AddressListsAddressListPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchAddressList($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchAddressList($requestBody));
     }
 
     /**
+     * Create object storage bucket.
+     *
      * Create a new bucket in an object storage account
      * ## Scopes
-     * - `object_storage`.
-     *
+     * - `object_storage`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostResponse201
      *
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterBucketsBadRequestException
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterBucketsForbiddenException
@@ -641,23 +648,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterBucketsUnprocessableEntityException
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterBucketsTooManyRequestsException
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterBucketsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationObjectStorageObjectStorageClusterBuckets(?Model\OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationObjectStorageObjectStorageClusterBuckets(?Model\OrganizationsOrganizationObjectStorageObjectStorageClusterBucketsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationObjectStorageObjectStorageClusterBuckets($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationObjectStorageObjectStorageClusterBuckets($requestBody));
     }
 
     /**
+     * Delete object storage bucket.
+     *
      * Delete an object storage bucket
      * ## Scopes
-     * - `object_storage`.
-     *
+     * - `object_storage`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ObjectStorageObjectStorageClusterBucketsBucketDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ObjectStorageObjectStorageClusterBucketsBucketDeleteResponse200
      *
      * @throws Exception\DeleteObjectStorageObjectStorageClusterBucketBadRequestException
      * @throws Exception\DeleteObjectStorageObjectStorageClusterBucketForbiddenException
@@ -667,27 +674,28 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteObjectStorageObjectStorageClusterBucketInternalServerErrorException
      * @throws Exception\DeleteObjectStorageObjectStorageClusterBucketServiceUnavailableException
      * @throws Exception\DeleteObjectStorageObjectStorageClusterBucketGatewayTimeoutException
+     * @throws Exception\BadResponseException
      */
-    public function deleteObjectStorageObjectStorageClusterBucket(?Model\ObjectStorageObjectStorageClusterBucketsBucketDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteObjectStorageObjectStorageClusterBucket(?Model\ObjectStorageObjectStorageClusterBucketsBucketDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteObjectStorageObjectStorageClusterBucket($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteObjectStorageObjectStorageClusterBucket($requestBody));
     }
 
     /**
+     * Get an object storage bucket.
+     *
      * Returns object storage bucket details
      * ## Scopes
-     * - `object_storage:read`.
-     *
+     * - `object_storage:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'object_storage_cluster[region]': string, The object storage cluster region for the bucket.
-     *                                'bucket[name]': string, The name of the object storage bucket.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "object_storage_cluster[region]"?: string, //The object storage cluster region for the bucket.
+     *    "bucket[name]"?: string, //The name of the object storage bucket.
+     * } $queryParameters
      *
-     * @return Model\ObjectStorageObjectStorageClusterBucketsBucketGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ObjectStorageObjectStorageClusterBucketsBucketGetResponse200
      *
      * @throws Exception\GetObjectStorageObjectStorageClusterBucketBadRequestException
      * @throws Exception\GetObjectStorageObjectStorageClusterBucketForbiddenException
@@ -696,23 +704,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\GetObjectStorageObjectStorageClusterBucketTooManyRequestsException
      * @throws Exception\GetObjectStorageObjectStorageClusterBucketInternalServerErrorException
      * @throws Exception\GetObjectStorageObjectStorageClusterBucketServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getObjectStorageObjectStorageClusterBucket(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getObjectStorageObjectStorageClusterBucket(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetObjectStorageObjectStorageClusterBucket($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetObjectStorageObjectStorageClusterBucket($queryParameters));
     }
 
     /**
+     * Update object storage bucket.
+     *
      * Configure an object storage bucket with new properties
      * ## Scopes
-     * - `object_storage`.
-     *
+     * - `object_storage`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ObjectStorageObjectStorageClusterBucketsBucketPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ObjectStorageObjectStorageClusterBucketsBucketPatchResponse200
      *
      * @throws Exception\PatchObjectStorageObjectStorageClusterBucketBadRequestException
      * @throws Exception\PatchObjectStorageObjectStorageClusterBucketForbiddenException
@@ -722,23 +730,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchObjectStorageObjectStorageClusterBucketTooManyRequestsException
      * @throws Exception\PatchObjectStorageObjectStorageClusterBucketInternalServerErrorException
      * @throws Exception\PatchObjectStorageObjectStorageClusterBucketServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchObjectStorageObjectStorageClusterBucket(?Model\ObjectStorageObjectStorageClusterBucketsBucketPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchObjectStorageObjectStorageClusterBucket(?Model\ObjectStorageObjectStorageClusterBucketsBucketPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchObjectStorageObjectStorageClusterBucket($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchObjectStorageObjectStorageClusterBucket($requestBody));
     }
 
     /**
+     * Revoke object storage bucket presigned URLs.
+     *
      * Revoke presigned URLs for all objects within an object storage bucket
      * ## Scopes
-     * - `object_storage`.
-     *
+     * - `object_storage`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostResponse200
      *
      * @throws Exception\PostObjectStorageObjectStorageClusterBucketRevokePresignedUrlsBadRequestException
      * @throws Exception\PostObjectStorageObjectStorageClusterBucketRevokePresignedUrlsForbiddenException
@@ -748,28 +756,29 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostObjectStorageObjectStorageClusterBucketRevokePresignedUrlsInternalServerErrorException
      * @throws Exception\PostObjectStorageObjectStorageClusterBucketRevokePresignedUrlsServiceUnavailableException
      * @throws Exception\PostObjectStorageObjectStorageClusterBucketRevokePresignedUrlsGatewayTimeoutException
+     * @throws Exception\BadResponseException
      */
-    public function postObjectStorageObjectStorageClusterBucketRevokePresignedUrls(?Model\ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postObjectStorageObjectStorageClusterBucketRevokePresignedUrls(?Model\ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostObjectStorageObjectStorageClusterBucketRevokePresignedUrls($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostObjectStorageObjectStorageClusterBucketRevokePresignedUrls($requestBody));
     }
 
     /**
+     * Get an object storage object.
+     *
      * Returns object storage object details
      * ## Scopes
-     * - `object_storage:read`.
-     *
+     * - `object_storage:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'object_storage_cluster[region]': string, The object storage cluster region for the bucket.
-     *                                'bucket[name]': string, The name of the object storage bucket.
-     *                                'path': string, The name or path for the object
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "object_storage_cluster[region]"?: string, //The object storage cluster region for the bucket.
+     *    "bucket[name]"?: string, //The name of the object storage bucket.
+     *    "path": string, //The name or path for the object
+     * } $queryParameters
      *
-     * @return Model\ObjectStorageObjectStorageClusterBucketsBucketObjectGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ObjectStorageObjectStorageClusterBucketsBucketObjectGetResponse200
      *
      * @throws Exception\GetObjectStorageObjectStorageClusterBucketObjectBadRequestException
      * @throws Exception\GetObjectStorageObjectStorageClusterBucketObjectForbiddenException
@@ -779,23 +788,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\GetObjectStorageObjectStorageClusterBucketObjectInternalServerErrorException
      * @throws Exception\GetObjectStorageObjectStorageClusterBucketObjectServiceUnavailableException
      * @throws Exception\GetObjectStorageObjectStorageClusterBucketObjectGatewayTimeoutException
+     * @throws Exception\BadResponseException
      */
-    public function getObjectStorageObjectStorageClusterBucketObject(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getObjectStorageObjectStorageClusterBucketObject(array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetObjectStorageObjectStorageClusterBucketObject($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetObjectStorageObjectStorageClusterBucketObject($queryParameters));
     }
 
     /**
+     * Create a presigned url for an object storage object.
+     *
      * Returns temporary url to download the object storage object
      * ## Scopes
-     * - `object_storage`.
-     *
+     * - `object_storage`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostResponse200
      *
      * @throws Exception\PostObjectStorageObjectStorageClusterBucketPresignedUrlBadRequestException
      * @throws Exception\PostObjectStorageObjectStorageClusterBucketPresignedUrlForbiddenException
@@ -806,23 +815,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostObjectStorageObjectStorageClusterBucketPresignedUrlInternalServerErrorException
      * @throws Exception\PostObjectStorageObjectStorageClusterBucketPresignedUrlServiceUnavailableException
      * @throws Exception\PostObjectStorageObjectStorageClusterBucketPresignedUrlGatewayTimeoutException
+     * @throws Exception\BadResponseException
      */
-    public function postObjectStorageObjectStorageClusterBucketPresignedUrl(?Model\ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postObjectStorageObjectStorageClusterBucketPresignedUrl(?Model\ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostObjectStorageObjectStorageClusterBucketPresignedUrl($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostObjectStorageObjectStorageClusterBucketPresignedUrl($requestBody));
     }
 
     /**
+     * Build virtual machine.
+     *
      * Builds a new virtual machine based on the arguments provided to this endpoint. Virtual machines will be built in the background. This task will return an task object that will allow you to monitor the build process using the appropriate API action. This action only offers a small subset of the full functionality needed when provisioning virtual machines - see the `build_from_spec` action for a full advanced virtual machine creation method.
      * ## Scopes
-     * - `virtual_machines`.
-     *
+     * - `virtual_machines`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201
      *
      * @throws Exception\PostOrganizationVirtualMachinesBuildBadRequestException
      * @throws Exception\PostOrganizationVirtualMachinesBuildForbiddenException
@@ -830,23 +839,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationVirtualMachinesBuildUnprocessableEntityException
      * @throws Exception\PostOrganizationVirtualMachinesBuildTooManyRequestsException
      * @throws Exception\PostOrganizationVirtualMachinesBuildServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationVirtualMachinesBuild(?Model\OrganizationsOrganizationVirtualMachinesBuildPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationVirtualMachinesBuild(?Model\OrganizationsOrganizationVirtualMachinesBuildPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationVirtualMachinesBuild($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationVirtualMachinesBuild($requestBody));
     }
 
     /**
+     * Build virtual machine (from spec).
+     *
      * Builds a new virtual machine by receiving a virtual machine spec document
      * ## Scopes
-     * - `virtual_machines`.
-     *
+     * - `virtual_machines`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostResponse201
      *
      * @throws Exception\PostOrganizationVirtualMachinesBuildFromSpecBadRequestException
      * @throws Exception\PostOrganizationVirtualMachinesBuildFromSpecForbiddenException
@@ -854,80 +863,82 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationVirtualMachinesBuildFromSpecUnprocessableEntityException
      * @throws Exception\PostOrganizationVirtualMachinesBuildFromSpecTooManyRequestsException
      * @throws Exception\PostOrganizationVirtualMachinesBuildFromSpecServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationVirtualMachinesBuildFromSpec(?Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationVirtualMachinesBuildFromSpec(?Model\OrganizationsOrganizationVirtualMachinesBuildFromSpecPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationVirtualMachinesBuildFromSpec($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationVirtualMachinesBuildFromSpec($requestBody));
     }
 
     /**
+     * Get virtual machine build.
+     *
      * Return virtual machine build information
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:read`.
-     *
+     * - `virtual_machines:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'virtual_machine_build[id]': string,
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "virtual_machine_build[id]"?: string,
+     * } $queryParameters
      *
-     * @return Model\VirtualMachinesBuildsVirtualMachineBuildGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesBuildsVirtualMachineBuildGetResponse200
      *
      * @throws Exception\GetVirtualMachinesBuildsVirtualMachineBuildBadRequestException
      * @throws Exception\GetVirtualMachinesBuildsVirtualMachineBuildForbiddenException
      * @throws Exception\GetVirtualMachinesBuildsVirtualMachineBuildNotFoundException
      * @throws Exception\GetVirtualMachinesBuildsVirtualMachineBuildTooManyRequestsException
      * @throws Exception\GetVirtualMachinesBuildsVirtualMachineBuildServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getVirtualMachinesBuildsVirtualMachineBuild(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getVirtualMachinesBuildsVirtualMachineBuild(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetVirtualMachinesBuildsVirtualMachineBuild($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVirtualMachinesBuildsVirtualMachineBuild($queryParameters));
     }
 
     /**
+     * List certificates.
+     *
      * Provides a full list of certificates
      * ## Scopes
      * - `certificates`
-     * - `certificates:read`.
-     *
+     * - `certificates:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'organization[id]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                'organization[sub_domain]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                'page': int, The page number to request. If not provided, the first page will be returned.
-     *                                'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "organization[id]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * @return Model\OrganizationsOrganizationCertificatesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationCertificatesGetResponse200
      *
      * @throws Exception\GetOrganizationCertificatesBadRequestException
      * @throws Exception\GetOrganizationCertificatesForbiddenException
      * @throws Exception\GetOrganizationCertificatesNotFoundException
      * @throws Exception\GetOrganizationCertificatesTooManyRequestsException
      * @throws Exception\GetOrganizationCertificatesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationCertificates(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationCertificates(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationCertificates($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationCertificates($queryParameters));
     }
 
     /**
+     * Create certificate.
+     *
      * Create a new certificate for a given organization
      * ## Scopes
-     * - `certificates`.
-     *
+     * - `certificates`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationCertificatesPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationCertificatesPostResponse201
      *
      * @throws Exception\PostOrganizationCertificatesBadRequestException
      * @throws Exception\PostOrganizationCertificatesForbiddenException
@@ -936,23 +947,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationCertificatesUnprocessableEntityException
      * @throws Exception\PostOrganizationCertificatesTooManyRequestsException
      * @throws Exception\PostOrganizationCertificatesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationCertificates(?Model\OrganizationsOrganizationCertificatesPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationCertificates(?Model\OrganizationsOrganizationCertificatesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationCertificates($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationCertificates($requestBody));
     }
 
     /**
+     * Delete certificate.
+     *
      * Delete a certificate
      * ## Scopes
-     * - `certificates`.
-     *
+     * - `certificates`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\CertificatesCertificateDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\CertificatesCertificateDeleteResponse200
      *
      * @throws Exception\DeleteCertificateBadRequestException
      * @throws Exception\DeleteCertificateForbiddenException
@@ -961,27 +972,28 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteCertificateConflictException
      * @throws Exception\DeleteCertificateTooManyRequestsException
      * @throws Exception\DeleteCertificateServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteCertificate(?Model\CertificatesCertificateDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteCertificate(?Model\CertificatesCertificateDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteCertificate($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteCertificate($requestBody));
     }
 
     /**
+     * Get certificate.
+     *
      * Return details for a specific certificate
      * ## Scopes
      * - `certificates`
-     * - `certificates:read`.
-     *
+     * - `certificates:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'certificate[id]': string,
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "certificate[id]"?: string,
+     * } $queryParameters
      *
-     * @return Model\CertificatesCertificateGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\CertificatesCertificateGetResponse200
      *
      * @throws Exception\GetCertificateBadRequestException
      * @throws Exception\GetCertificateForbiddenException
@@ -989,23 +1001,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\GetCertificateNotAcceptableException
      * @throws Exception\GetCertificateTooManyRequestsException
      * @throws Exception\GetCertificateServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getCertificate(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getCertificate(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetCertificate($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetCertificate($queryParameters));
     }
 
     /**
+     * Re-issue certificate.
+     *
      * Queue a background task to re-issue a certificate
      * ## Scopes
-     * - `certificates`.
-     *
+     * - `certificates`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\CertificatesCertificateIssuePostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\CertificatesCertificateIssuePostResponse200
      *
      * @throws Exception\PostCertificateIssueBadRequestException
      * @throws Exception\PostCertificateIssueForbiddenException
@@ -1014,23 +1026,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostCertificateIssueUnprocessableEntityException
      * @throws Exception\PostCertificateIssueTooManyRequestsException
      * @throws Exception\PostCertificateIssueServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postCertificateIssue(?Model\CertificatesCertificateIssuePostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postCertificateIssue(?Model\CertificatesCertificateIssuePostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostCertificateIssue($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostCertificateIssue($requestBody));
     }
 
     /**
+     * Reset certificate API token.
+     *
      * Regenerate the certificate API server token, invalidating the existing URL
      * ## Scopes
-     * - `certificates`.
-     *
+     * - `certificates`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\CertificatesCertificateResetTokenPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\CertificatesCertificateResetTokenPostResponse200
      *
      * @throws Exception\PostCertificateResetTokenBadRequestException
      * @throws Exception\PostCertificateResetTokenForbiddenException
@@ -1038,24 +1050,24 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostCertificateResetTokenNotAcceptableException
      * @throws Exception\PostCertificateResetTokenTooManyRequestsException
      * @throws Exception\PostCertificateResetTokenServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postCertificateResetToken(?Model\CertificatesCertificateResetTokenPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postCertificateResetToken(?Model\CertificatesCertificateResetTokenPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostCertificateResetToken($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostCertificateResetToken($requestBody));
     }
 
     /**
+     * Create console session.
+     *
      * Creates a new console session which can be opened in a browser
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:console`.
-     *
+     * - `virtual_machines:console`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachineConsoleSessionsPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineConsoleSessionsPostResponse201
      *
      * @throws Exception\PostVirtualMachineConsoleSessionsBadRequestException
      * @throws Exception\PostVirtualMachineConsoleSessionsForbiddenException
@@ -1064,402 +1076,419 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostVirtualMachineConsoleSessionsUnprocessableEntityException
      * @throws Exception\PostVirtualMachineConsoleSessionsTooManyRequestsException
      * @throws Exception\PostVirtualMachineConsoleSessionsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postVirtualMachineConsoleSessions(?Model\VirtualMachinesVirtualMachineConsoleSessionsPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postVirtualMachineConsoleSessions(?Model\VirtualMachinesVirtualMachineConsoleSessionsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostVirtualMachineConsoleSessions($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostVirtualMachineConsoleSessions($requestBody));
     }
 
     /**
+     * List container registry regions.
+     *
      * Returns a list of all container registry regions
      * ## Scopes
      * - `container_registry`
-     * - `container_registry:read`.
-     *
+     * - `container_registry:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'page': int, The page number to request. If not provided, the first page will be returned.
-     *                                'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * @return Model\ContainerRegistryRegionsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ContainerRegistryRegionsGetResponse200
      *
      * @throws Exception\GetContainerRegistryRegionsBadRequestException
      * @throws Exception\GetContainerRegistryRegionsForbiddenException
      * @throws Exception\GetContainerRegistryRegionsTooManyRequestsException
      * @throws Exception\GetContainerRegistryRegionsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getContainerRegistryRegions(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContainerRegistryRegions(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContainerRegistryRegions($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContainerRegistryRegions($queryParameters));
     }
 
     /**
+     * List container registry repositories.
+     *
      * Returns a list of all container registry repositories for a given organization
      * ## Scopes
      * - `container_registry`
-     * - `container_registry:read`.
-     *
+     * - `container_registry:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'region[id]': string, The region for which to return repositories.
+     * @param array{
+     *    "region[id]"?: string, //The region for which to return repositories.
+     *                           //
+     *                           // All 'region[]' params are mutually exclusive, only one can be provided.
+     *    "region[permalink]"?: string, //The region for which to return repositories.
+     *                                  //
+     *                                  // All 'region[]' params are mutually exclusive, only one can be provided.
+     *    "organization[id]"?: string, //The organization for which to return repositories.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization for which to return repositories.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'region[]' params are mutually exclusive, only one can be provided.
-     *      'region[permalink]': string, The region for which to return repositories.
-     *
-     * All 'region[]' params are mutually exclusive, only one can be provided.
-     *      'organization[id]': string, The organization for which to return repositories.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization for which to return repositories.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationContainerRegistryRepositoriesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationContainerRegistryRepositoriesGetResponse200
      *
      * @throws Exception\GetOrganizationContainerRegistryRepositoriesBadRequestException
      * @throws Exception\GetOrganizationContainerRegistryRepositoriesForbiddenException
      * @throws Exception\GetOrganizationContainerRegistryRepositoriesNotFoundException
      * @throws Exception\GetOrganizationContainerRegistryRepositoriesTooManyRequestsException
      * @throws Exception\GetOrganizationContainerRegistryRepositoriesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationContainerRegistryRepositories(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationContainerRegistryRepositories(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationContainerRegistryRepositories($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationContainerRegistryRepositories($queryParameters));
     }
 
     /**
+     * List container registry artifacts.
+     *
      * Returns a list of all container registry artifacts for a given repository
      * ## Scopes
      * - `container_registry`
-     * - `container_registry:read`.
-     *
+     * - `container_registry:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'region[id]': string, The region in which the artifacts exists.
+     * @param array{
+     *    "region[id]"?: string, //The region in which the artifacts exists.
+     *                           //
+     *                           // All 'region[]' params are mutually exclusive, only one can be provided.
+     *    "region[permalink]"?: string, //The region in which the artifacts exists.
+     *                                  //
+     *                                  // All 'region[]' params are mutually exclusive, only one can be provided.
+     *    "repository[id]"?: string, //The repository for which the artifacts should be returned.
+     *                               //
+     *                               // All 'repository[]' params are mutually exclusive, only one can be provided.
+     *    "repository[name]"?: string, //The repository for which the artifacts should be returned.
+     *                                 //
+     *                                 // All 'repository[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'region[]' params are mutually exclusive, only one can be provided.
-     *      'region[permalink]': string, The region in which the artifacts exists.
-     *
-     * All 'region[]' params are mutually exclusive, only one can be provided.
-     *      'repository[id]': string, The repository for which the artifacts should be returned.
-     *
-     * All 'repository[]' params are mutually exclusive, only one can be provided.
-     *      'repository[name]': string, The repository for which the artifacts should be returned.
-     *
-     * All 'repository[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ContainerRegistryRepositoriesRepositoryArtifactsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ContainerRegistryRepositoriesRepositoryArtifactsGetResponse200
      *
      * @throws Exception\GetContainerRegistryRepositoryArtifactsBadRequestException
      * @throws Exception\GetContainerRegistryRepositoryArtifactsForbiddenException
      * @throws Exception\GetContainerRegistryRepositoryArtifactsNotFoundException
      * @throws Exception\GetContainerRegistryRepositoryArtifactsTooManyRequestsException
      * @throws Exception\GetContainerRegistryRepositoryArtifactsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getContainerRegistryRepositoryArtifacts(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContainerRegistryRepositoryArtifacts(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContainerRegistryRepositoryArtifacts($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContainerRegistryRepositoryArtifacts($queryParameters));
     }
 
     /**
+     * Delete a container registry artifact.
+     *
      * Deletes a container registry artifact
      * ## Scopes
-     * - `container_registry`.
-     *
+     * - `container_registry`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ContainerRegistryArtifactsArtifactDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ContainerRegistryArtifactsArtifactDeleteResponse200
      *
      * @throws Exception\DeleteContainerRegistryArtifactBadRequestException
      * @throws Exception\DeleteContainerRegistryArtifactForbiddenException
      * @throws Exception\DeleteContainerRegistryArtifactNotFoundException
      * @throws Exception\DeleteContainerRegistryArtifactTooManyRequestsException
      * @throws Exception\DeleteContainerRegistryArtifactServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteContainerRegistryArtifact(?Model\ContainerRegistryArtifactsArtifactDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteContainerRegistryArtifact(?Model\ContainerRegistryArtifactsArtifactDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteContainerRegistryArtifact($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteContainerRegistryArtifact($requestBody));
     }
 
     /**
+     * Get container registry artifact details.
+     *
      * Returns full details for a given container registry artifact
      * ## Scopes
      * - `container_registry`
-     * - `container_registry:read`.
-     *
+     * - `container_registry:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'region[id]': string, The region in which the artifact to be returned exists.
+     * @param array{
+     *    "region[id]"?: string, //The region in which the artifact to be returned exists.
+     *                           //
+     *                           // All 'region[]' params are mutually exclusive, only one can be provided.
+     *    "region[permalink]"?: string, //The region in which the artifact to be returned exists.
+     *                                  //
+     *                                  // All 'region[]' params are mutually exclusive, only one can be provided.
+     *    "repository[id]"?: string, //The repository in which the artifact to be returned exists.
+     *                               //
+     *                               // All 'repository[]' params are mutually exclusive, only one can be provided.
+     *    "repository[name]"?: string, //The repository in which the artifact to be returned exists.
+     *                                 //
+     *                                 // All 'repository[]' params are mutually exclusive, only one can be provided.
+     *    "artifact[id]"?: string, //The artifact to be returned.
+     *                             //
+     *                             // All 'artifact[]' params are mutually exclusive, only one can be provided.
+     *    "artifact[digest]"?: string, //The artifact to be returned.
+     *                                 //
+     *                                 // All 'artifact[]' params are mutually exclusive, only one can be provided.
+     *    "artifact[tag]"?: string, //The artifact to be returned.
+     *                              //
+     *                              // All 'artifact[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * All 'region[]' params are mutually exclusive, only one can be provided.
-     *      'region[permalink]': string, The region in which the artifact to be returned exists.
-     *
-     * All 'region[]' params are mutually exclusive, only one can be provided.
-     *      'repository[id]': string, The repository in which the artifact to be returned exists.
-     *
-     * All 'repository[]' params are mutually exclusive, only one can be provided.
-     *      'repository[name]': string, The repository in which the artifact to be returned exists.
-     *
-     * All 'repository[]' params are mutually exclusive, only one can be provided.
-     *      'artifact[id]': string, The artifact to be returned.
-     *
-     * All 'artifact[]' params are mutually exclusive, only one can be provided.
-     *      'artifact[digest]': string, The artifact to be returned.
-     *
-     * All 'artifact[]' params are mutually exclusive, only one can be provided.
-     *      'artifact[tag]': string, The artifact to be returned.
-     *
-     * All 'artifact[]' params are mutually exclusive, only one can be provided.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ContainerRegistryArtifactsArtifactGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ContainerRegistryArtifactsArtifactGetResponse200
      *
      * @throws Exception\GetContainerRegistryArtifactBadRequestException
      * @throws Exception\GetContainerRegistryArtifactForbiddenException
      * @throws Exception\GetContainerRegistryArtifactNotFoundException
      * @throws Exception\GetContainerRegistryArtifactTooManyRequestsException
      * @throws Exception\GetContainerRegistryArtifactServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getContainerRegistryArtifact(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getContainerRegistryArtifact(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetContainerRegistryArtifact($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetContainerRegistryArtifact($queryParameters));
     }
 
     /**
+     * Delete container registry repository.
+     *
      * Deletes a container registry repository, along with all its artifacts
      * ## Scopes
-     * - `container_registry`.
-     *
+     * - `container_registry`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ContainerRegistryRepositoriesRepositoryDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ContainerRegistryRepositoriesRepositoryDeleteResponse200
      *
      * @throws Exception\DeleteContainerRegistryRepositoryBadRequestException
      * @throws Exception\DeleteContainerRegistryRepositoryForbiddenException
      * @throws Exception\DeleteContainerRegistryRepositoryNotFoundException
      * @throws Exception\DeleteContainerRegistryRepositoryTooManyRequestsException
      * @throws Exception\DeleteContainerRegistryRepositoryServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteContainerRegistryRepository(?Model\ContainerRegistryRepositoriesRepositoryDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteContainerRegistryRepository(?Model\ContainerRegistryRepositoriesRepositoryDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteContainerRegistryRepository($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteContainerRegistryRepository($requestBody));
     }
 
     /**
-     * Return a list of all countries available in Krystal Cloud.
+     * List countries.
      *
-     * @param array  $queryParameters {
-     *                                'page': int, The page number to request. If not provided, the first page will be returned.
-     *                                'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * Return a list of all countries available in Krystal Cloud
      *
-     * @return Model\CountriesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @param array{
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
+     *
+     * @return Model\CountriesGetResponse200
      *
      * @throws Exception\GetCountriesBadRequestException
      * @throws Exception\GetCountriesForbiddenException
      * @throws Exception\GetCountriesTooManyRequestsException
      * @throws Exception\GetCountriesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getCountries(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getCountries(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetCountries($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetCountries($queryParameters));
     }
 
     /**
-     * Return details for a specific country.
+     * Get country.
      *
-     * @param array $queryParameters {
-     *                               'country[id]': string, The country to return.
+     * Return details for a specific country
      *
-     * All 'country[]' params are mutually exclusive, only one can be provided.
-     *      'country[iso_code2]': string, The country to return.
+     * @param array{
+     *    "country[id]"?: string, //The country to return.
+     *                            //
+     *                            // All 'country[]' params are mutually exclusive, only one can be provided.
+     *    "country[iso_code2]"?: string, //The country to return.
+     *                                   //
+     *                                   // All 'country[]' params are mutually exclusive, only one can be provided.
+     *    "country[iso_code3]"?: string, //The country to return.
+     *                                   //
+     *                                   // All 'country[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * All 'country[]' params are mutually exclusive, only one can be provided.
-     *      'country[iso_code3]': string, The country to return.
-     *
-     * All 'country[]' params are mutually exclusive, only one can be provided.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\CountriesCountryGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\CountriesCountryGetResponse200
      *
      * @throws Exception\GetCountryBadRequestException
      * @throws Exception\GetCountryForbiddenException
      * @throws Exception\GetCountryNotFoundException
      * @throws Exception\GetCountryTooManyRequestsException
      * @throws Exception\GetCountryServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getCountry(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getCountry(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetCountry($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetCountry($queryParameters));
     }
 
     /**
-     * Return a list of all country states for a specific country.
+     * List country states.
      *
-     * @param array $queryParameters {
-     *                               'country[id]': string, The country to return states for.
+     * Return a list of all country states for a specific country
      *
-     * All 'country[]' params are mutually exclusive, only one can be provided.
-     *      'country[iso_code2]': string, The country to return states for.
+     * @param array{
+     *    "country[id]"?: string, //The country to return states for.
+     *                            //
+     *                            // All 'country[]' params are mutually exclusive, only one can be provided.
+     *    "country[iso_code2]"?: string, //The country to return states for.
+     *                                   //
+     *                                   // All 'country[]' params are mutually exclusive, only one can be provided.
+     *    "country[iso_code3]"?: string, //The country to return states for.
+     *                                   //
+     *                                   // All 'country[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'country[]' params are mutually exclusive, only one can be provided.
-     *      'country[iso_code3]': string, The country to return states for.
-     *
-     * All 'country[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\CountriesCountryCountryStatesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\CountriesCountryCountryStatesGetResponse200
      *
      * @throws Exception\GetCountryCountryStatesBadRequestException
      * @throws Exception\GetCountryCountryStatesForbiddenException
      * @throws Exception\GetCountryCountryStatesNotFoundException
      * @throws Exception\GetCountryCountryStatesTooManyRequestsException
      * @throws Exception\GetCountryCountryStatesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getCountryCountryStates(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getCountryCountryStates(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetCountryCountryStates($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetCountryCountryStates($queryParameters));
     }
 
     /**
-     * Return details for a specific country state.
+     * Get country state.
      *
-     * @param array  $queryParameters {
-     *                                'country_state[id]': string, The country state to return.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * Return details for a specific country state
      *
-     * @return Model\CountryStatesCountryStateGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @param array{
+     *    "country_state[id]"?: string, //The country state to return.
+     * } $queryParameters
+     *
+     * @return Model\CountryStatesCountryStateGetResponse200
      *
      * @throws Exception\GetCountryStateBadRequestException
      * @throws Exception\GetCountryStateForbiddenException
      * @throws Exception\GetCountryStateNotFoundException
      * @throws Exception\GetCountryStateTooManyRequestsException
      * @throws Exception\GetCountryStateServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getCountryState(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getCountryState(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetCountryState($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetCountryState($queryParameters));
     }
 
     /**
-     * Return a list of all currencies available in Krystal Cloud.
+     * List currencies.
      *
-     * @param array  $queryParameters {
-     *                                'page': int, The page number to request. If not provided, the first page will be returned.
-     *                                'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * Return a list of all currencies available in Krystal Cloud
      *
-     * @return Model\CurrenciesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @param array{
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
+     *
+     * @return Model\CurrenciesGetResponse200
      *
      * @throws Exception\GetCurrenciesBadRequestException
      * @throws Exception\GetCurrenciesForbiddenException
      * @throws Exception\GetCurrenciesTooManyRequestsException
      * @throws Exception\GetCurrenciesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getCurrencies(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getCurrencies(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetCurrencies($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetCurrencies($queryParameters));
     }
 
     /**
-     * Return details for a specific currency.
+     * Get currency.
      *
-     * @param array $queryParameters {
-     *                               'currency[id]': string, The currency to return.
+     * Return details for a specific currency
      *
-     * All 'currency[]' params are mutually exclusive, only one can be provided.
-     *      'currency[iso_code]': string, The currency to return.
+     * @param array{
+     *    "currency[id]"?: string, //The currency to return.
+     *                             //
+     *                             // All 'currency[]' params are mutually exclusive, only one can be provided.
+     *    "currency[iso_code]"?: string, //The currency to return.
+     *                                   //
+     *                                   // All 'currency[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * All 'currency[]' params are mutually exclusive, only one can be provided.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\CurrenciesCurrencyGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\CurrenciesCurrencyGetResponse200
      *
      * @throws Exception\GetCurrencyBadRequestException
      * @throws Exception\GetCurrencyForbiddenException
      * @throws Exception\GetCurrencyNotFoundException
      * @throws Exception\GetCurrencyTooManyRequestsException
      * @throws Exception\GetCurrencyServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getCurrency(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getCurrency(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetCurrency($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetCurrency($queryParameters));
     }
 
     /**
+     * List DNS zones.
+     *
      * Return a list of all DNS zones
      * ## Scopes
      * - `dns`
-     * - `dns:read`.
-     *
+     * - `dns:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'organization[id]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                'organization[sub_domain]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                'page': int, The page number to request. If not provided, the first page will be returned.
-     *                                'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "organization[id]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * @return Model\OrganizationsOrganizationDnsZonesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationDnsZonesGetResponse200
      *
      * @throws Exception\GetOrganizationDnsZonesBadRequestException
      * @throws Exception\GetOrganizationDnsZonesForbiddenException
      * @throws Exception\GetOrganizationDnsZonesNotFoundException
      * @throws Exception\GetOrganizationDnsZonesTooManyRequestsException
      * @throws Exception\GetOrganizationDnsZonesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationDnsZones(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationDnsZones(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationDnsZones($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationDnsZones($queryParameters));
     }
 
     /**
+     * Create DNS zone.
+     *
      * Create a new DNS zone within an existing organization
      * ## Scopes
-     * - `dns`.
-     *
+     * - `dns`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationDnsZonesPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationDnsZonesPostResponse201
      *
      * @throws Exception\PostOrganizationDnsZonesBadRequestException
      * @throws Exception\PostOrganizationDnsZonesForbiddenException
@@ -1467,102 +1496,104 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationDnsZonesUnprocessableEntityException
      * @throws Exception\PostOrganizationDnsZonesTooManyRequestsException
      * @throws Exception\PostOrganizationDnsZonesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationDnsZones(?Model\OrganizationsOrganizationDnsZonesPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationDnsZones(?Model\OrganizationsOrganizationDnsZonesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationDnsZones($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationDnsZones($requestBody));
     }
 
     /**
+     * List nameservers.
+     *
      * Return a list of nameservers that should be used for DNS zones within a given organization
      * ## Scopes
      * - `dns`
-     * - `dns:read`.
-     *
+     * - `dns:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'organization[id]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                'organization[sub_domain]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "organization[id]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * @return Model\OrganizationsOrganizationDnsZonesNameserversGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationDnsZonesNameserversGetResponse200
      *
      * @throws Exception\GetOrganizationDnsZonesNameserversBadRequestException
      * @throws Exception\GetOrganizationDnsZonesNameserversForbiddenException
      * @throws Exception\GetOrganizationDnsZonesNameserversNotFoundException
      * @throws Exception\GetOrganizationDnsZonesNameserversTooManyRequestsException
      * @throws Exception\GetOrganizationDnsZonesNameserversServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationDnsZonesNameservers(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationDnsZonesNameservers(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationDnsZonesNameservers($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationDnsZonesNameservers($queryParameters));
     }
 
     /**
+     * Delete DNS zone.
+     *
      * Delete a DNS zone
      * ## Scopes
-     * - `dns`.
-     *
+     * - `dns`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DnsZonesDnsZoneDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DnsZonesDnsZoneDeleteResponse200
      *
      * @throws Exception\DeleteDnsZoneBadRequestException
      * @throws Exception\DeleteDnsZoneForbiddenException
      * @throws Exception\DeleteDnsZoneNotFoundException
      * @throws Exception\DeleteDnsZoneTooManyRequestsException
      * @throws Exception\DeleteDnsZoneServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteDnsZone(?Model\DnsZonesDnsZoneDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteDnsZone(?Model\DnsZonesDnsZoneDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteDnsZone($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteDnsZone($requestBody));
     }
 
     /**
+     * Get DNS zone.
+     *
      * Return details for a specific DNS zone
      * ## Scopes
      * - `dns`
-     * - `dns:read`.
-     *
+     * - `dns:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'dns_zone[id]': string, All 'dns_zone[]' params are mutually exclusive, only one can be provided.
-     *                                'dns_zone[name]': string, All 'dns_zone[]' params are mutually exclusive, only one can be provided.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "dns_zone[id]"?: string, //All 'dns_zone[]' params are mutually exclusive, only one can be provided.
+     *    "dns_zone[name]"?: string, //All 'dns_zone[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * @return Model\DnsZonesDnsZoneGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DnsZonesDnsZoneGetResponse200
      *
      * @throws Exception\GetDnsZoneBadRequestException
      * @throws Exception\GetDnsZoneForbiddenException
      * @throws Exception\GetDnsZoneNotFoundException
      * @throws Exception\GetDnsZoneTooManyRequestsException
      * @throws Exception\GetDnsZoneServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getDnsZone(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getDnsZone(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetDnsZone($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDnsZone($queryParameters));
     }
 
     /**
+     * Update DNS zone.
+     *
      * Update properties for a DNS zone
      * ## Scopes
-     * - `dns`.
-     *
+     * - `dns`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DnsZonesDnsZonePatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DnsZonesDnsZonePatchResponse200
      *
      * @throws Exception\PatchDnsZoneBadRequestException
      * @throws Exception\PatchDnsZoneForbiddenException
@@ -1570,23 +1601,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchDnsZoneUnprocessableEntityException
      * @throws Exception\PatchDnsZoneTooManyRequestsException
      * @throws Exception\PatchDnsZoneServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchDnsZone(?Model\DnsZonesDnsZonePatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchDnsZone(?Model\DnsZonesDnsZonePatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchDnsZone($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchDnsZone($requestBody));
     }
 
     /**
+     * Verify DNS zone.
+     *
      * Attempt to verify either the nameservers or root TXT record for a given DNS zone
      * ## Scopes
-     * - `dns`.
-     *
+     * - `dns`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DnsZonesDnsZoneVerifyPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DnsZonesDnsZoneVerifyPostResponse200
      *
      * @throws Exception\PostDnsZoneVerifyBadRequestException
      * @throws Exception\PostDnsZoneVerifyForbiddenException
@@ -1594,144 +1625,154 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostDnsZoneVerifyUnprocessableEntityException
      * @throws Exception\PostDnsZoneVerifyTooManyRequestsException
      * @throws Exception\PostDnsZoneVerifyServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postDnsZoneVerify(?Model\DnsZonesDnsZoneVerifyPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postDnsZoneVerify(?Model\DnsZonesDnsZoneVerifyPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostDnsZoneVerify($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostDnsZoneVerify($requestBody));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
+     * List data centers.
      *
-     * @return Model\DataCentersGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * Provides a full list of all data centers
+     *
+     * @return Model\DataCentersGetResponse200
      *
      * @throws Exception\GetDataCentersBadRequestException
      * @throws Exception\GetDataCentersForbiddenException
      * @throws Exception\GetDataCentersTooManyRequestsException
      * @throws Exception\GetDataCentersServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getDataCenters(string $fetch = self::FETCH_OBJECT)
+    public function getDataCenters()
     {
-        return $this->executeEndpoint(new Endpoint\GetDataCenters(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDataCenters());
     }
 
     /**
-     * Provide details for a specific data center.
+     * Get data center.
      *
-     * @param array  $queryParameters {
-     *                                'data_center[id]': string, All 'data_center[]' params are mutually exclusive, only one can be provided.
-     *                                'data_center[permalink]': string, All 'data_center[]' params are mutually exclusive, only one can be provided.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * Provide details for a specific data center
      *
-     * @return Model\DataCentersDataCenterGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @param array{
+     *    "data_center[id]"?: string, //All 'data_center[]' params are mutually exclusive, only one can be provided.
+     *    "data_center[permalink]"?: string, //All 'data_center[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
+     *
+     * @return Model\DataCentersDataCenterGetResponse200
      *
      * @throws Exception\GetDataCenterBadRequestException
      * @throws Exception\GetDataCenterForbiddenException
      * @throws Exception\GetDataCenterNotFoundException
      * @throws Exception\GetDataCenterTooManyRequestsException
      * @throws Exception\GetDataCenterServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getDataCenter(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getDataCenter(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetDataCenter($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDataCenter($queryParameters));
     }
 
     /**
-     * Provide details of default network for a data center.
+     * Get default network of data center.
      *
-     * @param array  $queryParameters {
-     *                                'data_center[id]': string, All 'data_center[]' params are mutually exclusive, only one can be provided.
-     *                                'data_center[permalink]': string, All 'data_center[]' params are mutually exclusive, only one can be provided.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * Provide details of default network for a data center
      *
-     * @return Model\DataCentersDataCenterDefaultNetworkGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @param array{
+     *    "data_center[id]"?: string, //All 'data_center[]' params are mutually exclusive, only one can be provided.
+     *    "data_center[permalink]"?: string, //All 'data_center[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
+     *
+     * @return Model\DataCentersDataCenterDefaultNetworkGetResponse200
      *
      * @throws Exception\GetDataCenterDefaultNetworkBadRequestException
      * @throws Exception\GetDataCenterDefaultNetworkForbiddenException
      * @throws Exception\GetDataCenterDefaultNetworkNotFoundException
      * @throws Exception\GetDataCenterDefaultNetworkTooManyRequestsException
      * @throws Exception\GetDataCenterDefaultNetworkServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getDataCenterDefaultNetwork(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getDataCenterDefaultNetwork(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetDataCenterDefaultNetwork($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDataCenterDefaultNetwork($queryParameters));
     }
 
     /**
-     * Return a list of all disk IO profiles available to this organization.
+     * List disk IO profiles.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to find disk IO profiles for.
+     * Return a list of all disk IO profiles available to this organization
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to find disk IO profiles for.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to find disk IO profiles for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to find disk IO profiles for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationDiskIoProfilesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationDiskIoProfilesGetResponse200
      *
      * @throws Exception\GetOrganizationDiskIoProfilesBadRequestException
      * @throws Exception\GetOrganizationDiskIoProfilesForbiddenException
      * @throws Exception\GetOrganizationDiskIoProfilesNotFoundException
      * @throws Exception\GetOrganizationDiskIoProfilesTooManyRequestsException
      * @throws Exception\GetOrganizationDiskIoProfilesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationDiskIoProfiles(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationDiskIoProfiles(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationDiskIoProfiles($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationDiskIoProfiles($queryParameters));
     }
 
     /**
+     * List disk backup policies.
+     *
      * Returns a list of all disk backup policies for a given organization
      * ## Scopes
      * - `disk_backup_policies`
-     * - `disk_backup_policies:read`.
-     *
+     * - `disk_backup_policies:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to return disk backup policies for.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to return disk backup policies for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to return disk backup policies for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to return disk backup policies for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationDiskBackupPoliciesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationDiskBackupPoliciesGetResponse200
      *
      * @throws Exception\GetOrganizationDiskBackupPoliciesBadRequestException
      * @throws Exception\GetOrganizationDiskBackupPoliciesForbiddenException
      * @throws Exception\GetOrganizationDiskBackupPoliciesNotFoundException
      * @throws Exception\GetOrganizationDiskBackupPoliciesTooManyRequestsException
      * @throws Exception\GetOrganizationDiskBackupPoliciesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationDiskBackupPolicies(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationDiskBackupPolicies(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationDiskBackupPolicies($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationDiskBackupPolicies($queryParameters));
     }
 
     /**
+     * Create disk backup policy for organization.
+     *
      * Creates a new disk backup policy for an organization. Provide a target (disk or virtual_machine) unless creating a global policy.
      * ## Scopes
-     * - `disk_backup_policies`.
-     *
+     * - `disk_backup_policies`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationDiskBackupPoliciesPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationDiskBackupPoliciesPostResponse200
      *
      * @throws Exception\PostOrganizationDiskBackupPoliciesBadRequestException
      * @throws Exception\PostOrganizationDiskBackupPoliciesForbiddenException
@@ -1739,35 +1780,36 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationDiskBackupPoliciesUnprocessableEntityException
      * @throws Exception\PostOrganizationDiskBackupPoliciesTooManyRequestsException
      * @throws Exception\PostOrganizationDiskBackupPoliciesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationDiskBackupPolicies(?Model\OrganizationsOrganizationDiskBackupPoliciesPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationDiskBackupPolicies(?Model\OrganizationsOrganizationDiskBackupPoliciesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationDiskBackupPolicies($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationDiskBackupPolicies($requestBody));
     }
 
     /**
+     * List disk backup policies for virtual machine.
+     *
      * Returns a list of all disk backup policies for a given virtual machine
      * ## Scopes
      * - `disk_backup_policies`
-     * - `disk_backup_policies:read`.
-     *
+     * - `disk_backup_policies:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'virtual_machine[id]': string, The virtual machine to return disk backup policies for.
+     * @param array{
+     *    "virtual_machine[id]"?: string, //The virtual machine to return disk backup policies for.
+     *                                    //
+     *                                    // All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
+     *    "virtual_machine[fqdn]"?: string, //The virtual machine to return disk backup policies for.
+     *                                      //
+     *                                      // All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
+     *    "include_disks"?: bool, //If true, the returned list will include backup policies owned by disks assigned to this virtual machine in addition to those that belong to the whole virtual machine
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *      'virtual_machine[fqdn]': string, The virtual machine to return disk backup policies for.
-     *
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *      'include_disks': bool, If true, the returned list will include backup policies owned by disks assigned to this virtual machine in addition to those that belong to the whole virtual machine
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachineDiskBackupPoliciesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineDiskBackupPoliciesGetResponse200
      *
      * @throws Exception\GetVirtualMachineDiskBackupPoliciesBadRequestException
      * @throws Exception\GetVirtualMachineDiskBackupPoliciesForbiddenException
@@ -1775,23 +1817,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\GetVirtualMachineDiskBackupPoliciesNotAcceptableException
      * @throws Exception\GetVirtualMachineDiskBackupPoliciesTooManyRequestsException
      * @throws Exception\GetVirtualMachineDiskBackupPoliciesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getVirtualMachineDiskBackupPolicies(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getVirtualMachineDiskBackupPolicies(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetVirtualMachineDiskBackupPolicies($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVirtualMachineDiskBackupPolicies($queryParameters));
     }
 
     /**
+     * Create disk backup policy for Virtual Machine.
+     *
      * Creates a new disk backup policy for a virtual machine
      * ## Scopes
-     * - `disk_backup_policies`.
-     *
+     * - `disk_backup_policies`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostResponse200
      *
      * @throws Exception\PostVirtualMachineDiskBackupPoliciesBadRequestException
      * @throws Exception\PostVirtualMachineDiskBackupPoliciesForbiddenException
@@ -1800,29 +1842,30 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostVirtualMachineDiskBackupPoliciesUnprocessableEntityException
      * @throws Exception\PostVirtualMachineDiskBackupPoliciesTooManyRequestsException
      * @throws Exception\PostVirtualMachineDiskBackupPoliciesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postVirtualMachineDiskBackupPolicies(?Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postVirtualMachineDiskBackupPolicies(?Model\VirtualMachinesVirtualMachineDiskBackupPoliciesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostVirtualMachineDiskBackupPolicies($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostVirtualMachineDiskBackupPolicies($requestBody));
     }
 
     /**
+     * List disk backup policies for disk.
+     *
      * Returns a list of all disk backup policies for a given disk
      * ## Scopes
      * - `disk_backup_policies`
-     * - `disk_backup_policies:read`.
-     *
+     * - `disk_backup_policies:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'disk[id]': string, The disk to return disk backup policies for.
-     *                                'page': int, The page number to request. If not provided, the first page will be returned.
-     *                                'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "disk[id]"?: string, //The disk to return disk backup policies for.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * @return Model\DisksDiskDiskBackupPoliciesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DisksDiskDiskBackupPoliciesGetResponse200
      *
      * @throws Exception\GetDiskDiskBackupPoliciesBadRequestException
      * @throws Exception\GetDiskDiskBackupPoliciesForbiddenException
@@ -1830,23 +1873,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\GetDiskDiskBackupPoliciesNotAcceptableException
      * @throws Exception\GetDiskDiskBackupPoliciesTooManyRequestsException
      * @throws Exception\GetDiskDiskBackupPoliciesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getDiskDiskBackupPolicies(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getDiskDiskBackupPolicies(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetDiskDiskBackupPolicies($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDiskDiskBackupPolicies($queryParameters));
     }
 
     /**
+     * Create disk backup policy for disk.
+     *
      * Creates a new disk backup policy for a disk
      * ## Scopes
-     * - `disk_backup_policies`.
-     *
+     * - `disk_backup_policies`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DisksDiskDiskBackupPoliciesPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DisksDiskDiskBackupPoliciesPostResponse200
      *
      * @throws Exception\PostDiskDiskBackupPoliciesBadRequestException
      * @throws Exception\PostDiskDiskBackupPoliciesForbiddenException
@@ -1855,23 +1898,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostDiskDiskBackupPoliciesUnprocessableEntityException
      * @throws Exception\PostDiskDiskBackupPoliciesTooManyRequestsException
      * @throws Exception\PostDiskDiskBackupPoliciesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postDiskDiskBackupPolicies(?Model\DisksDiskDiskBackupPoliciesPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postDiskDiskBackupPolicies(?Model\DisksDiskDiskBackupPoliciesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostDiskDiskBackupPolicies($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostDiskDiskBackupPolicies($requestBody));
     }
 
     /**
+     * Delete disk backup policy.
+     *
      * Deletes a disk backup policy and moves it to the trash
      * ## Scopes
-     * - `disk_backup_policies`.
-     *
+     * - `disk_backup_policies`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DiskBackupPoliciesDiskBackupPolicyDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DiskBackupPoliciesDiskBackupPolicyDeleteResponse200
      *
      * @throws Exception\DeleteDiskBackupPolicyBadRequestException
      * @throws Exception\DeleteDiskBackupPolicyForbiddenException
@@ -1879,27 +1922,28 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteDiskBackupPolicyNotAcceptableException
      * @throws Exception\DeleteDiskBackupPolicyTooManyRequestsException
      * @throws Exception\DeleteDiskBackupPolicyServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteDiskBackupPolicy(?Model\DiskBackupPoliciesDiskBackupPolicyDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteDiskBackupPolicy(?Model\DiskBackupPoliciesDiskBackupPolicyDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteDiskBackupPolicy($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteDiskBackupPolicy($requestBody));
     }
 
     /**
+     * Get disk backup policy.
+     *
      * Returns information about a specific disk backup policy
      * ## Scopes
      * - `disk_backup_policies`
-     * - `disk_backup_policies:read`.
-     *
+     * - `disk_backup_policies:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'disk_backup_policy[id]': string, The disk backup policy to get information for.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "disk_backup_policy[id]"?: string, //The disk backup policy to get information for.
+     * } $queryParameters
      *
-     * @return Model\DiskBackupPoliciesDiskBackupPolicyGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DiskBackupPoliciesDiskBackupPolicyGetResponse200
      *
      * @throws Exception\GetDiskBackupPolicyBadRequestException
      * @throws Exception\GetDiskBackupPolicyForbiddenException
@@ -1907,23 +1951,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\GetDiskBackupPolicyNotAcceptableException
      * @throws Exception\GetDiskBackupPolicyTooManyRequestsException
      * @throws Exception\GetDiskBackupPolicyServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getDiskBackupPolicy(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getDiskBackupPolicy(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetDiskBackupPolicy($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDiskBackupPolicy($queryParameters));
     }
 
     /**
+     * Update a disk backup policy.
+     *
      * Updates the disk backup policy with the provided details
      * ## Scopes
-     * - `disk_backup_policies`.
-     *
+     * - `disk_backup_policies`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DiskBackupPoliciesDiskBackupPolicyPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DiskBackupPoliciesDiskBackupPolicyPatchResponse200
      *
      * @throws Exception\PatchDiskBackupPolicyBadRequestException
      * @throws Exception\PatchDiskBackupPolicyForbiddenException
@@ -1932,23 +1976,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchDiskBackupPolicyUnprocessableEntityException
      * @throws Exception\PatchDiskBackupPolicyTooManyRequestsException
      * @throws Exception\PatchDiskBackupPolicyServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchDiskBackupPolicy(?Model\DiskBackupPoliciesDiskBackupPolicyPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchDiskBackupPolicy(?Model\DiskBackupPoliciesDiskBackupPolicyPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchDiskBackupPolicy($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchDiskBackupPolicy($requestBody));
     }
 
     /**
+     * Schedule delete disk backup policy.
+     *
      * Schedules a disk backup policy to be moved to the trash at a specific time. The backup policy will continue to function as normal until this time is reached.
      * ## Scopes
-     * - `disk_backup_policies`.
-     *
+     * - `disk_backup_policies`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteResponse200
      *
      * @throws Exception\DeleteDiskBackupPolicyScheduleBadRequestException
      * @throws Exception\DeleteDiskBackupPolicyScheduleForbiddenException
@@ -1956,219 +2000,225 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteDiskBackupPolicyScheduleNotAcceptableException
      * @throws Exception\DeleteDiskBackupPolicyScheduleTooManyRequestsException
      * @throws Exception\DeleteDiskBackupPolicyScheduleServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteDiskBackupPolicySchedule(?Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteDiskBackupPolicySchedule(?Model\DiskBackupPoliciesDiskBackupPolicyScheduleDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteDiskBackupPolicySchedule($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteDiskBackupPolicySchedule($requestBody));
     }
 
     /**
+     * List disk template versions.
+     *
      * Return a list of all disk template versions for a specific disk template
      * ## Scopes
      * - `disk_templates`
-     * - `disk_templates:read`.
-     *
+     * - `disk_templates:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'disk_template[id]': string, The disk template to return the versions for.
+     * @param array{
+     *    "disk_template[id]"?: string, //The disk template to return the versions for.
+     *                                  //
+     *                                  // All 'disk_template[]' params are mutually exclusive, only one can be provided.
+     *    "disk_template[permalink]"?: string, //The disk template to return the versions for.
+     *                                         //
+     *                                         // All 'disk_template[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'disk_template[]' params are mutually exclusive, only one can be provided.
-     *      'disk_template[permalink]': string, The disk template to return the versions for.
-     *
-     * All 'disk_template[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DiskTemplatesDiskTemplateVersionsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DiskTemplatesDiskTemplateVersionsGetResponse200
      *
      * @throws Exception\GetDiskTemplateVersionsBadRequestException
      * @throws Exception\GetDiskTemplateVersionsForbiddenException
      * @throws Exception\GetDiskTemplateVersionsNotFoundException
      * @throws Exception\GetDiskTemplateVersionsTooManyRequestsException
      * @throws Exception\GetDiskTemplateVersionsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getDiskTemplateVersions(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getDiskTemplateVersions(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetDiskTemplateVersions($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDiskTemplateVersions($queryParameters));
     }
 
     /**
+     * Get disk template version.
+     *
      * Return details for a specific disk template version
      * ## Scopes
      * - `disk_templates`
-     * - `disk_templates:read`.
-     *
+     * - `disk_templates:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'disk_template_version[id]': string, The disk template version to return.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "disk_template_version[id]"?: string, //The disk template version to return.
+     * } $queryParameters
      *
-     * @return Model\DiskTemplateVersionsDiskTemplateVersionGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DiskTemplateVersionsDiskTemplateVersionGetResponse200
      *
      * @throws Exception\GetDiskTemplateVersionBadRequestException
      * @throws Exception\GetDiskTemplateVersionForbiddenException
      * @throws Exception\GetDiskTemplateVersionNotFoundException
      * @throws Exception\GetDiskTemplateVersionTooManyRequestsException
      * @throws Exception\GetDiskTemplateVersionServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getDiskTemplateVersion(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getDiskTemplateVersion(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetDiskTemplateVersion($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDiskTemplateVersion($queryParameters));
     }
 
     /**
+     * Get disk template version spec.
+     *
      * Return details provided by this template's specification
      * ## Scopes
      * - `disk_templates`
-     * - `disk_templates:read`.
-     *
+     * - `disk_templates:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'disk_template_version[id]': string, The disk template version to return.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "disk_template_version[id]"?: string, //The disk template version to return.
+     * } $queryParameters
      *
-     * @return Model\DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200
      *
      * @throws Exception\GetDiskTemplateVersionSpecBadRequestException
      * @throws Exception\GetDiskTemplateVersionSpecForbiddenException
      * @throws Exception\GetDiskTemplateVersionSpecNotFoundException
      * @throws Exception\GetDiskTemplateVersionSpecTooManyRequestsException
      * @throws Exception\GetDiskTemplateVersionSpecServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getDiskTemplateVersionSpec(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getDiskTemplateVersionSpec(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetDiskTemplateVersionSpec($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDiskTemplateVersionSpec($queryParameters));
     }
 
     /**
+     * List disk templates.
+     *
      * Return a list of all disk templates owned by an organization
      * ## Scopes
      * - `disk_templates`
-     * - `disk_templates:read`.
-     *
+     * - `disk_templates:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to find disk templates for.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to find disk templates for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to find disk templates for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "include_universal"?: bool, //Whether or not to include universal templates
+     *    "operating_system[id]"?: string, //An operating system to use to filter disk templates.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to find disk templates for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'include_universal': bool, Whether or not to include universal templates
-     *      'operating_system[id]': string, An operating system to use to filter disk templates.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationDiskTemplatesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationDiskTemplatesGetResponse200
      *
      * @throws Exception\GetOrganizationDiskTemplatesBadRequestException
      * @throws Exception\GetOrganizationDiskTemplatesForbiddenException
      * @throws Exception\GetOrganizationDiskTemplatesNotFoundException
      * @throws Exception\GetOrganizationDiskTemplatesTooManyRequestsException
      * @throws Exception\GetOrganizationDiskTemplatesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationDiskTemplates(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationDiskTemplates(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationDiskTemplates($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationDiskTemplates($queryParameters));
     }
 
     /**
+     * Get disk template.
+     *
      * Return details for a specific disk template
      * ## Scopes
      * - `disk_templates`
-     * - `disk_templates:read`.
-     *
+     * - `disk_templates:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'disk_template[id]': string, The disk template to return.
+     * @param array{
+     *    "disk_template[id]"?: string, //The disk template to return.
+     *                                  //
+     *                                  // All 'disk_template[]' params are mutually exclusive, only one can be provided.
+     *    "disk_template[permalink]"?: string, //The disk template to return.
+     *                                         //
+     *                                         // All 'disk_template[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * All 'disk_template[]' params are mutually exclusive, only one can be provided.
-     *      'disk_template[permalink]': string, The disk template to return.
-     *
-     * All 'disk_template[]' params are mutually exclusive, only one can be provided.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DiskTemplatesDiskTemplateGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DiskTemplatesDiskTemplateGetResponse200
      *
      * @throws Exception\GetDiskTemplateBadRequestException
      * @throws Exception\GetDiskTemplateForbiddenException
      * @throws Exception\GetDiskTemplateNotFoundException
      * @throws Exception\GetDiskTemplateTooManyRequestsException
      * @throws Exception\GetDiskTemplateServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getDiskTemplate(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getDiskTemplate(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetDiskTemplate($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDiskTemplate($queryParameters));
     }
 
     /**
+     * List disks.
+     *
      * Return a list of all disks owned by an organization
      * ## Scopes
      * - `disks`
-     * - `disks:read`.
-     *
+     * - `disks:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to find disks for.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to find disks for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to find disks for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "annotations[][key]"?: array, //An array of annotations to filter by.
+     *                                  //
+     *                                  // All `annotations[]` params should have the same amount of elements.
+     *    "annotations[][value]"?: array, //An array of annotations to filter by.
+     *                                    //
+     *                                    // All `annotations[]` params should have the same amount of elements.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to find disks for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'annotations[][key]': array, An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'annotations[][value]': array, An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationDisksGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationDisksGetResponse200
      *
      * @throws Exception\GetOrganizationDisksBadRequestException
      * @throws Exception\GetOrganizationDisksForbiddenException
      * @throws Exception\GetOrganizationDisksNotFoundException
      * @throws Exception\GetOrganizationDisksTooManyRequestsException
      * @throws Exception\GetOrganizationDisksServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationDisks(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationDisks(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationDisks($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationDisks($queryParameters));
     }
 
     /**
+     * Create disk.
+     *
      * Create a new disk for a given organization.
      * ## Scopes
-     * - `disks`.
-     *
+     * - `disks`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationDisksPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationDisksPostResponse201
      *
      * @throws Exception\PostOrganizationDisksBadRequestException
      * @throws Exception\PostOrganizationDisksForbiddenException
@@ -2177,23 +2227,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationDisksUnprocessableEntityException
      * @throws Exception\PostOrganizationDisksTooManyRequestsException
      * @throws Exception\PostOrganizationDisksServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationDisks(?Model\OrganizationsOrganizationDisksPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationDisks(?Model\OrganizationsOrganizationDisksPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationDisks($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationDisks($requestBody));
     }
 
     /**
+     * Delete disk.
+     *
      * Deletes a disk and moves it to the trash
      * ## Scopes
-     * - `disks`.
-     *
+     * - `disks`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DisksDiskDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DisksDiskDeleteResponse200
      *
      * @throws Exception\DeleteDiskBadRequestException
      * @throws Exception\DeleteDiskForbiddenException
@@ -2202,27 +2252,28 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteDiskUnprocessableEntityException
      * @throws Exception\DeleteDiskTooManyRequestsException
      * @throws Exception\DeleteDiskServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteDisk(?Model\DisksDiskDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteDisk(?Model\DisksDiskDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteDisk($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteDisk($requestBody));
     }
 
     /**
+     * Get disk.
+     *
      * Return details for a specific disk
      * ## Scopes
      * - `disks`
-     * - `disks:read`.
-     *
+     * - `disks:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'disk[id]': string, The disk to return.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "disk[id]"?: string, //The disk to return.
+     * } $queryParameters
      *
-     * @return Model\DisksDiskGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DisksDiskGetResponse200
      *
      * @throws Exception\GetDiskBadRequestException
      * @throws Exception\GetDiskForbiddenException
@@ -2230,23 +2281,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\GetDiskNotAcceptableException
      * @throws Exception\GetDiskTooManyRequestsException
      * @throws Exception\GetDiskServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getDisk(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getDisk(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetDisk($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDisk($queryParameters));
     }
 
     /**
+     * Update disk.
+     *
      * Update a disk for a given organization.
      * ## Scopes
-     * - `disks`.
-     *
+     * - `disks`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DisksDiskPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DisksDiskPatchResponse200
      *
      * @throws Exception\PatchDiskBadRequestException
      * @throws Exception\PatchDiskForbiddenException
@@ -2255,23 +2306,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchDiskUnprocessableEntityException
      * @throws Exception\PatchDiskTooManyRequestsException
      * @throws Exception\PatchDiskServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchDisk(?Model\DisksDiskPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchDisk(?Model\DisksDiskPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchDisk($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchDisk($requestBody));
     }
 
     /**
+     * Assign disk to virtual machine.
+     *
      * Assign a disk to a virtual machine.
      * ## Scopes
-     * - `disks`.
-     *
+     * - `disks`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DisksDiskAssignPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DisksDiskAssignPostResponse200
      *
      * @throws Exception\PostDiskAssignBadRequestException
      * @throws Exception\PostDiskAssignForbiddenException
@@ -2280,23 +2331,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostDiskAssignUnprocessableEntityException
      * @throws Exception\PostDiskAssignTooManyRequestsException
      * @throws Exception\PostDiskAssignServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postDiskAssign(?Model\DisksDiskAssignPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postDiskAssign(?Model\DisksDiskAssignPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostDiskAssign($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostDiskAssign($requestBody));
     }
 
     /**
+     * Unassign disk from virtual machine.
+     *
      * Unassign a disk from a virtual machine.
      * ## Scopes
-     * - `disks`.
-     *
+     * - `disks`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DisksDiskUnassignPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DisksDiskUnassignPostResponse200
      *
      * @throws Exception\PostDiskUnassignBadRequestException
      * @throws Exception\PostDiskUnassignForbiddenException
@@ -2305,23 +2356,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostDiskUnassignUnprocessableEntityException
      * @throws Exception\PostDiskUnassignTooManyRequestsException
      * @throws Exception\PostDiskUnassignServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postDiskUnassign(?Model\DisksDiskUnassignPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postDiskUnassign(?Model\DisksDiskUnassignPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostDiskUnassign($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostDiskUnassign($requestBody));
     }
 
     /**
+     * Attach disk to virtual machine.
+     *
      * Attach a disk to its virtual machine.
      * ## Scopes
-     * - `disks`.
-     *
+     * - `disks`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DisksDiskAttachPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DisksDiskAttachPostResponse200
      *
      * @throws Exception\PostDiskAttachBadRequestException
      * @throws Exception\PostDiskAttachForbiddenException
@@ -2330,23 +2381,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostDiskAttachUnprocessableEntityException
      * @throws Exception\PostDiskAttachTooManyRequestsException
      * @throws Exception\PostDiskAttachServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postDiskAttach(?Model\DisksDiskAttachPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postDiskAttach(?Model\DisksDiskAttachPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostDiskAttach($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostDiskAttach($requestBody));
     }
 
     /**
+     * Detach disk from virtual machine.
+     *
      * Detach a disk from its virtual machine.
      * ## Scopes
-     * - `disks`.
-     *
+     * - `disks`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DisksDiskDetachPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DisksDiskDetachPostResponse200
      *
      * @throws Exception\PostDiskDetachBadRequestException
      * @throws Exception\PostDiskDetachForbiddenException
@@ -2355,23 +2406,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostDiskDetachUnprocessableEntityException
      * @throws Exception\PostDiskDetachTooManyRequestsException
      * @throws Exception\PostDiskDetachServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postDiskDetach(?Model\DisksDiskDetachPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postDiskDetach(?Model\DisksDiskDetachPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostDiskDetach($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostDiskDetach($requestBody));
     }
 
     /**
+     * Resize disk.
+     *
      * Resize a disk.
      * ## Scopes
-     * - `disks`.
-     *
+     * - `disks`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DisksDiskResizePutResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DisksDiskResizePutResponse200
      *
      * @throws Exception\PutDiskResizeBadRequestException
      * @throws Exception\PutDiskResizeForbiddenException
@@ -2380,24 +2431,24 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PutDiskResizeUnprocessableEntityException
      * @throws Exception\PutDiskResizeTooManyRequestsException
      * @throws Exception\PutDiskResizeServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function putDiskResize(?Model\DisksDiskResizePutBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function putDiskResize(?Model\DisksDiskResizePutBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PutDiskResize($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PutDiskResize($requestBody));
     }
 
     /**
      * Change disk IO profile.
+     *
+     * Change disk IO profile.
      * ## Scopes
      * - `disks`
-     * - `disks:io_profile`.
-     *
+     * - `disks:io_profile`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DisksDiskIoProfilePutResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DisksDiskIoProfilePutResponse200
      *
      * @throws Exception\PutDiskIoProfileBadRequestException
      * @throws Exception\PutDiskIoProfileForbiddenException
@@ -2405,34 +2456,35 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PutDiskIoProfileNotAcceptableException
      * @throws Exception\PutDiskIoProfileTooManyRequestsException
      * @throws Exception\PutDiskIoProfileServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function putDiskIoProfile(?Model\DisksDiskIoProfilePutBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function putDiskIoProfile(?Model\DisksDiskIoProfilePutBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PutDiskIoProfile($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PutDiskIoProfile($requestBody));
     }
 
     /**
+     * List virtual machine disks.
+     *
      * Return a list of all disks for a given virtual machine
      * ## Scopes
      * - `disks`
-     * - `disks:read`.
-     *
+     * - `disks:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'virtual_machine[id]': string, The virtual machine to find disks for.
+     * @param array{
+     *    "virtual_machine[id]"?: string, //The virtual machine to find disks for.
+     *                                    //
+     *                                    // All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
+     *    "virtual_machine[fqdn]"?: string, //The virtual machine to find disks for.
+     *                                      //
+     *                                      // All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *      'virtual_machine[fqdn]': string, The virtual machine to find disks for.
-     *
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachineDisksGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineDisksGetResponse200
      *
      * @throws Exception\GetVirtualMachineDisksBadRequestException
      * @throws Exception\GetVirtualMachineDisksForbiddenException
@@ -2440,63 +2492,64 @@ class Client extends Runtime\Client\Client
      * @throws Exception\GetVirtualMachineDisksNotAcceptableException
      * @throws Exception\GetVirtualMachineDisksTooManyRequestsException
      * @throws Exception\GetVirtualMachineDisksServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getVirtualMachineDisks(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getVirtualMachineDisks(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetVirtualMachineDisks($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVirtualMachineDisks($queryParameters));
     }
 
     /**
+     * List file storage volumes.
+     *
      * Returns a list of all file storage volumes for a given organization
      * ## Scopes
      * - `file_storage_volumes`
-     * - `file_storage_volumes:read`.
-     *
+     * - `file_storage_volumes:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to return all file storage volumes for.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to return all file storage volumes for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to return all file storage volumes for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "annotations[][key]"?: array, //An array of annotations to filter by.
+     *                                  //
+     *                                  // All `annotations[]` params should have the same amount of elements.
+     *    "annotations[][value]"?: array, //An array of annotations to filter by.
+     *                                    //
+     *                                    // All `annotations[]` params should have the same amount of elements.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to return all file storage volumes for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'annotations[][key]': array, An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'annotations[][value]': array, An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationFileStorageVolumesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationFileStorageVolumesGetResponse200
      *
      * @throws Exception\GetOrganizationFileStorageVolumesBadRequestException
      * @throws Exception\GetOrganizationFileStorageVolumesForbiddenException
      * @throws Exception\GetOrganizationFileStorageVolumesNotFoundException
      * @throws Exception\GetOrganizationFileStorageVolumesTooManyRequestsException
      * @throws Exception\GetOrganizationFileStorageVolumesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationFileStorageVolumes(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationFileStorageVolumes(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationFileStorageVolumes($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationFileStorageVolumes($queryParameters));
     }
 
     /**
+     * Create file storage volume.
+     *
      * Create a new file storage volume for a given organization.
      * ## Scopes
-     * - `file_storage_volumes`.
-     *
+     * - `file_storage_volumes`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationFileStorageVolumesPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationFileStorageVolumesPostResponse201
      *
      * @throws Exception\PostOrganizationFileStorageVolumesBadRequestException
      * @throws Exception\PostOrganizationFileStorageVolumesForbiddenException
@@ -2504,23 +2557,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationFileStorageVolumesUnprocessableEntityException
      * @throws Exception\PostOrganizationFileStorageVolumesTooManyRequestsException
      * @throws Exception\PostOrganizationFileStorageVolumesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationFileStorageVolumes(?Model\OrganizationsOrganizationFileStorageVolumesPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationFileStorageVolumes(?Model\OrganizationsOrganizationFileStorageVolumesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationFileStorageVolumes($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationFileStorageVolumes($requestBody));
     }
 
     /**
+     * Delete file storage volume.
+     *
      * Delete a file storage volume.
      * ## Scopes
-     * - `file_storage_volumes`.
-     *
+     * - `file_storage_volumes`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\FileStorageVolumesFileStorageVolumeDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\FileStorageVolumesFileStorageVolumeDeleteResponse200
      *
      * @throws Exception\DeleteFileStorageVolumeBadRequestException
      * @throws Exception\DeleteFileStorageVolumeForbiddenException
@@ -2529,27 +2582,28 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteFileStorageVolumeUnprocessableEntityException
      * @throws Exception\DeleteFileStorageVolumeTooManyRequestsException
      * @throws Exception\DeleteFileStorageVolumeServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteFileStorageVolume(?Model\FileStorageVolumesFileStorageVolumeDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteFileStorageVolume(?Model\FileStorageVolumesFileStorageVolumeDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteFileStorageVolume($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteFileStorageVolume($requestBody));
     }
 
     /**
+     * Get file storage volume.
+     *
      * Returns details for a file storage volume.
      * ## Scopes
      * - `file_storage_volumes`
-     * - `file_storage_volumes:read`.
-     *
+     * - `file_storage_volumes:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'file_storage_volume[id]': string, The file storage volume to return.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "file_storage_volume[id]"?: string, //The file storage volume to return.
+     * } $queryParameters
      *
-     * @return Model\FileStorageVolumesFileStorageVolumeGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\FileStorageVolumesFileStorageVolumeGetResponse200
      *
      * @throws Exception\GetFileStorageVolumeBadRequestException
      * @throws Exception\GetFileStorageVolumeForbiddenException
@@ -2557,23 +2611,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\GetFileStorageVolumeNotAcceptableException
      * @throws Exception\GetFileStorageVolumeTooManyRequestsException
      * @throws Exception\GetFileStorageVolumeServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getFileStorageVolume(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getFileStorageVolume(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetFileStorageVolume($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetFileStorageVolume($queryParameters));
     }
 
     /**
+     * Update file storage volume.
+     *
      * Update a file storage volume with new properties.
      * ## Scopes
-     * - `file_storage_volumes`.
-     *
+     * - `file_storage_volumes`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\FileStorageVolumesFileStorageVolumePatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\FileStorageVolumesFileStorageVolumePatchResponse200
      *
      * @throws Exception\PatchFileStorageVolumeBadRequestException
      * @throws Exception\PatchFileStorageVolumeForbiddenException
@@ -2582,129 +2636,136 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchFileStorageVolumeUnprocessableEntityException
      * @throws Exception\PatchFileStorageVolumeTooManyRequestsException
      * @throws Exception\PatchFileStorageVolumeServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchFileStorageVolume(?Model\FileStorageVolumesFileStorageVolumePatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchFileStorageVolume(?Model\FileStorageVolumesFileStorageVolumePatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchFileStorageVolume($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchFileStorageVolume($requestBody));
     }
 
     /**
-     * Provides a full list of all GPU types.
+     * List GPU types.
      *
-     * @param array  $queryParameters {
-     *                                'page': int, The page number to request. If not provided, the first page will be returned.
-     *                                'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * Provides a full list of all GPU types
      *
-     * @return Model\GpuTypesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @param array{
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
+     *
+     * @return Model\GpuTypesGetResponse200
      *
      * @throws Exception\GetGpuTypesBadRequestException
      * @throws Exception\GetGpuTypesForbiddenException
      * @throws Exception\GetGpuTypesTooManyRequestsException
      * @throws Exception\GetGpuTypesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getGpuTypes(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getGpuTypes(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetGpuTypes($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGpuTypes($queryParameters));
     }
 
     /**
-     * Provide details for a specific GPU type.
+     * Get GPU type.
      *
-     * @param array  $queryParameters {
-     *                                'gpu_type[id]': string, All 'gpu_type[]' params are mutually exclusive, only one can be provided.
-     *                                'gpu_type[permalink]': string, All 'gpu_type[]' params are mutually exclusive, only one can be provided.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * Provide details for a specific GPU type
      *
-     * @return Model\GpuTypesGpuTypeGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @param array{
+     *    "gpu_type[id]"?: string, //All 'gpu_type[]' params are mutually exclusive, only one can be provided.
+     *    "gpu_type[permalink]"?: string, //All 'gpu_type[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
+     *
+     * @return Model\GpuTypesGpuTypeGetResponse200
      *
      * @throws Exception\GetGpuTypeBadRequestException
      * @throws Exception\GetGpuTypeForbiddenException
      * @throws Exception\GetGpuTypeNotFoundException
      * @throws Exception\GetGpuTypeTooManyRequestsException
      * @throws Exception\GetGpuTypeServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getGpuType(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getGpuType(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetGpuType($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetGpuType($queryParameters));
     }
 
     /**
-     * Provides a list of all GPU types available in a given data center.
+     * List GPU types for Data Center.
      *
-     * @param array $queryParameters {
-     *                               'data_center[id]': string, The data center to list GPU types for.
+     * Provides a list of all GPU types available in a given data center
      *
-     * All 'data_center[]' params are mutually exclusive, only one can be provided.
-     *      'data_center[permalink]': string, The data center to list GPU types for.
+     * @param array{
+     *    "data_center[id]"?: string, //The data center to list GPU types for.
+     *                                //
+     *                                // All 'data_center[]' params are mutually exclusive, only one can be provided.
+     *    "data_center[permalink]"?: string, //The data center to list GPU types for.
+     *                                       //
+     *                                       // All 'data_center[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'data_center[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DataCentersDataCenterGpuTypesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DataCentersDataCenterGpuTypesGetResponse200
      *
      * @throws Exception\GetDataCenterGpuTypesBadRequestException
      * @throws Exception\GetDataCenterGpuTypesForbiddenException
      * @throws Exception\GetDataCenterGpuTypesNotFoundException
      * @throws Exception\GetDataCenterGpuTypesTooManyRequestsException
      * @throws Exception\GetDataCenterGpuTypesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getDataCenterGpuTypes(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getDataCenterGpuTypes(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetDataCenterGpuTypes($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDataCenterGpuTypes($queryParameters));
     }
 
     /**
+     * List IP addresses.
+     *
      * Returns a list of all IP addresses belonging to an organization
      * ## Scopes
      * - `ip_addresses`
-     * - `ip_addresses:read`.
-     *
+     * - `ip_addresses:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to use when looking up IP addresses.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to use when looking up IP addresses.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to use when looking up IP addresses.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "allocated"?: bool, //If true, only return allocated IP addresss. If false, only return unallocated IP addresses.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to use when looking up IP addresses.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'allocated': bool, If true, only return allocated IP addresss. If false, only return unallocated IP addresses.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationIpAddressesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationIpAddressesGetResponse200
      *
      * @throws Exception\GetOrganizationIpAddressesBadRequestException
      * @throws Exception\GetOrganizationIpAddressesForbiddenException
      * @throws Exception\GetOrganizationIpAddressesNotFoundException
      * @throws Exception\GetOrganizationIpAddressesTooManyRequestsException
      * @throws Exception\GetOrganizationIpAddressesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationIpAddresses(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationIpAddresses(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationIpAddresses($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationIpAddresses($queryParameters));
     }
 
     /**
+     * Create IP Address.
+     *
      * Creates a new IP address on this organization
      * ## Scopes
-     * - `ip_addresses`.
-     *
+     * - `ip_addresses`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationIpAddressesPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationIpAddressesPostResponse200
      *
      * @throws Exception\PostOrganizationIpAddressesBadRequestException
      * @throws Exception\PostOrganizationIpAddressesForbiddenException
@@ -2712,23 +2773,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationIpAddressesUnprocessableEntityException
      * @throws Exception\PostOrganizationIpAddressesTooManyRequestsException
      * @throws Exception\PostOrganizationIpAddressesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationIpAddresses(?Model\OrganizationsOrganizationIpAddressesPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationIpAddresses(?Model\OrganizationsOrganizationIpAddressesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationIpAddresses($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationIpAddresses($requestBody));
     }
 
     /**
+     * Release an IP address.
+     *
      * Release an IP address from its organization
      * ## Scopes
-     * - `ip_addresses`.
-     *
+     * - `ip_addresses`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\IpAddressesIpAddressDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\IpAddressesIpAddressDeleteResponse200
      *
      * @throws Exception\DeleteIpAddressBadRequestException
      * @throws Exception\DeleteIpAddressForbiddenException
@@ -2736,55 +2797,56 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteIpAddressConflictException
      * @throws Exception\DeleteIpAddressTooManyRequestsException
      * @throws Exception\DeleteIpAddressServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteIpAddress(?Model\IpAddressesIpAddressDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteIpAddress(?Model\IpAddressesIpAddressDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteIpAddress($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteIpAddress($requestBody));
     }
 
     /**
+     * Get IP address.
+     *
      * Returns information about a specific IP address
      * ## Scopes
      * - `ip_addresses`
-     * - `ip_addresses:read`.
-     *
+     * - `ip_addresses:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'ip_address[id]': string, The IP address to find.
+     * @param array{
+     *    "ip_address[id]"?: string, //The IP address to find.
+     *                               //
+     *                               // All 'ip_address[]' params are mutually exclusive, only one can be provided.
+     *    "ip_address[address]"?: string, //The IP address to find.
+     *                                    //
+     *                                    // All 'ip_address[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * All 'ip_address[]' params are mutually exclusive, only one can be provided.
-     *      'ip_address[address]': string, The IP address to find.
-     *
-     * All 'ip_address[]' params are mutually exclusive, only one can be provided.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\IpAddressesIpAddressGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\IpAddressesIpAddressGetResponse200
      *
      * @throws Exception\GetIpAddressBadRequestException
      * @throws Exception\GetIpAddressForbiddenException
      * @throws Exception\GetIpAddressNotFoundException
      * @throws Exception\GetIpAddressTooManyRequestsException
      * @throws Exception\GetIpAddressServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getIpAddress(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getIpAddress(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetIpAddress($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetIpAddress($queryParameters));
     }
 
     /**
+     * Update IP address.
+     *
      * Updates the details on an IP address
      * ## Scopes
-     * - `ip_addresses`.
-     *
+     * - `ip_addresses`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\IpAddressesIpAddressPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\IpAddressesIpAddressPatchResponse200
      *
      * @throws Exception\PatchIpAddressBadRequestException
      * @throws Exception\PatchIpAddressForbiddenException
@@ -2792,23 +2854,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchIpAddressUnprocessableEntityException
      * @throws Exception\PatchIpAddressTooManyRequestsException
      * @throws Exception\PatchIpAddressServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchIpAddress(?Model\IpAddressesIpAddressPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchIpAddress(?Model\IpAddressesIpAddressPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchIpAddress($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchIpAddress($requestBody));
     }
 
     /**
+     * Unallocate an IP address.
+     *
      * Unallocate an IP address from its resource
      * ## Scopes
-     * - `ip_addresses`.
-     *
+     * - `ip_addresses`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\IpAddressesIpAddressUnallocatePostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\IpAddressesIpAddressUnallocatePostResponse200
      *
      * @throws Exception\PostIpAddressUnallocateBadRequestException
      * @throws Exception\PostIpAddressUnallocateForbiddenException
@@ -2817,57 +2879,58 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostIpAddressUnallocateUnprocessableEntityException
      * @throws Exception\PostIpAddressUnallocateTooManyRequestsException
      * @throws Exception\PostIpAddressUnallocateServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postIpAddressUnallocate(?Model\IpAddressesIpAddressUnallocatePostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postIpAddressUnallocate(?Model\IpAddressesIpAddressUnallocatePostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostIpAddressUnallocate($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostIpAddressUnallocate($requestBody));
     }
 
     /**
+     * List load balancer rules.
+     *
      * Returns a list of all rules for a given load balancer
      * ## Scopes
      * - `load_balancers`
-     * - `load_balancers:read`.
-     *
+     * - `load_balancers:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'load_balancer[id]': string, The load balancer to return all load rules for.
+     * @param array{
+     *    "load_balancer[id]"?: string, //The load balancer to return all load rules for.
+     *                                  //
+     *                                  // All 'load_balancer[]' params are mutually exclusive, only one can be provided.
+     *    "load_balancer[api_reference]"?: string, //The load balancer to return all load rules for.
+     *                                             //
+     *                                             // All 'load_balancer[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'load_balancer[]' params are mutually exclusive, only one can be provided.
-     *      'load_balancer[api_reference]': string, The load balancer to return all load rules for.
-     *
-     * All 'load_balancer[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\LoadBalancersLoadBalancerRulesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\LoadBalancersLoadBalancerRulesGetResponse200
      *
      * @throws Exception\GetLoadBalancerRulesBadRequestException
      * @throws Exception\GetLoadBalancerRulesForbiddenException
      * @throws Exception\GetLoadBalancerRulesNotFoundException
      * @throws Exception\GetLoadBalancerRulesTooManyRequestsException
      * @throws Exception\GetLoadBalancerRulesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getLoadBalancerRules(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getLoadBalancerRules(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetLoadBalancerRules($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLoadBalancerRules($queryParameters));
     }
 
     /**
+     * Create load balancer rule.
+     *
      * Create a new load balancer rule
      * ## Scopes
-     * - `load_balancers`.
-     *
+     * - `load_balancers`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\LoadBalancersLoadBalancerRulesPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\LoadBalancersLoadBalancerRulesPostResponse200
      *
      * @throws Exception\PostLoadBalancerRulesBadRequestException
      * @throws Exception\PostLoadBalancerRulesForbiddenException
@@ -2875,23 +2938,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostLoadBalancerRulesUnprocessableEntityException
      * @throws Exception\PostLoadBalancerRulesTooManyRequestsException
      * @throws Exception\PostLoadBalancerRulesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postLoadBalancerRules(?Model\LoadBalancersLoadBalancerRulesPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postLoadBalancerRules(?Model\LoadBalancersLoadBalancerRulesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostLoadBalancerRules($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostLoadBalancerRules($requestBody));
     }
 
     /**
+     * Delete load balancer rule.
+     *
      * Delete a load balancer rule
      * ## Scopes
-     * - `load_balancers`.
-     *
+     * - `load_balancers`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\LoadBalancersRulesLoadBalancerRuleDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\LoadBalancersRulesLoadBalancerRuleDeleteResponse200
      *
      * @throws Exception\DeleteLoadBalancersRulesLoadBalancerRuleBadRequestException
      * @throws Exception\DeleteLoadBalancersRulesLoadBalancerRuleForbiddenException
@@ -2899,50 +2962,51 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteLoadBalancersRulesLoadBalancerRuleUnprocessableEntityException
      * @throws Exception\DeleteLoadBalancersRulesLoadBalancerRuleTooManyRequestsException
      * @throws Exception\DeleteLoadBalancersRulesLoadBalancerRuleServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteLoadBalancersRulesLoadBalancerRule(?Model\LoadBalancersRulesLoadBalancerRuleDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteLoadBalancersRulesLoadBalancerRule(?Model\LoadBalancersRulesLoadBalancerRuleDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteLoadBalancersRulesLoadBalancerRule($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteLoadBalancersRulesLoadBalancerRule($requestBody));
     }
 
     /**
+     * Get load balancer rule.
+     *
      * Returns details about a load balancer rule
      * ## Scopes
      * - `load_balancers`
-     * - `load_balancers:read`.
-     *
+     * - `load_balancers:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'load_balancer_rule[id]': string, The load balancer rule to return the details for.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "load_balancer_rule[id]"?: string, //The load balancer rule to return the details for.
+     * } $queryParameters
      *
-     * @return Model\LoadBalancersRulesLoadBalancerRuleGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\LoadBalancersRulesLoadBalancerRuleGetResponse200
      *
      * @throws Exception\GetLoadBalancersRulesLoadBalancerRuleBadRequestException
      * @throws Exception\GetLoadBalancersRulesLoadBalancerRuleForbiddenException
      * @throws Exception\GetLoadBalancersRulesLoadBalancerRuleNotFoundException
      * @throws Exception\GetLoadBalancersRulesLoadBalancerRuleTooManyRequestsException
      * @throws Exception\GetLoadBalancersRulesLoadBalancerRuleServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getLoadBalancersRulesLoadBalancerRule(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getLoadBalancersRulesLoadBalancerRule(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetLoadBalancersRulesLoadBalancerRule($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLoadBalancersRulesLoadBalancerRule($queryParameters));
     }
 
     /**
+     * Update load balancer rule.
+     *
      * Updates a load balancer rule with new properties
      * ## Scopes
-     * - `load_balancers`.
-     *
+     * - `load_balancers`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\LoadBalancersRulesLoadBalancerRulePatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\LoadBalancersRulesLoadBalancerRulePatchResponse200
      *
      * @throws Exception\PatchLoadBalancersRulesLoadBalancerRuleBadRequestException
      * @throws Exception\PatchLoadBalancersRulesLoadBalancerRuleForbiddenException
@@ -2950,63 +3014,64 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchLoadBalancersRulesLoadBalancerRuleUnprocessableEntityException
      * @throws Exception\PatchLoadBalancersRulesLoadBalancerRuleTooManyRequestsException
      * @throws Exception\PatchLoadBalancersRulesLoadBalancerRuleServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchLoadBalancersRulesLoadBalancerRule(?Model\LoadBalancersRulesLoadBalancerRulePatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchLoadBalancersRulesLoadBalancerRule(?Model\LoadBalancersRulesLoadBalancerRulePatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchLoadBalancersRulesLoadBalancerRule($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchLoadBalancersRulesLoadBalancerRule($requestBody));
     }
 
     /**
+     * List load balancers.
+     *
      * Returns a list of all load balancers for a given organization
      * ## Scopes
      * - `load_balancers`
-     * - `load_balancers:read`.
-     *
+     * - `load_balancers:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to return all load balancers for.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to return all load balancers for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to return all load balancers for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "annotations[][key]"?: array, //An array of annotations to filter by.
+     *                                  //
+     *                                  // All `annotations[]` params should have the same amount of elements.
+     *    "annotations[][value]"?: array, //An array of annotations to filter by.
+     *                                    //
+     *                                    // All `annotations[]` params should have the same amount of elements.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to return all load balancers for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'annotations[][key]': array, An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'annotations[][value]': array, An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationLoadBalancersGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationLoadBalancersGetResponse200
      *
      * @throws Exception\GetOrganizationLoadBalancersBadRequestException
      * @throws Exception\GetOrganizationLoadBalancersForbiddenException
      * @throws Exception\GetOrganizationLoadBalancersNotFoundException
      * @throws Exception\GetOrganizationLoadBalancersTooManyRequestsException
      * @throws Exception\GetOrganizationLoadBalancersServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationLoadBalancers(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationLoadBalancers(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationLoadBalancers($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationLoadBalancers($queryParameters));
     }
 
     /**
+     * Create load balancer.
+     *
      * Create a new load balancer for a given organization
      * ## Scopes
-     * - `load_balancers`.
-     *
+     * - `load_balancers`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationLoadBalancersPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationLoadBalancersPostResponse201
      *
      * @throws Exception\PostOrganizationLoadBalancersBadRequestException
      * @throws Exception\PostOrganizationLoadBalancersForbiddenException
@@ -3014,23 +3079,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationLoadBalancersUnprocessableEntityException
      * @throws Exception\PostOrganizationLoadBalancersTooManyRequestsException
      * @throws Exception\PostOrganizationLoadBalancersServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationLoadBalancers(?Model\OrganizationsOrganizationLoadBalancersPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationLoadBalancers(?Model\OrganizationsOrganizationLoadBalancersPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationLoadBalancers($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationLoadBalancers($requestBody));
     }
 
     /**
+     * Delete load balancer.
+     *
      * Delete a load balancer
      * ## Scopes
-     * - `load_balancers`.
-     *
+     * - `load_balancers`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\LoadBalancersLoadBalancerDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\LoadBalancersLoadBalancerDeleteResponse200
      *
      * @throws Exception\DeleteLoadBalancerBadRequestException
      * @throws Exception\DeleteLoadBalancerForbiddenException
@@ -3038,55 +3103,56 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteLoadBalancerUnprocessableEntityException
      * @throws Exception\DeleteLoadBalancerTooManyRequestsException
      * @throws Exception\DeleteLoadBalancerServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteLoadBalancer(?Model\LoadBalancersLoadBalancerDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteLoadBalancer(?Model\LoadBalancersLoadBalancerDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteLoadBalancer($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteLoadBalancer($requestBody));
     }
 
     /**
+     * Get load balancer.
+     *
      * Returns details about a load balancer
      * ## Scopes
      * - `load_balancers`
-     * - `load_balancers:read`.
-     *
+     * - `load_balancers:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'load_balancer[id]': string, The load balancer to return the details for.
+     * @param array{
+     *    "load_balancer[id]"?: string, //The load balancer to return the details for.
+     *                                  //
+     *                                  // All 'load_balancer[]' params are mutually exclusive, only one can be provided.
+     *    "load_balancer[api_reference]"?: string, //The load balancer to return the details for.
+     *                                             //
+     *                                             // All 'load_balancer[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * All 'load_balancer[]' params are mutually exclusive, only one can be provided.
-     *      'load_balancer[api_reference]': string, The load balancer to return the details for.
-     *
-     * All 'load_balancer[]' params are mutually exclusive, only one can be provided.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\LoadBalancersLoadBalancerGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\LoadBalancersLoadBalancerGetResponse200
      *
      * @throws Exception\GetLoadBalancerBadRequestException
      * @throws Exception\GetLoadBalancerForbiddenException
      * @throws Exception\GetLoadBalancerNotFoundException
      * @throws Exception\GetLoadBalancerTooManyRequestsException
      * @throws Exception\GetLoadBalancerServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getLoadBalancer(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getLoadBalancer(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetLoadBalancer($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetLoadBalancer($queryParameters));
     }
 
     /**
+     * Update load balancer.
+     *
      * Updates a load balancer with new properties
      * ## Scopes
-     * - `load_balancers`.
-     *
+     * - `load_balancers`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\LoadBalancersLoadBalancerPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\LoadBalancersLoadBalancerPatchResponse200
      *
      * @throws Exception\PatchLoadBalancerBadRequestException
      * @throws Exception\PatchLoadBalancerForbiddenException
@@ -3094,58 +3160,59 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchLoadBalancerUnprocessableEntityException
      * @throws Exception\PatchLoadBalancerTooManyRequestsException
      * @throws Exception\PatchLoadBalancerServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchLoadBalancer(?Model\LoadBalancersLoadBalancerPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchLoadBalancer(?Model\LoadBalancersLoadBalancerPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchLoadBalancer($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchLoadBalancer($requestBody));
     }
 
     /**
+     * List managed organizations.
+     *
      * List all managed organizations owned by the given organization
      * ## Scopes
-     * - `managed_organizations`.
-     *
+     * - `managed_organizations`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                               'organization[sub_domain]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                               'annotations[][key]': array, An array of annotations to filter by.
+     * @param array{
+     *    "organization[id]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "annotations[][key]"?: array, //An array of annotations to filter by.
+     *                                  //
+     *                                  // All `annotations[]` params should have the same amount of elements.
+     *    "annotations[][value]"?: array, //An array of annotations to filter by.
+     *                                    //
+     *                                    // All `annotations[]` params should have the same amount of elements.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'annotations[][value]': array, An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationManagedGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationManagedGetResponse200
      *
      * @throws Exception\GetOrganizationManagedBadRequestException
      * @throws Exception\GetOrganizationManagedForbiddenException
      * @throws Exception\GetOrganizationManagedNotFoundException
      * @throws Exception\GetOrganizationManagedTooManyRequestsException
      * @throws Exception\GetOrganizationManagedServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationManaged(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationManaged(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationManaged($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationManaged($queryParameters));
     }
 
     /**
+     * Create managed organization.
+     *
      * Create a new managed organization within an existing organization
      * ## Scopes
-     * - `managed_organizations`.
-     *
+     * - `managed_organizations`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationManagedPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationManagedPostResponse201
      *
      * @throws Exception\PostOrganizationManagedBadRequestException
      * @throws Exception\PostOrganizationManagedForbiddenException
@@ -3153,23 +3220,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationManagedUnprocessableEntityException
      * @throws Exception\PostOrganizationManagedTooManyRequestsException
      * @throws Exception\PostOrganizationManagedServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationManaged(?Model\OrganizationsOrganizationManagedPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationManaged(?Model\OrganizationsOrganizationManagedPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationManaged($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationManaged($requestBody));
     }
 
     /**
+     * Delete managed organization.
+     *
      * Delete a managed organization. All resources must be removed first.
      * ## Scopes
-     * - `managed_organizations:delete`.
-     *
+     * - `managed_organizations:delete`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ManagedOrganizationsOrganizationDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ManagedOrganizationsOrganizationDeleteResponse200
      *
      * @throws Exception\DeleteOrganizationBadRequestException
      * @throws Exception\DeleteOrganizationForbiddenException
@@ -3178,23 +3245,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteOrganizationTooManyRequestsException
      * @throws Exception\DeleteOrganizationInternalServerErrorException
      * @throws Exception\DeleteOrganizationServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteOrganization(?Model\ManagedOrganizationsOrganizationDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteOrganization(?Model\ManagedOrganizationsOrganizationDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteOrganization($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteOrganization($requestBody));
     }
 
     /**
+     * Update managed organizations.
+     *
      * Update properties for a managed organization
      * ## Scopes
-     * - `managed_organizations:update`.
-     *
+     * - `managed_organizations:update`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ManagedOrganizationsOrganizationPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ManagedOrganizationsOrganizationPatchResponse200
      *
      * @throws Exception\PatchOrganizationBadRequestException
      * @throws Exception\PatchOrganizationForbiddenException
@@ -3203,99 +3270,105 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchOrganizationUnprocessableEntityException
      * @throws Exception\PatchOrganizationTooManyRequestsException
      * @throws Exception\PatchOrganizationServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchOrganization(?Model\ManagedOrganizationsOrganizationPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchOrganization(?Model\ManagedOrganizationsOrganizationPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchOrganization($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchOrganization($requestBody));
     }
 
     /**
-     * Returns a list of all network speed profiles available to an organization.
+     * List network speed profiles.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to use when looking up network speed profiles.
+     * Returns a list of all network speed profiles available to an organization
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to use when looking up network speed profiles.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to use when looking up network speed profiles.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to use when looking up network speed profiles.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationNetworkSpeedProfilesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationNetworkSpeedProfilesGetResponse200
      *
      * @throws Exception\GetOrganizationNetworkSpeedProfilesBadRequestException
      * @throws Exception\GetOrganizationNetworkSpeedProfilesForbiddenException
      * @throws Exception\GetOrganizationNetworkSpeedProfilesNotFoundException
      * @throws Exception\GetOrganizationNetworkSpeedProfilesTooManyRequestsException
      * @throws Exception\GetOrganizationNetworkSpeedProfilesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationNetworkSpeedProfiles(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationNetworkSpeedProfiles(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationNetworkSpeedProfiles($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationNetworkSpeedProfiles($queryParameters));
     }
 
     /**
-     * Returns a list of all networks available for an organization.
+     * List networks.
      *
-     * @param array  $queryParameters {
-     *                                'organization[id]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                'organization[sub_domain]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * Returns a list of all networks available for an organization
      *
-     * @return Model\OrganizationsOrganizationAvailableNetworksGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @param array{
+     *    "organization[id]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
+     *
+     * @return Model\OrganizationsOrganizationAvailableNetworksGetResponse200
      *
      * @throws Exception\GetOrganizationAvailableNetworksBadRequestException
      * @throws Exception\GetOrganizationAvailableNetworksForbiddenException
      * @throws Exception\GetOrganizationAvailableNetworksNotFoundException
      * @throws Exception\GetOrganizationAvailableNetworksTooManyRequestsException
      * @throws Exception\GetOrganizationAvailableNetworksServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationAvailableNetworks(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationAvailableNetworks(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationAvailableNetworks($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationAvailableNetworks($queryParameters));
     }
 
     /**
-     * Returns details for a specific network.
+     * Get Network.
      *
-     * @param array $queryParameters {
-     *                               'network[id]': string, The network to return.
+     * Returns details for a specific network
      *
-     * All 'network[]' params are mutually exclusive, only one can be provided.
-     *      'network[permalink]': string, The network to return.
+     * @param array{
+     *    "network[id]"?: string, //The network to return.
+     *                            //
+     *                            // All 'network[]' params are mutually exclusive, only one can be provided.
+     *    "network[permalink]"?: string, //The network to return.
+     *                                   //
+     *                                   // All 'network[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * All 'network[]' params are mutually exclusive, only one can be provided.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\NetworksNetworkGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\NetworksNetworkGetResponse200
      *
      * @throws Exception\GetNetworkBadRequestException
      * @throws Exception\GetNetworkForbiddenException
      * @throws Exception\GetNetworkNotFoundException
      * @throws Exception\GetNetworkTooManyRequestsException
      * @throws Exception\GetNetworkServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getNetwork(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getNetwork(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetNetwork($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetNetwork($queryParameters));
     }
 
     /**
+     * Move object storage to trash.
+     *
      * Move object storage into the trash
      * ## Scopes
-     * - `object_storage`.
-     *
+     * - `object_storage`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteResponse200
      *
      * @throws Exception\DeleteOrganizationObjectStorageObjectStorageClusterBadRequestException
      * @throws Exception\DeleteOrganizationObjectStorageObjectStorageClusterForbiddenException
@@ -3304,32 +3377,33 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteOrganizationObjectStorageObjectStorageClusterUnprocessableEntityException
      * @throws Exception\DeleteOrganizationObjectStorageObjectStorageClusterTooManyRequestsException
      * @throws Exception\DeleteOrganizationObjectStorageObjectStorageClusterServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteOrganizationObjectStorageObjectStorageCluster(?Model\OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteOrganizationObjectStorageObjectStorageCluster(?Model\OrganizationsOrganizationObjectStorageObjectStorageClusterDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteOrganizationObjectStorageObjectStorageCluster($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteOrganizationObjectStorageObjectStorageCluster($requestBody));
     }
 
     /**
+     * Get object storage account details.
+     *
      * Returns object storage account details
      * ## Scopes
-     * - `object_storage:read`.
-     *
+     * - `object_storage:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization that owns the object storage account.
+     * @param array{
+     *    "organization[id]"?: string, //The organization that owns the object storage account.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization that owns the object storage account.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "object_storage_cluster[region]"?: string, //The object storage cluster region.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization that owns the object storage account.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'object_storage_cluster[region]': string, The object storage cluster region.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationObjectStorageObjectStorageClusterGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationObjectStorageObjectStorageClusterGetResponse200
      *
      * @throws Exception\GetOrganizationObjectStorageObjectStorageClusterBadRequestException
      * @throws Exception\GetOrganizationObjectStorageObjectStorageClusterForbiddenException
@@ -3337,23 +3411,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\GetOrganizationObjectStorageObjectStorageClusterNotAcceptableException
      * @throws Exception\GetOrganizationObjectStorageObjectStorageClusterTooManyRequestsException
      * @throws Exception\GetOrganizationObjectStorageObjectStorageClusterServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationObjectStorageObjectStorageCluster(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationObjectStorageObjectStorageCluster(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationObjectStorageObjectStorageCluster($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationObjectStorageObjectStorageCluster($queryParameters));
     }
 
     /**
+     * Create object storage account.
+     *
      * Create a new object storage account for an organization. Provisioning will be started in the background and can be monitored via the GET account endpoint.
      * ## Scopes
-     * - `object_storage`.
-     *
+     * - `object_storage`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostResponse201
      *
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterBadRequestException
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterForbiddenException
@@ -3362,251 +3436,267 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterUnprocessableEntityException
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterTooManyRequestsException
      * @throws Exception\PostOrganizationObjectStorageObjectStorageClusterServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationObjectStorageObjectStorageCluster(?Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationObjectStorageObjectStorageCluster(?Model\OrganizationsOrganizationObjectStorageObjectStorageClusterPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationObjectStorageObjectStorageCluster($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationObjectStorageObjectStorageCluster($requestBody));
     }
 
     /**
-     * Return a list of all operating systems.
+     * List operating systems.
      *
-     * @param array  $queryParameters {
-     *                                'page': int, The page number to request. If not provided, the first page will be returned.
-     *                                'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * Return a list of all operating systems
      *
-     * @return Model\OperatingSystemsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @param array{
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
+     *
+     * @return Model\OperatingSystemsGetResponse200
      *
      * @throws Exception\GetOperatingSystemsBadRequestException
      * @throws Exception\GetOperatingSystemsForbiddenException
      * @throws Exception\GetOperatingSystemsTooManyRequestsException
      * @throws Exception\GetOperatingSystemsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOperatingSystems(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOperatingSystems(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOperatingSystems($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOperatingSystems($queryParameters));
     }
 
     /**
-     * Return details for a specific operating system.
+     * Get operating system.
      *
-     * @param array  $queryParameters {
-     *                                'operating_system[id]': string, The operating system to return.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * Return details for a specific operating system
      *
-     * @return Model\OperatingSystemsOperatingSystemGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @param array{
+     *    "operating_system[id]"?: string, //The operating system to return.
+     * } $queryParameters
+     *
+     * @return Model\OperatingSystemsOperatingSystemGetResponse200
      *
      * @throws Exception\GetOperatingSystemBadRequestException
      * @throws Exception\GetOperatingSystemForbiddenException
      * @throws Exception\GetOperatingSystemNotFoundException
      * @throws Exception\GetOperatingSystemTooManyRequestsException
      * @throws Exception\GetOperatingSystemServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOperatingSystem(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOperatingSystem(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOperatingSystem($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOperatingSystem($queryParameters));
     }
 
     /**
+     * List organization users.
+     *
      * This will return a simple list of users with any access to this organization. This
      * endpoint is available to all users with access to the organization therefore allows
      * them to see a small amount of information about their peers. This is useful when
      * combined with other API actions that require the ID of a fellow user (such as when
      * determining which users to assign a virtual machine).
-     *
      * ## Scopes
      * - `organizations:read`
-     *
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'organization[id]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                'organization[sub_domain]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                'page': int, The page number to request. If not provided, the first page will be returned.
-     *                                'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "organization[id]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * @return Model\OrganizationsOrganizationUsersWithAccessGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationUsersWithAccessGetResponse200
      *
      * @throws Exception\GetOrganizationUsersWithAccessBadRequestException
      * @throws Exception\GetOrganizationUsersWithAccessForbiddenException
      * @throws Exception\GetOrganizationUsersWithAccessNotFoundException
      * @throws Exception\GetOrganizationUsersWithAccessTooManyRequestsException
      * @throws Exception\GetOrganizationUsersWithAccessServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationUsersWithAccess(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationUsersWithAccess(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationUsersWithAccess($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationUsersWithAccess($queryParameters));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
+     * List organizations.
      *
-     * @return Model\OrganizationsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * This will return a list of all organizations the authenticated identity has access to
+     * ## Scopes
+     * - `organizations:read`
+     * ### OAuth2 Scopes
+     * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
+     *
+     * @return Model\OrganizationsGetResponse200
      *
      * @throws Exception\GetOrganizationsBadRequestException
      * @throws Exception\GetOrganizationsForbiddenException
      * @throws Exception\GetOrganizationsTooManyRequestsException
      * @throws Exception\GetOrganizationsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizations(string $fetch = self::FETCH_OBJECT)
+    public function getOrganizations()
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizations(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizations());
     }
 
     /**
+     * Get organization.
+     *
      * Returns information about a specific organization
      * ## Scopes
-     * - `organizations:read`.
-     *
+     * - `organizations:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'organization[id]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                'organization[sub_domain]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "organization[id]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * @return Model\OrganizationsOrganizationGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationGetResponse200
      *
      * @throws Exception\GetOrganizationBadRequestException
      * @throws Exception\GetOrganizationForbiddenException
      * @throws Exception\GetOrganizationNotFoundException
      * @throws Exception\GetOrganizationTooManyRequestsException
      * @throws Exception\GetOrganizationServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganization(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganization(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganization($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganization($queryParameters));
     }
 
     /**
+     * Get organization limits and usage.
+     *
      * Returns the computed policy limits for a organization
      * ## Scopes
-     * - `organizations:read`.
-     *
+     * - `organizations:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'organization[id]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                'organization[sub_domain]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "organization[id]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * @return Model\OrganizationsOrganizationPolicyGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationPolicyGetResponse200
      *
      * @throws Exception\GetOrganizationPolicyBadRequestException
      * @throws Exception\GetOrganizationPolicyForbiddenException
      * @throws Exception\GetOrganizationPolicyNotFoundException
      * @throws Exception\GetOrganizationPolicyTooManyRequestsException
      * @throws Exception\GetOrganizationPolicyServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationPolicy(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationPolicy(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationPolicy($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationPolicy($queryParameters));
     }
 
     /**
+     * Get organization policy limits.
+     *
      * Returns the computed policy limits for a organization
      * ## Scopes
-     * - `organizations:read`.
-     *
+     * - `organizations:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'organization[id]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                'organization[sub_domain]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "organization[id]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * @return Model\OrganizationsOrganizationPolicyLimitsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationPolicyLimitsGetResponse200
      *
      * @throws Exception\GetOrganizationPolicyLimitsBadRequestException
      * @throws Exception\GetOrganizationPolicyLimitsForbiddenException
      * @throws Exception\GetOrganizationPolicyLimitsNotFoundException
      * @throws Exception\GetOrganizationPolicyLimitsTooManyRequestsException
      * @throws Exception\GetOrganizationPolicyLimitsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationPolicyLimits(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationPolicyLimits(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationPolicyLimits($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationPolicyLimits($queryParameters));
     }
 
     /**
+     * Get organization prices.
+     *
      * Returns the active prices for an organization
      * ## Scopes
-     * - `organizations:read`.
-     *
+     * - `organizations:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'organization[id]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                'organization[sub_domain]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "organization[id]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * @return Model\OrganizationsOrganizationPricesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationPricesGetResponse200
      *
      * @throws Exception\GetOrganizationPricesBadRequestException
      * @throws Exception\GetOrganizationPricesForbiddenException
      * @throws Exception\GetOrganizationPricesNotFoundException
      * @throws Exception\GetOrganizationPricesTooManyRequestsException
      * @throws Exception\GetOrganizationPricesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationPrices(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationPrices(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationPrices($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationPrices($queryParameters));
     }
 
     /**
+     * Deletion steps.
+     *
      * Returns details of the steps which must be performed before an organization can be deleted
      * ## Scopes
      * - `organizations:delete`
-     * - `managed_organizations:delete`.
-     *
+     * - `managed_organizations:delete`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'organization[id]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                'organization[sub_domain]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "organization[id]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * @return Model\OrganizationsOrganizationDeletionStepsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationDeletionStepsGetResponse200
      *
      * @throws Exception\GetOrganizationDeletionStepsBadRequestException
      * @throws Exception\GetOrganizationDeletionStepsForbiddenException
      * @throws Exception\GetOrganizationDeletionStepsNotFoundException
      * @throws Exception\GetOrganizationDeletionStepsTooManyRequestsException
      * @throws Exception\GetOrganizationDeletionStepsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationDeletionSteps(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationDeletionSteps(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationDeletionSteps($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationDeletionSteps($queryParameters));
     }
 
     /**
+     * Start virtual machine.
+     *
      * Queues a task to start a virtual machine
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:power_actions`.
-     *
+     * - `virtual_machines:power_actions`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachineStartPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineStartPostResponse200
      *
      * @throws Exception\PostVirtualMachineStartBadRequestException
      * @throws Exception\PostVirtualMachineStartForbiddenException
@@ -3614,24 +3704,24 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostVirtualMachineStartNotAcceptableException
      * @throws Exception\PostVirtualMachineStartTooManyRequestsException
      * @throws Exception\PostVirtualMachineStartServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postVirtualMachineStart(?Model\VirtualMachinesVirtualMachineStartPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postVirtualMachineStart(?Model\VirtualMachinesVirtualMachineStartPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostVirtualMachineStart($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostVirtualMachineStart($requestBody));
     }
 
     /**
+     * Stop virtual machine.
+     *
      * Queues a task to stop a virtual machine
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:power_actions`.
-     *
+     * - `virtual_machines:power_actions`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachineStopPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineStopPostResponse200
      *
      * @throws Exception\PostVirtualMachineStopBadRequestException
      * @throws Exception\PostVirtualMachineStopForbiddenException
@@ -3639,24 +3729,24 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostVirtualMachineStopNotAcceptableException
      * @throws Exception\PostVirtualMachineStopTooManyRequestsException
      * @throws Exception\PostVirtualMachineStopServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postVirtualMachineStop(?Model\VirtualMachinesVirtualMachineStopPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postVirtualMachineStop(?Model\VirtualMachinesVirtualMachineStopPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostVirtualMachineStop($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostVirtualMachineStop($requestBody));
     }
 
     /**
+     * Shutdown virtual machine.
+     *
      * Queues a task to shutdown a virtual machine
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:power_actions`.
-     *
+     * - `virtual_machines:power_actions`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachineShutdownPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineShutdownPostResponse200
      *
      * @throws Exception\PostVirtualMachineShutdownBadRequestException
      * @throws Exception\PostVirtualMachineShutdownForbiddenException
@@ -3664,24 +3754,24 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostVirtualMachineShutdownNotAcceptableException
      * @throws Exception\PostVirtualMachineShutdownTooManyRequestsException
      * @throws Exception\PostVirtualMachineShutdownServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postVirtualMachineShutdown(?Model\VirtualMachinesVirtualMachineShutdownPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postVirtualMachineShutdown(?Model\VirtualMachinesVirtualMachineShutdownPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostVirtualMachineShutdown($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostVirtualMachineShutdown($requestBody));
     }
 
     /**
+     * Reset virtual machine.
+     *
      * Queues a task to reset a virtual machine
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:power_actions`.
-     *
+     * - `virtual_machines:power_actions`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachineResetPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineResetPostResponse200
      *
      * @throws Exception\PostVirtualMachineResetBadRequestException
      * @throws Exception\PostVirtualMachineResetForbiddenException
@@ -3689,53 +3779,54 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostVirtualMachineResetNotAcceptableException
      * @throws Exception\PostVirtualMachineResetTooManyRequestsException
      * @throws Exception\PostVirtualMachineResetServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postVirtualMachineReset(?Model\VirtualMachinesVirtualMachineResetPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postVirtualMachineReset(?Model\VirtualMachinesVirtualMachineResetPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostVirtualMachineReset($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostVirtualMachineReset($requestBody));
     }
 
     /**
+     * List DNS records.
+     *
      * Return a list of all DNS records in a zone
      * ## Scopes
      * - `dns`
      * - `dns:read`
-     * - `dns:acme`.
-     *
+     * - `dns:acme`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'dns_zone[id]': string, All 'dns_zone[]' params are mutually exclusive, only one can be provided.
-     *                                'dns_zone[name]': string, All 'dns_zone[]' params are mutually exclusive, only one can be provided.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "dns_zone[id]"?: string, //All 'dns_zone[]' params are mutually exclusive, only one can be provided.
+     *    "dns_zone[name]"?: string, //All 'dns_zone[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * @return Model\DnsZonesDnsZoneRecordsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DnsZonesDnsZoneRecordsGetResponse200
      *
      * @throws Exception\GetDnsZoneRecordsBadRequestException
      * @throws Exception\GetDnsZoneRecordsForbiddenException
      * @throws Exception\GetDnsZoneRecordsNotFoundException
      * @throws Exception\GetDnsZoneRecordsTooManyRequestsException
      * @throws Exception\GetDnsZoneRecordsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getDnsZoneRecords(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getDnsZoneRecords(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetDnsZoneRecords($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDnsZoneRecords($queryParameters));
     }
 
     /**
+     * Create DNS record.
+     *
      * Create a new DNS record
      * ## Scopes
      * - `dns`
-     * - `dns:acme`.
-     *
+     * - `dns:acme`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DnsZonesDnsZoneRecordsPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DnsZonesDnsZoneRecordsPostResponse200
      *
      * @throws Exception\PostDnsZoneRecordsBadRequestException
      * @throws Exception\PostDnsZoneRecordsForbiddenException
@@ -3743,75 +3834,76 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostDnsZoneRecordsUnprocessableEntityException
      * @throws Exception\PostDnsZoneRecordsTooManyRequestsException
      * @throws Exception\PostDnsZoneRecordsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postDnsZoneRecords(?Model\DnsZonesDnsZoneRecordsPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postDnsZoneRecords(?Model\DnsZonesDnsZoneRecordsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostDnsZoneRecords($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostDnsZoneRecords($requestBody));
     }
 
     /**
+     * Delete DNS record.
+     *
      * Delete a DNS record
      * ## Scopes
      * - `dns`
-     * - `dns:acme`.
-     *
+     * - `dns:acme`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DnsRecordsDnsRecordDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DnsRecordsDnsRecordDeleteResponse200
      *
      * @throws Exception\DeleteDnsRecordBadRequestException
      * @throws Exception\DeleteDnsRecordForbiddenException
      * @throws Exception\DeleteDnsRecordNotFoundException
      * @throws Exception\DeleteDnsRecordTooManyRequestsException
      * @throws Exception\DeleteDnsRecordServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteDnsRecord(?Model\DnsRecordsDnsRecordDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteDnsRecord(?Model\DnsRecordsDnsRecordDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteDnsRecord($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteDnsRecord($requestBody));
     }
 
     /**
+     * Get DNS record.
+     *
      * Return details for a specific DNS record
      * ## Scopes
      * - `dns`
      * - `dns:read`
-     * - `dns:acme`.
-     *
+     * - `dns:acme`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'dns_record[id]': string,
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "dns_record[id]"?: string,
+     * } $queryParameters
      *
-     * @return Model\DnsRecordsDnsRecordGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DnsRecordsDnsRecordGetResponse200
      *
      * @throws Exception\GetDnsRecordBadRequestException
      * @throws Exception\GetDnsRecordForbiddenException
      * @throws Exception\GetDnsRecordNotFoundException
      * @throws Exception\GetDnsRecordTooManyRequestsException
      * @throws Exception\GetDnsRecordServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getDnsRecord(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getDnsRecord(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetDnsRecord($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDnsRecord($queryParameters));
     }
 
     /**
+     * Update DNS record.
+     *
      * Update a DNS record properties
      * ## Scopes
-     * - `dns`.
-     *
+     * - `dns`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\DnsRecordsDnsRecordPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\DnsRecordsDnsRecordPatchResponse200
      *
      * @throws Exception\PatchDnsRecordBadRequestException
      * @throws Exception\PatchDnsRecordForbiddenException
@@ -3819,57 +3911,58 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchDnsRecordUnprocessableEntityException
      * @throws Exception\PatchDnsRecordTooManyRequestsException
      * @throws Exception\PatchDnsRecordServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchDnsRecord(?Model\DnsRecordsDnsRecordPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchDnsRecord(?Model\DnsRecordsDnsRecordPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchDnsRecord($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchDnsRecord($requestBody));
     }
 
     /**
+     * List organization SSH keys.
+     *
      * Returns a list of all SSH keys for an organization
      * ## Scopes
      * - `ssh_keys`
-     * - `ssh_keys:read`.
-     *
+     * - `ssh_keys:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to list SSH keys for.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to list SSH keys for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to list SSH keys for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to list SSH keys for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationSshKeysGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationSshKeysGetResponse200
      *
      * @throws Exception\GetOrganizationSshKeysBadRequestException
      * @throws Exception\GetOrganizationSshKeysForbiddenException
      * @throws Exception\GetOrganizationSshKeysNotFoundException
      * @throws Exception\GetOrganizationSshKeysTooManyRequestsException
      * @throws Exception\GetOrganizationSshKeysServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationSshKeys(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationSshKeys(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationSshKeys($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationSshKeys($queryParameters));
     }
 
     /**
+     * Add organization SSH key.
+     *
      * Add an SSH key to an organization
      * ## Scopes
-     * - `ssh_keys`.
-     *
+     * - `ssh_keys`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationSshKeysPostResponse201|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationSshKeysPostResponse201
      *
      * @throws Exception\PostOrganizationSshKeysBadRequestException
      * @throws Exception\PostOrganizationSshKeysForbiddenException
@@ -3877,23 +3970,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationSshKeysUnprocessableEntityException
      * @throws Exception\PostOrganizationSshKeysTooManyRequestsException
      * @throws Exception\PostOrganizationSshKeysServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationSshKeys(?Model\OrganizationsOrganizationSshKeysPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationSshKeys(?Model\OrganizationsOrganizationSshKeysPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationSshKeys($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationSshKeys($requestBody));
     }
 
     /**
+     * Delete SSH key.
+     *
      * Delete an SSH key
      * ## Scopes
-     * - `ssh_keys`.
-     *
+     * - `ssh_keys`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\SshKeysSshKeyDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\SshKeysSshKeyDeleteResponse200
      *
      * @throws Exception\DeleteSshKeyBadRequestException
      * @throws Exception\DeleteSshKeyForbiddenException
@@ -3901,52 +3994,53 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteSshKeyConflictException
      * @throws Exception\DeleteSshKeyTooManyRequestsException
      * @throws Exception\DeleteSshKeyServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteSshKey(?Model\SshKeysSshKeyDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteSshKey(?Model\SshKeysSshKeyDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteSshKey($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteSshKey($requestBody));
     }
 
     /**
+     * List security group rules.
+     *
      * Returns a list of all rules for a given security group
      * ## Scopes
      * - `security_groups`
-     * - `security_groups:read`.
-     *
+     * - `security_groups:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'security_group[id]': string, The security group to return all load rules for.
-     *                                'page': int, The page number to request. If not provided, the first page will be returned.
-     *                                'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "security_group[id]"?: string, //The security group to return all load rules for.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * @return Model\SecurityGroupsSecurityGroupRulesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\SecurityGroupsSecurityGroupRulesGetResponse200
      *
      * @throws Exception\GetSecurityGroupRulesBadRequestException
      * @throws Exception\GetSecurityGroupRulesForbiddenException
      * @throws Exception\GetSecurityGroupRulesNotFoundException
      * @throws Exception\GetSecurityGroupRulesTooManyRequestsException
      * @throws Exception\GetSecurityGroupRulesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getSecurityGroupRules(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getSecurityGroupRules(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetSecurityGroupRules($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetSecurityGroupRules($queryParameters));
     }
 
     /**
+     * Create security group rule.
+     *
      * Create a new security group rule
      * ## Scopes
-     * - `security_groups`.
-     *
+     * - `security_groups`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\SecurityGroupsSecurityGroupRulesPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\SecurityGroupsSecurityGroupRulesPostResponse200
      *
      * @throws Exception\PostSecurityGroupRulesBadRequestException
      * @throws Exception\PostSecurityGroupRulesForbiddenException
@@ -3954,23 +4048,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostSecurityGroupRulesUnprocessableEntityException
      * @throws Exception\PostSecurityGroupRulesTooManyRequestsException
      * @throws Exception\PostSecurityGroupRulesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postSecurityGroupRules(?Model\SecurityGroupsSecurityGroupRulesPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postSecurityGroupRules(?Model\SecurityGroupsSecurityGroupRulesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostSecurityGroupRules($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostSecurityGroupRules($requestBody));
     }
 
     /**
+     * Delete security group rule.
+     *
      * Delete a security group rule
      * ## Scopes
-     * - `security_groups`.
-     *
+     * - `security_groups`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\SecurityGroupsRulesSecurityGroupRuleDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\SecurityGroupsRulesSecurityGroupRuleDeleteResponse200
      *
      * @throws Exception\DeleteSecurityGroupsRulesSecurityGroupRuleBadRequestException
      * @throws Exception\DeleteSecurityGroupsRulesSecurityGroupRuleForbiddenException
@@ -3978,50 +4072,51 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteSecurityGroupsRulesSecurityGroupRuleUnprocessableEntityException
      * @throws Exception\DeleteSecurityGroupsRulesSecurityGroupRuleTooManyRequestsException
      * @throws Exception\DeleteSecurityGroupsRulesSecurityGroupRuleServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteSecurityGroupsRulesSecurityGroupRule(?Model\SecurityGroupsRulesSecurityGroupRuleDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteSecurityGroupsRulesSecurityGroupRule(?Model\SecurityGroupsRulesSecurityGroupRuleDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteSecurityGroupsRulesSecurityGroupRule($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteSecurityGroupsRulesSecurityGroupRule($requestBody));
     }
 
     /**
+     * Get security group rule.
+     *
      * Returns details about a security group rule
      * ## Scopes
      * - `security_groups`
-     * - `security_groups:read`.
-     *
+     * - `security_groups:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'security_group_rule[id]': string, The security group rule to return the details for.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "security_group_rule[id]"?: string, //The security group rule to return the details for.
+     * } $queryParameters
      *
-     * @return Model\SecurityGroupsRulesSecurityGroupRuleGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\SecurityGroupsRulesSecurityGroupRuleGetResponse200
      *
      * @throws Exception\GetSecurityGroupsRulesSecurityGroupRuleBadRequestException
      * @throws Exception\GetSecurityGroupsRulesSecurityGroupRuleForbiddenException
      * @throws Exception\GetSecurityGroupsRulesSecurityGroupRuleNotFoundException
      * @throws Exception\GetSecurityGroupsRulesSecurityGroupRuleTooManyRequestsException
      * @throws Exception\GetSecurityGroupsRulesSecurityGroupRuleServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getSecurityGroupsRulesSecurityGroupRule(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getSecurityGroupsRulesSecurityGroupRule(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetSecurityGroupsRulesSecurityGroupRule($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetSecurityGroupsRulesSecurityGroupRule($queryParameters));
     }
 
     /**
+     * Update security group rule.
+     *
      * Updates a security group rule with new properties
      * ## Scopes
-     * - `security_groups`.
-     *
+     * - `security_groups`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\SecurityGroupsRulesSecurityGroupRulePatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\SecurityGroupsRulesSecurityGroupRulePatchResponse200
      *
      * @throws Exception\PatchSecurityGroupsRulesSecurityGroupRuleBadRequestException
      * @throws Exception\PatchSecurityGroupsRulesSecurityGroupRuleForbiddenException
@@ -4029,63 +4124,64 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchSecurityGroupsRulesSecurityGroupRuleUnprocessableEntityException
      * @throws Exception\PatchSecurityGroupsRulesSecurityGroupRuleTooManyRequestsException
      * @throws Exception\PatchSecurityGroupsRulesSecurityGroupRuleServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchSecurityGroupsRulesSecurityGroupRule(?Model\SecurityGroupsRulesSecurityGroupRulePatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchSecurityGroupsRulesSecurityGroupRule(?Model\SecurityGroupsRulesSecurityGroupRulePatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchSecurityGroupsRulesSecurityGroupRule($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchSecurityGroupsRulesSecurityGroupRule($requestBody));
     }
 
     /**
+     * List security groups.
+     *
      * Returns a list of all security groups for a given organization
      * ## Scopes
      * - `security_groups`
-     * - `security_groups:read`.
-     *
+     * - `security_groups:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to return all security groups for.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to return all security groups for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to return all security groups for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "annotations[][key]"?: array, //An array of annotations to filter by.
+     *                                  //
+     *                                  // All `annotations[]` params should have the same amount of elements.
+     *    "annotations[][value]"?: array, //An array of annotations to filter by.
+     *                                    //
+     *                                    // All `annotations[]` params should have the same amount of elements.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to return all security groups for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'annotations[][key]': array, An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'annotations[][value]': array, An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationSecurityGroupsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationSecurityGroupsGetResponse200
      *
      * @throws Exception\GetOrganizationSecurityGroupsBadRequestException
      * @throws Exception\GetOrganizationSecurityGroupsForbiddenException
      * @throws Exception\GetOrganizationSecurityGroupsNotFoundException
      * @throws Exception\GetOrganizationSecurityGroupsTooManyRequestsException
      * @throws Exception\GetOrganizationSecurityGroupsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationSecurityGroups(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationSecurityGroups(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationSecurityGroups($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationSecurityGroups($queryParameters));
     }
 
     /**
+     * Create security group.
+     *
      * Create a new security group for a given organization
      * ## Scopes
-     * - `security_groups`.
-     *
+     * - `security_groups`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationSecurityGroupsPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationSecurityGroupsPostResponse200
      *
      * @throws Exception\PostOrganizationSecurityGroupsBadRequestException
      * @throws Exception\PostOrganizationSecurityGroupsForbiddenException
@@ -4093,23 +4189,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationSecurityGroupsUnprocessableEntityException
      * @throws Exception\PostOrganizationSecurityGroupsTooManyRequestsException
      * @throws Exception\PostOrganizationSecurityGroupsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationSecurityGroups(?Model\OrganizationsOrganizationSecurityGroupsPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationSecurityGroups(?Model\OrganizationsOrganizationSecurityGroupsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationSecurityGroups($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationSecurityGroups($requestBody));
     }
 
     /**
+     * Delete security group.
+     *
      * Delete a security group
      * ## Scopes
-     * - `security_groups`.
-     *
+     * - `security_groups`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\SecurityGroupsSecurityGroupDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\SecurityGroupsSecurityGroupDeleteResponse200
      *
      * @throws Exception\DeleteSecurityGroupBadRequestException
      * @throws Exception\DeleteSecurityGroupForbiddenException
@@ -4118,50 +4214,51 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteSecurityGroupUnprocessableEntityException
      * @throws Exception\DeleteSecurityGroupTooManyRequestsException
      * @throws Exception\DeleteSecurityGroupServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteSecurityGroup(?Model\SecurityGroupsSecurityGroupDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteSecurityGroup(?Model\SecurityGroupsSecurityGroupDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteSecurityGroup($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteSecurityGroup($requestBody));
     }
 
     /**
+     * Get security group.
+     *
      * Returns details about a security group
      * ## Scopes
      * - `security_groups`
-     * - `security_groups:read`.
-     *
+     * - `security_groups:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'security_group[id]': string, The security group to return the details for.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "security_group[id]"?: string, //The security group to return the details for.
+     * } $queryParameters
      *
-     * @return Model\SecurityGroupsSecurityGroupGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\SecurityGroupsSecurityGroupGetResponse200
      *
      * @throws Exception\GetSecurityGroupBadRequestException
      * @throws Exception\GetSecurityGroupForbiddenException
      * @throws Exception\GetSecurityGroupNotFoundException
      * @throws Exception\GetSecurityGroupTooManyRequestsException
      * @throws Exception\GetSecurityGroupServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getSecurityGroup(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getSecurityGroup(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetSecurityGroup($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetSecurityGroup($queryParameters));
     }
 
     /**
+     * Update security group.
+     *
      * Updates a security group with new properties
      * ## Scopes
-     * - `security_groups`.
-     *
+     * - `security_groups`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\SecurityGroupsSecurityGroupPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\SecurityGroupsSecurityGroupPatchResponse200
      *
      * @throws Exception\PatchSecurityGroupBadRequestException
      * @throws Exception\PatchSecurityGroupForbiddenException
@@ -4169,57 +4266,58 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchSecurityGroupUnprocessableEntityException
      * @throws Exception\PatchSecurityGroupTooManyRequestsException
      * @throws Exception\PatchSecurityGroupServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchSecurityGroup(?Model\SecurityGroupsSecurityGroupPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchSecurityGroup(?Model\SecurityGroupsSecurityGroupPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchSecurityGroup($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchSecurityGroup($requestBody));
     }
 
     /**
+     * List tags.
+     *
      * Returns a list of all tags for an organization
      * ## Scopes
      * - `tags`
-     * - `tags:read`.
-     *
+     * - `tags:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to list the tags for.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to list the tags for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to list the tags for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to list the tags for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationTagsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationTagsGetResponse200
      *
      * @throws Exception\GetOrganizationTagsBadRequestException
      * @throws Exception\GetOrganizationTagsForbiddenException
      * @throws Exception\GetOrganizationTagsNotFoundException
      * @throws Exception\GetOrganizationTagsTooManyRequestsException
      * @throws Exception\GetOrganizationTagsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationTags(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationTags(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationTags($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationTags($queryParameters));
     }
 
     /**
+     * Create a tag.
+     *
      * Creates a new tag with the provided properties
      * ## Scopes
-     * - `tags`.
-     *
+     * - `tags`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationTagsPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationTagsPostResponse200
      *
      * @throws Exception\PostOrganizationTagsBadRequestException
      * @throws Exception\PostOrganizationTagsForbiddenException
@@ -4227,73 +4325,74 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationTagsUnprocessableEntityException
      * @throws Exception\PostOrganizationTagsTooManyRequestsException
      * @throws Exception\PostOrganizationTagsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationTags(?Model\OrganizationsOrganizationTagsPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationTags(?Model\OrganizationsOrganizationTagsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationTags($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationTags($requestBody));
     }
 
     /**
+     * Delete a tag.
+     *
      * Deletes a tag
      * ## Scopes
-     * - `tags`.
-     *
+     * - `tags`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\TagsTagDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\TagsTagDeleteResponse200
      *
      * @throws Exception\DeleteTagBadRequestException
      * @throws Exception\DeleteTagForbiddenException
      * @throws Exception\DeleteTagNotFoundException
      * @throws Exception\DeleteTagTooManyRequestsException
      * @throws Exception\DeleteTagServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteTag(?Model\TagsTagDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteTag(?Model\TagsTagDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteTag($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteTag($requestBody));
     }
 
     /**
+     * Get tag.
+     *
      * Returns details about a specific tag
      * ## Scopes
      * - `tags`
-     * - `tags:read`.
-     *
+     * - `tags:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'tag[id]': string, The tag to load the details for.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "tag[id]"?: string, //The tag to load the details for.
+     * } $queryParameters
      *
-     * @return Model\TagsTagGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\TagsTagGetResponse200
      *
      * @throws Exception\GetTagBadRequestException
      * @throws Exception\GetTagForbiddenException
      * @throws Exception\GetTagNotFoundException
      * @throws Exception\GetTagTooManyRequestsException
      * @throws Exception\GetTagServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getTag(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getTag(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetTag($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetTag($queryParameters));
     }
 
     /**
+     * Update a tag.
+     *
      * Updates a tag with the provided properties
      * ## Scopes
-     * - `tags`.
-     *
+     * - `tags`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\TagsTagPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\TagsTagPatchResponse200
      *
      * @throws Exception\PatchTagBadRequestException
      * @throws Exception\PatchTagForbiddenException
@@ -4301,82 +4400,84 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchTagUnprocessableEntityException
      * @throws Exception\PatchTagTooManyRequestsException
      * @throws Exception\PatchTagServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchTag(?Model\TagsTagPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchTag(?Model\TagsTagPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchTag($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchTag($requestBody));
     }
 
     /**
+     * Get Task.
+     *
      * Returns details about a specific task
      * ## Scopes
-     * - `tasks:read`.
-     *
+     * - `tasks:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'task[id]': string,
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "task[id]"?: string,
+     * } $queryParameters
      *
-     * @return Model\TasksTaskGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\TasksTaskGetResponse200
      *
      * @throws Exception\GetTaskBadRequestException
      * @throws Exception\GetTaskForbiddenException
      * @throws Exception\GetTaskNotFoundException
      * @throws Exception\GetTaskTooManyRequestsException
      * @throws Exception\GetTaskServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getTask(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getTask(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetTask($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetTask($queryParameters));
     }
 
     /**
+     * List trash objects.
+     *
      * Provides a full list of all trash objects for a specific organization
      * ## Scopes
-     * - `trash_objects:read`.
-     *
+     * - `trash_objects:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to find all trash objects for.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to find all trash objects for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to find all trash objects for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to find all trash objects for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationTrashObjectsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationTrashObjectsGetResponse200
      *
      * @throws Exception\GetOrganizationTrashObjectsBadRequestException
      * @throws Exception\GetOrganizationTrashObjectsForbiddenException
      * @throws Exception\GetOrganizationTrashObjectsNotFoundException
      * @throws Exception\GetOrganizationTrashObjectsTooManyRequestsException
      * @throws Exception\GetOrganizationTrashObjectsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationTrashObjects(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationTrashObjects(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationTrashObjects($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationTrashObjects($queryParameters));
     }
 
     /**
+     * Purge all trash objects.
+     *
      * Purge all trash objects for an organization
      * ## Scopes
-     * - `trash_objects:purge`.
-     *
+     * - `trash_objects:purge`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationTrashObjectsPurgeAllPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationTrashObjectsPurgeAllPostResponse200
      *
      * @throws Exception\PostOrganizationTrashObjectsPurgeAllBadRequestException
      * @throws Exception\PostOrganizationTrashObjectsPurgeAllForbiddenException
@@ -4384,23 +4485,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationTrashObjectsPurgeAllNotAcceptableException
      * @throws Exception\PostOrganizationTrashObjectsPurgeAllTooManyRequestsException
      * @throws Exception\PostOrganizationTrashObjectsPurgeAllServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationTrashObjectsPurgeAll(?Model\OrganizationsOrganizationTrashObjectsPurgeAllPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationTrashObjectsPurgeAll(?Model\OrganizationsOrganizationTrashObjectsPurgeAllPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationTrashObjectsPurgeAll($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationTrashObjectsPurgeAll($requestBody));
     }
 
     /**
+     * Purge a trash object.
+     *
      * Purge a specific trash object
      * ## Scopes
-     * - `trash_objects:purge`.
-     *
+     * - `trash_objects:purge`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\TrashObjectsTrashObjectDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\TrashObjectsTrashObjectDeleteResponse200
      *
      * @throws Exception\DeleteTrashObjectBadRequestException
      * @throws Exception\DeleteTrashObjectForbiddenException
@@ -4408,127 +4509,133 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteTrashObjectNotAcceptableException
      * @throws Exception\DeleteTrashObjectTooManyRequestsException
      * @throws Exception\DeleteTrashObjectServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteTrashObject(?Model\TrashObjectsTrashObjectDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteTrashObject(?Model\TrashObjectsTrashObjectDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteTrashObject($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteTrashObject($requestBody));
     }
 
     /**
+     * Get trash object.
+     *
      * Provides information on a specific trash object
      * ## Scopes
-     * - `trash_objects:read`.
-     *
+     * - `trash_objects:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'trash_object[id]': string, The trash object to find.
+     * @param array{
+     *    "trash_object[id]"?: string, //The trash object to find.
+     *                                 //
+     *                                 // All 'trash_object[]' params are mutually exclusive, only one can be provided.
+     *    "trash_object[object_id]"?: string, //The trash object to find.
+     *                                        //
+     *                                        // All 'trash_object[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * All 'trash_object[]' params are mutually exclusive, only one can be provided.
-     *      'trash_object[object_id]': string, The trash object to find.
-     *
-     * All 'trash_object[]' params are mutually exclusive, only one can be provided.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\TrashObjectsTrashObjectGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\TrashObjectsTrashObjectGetResponse200
      *
      * @throws Exception\GetTrashObjectBadRequestException
      * @throws Exception\GetTrashObjectForbiddenException
      * @throws Exception\GetTrashObjectNotFoundException
      * @throws Exception\GetTrashObjectTooManyRequestsException
      * @throws Exception\GetTrashObjectServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getTrashObject(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getTrashObject(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetTrashObject($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetTrashObject($queryParameters));
     }
 
     /**
+     * Restore a trash object.
+     *
      * Restore a trashed object to its original location
      * ## Scopes
-     * - `trash_objects:restore`.
-     *
+     * - `trash_objects:restore`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\TrashObjectsTrashObjectRestorePostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\TrashObjectsTrashObjectRestorePostResponse200
      *
      * @throws Exception\PostTrashObjectRestoreBadRequestException
      * @throws Exception\PostTrashObjectRestoreForbiddenException
      * @throws Exception\PostTrashObjectRestoreNotFoundException
      * @throws Exception\PostTrashObjectRestoreTooManyRequestsException
      * @throws Exception\PostTrashObjectRestoreServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postTrashObjectRestore(?Model\TrashObjectsTrashObjectRestorePostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postTrashObjectRestore(?Model\TrashObjectsTrashObjectRestorePostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostTrashObjectRestore($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostTrashObjectRestore($requestBody));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
+     * Get current user details.
      *
-     * @return Model\UsersCurrentGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * This endpoint returns details for the currently authenticated user. If the API token used to
+     * authenticate to the API is not associated with a user, this method will return an error.
+     *
+     * @return Model\UsersCurrentGetResponse200
      *
      * @throws Exception\GetUsersCurrentBadRequestException
      * @throws Exception\GetUsersCurrentForbiddenException
      * @throws Exception\GetUsersCurrentNotFoundException
      * @throws Exception\GetUsersCurrentTooManyRequestsException
      * @throws Exception\GetUsersCurrentServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getUsersCurrent(string $fetch = self::FETCH_OBJECT)
+    public function getUsersCurrent()
     {
-        return $this->executeEndpoint(new Endpoint\GetUsersCurrent(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetUsersCurrent());
     }
 
     /**
+     * List virtual networks.
+     *
      * Return a list of all virtual networks for an organization
      * ## Scopes
      * - `virtual_networks`
-     * - `virtual_networks:read`.
-     *
+     * - `virtual_networks:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization for which to return virtual networks.
+     * @param array{
+     *    "organization[id]"?: string, //The organization for which to return virtual networks.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization for which to return virtual networks.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization for which to return virtual networks.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationVirtualNetworksGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationVirtualNetworksGetResponse200
      *
      * @throws Exception\GetOrganizationVirtualNetworksBadRequestException
      * @throws Exception\GetOrganizationVirtualNetworksForbiddenException
      * @throws Exception\GetOrganizationVirtualNetworksNotFoundException
      * @throws Exception\GetOrganizationVirtualNetworksTooManyRequestsException
      * @throws Exception\GetOrganizationVirtualNetworksServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationVirtualNetworks(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationVirtualNetworks(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationVirtualNetworks($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationVirtualNetworks($queryParameters));
     }
 
     /**
+     * Create a virtual network.
+     *
      * Create a new virtual network with the provided details
      * ## Scopes
-     * - `virtual_networks`.
-     *
+     * - `virtual_networks`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationVirtualNetworksPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationVirtualNetworksPostResponse200
      *
      * @throws Exception\PostOrganizationVirtualNetworksBadRequestException
      * @throws Exception\PostOrganizationVirtualNetworksForbiddenException
@@ -4536,22 +4643,22 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationVirtualNetworksUnprocessableEntityException
      * @throws Exception\PostOrganizationVirtualNetworksTooManyRequestsException
      * @throws Exception\PostOrganizationVirtualNetworksServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationVirtualNetworks(?Model\OrganizationsOrganizationVirtualNetworksPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationVirtualNetworks(?Model\OrganizationsOrganizationVirtualNetworksPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationVirtualNetworks($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationVirtualNetworks($requestBody));
     }
 
     /**
-     * ## Scopes
-     * - `virtual_networks`.
+     * Delete a virtual network.
      *
+     * ## Scopes
+     * - `virtual_networks`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualNetworksVirtualNetworkDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualNetworksVirtualNetworkDeleteResponse200
      *
      * @throws Exception\DeleteVirtualNetworkBadRequestException
      * @throws Exception\DeleteVirtualNetworkForbiddenException
@@ -4559,50 +4666,51 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteVirtualNetworkConflictException
      * @throws Exception\DeleteVirtualNetworkTooManyRequestsException
      * @throws Exception\DeleteVirtualNetworkServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteVirtualNetwork(?Model\VirtualNetworksVirtualNetworkDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteVirtualNetwork(?Model\VirtualNetworksVirtualNetworkDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteVirtualNetwork($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteVirtualNetwork($requestBody));
     }
 
     /**
+     * Get virtual network.
+     *
      * Return detailed information about a virtual network
      * ## Scopes
      * - `virtual_networks`
-     * - `virtual_networks:read`.
-     *
+     * - `virtual_networks:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'virtual_network[id]': string, The virtual network to retrieve.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "virtual_network[id]"?: string, //The virtual network to retrieve.
+     * } $queryParameters
      *
-     * @return Model\VirtualNetworksVirtualNetworkGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualNetworksVirtualNetworkGetResponse200
      *
      * @throws Exception\GetVirtualNetworkBadRequestException
      * @throws Exception\GetVirtualNetworkForbiddenException
      * @throws Exception\GetVirtualNetworkNotFoundException
      * @throws Exception\GetVirtualNetworkTooManyRequestsException
      * @throws Exception\GetVirtualNetworkServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getVirtualNetwork(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getVirtualNetwork(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetVirtualNetwork($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVirtualNetwork($queryParameters));
     }
 
     /**
+     * Update a virtual network.
+     *
      * Update a virtual network with the provided details
      * ## Scopes
-     * - `virtual_networks`.
-     *
+     * - `virtual_networks`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualNetworksVirtualNetworkPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualNetworksVirtualNetworkPatchResponse200
      *
      * @throws Exception\PatchVirtualNetworkBadRequestException
      * @throws Exception\PatchVirtualNetworkForbiddenException
@@ -4610,55 +4718,56 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchVirtualNetworkUnprocessableEntityException
      * @throws Exception\PatchVirtualNetworkTooManyRequestsException
      * @throws Exception\PatchVirtualNetworkServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchVirtualNetwork(?Model\VirtualNetworksVirtualNetworkPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchVirtualNetwork(?Model\VirtualNetworksVirtualNetworkPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchVirtualNetwork($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchVirtualNetwork($requestBody));
     }
 
     /**
+     * List virtual machine groups.
+     *
      * Return a list of all virtual machine groups for an organization
      * ## Scopes
      * - `virtual_machine_groups`
-     * - `virtual_machine_groups:read`.
-     *
+     * - `virtual_machine_groups:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, The organization to return groups for.
+     * @param array{
+     *    "organization[id]"?: string, //The organization to return groups for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to return groups for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, The organization to return groups for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationVirtualMachineGroupsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationVirtualMachineGroupsGetResponse200
      *
      * @throws Exception\GetOrganizationVirtualMachineGroupsBadRequestException
      * @throws Exception\GetOrganizationVirtualMachineGroupsForbiddenException
      * @throws Exception\GetOrganizationVirtualMachineGroupsNotFoundException
      * @throws Exception\GetOrganizationVirtualMachineGroupsTooManyRequestsException
      * @throws Exception\GetOrganizationVirtualMachineGroupsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationVirtualMachineGroups(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationVirtualMachineGroups(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationVirtualMachineGroups($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationVirtualMachineGroups($queryParameters));
     }
 
     /**
+     * Create a virtual machine group.
+     *
      * Create a new virtual machine group with the provided details
      * ## Scopes
-     * - `virtual_machine_groups`.
-     *
+     * - `virtual_machine_groups`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationVirtualMachineGroupsPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationVirtualMachineGroupsPostResponse200
      *
      * @throws Exception\PostOrganizationVirtualMachineGroupsBadRequestException
      * @throws Exception\PostOrganizationVirtualMachineGroupsForbiddenException
@@ -4666,22 +4775,22 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostOrganizationVirtualMachineGroupsUnprocessableEntityException
      * @throws Exception\PostOrganizationVirtualMachineGroupsTooManyRequestsException
      * @throws Exception\PostOrganizationVirtualMachineGroupsServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postOrganizationVirtualMachineGroups(?Model\OrganizationsOrganizationVirtualMachineGroupsPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postOrganizationVirtualMachineGroups(?Model\OrganizationsOrganizationVirtualMachineGroupsPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostOrganizationVirtualMachineGroups($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostOrganizationVirtualMachineGroups($requestBody));
     }
 
     /**
-     * ## Scopes
-     * - `virtual_machine_groups`.
+     * Delete a virtual machine group.
      *
+     * ## Scopes
+     * - `virtual_machine_groups`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachineGroupsVirtualMachineGroupDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachineGroupsVirtualMachineGroupDeleteResponse200
      *
      * @throws Exception\DeleteVirtualMachineGroupBadRequestException
      * @throws Exception\DeleteVirtualMachineGroupForbiddenException
@@ -4689,50 +4798,51 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteVirtualMachineGroupConflictException
      * @throws Exception\DeleteVirtualMachineGroupTooManyRequestsException
      * @throws Exception\DeleteVirtualMachineGroupServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteVirtualMachineGroup(?Model\VirtualMachineGroupsVirtualMachineGroupDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteVirtualMachineGroup(?Model\VirtualMachineGroupsVirtualMachineGroupDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteVirtualMachineGroup($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteVirtualMachineGroup($requestBody));
     }
 
     /**
+     * Get virtual machine group.
+     *
      * Return detailed information about a virtual machine group
      * ## Scopes
      * - `virtual_machine_groups`
-     * - `virtual_machine_groups:read`.
-     *
+     * - `virtual_machine_groups:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'virtual_machine_group[id]': string, The virtual machine group to retrieve.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "virtual_machine_group[id]"?: string, //The virtual machine group to retrieve.
+     * } $queryParameters
      *
-     * @return Model\VirtualMachineGroupsVirtualMachineGroupGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachineGroupsVirtualMachineGroupGetResponse200
      *
      * @throws Exception\GetVirtualMachineGroupBadRequestException
      * @throws Exception\GetVirtualMachineGroupForbiddenException
      * @throws Exception\GetVirtualMachineGroupNotFoundException
      * @throws Exception\GetVirtualMachineGroupTooManyRequestsException
      * @throws Exception\GetVirtualMachineGroupServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getVirtualMachineGroup(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getVirtualMachineGroup(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetVirtualMachineGroup($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVirtualMachineGroup($queryParameters));
     }
 
     /**
+     * Update a virtual machine group.
+     *
      * Update a virtual machine group with the provided details
      * ## Scopes
-     * - `virtual_machine_groups`.
-     *
+     * - `virtual_machine_groups`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachineGroupsVirtualMachineGroupPatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachineGroupsVirtualMachineGroupPatchResponse200
      *
      * @throws Exception\PatchVirtualMachineGroupBadRequestException
      * @throws Exception\PatchVirtualMachineGroupForbiddenException
@@ -4740,34 +4850,35 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchVirtualMachineGroupUnprocessableEntityException
      * @throws Exception\PatchVirtualMachineGroupTooManyRequestsException
      * @throws Exception\PatchVirtualMachineGroupServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchVirtualMachineGroup(?Model\VirtualMachineGroupsVirtualMachineGroupPatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchVirtualMachineGroup(?Model\VirtualMachineGroupsVirtualMachineGroupPatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchVirtualMachineGroup($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchVirtualMachineGroup($requestBody));
     }
 
     /**
+     * List virtual machine network interfaces.
+     *
      * Returns a list of virtual machine network interfaces
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:read`.
-     *
+     * - `virtual_machines:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'virtual_machine[id]': string, The virtual machine to show network interfaces for.
+     * @param array{
+     *    "virtual_machine[id]"?: string, //The virtual machine to show network interfaces for.
+     *                                    //
+     *                                    // All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
+     *    "virtual_machine[fqdn]"?: string, //The virtual machine to show network interfaces for.
+     *                                      //
+     *                                      // All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *      'virtual_machine[fqdn]': string, The virtual machine to show network interfaces for.
-     *
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachineNetworkInterfacesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineNetworkInterfacesGetResponse200
      *
      * @throws Exception\GetVirtualMachineNetworkInterfacesBadRequestException
      * @throws Exception\GetVirtualMachineNetworkInterfacesForbiddenException
@@ -4775,24 +4886,24 @@ class Client extends Runtime\Client\Client
      * @throws Exception\GetVirtualMachineNetworkInterfacesNotAcceptableException
      * @throws Exception\GetVirtualMachineNetworkInterfacesTooManyRequestsException
      * @throws Exception\GetVirtualMachineNetworkInterfacesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getVirtualMachineNetworkInterfaces(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getVirtualMachineNetworkInterfaces(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetVirtualMachineNetworkInterfaces($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVirtualMachineNetworkInterfaces($queryParameters));
     }
 
     /**
+     * Create a virtual network interface.
+     *
      * Create a new virtual machine network interface with the provided details
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:network_interfaces`.
-     *
+     * - `virtual_machines:network_interfaces`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineNetworkInterfacesPostResponse200
      *
      * @throws Exception\PostVirtualMachineNetworkInterfacesBadRequestException
      * @throws Exception\PostVirtualMachineNetworkInterfacesForbiddenException
@@ -4801,38 +4912,39 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostVirtualMachineNetworkInterfacesUnprocessableEntityException
      * @throws Exception\PostVirtualMachineNetworkInterfacesTooManyRequestsException
      * @throws Exception\PostVirtualMachineNetworkInterfacesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postVirtualMachineNetworkInterfaces(?Model\VirtualMachinesVirtualMachineNetworkInterfacesPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postVirtualMachineNetworkInterfaces(?Model\VirtualMachinesVirtualMachineNetworkInterfacesPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostVirtualMachineNetworkInterfaces($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostVirtualMachineNetworkInterfaces($requestBody));
     }
 
     /**
+     * Get virtual machine network interface by network.
+     *
      * Return information about a virtual machine network interface for a specific network
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:read`.
-     *
+     * - `virtual_machines:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'virtual_machine[id]': string, The virtual machine to find the network interface for.
+     * @param array{
+     *    "virtual_machine[id]"?: string, //The virtual machine to find the network interface for.
+     *                                    //
+     *                                    // All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
+     *    "virtual_machine[fqdn]"?: string, //The virtual machine to find the network interface for.
+     *                                      //
+     *                                      // All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
+     *    "network[id]"?: string, //The network to find the network interface for.
+     *                            //
+     *                            // All 'network[]' params are mutually exclusive, only one can be provided.
+     *    "network[permalink]"?: string, //The network to find the network interface for.
+     *                                   //
+     *                                   // All 'network[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *      'virtual_machine[fqdn]': string, The virtual machine to find the network interface for.
-     *
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *      'network[id]': string, The network to find the network interface for.
-     *
-     * All 'network[]' params are mutually exclusive, only one can be provided.
-     *      'network[permalink]': string, The network to find the network interface for.
-     *
-     * All 'network[]' params are mutually exclusive, only one can be provided.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineNetworksNetworkInterfaceGetResponse200
      *
      * @throws Exception\GetVirtualMachineNetworkInterfaceBadRequestException
      * @throws Exception\GetVirtualMachineNetworkInterfaceForbiddenException
@@ -4840,23 +4952,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\GetVirtualMachineNetworkInterfaceNotAcceptableException
      * @throws Exception\GetVirtualMachineNetworkInterfaceTooManyRequestsException
      * @throws Exception\GetVirtualMachineNetworkInterfaceServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getVirtualMachineNetworkInterface(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getVirtualMachineNetworkInterface(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetVirtualMachineNetworkInterface($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVirtualMachineNetworkInterface($queryParameters));
     }
 
     /**
+     * Delete a virtual machine network interface.
+     *
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:network_interfaces`.
-     *
+     * - `virtual_machines:network_interfaces`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteResponse200
      *
      * @throws Exception\DeleteVirtualMachineNetworkInterfaceBadRequestException
      * @throws Exception\DeleteVirtualMachineNetworkInterfaceForbiddenException
@@ -4865,78 +4977,80 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteVirtualMachineNetworkInterfaceUnprocessableEntityException
      * @throws Exception\DeleteVirtualMachineNetworkInterfaceTooManyRequestsException
      * @throws Exception\DeleteVirtualMachineNetworkInterfaceServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteVirtualMachineNetworkInterface(?Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteVirtualMachineNetworkInterface(?Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteVirtualMachineNetworkInterface($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteVirtualMachineNetworkInterface($requestBody));
     }
 
     /**
+     * Get virtual machine network interface.
+     *
      * Return information about a given virtual machine network interface
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:read`.
-     *
+     * - `virtual_machines:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'virtual_machine_network_interface[id]': string, The network interface to show the information for.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "virtual_machine_network_interface[id]"?: string, //The network interface to show the information for.
+     * } $queryParameters
      *
-     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceGetResponse200
      *
      * @throws Exception\GetVMNIVMNIBadRequestException
      * @throws Exception\GetVMNIVMNIForbiddenException
      * @throws Exception\GetVMNIVMNINotFoundException
      * @throws Exception\GetVMNIVMNITooManyRequestsException
      * @throws Exception\GetVMNIVMNIServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getVMNIVMNI(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getVMNIVMNI(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetVMNIVMNI($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVMNIVMNI($queryParameters));
     }
 
     /**
+     * Get addresses available for network interface.
+     *
      * Returns a list of IP addresses that can be allocated to a specific network interface
      * ## Scopes
      * - `ip_addresses`
-     * - `ip_addresses:read`.
-     *
+     * - `ip_addresses:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'virtual_machine_network_interface[id]': string, The network interface to get IP addresses for.
-     *                                'address_version': string, The IP address version to return results for
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "virtual_machine_network_interface[id]"?: string, //The network interface to get IP addresses for.
+     *    "address_version": string, //The IP address version to return results for
+     * } $queryParameters
      *
-     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAvailableIpsAddressVersionGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAvailableIpsAddressVersionGetResponse200
      *
      * @throws Exception\GetVirtualMachineNetworkInterfaceAvailableIpsAddressVersionBadRequestException
      * @throws Exception\GetVirtualMachineNetworkInterfaceAvailableIpsAddressVersionForbiddenException
      * @throws Exception\GetVirtualMachineNetworkInterfaceAvailableIpsAddressVersionNotFoundException
      * @throws Exception\GetVirtualMachineNetworkInterfaceAvailableIpsAddressVersionTooManyRequestsException
      * @throws Exception\GetVirtualMachineNetworkInterfaceAvailableIpsAddressVersionServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getVirtualMachineNetworkInterfaceAvailableIpsAddressVersion(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getVirtualMachineNetworkInterfaceAvailableIpsAddressVersion(array $queryParameters)
     {
-        return $this->executeEndpoint(new Endpoint\GetVirtualMachineNetworkInterfaceAvailableIpsAddressVersion($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVirtualMachineNetworkInterfaceAvailableIpsAddressVersion($queryParameters));
     }
 
     /**
+     * Allocate an IP address.
+     *
      * Allocate a specific IP address to a given network interface
      * ## Scopes
-     * - `ip_addresses`.
-     *
+     * - `ip_addresses`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostResponse200
      *
      * @throws Exception\PostVirtualMachineNetworkInterfaceAllocateIpBadRequestException
      * @throws Exception\PostVirtualMachineNetworkInterfaceAllocateIpForbiddenException
@@ -4944,45 +5058,45 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostVirtualMachineNetworkInterfaceAllocateIpUnprocessableEntityException
      * @throws Exception\PostVirtualMachineNetworkInterfaceAllocateIpTooManyRequestsException
      * @throws Exception\PostVirtualMachineNetworkInterfaceAllocateIpServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postVirtualMachineNetworkInterfaceAllocateIp(?Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postVirtualMachineNetworkInterfaceAllocateIp(?Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostVirtualMachineNetworkInterfaceAllocateIp($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostVirtualMachineNetworkInterfaceAllocateIp($requestBody));
     }
 
     /**
+     * Allocate a new IP address.
+     *
      * Add a new IP address to this organization and allocate it to a virtual machine network interface
      * ## Scopes
-     * - `ip_addresses`.
-     *
+     * - `ip_addresses`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostResponse200
      *
      * @throws Exception\PostVirtualMachineNetworkInterfaceAllocateNewIpBadRequestException
      * @throws Exception\PostVirtualMachineNetworkInterfaceAllocateNewIpForbiddenException
      * @throws Exception\PostVirtualMachineNetworkInterfaceAllocateNewIpNotFoundException
      * @throws Exception\PostVirtualMachineNetworkInterfaceAllocateNewIpTooManyRequestsException
      * @throws Exception\PostVirtualMachineNetworkInterfaceAllocateNewIpServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postVirtualMachineNetworkInterfaceAllocateNewIp(?Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postVirtualMachineNetworkInterfaceAllocateNewIp(?Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateNewIpPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostVirtualMachineNetworkInterfaceAllocateNewIp($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostVirtualMachineNetworkInterfaceAllocateNewIp($requestBody));
     }
 
     /**
-     * ## Scopes
-     * - `virtual_machines`.
+     * Update the network speed profile for a virtual machine network interface.
      *
+     * ## Scopes
+     * - `virtual_machines`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200
      *
      * @throws Exception\PatchVirtualMachineNetworkInterfaceUpdateSpeedProfileBadRequestException
      * @throws Exception\PatchVirtualMachineNetworkInterfaceUpdateSpeedProfileForbiddenException
@@ -4991,24 +5105,24 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchVirtualMachineNetworkInterfaceUpdateSpeedProfileUnprocessableEntityException
      * @throws Exception\PatchVirtualMachineNetworkInterfaceUpdateSpeedProfileTooManyRequestsException
      * @throws Exception\PatchVirtualMachineNetworkInterfaceUpdateSpeedProfileServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchVirtualMachineNetworkInterfaceUpdateSpeedProfile(?Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchVirtualMachineNetworkInterfaceUpdateSpeedProfile(?Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchVirtualMachineNetworkInterfaceUpdateSpeedProfile($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchVirtualMachineNetworkInterfaceUpdateSpeedProfile($requestBody));
     }
 
     /**
+     * Attach to virtual machine.
+     *
      * Attach a network interface to a virtual machine.
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:network_interfaces`.
-     *
+     * - `virtual_machines:network_interfaces`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostResponse200
      *
      * @throws Exception\PostVirtualMachineNetworkInterfaceAttachBadRequestException
      * @throws Exception\PostVirtualMachineNetworkInterfaceAttachForbiddenException
@@ -5017,24 +5131,24 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostVirtualMachineNetworkInterfaceAttachUnprocessableEntityException
      * @throws Exception\PostVirtualMachineNetworkInterfaceAttachTooManyRequestsException
      * @throws Exception\PostVirtualMachineNetworkInterfaceAttachServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postVirtualMachineNetworkInterfaceAttach(?Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postVirtualMachineNetworkInterfaceAttach(?Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAttachPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostVirtualMachineNetworkInterfaceAttach($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostVirtualMachineNetworkInterfaceAttach($requestBody));
     }
 
     /**
+     * Detach from virtual machine.
+     *
      * Detach a network interface from its virtual machine.
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:network_interfaces`.
-     *
+     * - `virtual_machines:network_interfaces`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostResponse200
      *
      * @throws Exception\PostVirtualMachineNetworkInterfaceDetachBadRequestException
      * @throws Exception\PostVirtualMachineNetworkInterfaceDetachForbiddenException
@@ -5043,119 +5157,122 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostVirtualMachineNetworkInterfaceDetachUnprocessableEntityException
      * @throws Exception\PostVirtualMachineNetworkInterfaceDetachTooManyRequestsException
      * @throws Exception\PostVirtualMachineNetworkInterfaceDetachServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postVirtualMachineNetworkInterfaceDetach(?Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postVirtualMachineNetworkInterfaceDetach(?Model\VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostVirtualMachineNetworkInterfaceDetach($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostVirtualMachineNetworkInterfaceDetach($requestBody));
     }
 
     /**
+     * List virtual machine packages.
+     *
      * Returns a list of virtual machine packages
      * ## Scopes
-     * - `virtual_machine_packages:read`.
-     *
+     * - `virtual_machine_packages:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, Provide an organization to only show packages available to the given organization (otherwise only public packages will be displayed).
+     * @param array{
+     *    "organization[id]"?: string, //Provide an organization to only show packages available to the given organization (otherwise only public packages will be displayed).
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //Provide an organization to only show packages available to the given organization (otherwise only public packages will be displayed).
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'organization[sub_domain]': string, Provide an organization to only show packages available to the given organization (otherwise only public packages will be displayed).
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinePackagesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinePackagesGetResponse200
      *
      * @throws Exception\GetVirtualMachinePackagesBadRequestException
      * @throws Exception\GetVirtualMachinePackagesForbiddenException
      * @throws Exception\GetVirtualMachinePackagesNotFoundException
      * @throws Exception\GetVirtualMachinePackagesTooManyRequestsException
      * @throws Exception\GetVirtualMachinePackagesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getVirtualMachinePackages(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getVirtualMachinePackages(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetVirtualMachinePackages($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVirtualMachinePackages($queryParameters));
     }
 
     /**
+     * Get virtual machine package.
+     *
      * Return information about a given virtual machine package
      * ## Scopes
-     * - `virtual_machine_packages:read`.
-     *
+     * - `virtual_machine_packages:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'virtual_machine_package[id]': string, All 'virtual_machine_package[]' params are mutually exclusive, only one can be provided.
-     *                                'virtual_machine_package[permalink]': string, All 'virtual_machine_package[]' params are mutually exclusive, only one can be provided.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "virtual_machine_package[id]"?: string, //All 'virtual_machine_package[]' params are mutually exclusive, only one can be provided.
+     *    "virtual_machine_package[permalink]"?: string, //All 'virtual_machine_package[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * @return Model\VirtualMachinePackagesVirtualMachinePackageGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinePackagesVirtualMachinePackageGetResponse200
      *
      * @throws Exception\GetVirtualMachinePackageBadRequestException
      * @throws Exception\GetVirtualMachinePackageForbiddenException
      * @throws Exception\GetVirtualMachinePackageNotFoundException
      * @throws Exception\GetVirtualMachinePackageTooManyRequestsException
      * @throws Exception\GetVirtualMachinePackageServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getVirtualMachinePackage(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getVirtualMachinePackage(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetVirtualMachinePackage($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVirtualMachinePackage($queryParameters));
     }
 
     /**
+     * List virtual machines.
+     *
      * Returns a list of all virtual machines for a given organization
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:read`.
-     *
+     * - `virtual_machines:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *                               'organization[id]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                               'organization[sub_domain]': string, All 'organization[]' params are mutually exclusive, only one can be provided.
-     *                               'annotations[][key]': array, An array of annotations to filter by.
+     * @param array{
+     *    "organization[id]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "annotations[][key]"?: array, //An array of annotations to filter by.
+     *                                  //
+     *                                  // All `annotations[]` params should have the same amount of elements.
+     *    "annotations[][value]"?: array, //An array of annotations to filter by.
+     *                                    //
+     *                                    // All `annotations[]` params should have the same amount of elements.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'annotations[][value]': array, An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     *      'page': int, The page number to request. If not provided, the first page will be returned.
-     *      'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\OrganizationsOrganizationVirtualMachinesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\OrganizationsOrganizationVirtualMachinesGetResponse200
      *
      * @throws Exception\GetOrganizationVirtualMachinesBadRequestException
      * @throws Exception\GetOrganizationVirtualMachinesForbiddenException
      * @throws Exception\GetOrganizationVirtualMachinesNotFoundException
      * @throws Exception\GetOrganizationVirtualMachinesTooManyRequestsException
      * @throws Exception\GetOrganizationVirtualMachinesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getOrganizationVirtualMachines(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getOrganizationVirtualMachines(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetOrganizationVirtualMachines($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetOrganizationVirtualMachines($queryParameters));
     }
 
     /**
+     * Delete virtual machine.
+     *
      * Moves an existing virtual machine to the trash
      * ## Scopes
-     * - `virtual_machines`.
-     *
+     * - `virtual_machines`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachineDeleteResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineDeleteResponse200
      *
      * @throws Exception\DeleteVirtualMachineBadRequestException
      * @throws Exception\DeleteVirtualMachineForbiddenException
@@ -5163,28 +5280,29 @@ class Client extends Runtime\Client\Client
      * @throws Exception\DeleteVirtualMachineNotAcceptableException
      * @throws Exception\DeleteVirtualMachineTooManyRequestsException
      * @throws Exception\DeleteVirtualMachineServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function deleteVirtualMachine(?Model\VirtualMachinesVirtualMachineDeleteBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function deleteVirtualMachine(?Model\VirtualMachinesVirtualMachineDeleteBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\DeleteVirtualMachine($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\DeleteVirtualMachine($requestBody));
     }
 
     /**
+     * Get virtual machine.
+     *
      * Return information about a virtual machine
      * ## Scopes
      * - `virtual_machines`
-     * - `virtual_machines:read`.
-     *
+     * - `virtual_machines:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array  $queryParameters {
-     *                                'virtual_machine[id]': string, All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *                                'virtual_machine[fqdn]': string, All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * @param array{
+     *    "virtual_machine[id]"?: string, //All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
+     *    "virtual_machine[fqdn]"?: string, //All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * @return Model\VirtualMachinesVirtualMachineGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineGetResponse200
      *
      * @throws Exception\GetVirtualMachineBadRequestException
      * @throws Exception\GetVirtualMachineForbiddenException
@@ -5192,23 +5310,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\GetVirtualMachineNotAcceptableException
      * @throws Exception\GetVirtualMachineTooManyRequestsException
      * @throws Exception\GetVirtualMachineServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getVirtualMachine(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getVirtualMachine(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetVirtualMachine($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVirtualMachine($queryParameters));
     }
 
     /**
+     * Update a Virtual Machine.
+     *
      * Update the properties of a virtual machine
      * ## Scopes
-     * - `virtual_machines`.
-     *
+     * - `virtual_machines`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachinePatchResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachinePatchResponse200
      *
      * @throws Exception\PatchVirtualMachineBadRequestException
      * @throws Exception\PatchVirtualMachineForbiddenException
@@ -5217,23 +5335,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PatchVirtualMachineUnprocessableEntityException
      * @throws Exception\PatchVirtualMachineTooManyRequestsException
      * @throws Exception\PatchVirtualMachineServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function patchVirtualMachine(?Model\VirtualMachinesVirtualMachinePatchBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function patchVirtualMachine(?Model\VirtualMachinesVirtualMachinePatchBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PatchVirtualMachine($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PatchVirtualMachine($requestBody));
     }
 
     /**
+     * Change package.
+     *
      * Change a package for a virtual machine
      * ## Scopes
-     * - `virtual_machines`.
-     *
+     * - `virtual_machines`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachinePackagePutResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachinePackagePutResponse200
      *
      * @throws Exception\PutVirtualMachinePackageBadRequestException
      * @throws Exception\PutVirtualMachinePackageForbiddenException
@@ -5241,23 +5359,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PutVirtualMachinePackageNotAcceptableException
      * @throws Exception\PutVirtualMachinePackageTooManyRequestsException
      * @throws Exception\PutVirtualMachinePackageServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function putVirtualMachinePackage(?Model\VirtualMachinesVirtualMachinePackagePutBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function putVirtualMachinePackage(?Model\VirtualMachinesVirtualMachinePackagePutBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PutVirtualMachinePackage($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PutVirtualMachinePackage($requestBody));
     }
 
     /**
+     * Change flexible resources.
+     *
      * Change the flexible resources assigned to a virtual machine
      * ## Scopes
-     * - `virtual_machines`.
-     *
+     * - `virtual_machines`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachineFlexibleResourcesPutResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineFlexibleResourcesPutResponse200
      *
      * @throws Exception\PutVirtualMachineFlexibleResourcesBadRequestException
      * @throws Exception\PutVirtualMachineFlexibleResourcesForbiddenException
@@ -5265,23 +5383,23 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PutVirtualMachineFlexibleResourcesNotAcceptableException
      * @throws Exception\PutVirtualMachineFlexibleResourcesTooManyRequestsException
      * @throws Exception\PutVirtualMachineFlexibleResourcesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function putVirtualMachineFlexibleResources(?Model\VirtualMachinesVirtualMachineFlexibleResourcesPutBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function putVirtualMachineFlexibleResources(?Model\VirtualMachinesVirtualMachineFlexibleResourcesPutBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PutVirtualMachineFlexibleResources($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PutVirtualMachineFlexibleResources($requestBody));
     }
 
     /**
+     * Allocate an IP Address.
+     *
      * Allocate an IP address to a virtual machine, automatically determining the network interface
      * ## Scopes
-     * - `ip_addresses`.
-     *
+     * - `ip_addresses`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\VirtualMachinesVirtualMachineAllocateIpPostResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\VirtualMachinesVirtualMachineAllocateIpPostResponse200
      *
      * @throws Exception\PostVirtualMachineAllocateIpBadRequestException
      * @throws Exception\PostVirtualMachineAllocateIpForbiddenException
@@ -5290,24 +5408,25 @@ class Client extends Runtime\Client\Client
      * @throws Exception\PostVirtualMachineAllocateIpUnprocessableEntityException
      * @throws Exception\PostVirtualMachineAllocateIpTooManyRequestsException
      * @throws Exception\PostVirtualMachineAllocateIpServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function postVirtualMachineAllocateIp(?Model\VirtualMachinesVirtualMachineAllocateIpPostBody $requestBody = null, string $fetch = self::FETCH_OBJECT)
+    public function postVirtualMachineAllocateIp(?Model\VirtualMachinesVirtualMachineAllocateIpPostBody $requestBody = null)
     {
-        return $this->executeEndpoint(new Endpoint\PostVirtualMachineAllocateIp($requestBody), $fetch);
+        return $this->executeEndpoint(new Endpoint\PostVirtualMachineAllocateIp($requestBody));
     }
 
     /**
+     * Get authorized keys for a virtual machine.
+     *
      * Return the authorized keys for the virtual machine associated with the provided API token
      * ## Scopes
-     * - `virtual_machines:authorized_keys`.
-     *
+     * - `virtual_machines:authorized_keys`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param string $fetch  Fetch mode to use (can be OBJECT or RESPONSE)
-     * @param array  $accept Accept content header text/plain|application/json
+     * @param array $accept Accept content header text/plain|application/json
      *
-     * @return \Psr\Http\Message\ResponseInterface|null
+     * @return string
      *
      * @throws Exception\GetVirtualMachineAuthorizedKeysBadRequestException
      * @throws Exception\GetVirtualMachineAuthorizedKeysForbiddenException
@@ -5315,74 +5434,84 @@ class Client extends Runtime\Client\Client
      * @throws Exception\GetVirtualMachineAuthorizedKeysConflictException
      * @throws Exception\GetVirtualMachineAuthorizedKeysTooManyRequestsException
      * @throws Exception\GetVirtualMachineAuthorizedKeysServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getVirtualMachineAuthorizedKeys(string $fetch = self::FETCH_OBJECT, array $accept = [])
+    public function getVirtualMachineAuthorizedKeys(array $accept = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetVirtualMachineAuthorizedKeys($accept), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVirtualMachineAuthorizedKeys($accept));
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
+     * List zones.
      *
-     * @return Model\ZonesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * Returns a list of all zones on the system for the current identity
+     *
+     * @return Model\ZonesGetResponse200
      *
      * @throws Exception\GetZonesBadRequestException
      * @throws Exception\GetZonesForbiddenException
      * @throws Exception\GetZonesTooManyRequestsException
      * @throws Exception\GetZonesServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getZones(string $fetch = self::FETCH_OBJECT)
+    public function getZones()
     {
-        return $this->executeEndpoint(new Endpoint\GetZones(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetZones());
     }
 
     /**
-     * Returns the details for a specific zone.
+     * Get zone.
      *
-     * @param array $queryParameters {
-     *                               'zone[id]': string, The zone to find.
+     * Returns the details for a specific zone
      *
-     * All 'zone[]' params are mutually exclusive, only one can be provided.
-     *      'zone[permalink]': string, The zone to find.
+     * @param array{
+     *    "zone[id]"?: string, //The zone to find.
+     *                         //
+     *                         // All 'zone[]' params are mutually exclusive, only one can be provided.
+     *    "zone[permalink]"?: string, //The zone to find.
+     *                                //
+     *                                // All 'zone[]' params are mutually exclusive, only one can be provided.
+     * } $queryParameters
      *
-     * All 'zone[]' params are mutually exclusive, only one can be provided.
-     * }
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
-     *
-     * @return Model\ZonesZoneGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @return Model\ZonesZoneGetResponse200
      *
      * @throws Exception\GetZoneBadRequestException
      * @throws Exception\GetZoneForbiddenException
      * @throws Exception\GetZoneNotFoundException
      * @throws Exception\GetZoneTooManyRequestsException
      * @throws Exception\GetZoneServiceUnavailableException
+     * @throws Exception\BadResponseException
      */
-    public function getZone(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getZone(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetZone($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetZone($queryParameters));
     }
 
-    public static function create($httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [])
+    /**
+     * @param list<callable(\Symfony\Contracts\HttpClient\HttpClientInterface): \Symfony\Contracts\HttpClient\HttpClientInterface>              $additionalPlugins     HttpClientInterface decorator factories, applied left-to-right after the server URL decorator
+     * @param list<\Symfony\Component\Serializer\Normalizer\NormalizerInterface|\Symfony\Component\Serializer\Normalizer\DenormalizerInterface> $additionalNormalizers
+     */
+    public static function create(?\Symfony\Contracts\HttpClient\HttpClientInterface $httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [], bool $applyServerPlugins = true)
     {
+        $plugins = [];
         if (null === $httpClient) {
-            $httpClient = \Http\Discovery\Psr18ClientDiscovery::find();
-            $plugins = [];
-            $uri = \Http\Discovery\Psr17FactoryDiscovery::findUriFactory()->createUri('https://api.katapult.io/core/v1');
-            $plugins[] = new \Http\Client\Common\Plugin\AddHostPlugin($uri);
-            $plugins[] = new \Http\Client\Common\Plugin\AddPathPlugin($uri);
-            if (count($additionalPlugins) > 0) {
-                $plugins = array_merge($plugins, $additionalPlugins);
-            }
-            $httpClient = new \Http\Client\Common\PluginClient($httpClient, $plugins);
+            $httpClient = \Symfony\Component\HttpClient\HttpClient::create();
         }
-        $requestFactory = \Http\Discovery\Psr17FactoryDiscovery::findRequestFactory();
-        $streamFactory = \Http\Discovery\Psr17FactoryDiscovery::findStreamFactory();
-        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new Normalizer\JaneObjectNormalizer()];
+        if ($applyServerPlugins) {
+            $plugins[] = new \Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient('https://api.katapult.io/core/v1');
+        }
+        if (count($additionalPlugins) > 0) {
+            $plugins = array_merge($plugins, $additionalPlugins);
+        }
+        foreach ($plugins as $plugin) {
+            $httpClient = $plugin($httpClient);
+        }
+        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new Normalizer\JaneObjectNormalizer(), new \Symfony\Component\Serializer\Normalizer\BackedEnumNormalizer(), new \Jane\Component\JsonSchemaRuntime\Normalizer\StdClassNormalizer()];
         if (count($additionalNormalizers) > 0) {
             $normalizers = array_merge($normalizers, $additionalNormalizers);
         }
-        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true]))]);
+        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true])), new Runtime\Client\FormEncoder()]);
 
-        return new static($httpClient, $requestFactory, $serializer, $streamFactory);
+        return new static($httpClient, $serializer);
     }
 }

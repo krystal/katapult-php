@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceDetachPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public VirtualMachineNetworkInterfaceLookup $virtualMachineNetworkInterface;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var VirtualMachineNetworkInterfaceLookup
-     */
-    protected $virtualMachineNetworkInterface;
-
-    public function getVirtualMachineNetworkInterface(): VirtualMachineNetworkInterfaceLookup
-    {
-        return $this->virtualMachineNetworkInterface;
-    }
-
-    public function setVirtualMachineNetworkInterface(VirtualMachineNetworkInterfaceLookup $virtualMachineNetworkInterface): self
-    {
-        $this->initialized['virtualMachineNetworkInterface'] = true;
-        $this->virtualMachineNetworkInterface = $virtualMachineNetworkInterface;
-
-        return $this;
+        return ['virtualMachineNetworkInterface' => 'virtual_machine_network_interface'];
     }
 }

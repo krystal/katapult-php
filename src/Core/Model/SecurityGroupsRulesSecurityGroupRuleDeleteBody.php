@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class SecurityGroupsRulesSecurityGroupRuleDeleteBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class SecurityGroupsRulesSecurityGroupRuleDeleteBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public SecurityGroupRuleLookup $securityGroupRule;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var SecurityGroupRuleLookup
-     */
-    protected $securityGroupRule;
-
-    public function getSecurityGroupRule(): SecurityGroupRuleLookup
-    {
-        return $this->securityGroupRule;
-    }
-
-    public function setSecurityGroupRule(SecurityGroupRuleLookup $securityGroupRule): self
-    {
-        $this->initialized['securityGroupRule'] = true;
-        $this->securityGroupRule = $securityGroupRule;
-
-        return $this;
+        return ['securityGroupRule' => 'security_group_rule'];
     }
 }

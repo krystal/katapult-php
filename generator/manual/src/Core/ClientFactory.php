@@ -4,14 +4,8 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core;
 
-use Http\Client\Common\Plugin\AddHostPlugin;
-use Http\Client\Common\Plugin\AddPathPlugin;
-use Http\Client\Common\Plugin\ErrorPlugin;
-use Http\Client\Common\Plugin\HeaderSetPlugin;
-use Http\Client\Common\PluginClient;
-use Http\Discovery\Psr17FactoryDiscovery;
-use Http\Discovery\Psr18ClientDiscovery;
-use Psr\Http\Client\ClientInterface;
+use Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class ClientFactory
 {
@@ -29,9 +23,9 @@ class ClientFactory
     private string $version;
 
     /**
-     * @var ClientInterface|null Optional HTTP client to use, if you don't want to rely on php-http/discovery.
+     * @var HttpClientInterface|null Optional HTTP client to use. Defaults to Symfony's HttpClient::create().
      */
-    private ?ClientInterface $httpClient = null;
+    private ?HttpClientInterface $httpClient = null;
 
     public function __construct(string $token)
     {
@@ -52,11 +46,11 @@ class ClientFactory
     }
 
     /**
-     * @param ClientInterface|null $httpClient Inject a ClientInterface if you're not relying on php-http/discovery.
+     * @param HttpClientInterface|null $httpClient Inject a configured Symfony HTTP client, for example to set timeouts or a proxy.
      *
      * @return $this
      */
-    public function setHttpClient(?ClientInterface $httpClient): self
+    public function setHttpClient(?HttpClientInterface $httpClient): self
     {
         $this->httpClient = $httpClient;
 
@@ -69,26 +63,18 @@ class ClientFactory
      */
     public function create(): Client
     {
-        if (is_null($this->httpClient)) {
-            $this->httpClient = Psr18ClientDiscovery::find();
-        }
-
-        $uri = Psr17FactoryDiscovery::findUriFactory()->createUri('https://' . $this->host . '/core/v1');
-
-        $plugins = [];
-
-        $plugins[] = new AddHostPlugin($uri);
-        $plugins[] = new AddPathPlugin($uri);
-
-        $plugins[] = new HeaderSetPlugin([
+        $headers = [
             'Authorization' => 'Bearer ' . $this->token,
             'User-Agent' => 'KatapultAPIClientPHP/' . $this->version,
-        ]);
+        ];
 
-        $plugins[] = new ErrorPlugin();
-
-        $pluginClient = new PluginClient($this->httpClient, $plugins);
-
-        return Client::create($pluginClient);
+        return Client::create(
+            $this->httpClient,
+            [
+                new ServerUrlHttpClient('https://' . $this->host . '/core/v1'),
+                fn (HttpClientInterface $client): HttpClientInterface => $client->withOptions(['headers' => $headers]),
+            ],
+            applyServerPlugins: false,
+        );
     }
 }

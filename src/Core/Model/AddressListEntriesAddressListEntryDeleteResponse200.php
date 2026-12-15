@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class AddressListEntriesAddressListEntryDeleteResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class AddressListEntriesAddressListEntryDeleteResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The address list entry that has been destroyed.
-     *
-     * @var AddressListEntriesAddressListEntryDeleteResponse200AddressListEntry
-     */
-    protected $addressListEntry;
-
+    use AdditionalAndPatternProperties;
     /**
      * The address list entry that has been destroyed.
      */
-    public function getAddressListEntry(): AddressListEntriesAddressListEntryDeleteResponse200AddressListEntry
-    {
-        return $this->addressListEntry;
-    }
+    public AddressListEntry $addressListEntry;
 
-    /**
-     * The address list entry that has been destroyed.
-     */
-    public function setAddressListEntry(AddressListEntriesAddressListEntryDeleteResponse200AddressListEntry $addressListEntry): self
+    public function definedProperties(): array
     {
-        $this->initialized['addressListEntry'] = true;
-        $this->addressListEntry = $addressListEntry;
-
-        return $this;
+        return ['addressListEntry' => 'address_list_entry'];
     }
 }

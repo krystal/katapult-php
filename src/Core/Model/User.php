@@ -10,83 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class User extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class User implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $firstName;
+    public string $lastName;
+    public string $avatarUrl;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $firstName;
-    /**
-     * @var string
-     */
-    protected $lastName;
-    /**
-     * @var string
-     */
-    protected $avatarUrl;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getFirstName(): string
-    {
-        return $this->firstName;
-    }
-
-    public function setFirstName(string $firstName): self
-    {
-        $this->initialized['firstName'] = true;
-        $this->firstName = $firstName;
-
-        return $this;
-    }
-
-    public function getLastName(): string
-    {
-        return $this->lastName;
-    }
-
-    public function setLastName(string $lastName): self
-    {
-        $this->initialized['lastName'] = true;
-        $this->lastName = $lastName;
-
-        return $this;
-    }
-
-    public function getAvatarUrl(): string
-    {
-        return $this->avatarUrl;
-    }
-
-    public function setAvatarUrl(string $avatarUrl): self
-    {
-        $this->initialized['avatarUrl'] = true;
-        $this->avatarUrl = $avatarUrl;
-
-        return $this;
+        return ['id' => 'id', 'firstName' => 'first_name', 'lastName' => 'last_name', 'avatarUrl' => 'avatar_url'];
     }
 }

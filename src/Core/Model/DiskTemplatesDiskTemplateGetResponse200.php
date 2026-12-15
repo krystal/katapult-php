@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DiskTemplatesDiskTemplateGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DiskTemplatesDiskTemplateGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The disk template details.
-     *
-     * @var DiskTemplatesDiskTemplateGetResponse200DiskTemplate
-     */
-    protected $diskTemplate;
-
+    use AdditionalAndPatternProperties;
     /**
      * The disk template details.
      */
-    public function getDiskTemplate(): DiskTemplatesDiskTemplateGetResponse200DiskTemplate
-    {
-        return $this->diskTemplate;
-    }
+    public GetDiskTemplate200ResponseDiskTemplate $diskTemplate;
 
-    /**
-     * The disk template details.
-     */
-    public function setDiskTemplate(DiskTemplatesDiskTemplateGetResponse200DiskTemplate $diskTemplate): self
+    public function definedProperties(): array
     {
-        $this->initialized['diskTemplate'] = true;
-        $this->diskTemplate = $diskTemplate;
-
-        return $this;
+        return ['diskTemplate' => 'disk_template'];
     }
 }

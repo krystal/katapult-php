@@ -10,91 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class PostVirtualMachineConsoleSessions201ResponseConsoleSession extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class PostVirtualMachineConsoleSessions201ResponseConsoleSession implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $url;
-    /**
-     * The console session cannot be opened after this time, and any console opened from it is closed at this time.
-     *
-     * @var int
-     */
-    protected $expiresAt;
-    /**
-     * @var PostVirtualMachineConsoleSessionsPartVirtualMachine
-     */
-    protected $virtualMachine;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getUrl(): string
-    {
-        return $this->url;
-    }
-
-    public function setUrl(string $url): self
-    {
-        $this->initialized['url'] = true;
-        $this->url = $url;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $url;
     /**
      * The console session cannot be opened after this time, and any console opened from it is closed at this time.
      */
-    public function getExpiresAt(): int
+    public int $expiresAt;
+    public PostVirtualMachineConsoleSessionsPartVirtualMachine $virtualMachine;
+
+    public function definedProperties(): array
     {
-        return $this->expiresAt;
-    }
-
-    /**
-     * The console session cannot be opened after this time, and any console opened from it is closed at this time.
-     */
-    public function setExpiresAt(int $expiresAt): self
-    {
-        $this->initialized['expiresAt'] = true;
-        $this->expiresAt = $expiresAt;
-
-        return $this;
-    }
-
-    public function getVirtualMachine(): PostVirtualMachineConsoleSessionsPartVirtualMachine
-    {
-        return $this->virtualMachine;
-    }
-
-    public function setVirtualMachine(PostVirtualMachineConsoleSessionsPartVirtualMachine $virtualMachine): self
-    {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
+        return ['id' => 'id', 'url' => 'url', 'expiresAt' => 'expires_at', 'virtualMachine' => 'virtual_machine'];
     }
 }

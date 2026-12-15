@@ -10,114 +10,26 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationVirtualMachinesBuildPostResponse201 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PostOrganizationVirtualMachinesBuild201ResponseTask
-     */
-    protected $task;
+class OrganizationsOrganizationVirtualMachinesBuildPostResponse201 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PostOrganizationVirtualMachinesBuild201ResponseTask $task;
     /**
      * Deprecated, please use "virtual_machine_build" instead.
-     *
-     * @var OrganizationsOrganizationVirtualMachinesBuildPostResponse201Build
      */
-    protected $build;
-    /**
-     * @var PostOrganizationVirtualMachinesBuild201ResponseVirtualMachineBuild
-     */
-    protected $virtualMachineBuild;
-    /**
-     * @var string
-     */
-    protected $hostname;
+    public PostOrganizationVirtualMachinesBuild201ResponseBuild $build;
+    public PostOrganizationVirtualMachinesBuild201ResponseVirtualMachineBuild $virtualMachineBuild;
+    public string $hostname;
     /**
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    public function getTask(): PostOrganizationVirtualMachinesBuild201ResponseTask
+    public function definedProperties(): array
     {
-        return $this->task;
-    }
-
-    public function setTask(PostOrganizationVirtualMachinesBuild201ResponseTask $task): self
-    {
-        $this->initialized['task'] = true;
-        $this->task = $task;
-
-        return $this;
-    }
-
-    /**
-     * Deprecated, please use "virtual_machine_build" instead.
-     */
-    public function getBuild(): OrganizationsOrganizationVirtualMachinesBuildPostResponse201Build
-    {
-        return $this->build;
-    }
-
-    /**
-     * Deprecated, please use "virtual_machine_build" instead.
-     */
-    public function setBuild(OrganizationsOrganizationVirtualMachinesBuildPostResponse201Build $build): self
-    {
-        $this->initialized['build'] = true;
-        $this->build = $build;
-
-        return $this;
-    }
-
-    public function getVirtualMachineBuild(): PostOrganizationVirtualMachinesBuild201ResponseVirtualMachineBuild
-    {
-        return $this->virtualMachineBuild;
-    }
-
-    public function setVirtualMachineBuild(PostOrganizationVirtualMachinesBuild201ResponseVirtualMachineBuild $virtualMachineBuild): self
-    {
-        $this->initialized['virtualMachineBuild'] = true;
-        $this->virtualMachineBuild = $virtualMachineBuild;
-
-        return $this;
-    }
-
-    public function getHostname(): string
-    {
-        return $this->hostname;
-    }
-
-    public function setHostname(string $hostname): self
-    {
-        $this->initialized['hostname'] = true;
-        $this->hostname = $hostname;
-
-        return $this;
-    }
-
-    /**
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['task' => 'task', 'build' => 'build', 'virtualMachineBuild' => 'virtual_machine_build', 'hostname' => 'hostname', 'annotations' => 'annotations'];
     }
 }

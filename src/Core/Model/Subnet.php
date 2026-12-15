@@ -10,117 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class Subnet extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class Subnet implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $address;
+    public string $gateway;
+    public int $mask;
+    public bool $billable;
+    public int $version;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $address;
-    /**
-     * @var string
-     */
-    protected $gateway;
-    /**
-     * @var int
-     */
-    protected $mask;
-    /**
-     * @var bool
-     */
-    protected $billable;
-    /**
-     * @var int
-     */
-    protected $version;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getAddress(): string
-    {
-        return $this->address;
-    }
-
-    public function setAddress(string $address): self
-    {
-        $this->initialized['address'] = true;
-        $this->address = $address;
-
-        return $this;
-    }
-
-    public function getGateway(): string
-    {
-        return $this->gateway;
-    }
-
-    public function setGateway(string $gateway): self
-    {
-        $this->initialized['gateway'] = true;
-        $this->gateway = $gateway;
-
-        return $this;
-    }
-
-    public function getMask(): int
-    {
-        return $this->mask;
-    }
-
-    public function setMask(int $mask): self
-    {
-        $this->initialized['mask'] = true;
-        $this->mask = $mask;
-
-        return $this;
-    }
-
-    public function getBillable(): bool
-    {
-        return $this->billable;
-    }
-
-    public function setBillable(bool $billable): self
-    {
-        $this->initialized['billable'] = true;
-        $this->billable = $billable;
-
-        return $this;
-    }
-
-    public function getVersion(): int
-    {
-        return $this->version;
-    }
-
-    public function setVersion(int $version): self
-    {
-        $this->initialized['version'] = true;
-        $this->version = $version;
-
-        return $this;
+        return ['id' => 'id', 'address' => 'address', 'gateway' => 'gateway', 'mask' => 'mask', 'billable' => 'billable', 'version' => 'version'];
     }
 }

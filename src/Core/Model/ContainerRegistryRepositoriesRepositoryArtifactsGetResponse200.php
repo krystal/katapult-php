@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ContainerRegistryRepositoriesRepositoryArtifactsGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class ContainerRegistryRepositoriesRepositoryArtifactsGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The container registry artifacts for the repository.
      *
      * @var list<ContainerRegistryArtifact>
      */
-    protected $artifacts;
+    public array $artifacts;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The container registry artifacts for the repository.
-     *
-     * @return list<ContainerRegistryArtifact>
-     */
-    public function getArtifacts(): array
-    {
-        return $this->artifacts;
-    }
-
-    /**
-     * The container registry artifacts for the repository.
-     *
-     * @param list<ContainerRegistryArtifact> $artifacts
-     */
-    public function setArtifacts(array $artifacts): self
-    {
-        $this->initialized['artifacts'] = true;
-        $this->artifacts = $artifacts;
-
-        return $this;
+        return ['pagination' => 'pagination', 'artifacts' => 'artifacts'];
     }
 }

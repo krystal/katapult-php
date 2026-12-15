@@ -12,18 +12,25 @@ namespace KatapultAPI\Core\Exception;
 
 class PostOrganizationIpAddressesServiceUnavailableException extends ServiceUnavailableException
 {
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(?\Psr\Http\Message\ResponseInterface $response = null)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\APIAuthenticator503Schema|\KatapultAPI\Core\Model\NoAvailableAddressesSchema
+         */
+        private readonly \KatapultAPI\Core\Model\APIAuthenticator503Schema|\KatapultAPI\Core\Model\NoAvailableAddressesSchema $model,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('503 error response');
-        $this->response = $response;
     }
 
-    public function getResponse(): ?\Psr\Http\Message\ResponseInterface
+    public function getModel(): \KatapultAPI\Core\Model\APIAuthenticator503Schema|\KatapultAPI\Core\Model\NoAvailableAddressesSchema
+    {
+        return $this->model;
+    }
+
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

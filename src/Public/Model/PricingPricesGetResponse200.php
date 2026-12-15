@@ -10,44 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Public\Model;
 
-class PricingPricesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Public\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Public\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class PricingPricesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * The prices in the default price plan.
      *
      * @var list<GetPricingPrices200ResponsePrices>
      */
-    protected $prices;
+    public array $prices;
 
-    /**
-     * The prices in the default price plan.
-     *
-     * @return list<GetPricingPrices200ResponsePrices>
-     */
-    public function getPrices(): array
+    public function definedProperties(): array
     {
-        return $this->prices;
-    }
-
-    /**
-     * The prices in the default price plan.
-     *
-     * @param list<GetPricingPrices200ResponsePrices> $prices
-     */
-    public function setPrices(array $prices): self
-    {
-        $this->initialized['prices'] = true;
-        $this->prices = $prices;
-
-        return $this;
+        return ['prices' => 'prices'];
     }
 }

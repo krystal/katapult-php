@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class AddressListArguments extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class AddressListArguments implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * Name of the address list.
-     *
-     * @var string
-     */
-    protected $name;
-
+    use AdditionalAndPatternProperties;
     /**
      * Name of the address list.
      */
-    public function getName(): string
-    {
-        return $this->name;
-    }
+    public string $name;
 
-    /**
-     * Name of the address list.
-     */
-    public function setName(string $name): self
+    public function definedProperties(): array
     {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
+        return ['name' => 'name'];
     }
 }

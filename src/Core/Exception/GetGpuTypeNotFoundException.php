@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetGpuTypeNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseGPUTypeNotFoundResponse
-     */
-    private $responseGPUTypeNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseGPUTypeNotFoundResponse $responseGPUTypeNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseGPUTypeNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseGPUTypeNotFoundResponse $responseGPUTypeNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No GPU type was found matching any of the criteria provided in the arguments');
-        $this->responseGPUTypeNotFoundResponse = $responseGPUTypeNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseGPUTypeNotFoundResponse(): \KatapultAPI\Core\Model\ResponseGPUTypeNotFoundResponse
@@ -33,7 +30,7 @@ class GetGpuTypeNotFoundException extends NotFoundException
         return $this->responseGPUTypeNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

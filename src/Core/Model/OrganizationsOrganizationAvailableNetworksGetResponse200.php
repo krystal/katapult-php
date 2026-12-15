@@ -10,61 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationAvailableNetworksGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class OrganizationsOrganizationAvailableNetworksGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<GetOrganizationAvailableNetworks200ResponseNetworks>
      */
-    protected $networks;
+    public array $networks;
     /**
      * @var list<GetOrganizationAvailableNetworks200ResponseVirtualNetworks>
      */
-    protected $virtualNetworks;
+    public array $virtualNetworks;
 
-    /**
-     * @return list<GetOrganizationAvailableNetworks200ResponseNetworks>
-     */
-    public function getNetworks(): array
+    public function definedProperties(): array
     {
-        return $this->networks;
-    }
-
-    /**
-     * @param list<GetOrganizationAvailableNetworks200ResponseNetworks> $networks
-     */
-    public function setNetworks(array $networks): self
-    {
-        $this->initialized['networks'] = true;
-        $this->networks = $networks;
-
-        return $this;
-    }
-
-    /**
-     * @return list<GetOrganizationAvailableNetworks200ResponseVirtualNetworks>
-     */
-    public function getVirtualNetworks(): array
-    {
-        return $this->virtualNetworks;
-    }
-
-    /**
-     * @param list<GetOrganizationAvailableNetworks200ResponseVirtualNetworks> $virtualNetworks
-     */
-    public function setVirtualNetworks(array $virtualNetworks): self
-    {
-        $this->initialized['virtualNetworks'] = true;
-        $this->virtualNetworks = $virtualNetworks;
-
-        return $this;
+        return ['networks' => 'networks', 'virtualNetworks' => 'virtual_networks'];
     }
 }

@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetOrganizationAddressListsTooManyRequestsException extends TooManyRequestsException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response
-     */
-    private $responseAPIAuthenticator429Response;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response $responseAPIAuthenticator429Response, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response $responseAPIAuthenticator429Response,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('You have reached the rate limit for this type of request');
-        $this->responseAPIAuthenticator429Response = $responseAPIAuthenticator429Response;
-        $this->response = $response;
     }
 
     public function getResponseAPIAuthenticator429Response(): \KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response
@@ -33,7 +30,7 @@ class GetOrganizationAddressListsTooManyRequestsException extends TooManyRequest
         return $this->responseAPIAuthenticator429Response;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

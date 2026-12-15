@@ -10,38 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class OrganizationsGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<GetOrganizations200ResponseOrganizations>
      */
-    protected $organizations;
+    public array $organizations;
 
-    /**
-     * @return list<GetOrganizations200ResponseOrganizations>
-     */
-    public function getOrganizations(): array
+    public function definedProperties(): array
     {
-        return $this->organizations;
-    }
-
-    /**
-     * @param list<GetOrganizations200ResponseOrganizations> $organizations
-     */
-    public function setOrganizations(array $organizations): self
-    {
-        $this->initialized['organizations'] = true;
-        $this->organizations = $organizations;
-
-        return $this;
+        return ['organizations' => 'organizations'];
     }
 }

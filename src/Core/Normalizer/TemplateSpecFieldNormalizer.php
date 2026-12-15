@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,229 +20,122 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class TemplateSpecFieldNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class TemplateSpecFieldNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\TemplateSpecField::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\TemplateSpecField::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\TemplateSpecField();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('type', $data)) {
-                $object->setType($data['type']);
-                unset($data['type']);
-            }
-            if (\array_key_exists('label', $data)) {
-                $object->setLabel($data['label']);
-                unset($data['label']);
-            }
-            if (\array_key_exists('description', $data) && $data['description'] !== null) {
-                $object->setDescription($data['description']);
-                unset($data['description']);
-            } elseif (\array_key_exists('description', $data) && $data['description'] === null) {
-                $object->setDescription(null);
-            }
-            if (\array_key_exists('required', $data)) {
-                $object->setRequired($data['required']);
-                unset($data['required']);
-            }
-            if (\array_key_exists('placeholder', $data) && $data['placeholder'] !== null) {
-                $object->setPlaceholder($data['placeholder']);
-                unset($data['placeholder']);
-            } elseif (\array_key_exists('placeholder', $data) && $data['placeholder'] === null) {
-                $object->setPlaceholder(null);
-            }
-            if (\array_key_exists('prefill', $data) && $data['prefill'] !== null) {
-                $object->setPrefill($data['prefill']);
-                unset($data['prefill']);
-            } elseif (\array_key_exists('prefill', $data) && $data['prefill'] === null) {
-                $object->setPrefill(null);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('type') && null !== $object->getType()) {
-                $data['type'] = $object->getType();
-            }
-            if ($object->isInitialized('label') && null !== $object->getLabel()) {
-                $data['label'] = $object->getLabel();
-            }
-            if ($object->isInitialized('description') && null !== $object->getDescription()) {
-                $data['description'] = $object->getDescription();
-            }
-            if ($object->isInitialized('required') && null !== $object->getRequired()) {
-                $data['required'] = $object->getRequired();
-            }
-            if ($object->isInitialized('placeholder') && null !== $object->getPlaceholder()) {
-                $data['placeholder'] = $object->getPlaceholder();
-            }
-            if ($object->isInitialized('prefill') && null !== $object->getPrefill()) {
-                $data['prefill'] = $object->getPrefill();
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\TemplateSpecField::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\TemplateSpecField::class;
     }
-} else {
-    class TemplateSpecFieldNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\TemplateSpecField::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\TemplateSpecField::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\TemplateSpecField::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\TemplateSpecField();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\TemplateSpecField();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\TemplateSpecField::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('required', $data) && \is_int($data['required'])) {
+            $data['required'] = (bool) $data['required'];
+        }
+        if (\array_key_exists('name', $data)) {
+            $object->name = $data['name'];
+            unset($data['name']);
+        }
+        if (\array_key_exists('type', $data)) {
+            $object->type = $data['type'];
+            unset($data['type']);
+        }
+        if (\array_key_exists('label', $data)) {
+            $object->label = $data['label'];
+            unset($data['label']);
+        }
+        if (\array_key_exists('description', $data) && $data['description'] !== null) {
+            $object->description = $data['description'];
+            unset($data['description']);
+        } elseif (\array_key_exists('description', $data)) {
+            $object->description = null;
+            unset($data['description']);
+        }
+        if (\array_key_exists('required', $data)) {
+            $object->required = $data['required'];
+            unset($data['required']);
+        }
+        if (\array_key_exists('placeholder', $data) && $data['placeholder'] !== null) {
+            $object->placeholder = $data['placeholder'];
+            unset($data['placeholder']);
+        } elseif (\array_key_exists('placeholder', $data)) {
+            $object->placeholder = null;
+            unset($data['placeholder']);
+        }
+        if (\array_key_exists('prefill', $data) && $data['prefill'] !== null) {
+            $object->prefill = $data['prefill'];
+            unset($data['prefill']);
+        } elseif (\array_key_exists('prefill', $data)) {
+            $object->prefill = null;
+            unset($data['prefill']);
+        }
+        foreach ($data as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value;
             }
-            if (\array_key_exists('type', $data)) {
-                $object->setType($data['type']);
-                unset($data['type']);
-            }
-            if (\array_key_exists('label', $data)) {
-                $object->setLabel($data['label']);
-                unset($data['label']);
-            }
-            if (\array_key_exists('description', $data) && $data['description'] !== null) {
-                $object->setDescription($data['description']);
-                unset($data['description']);
-            } elseif (\array_key_exists('description', $data) && $data['description'] === null) {
-                $object->setDescription(null);
-            }
-            if (\array_key_exists('required', $data)) {
-                $object->setRequired($data['required']);
-                unset($data['required']);
-            }
-            if (\array_key_exists('placeholder', $data) && $data['placeholder'] !== null) {
-                $object->setPlaceholder($data['placeholder']);
-                unset($data['placeholder']);
-            } elseif (\array_key_exists('placeholder', $data) && $data['placeholder'] === null) {
-                $object->setPlaceholder(null);
-            }
-            if (\array_key_exists('prefill', $data) && $data['prefill'] !== null) {
-                $object->setPrefill($data['prefill']);
-                unset($data['prefill']);
-            } elseif (\array_key_exists('prefill', $data) && $data['prefill'] === null) {
-                $object->setPrefill(null);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('type') && null !== $object->getType()) {
-                $data['type'] = $object->getType();
-            }
-            if ($object->isInitialized('label') && null !== $object->getLabel()) {
-                $data['label'] = $object->getLabel();
-            }
-            if ($object->isInitialized('description') && null !== $object->getDescription()) {
-                $data['description'] = $object->getDescription();
-            }
-            if ($object->isInitialized('required') && null !== $object->getRequired()) {
-                $data['required'] = $object->getRequired();
-            }
-            if ($object->isInitialized('placeholder') && null !== $object->getPlaceholder()) {
-                $data['placeholder'] = $object->getPlaceholder();
-            }
-            if ($object->isInitialized('prefill') && null !== $object->getPrefill()) {
-                $data['prefill'] = $object->getPrefill();
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['name'] = $data->name;
+        }
+        if (array_key_exists('type', get_object_vars($data)) && null !== ($data->type ?? null)) {
+            $dataArray['type'] = $data->type;
+        }
+        if (array_key_exists('label', get_object_vars($data)) && null !== ($data->label ?? null)) {
+            $dataArray['label'] = $data->label;
+        }
+        if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
+            $dataArray['description'] = $data->description;
+        }
+        if (array_key_exists('required', get_object_vars($data)) && null !== ($data->required ?? null)) {
+            $dataArray['required'] = $data->required;
+        }
+        if (array_key_exists('placeholder', get_object_vars($data)) && null !== ($data->placeholder ?? null)) {
+            $dataArray['placeholder'] = $data->placeholder;
+        }
+        if (array_key_exists('prefill', get_object_vars($data)) && null !== ($data->prefill ?? null)) {
+            $dataArray['prefill'] = $data->prefill;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\TemplateSpecField::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\TemplateSpecField::class => false];
     }
 }

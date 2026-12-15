@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationDeletionStep extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationDeletionStep implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public bool $satisfied;
+    public string $description;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var bool
-     */
-    protected $satisfied;
-    /**
-     * @var string
-     */
-    protected $description;
-
-    public function getSatisfied(): bool
-    {
-        return $this->satisfied;
-    }
-
-    public function setSatisfied(bool $satisfied): self
-    {
-        $this->initialized['satisfied'] = true;
-        $this->satisfied = $satisfied;
-
-        return $this;
-    }
-
-    public function getDescription(): string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(string $description): self
-    {
-        $this->initialized['description'] = true;
-        $this->description = $description;
-
-        return $this;
+        return ['satisfied' => 'satisfied', 'description' => 'description'];
     }
 }

@@ -10,89 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class SecurityGroupArguments extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var bool
-     */
-    protected $allowAllInbound;
-    /**
-     * @var bool
-     */
-    protected $allowAllOutbound;
+class SecurityGroupArguments implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $name;
+    public bool $allowAllInbound;
+    public bool $allowAllOutbound;
     /**
      * @var list<string>
      */
-    protected $associations;
+    public array $associations;
 
-    public function getName(): string
+    public function definedProperties(): array
     {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getAllowAllInbound(): bool
-    {
-        return $this->allowAllInbound;
-    }
-
-    public function setAllowAllInbound(bool $allowAllInbound): self
-    {
-        $this->initialized['allowAllInbound'] = true;
-        $this->allowAllInbound = $allowAllInbound;
-
-        return $this;
-    }
-
-    public function getAllowAllOutbound(): bool
-    {
-        return $this->allowAllOutbound;
-    }
-
-    public function setAllowAllOutbound(bool $allowAllOutbound): self
-    {
-        $this->initialized['allowAllOutbound'] = true;
-        $this->allowAllOutbound = $allowAllOutbound;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getAssociations(): array
-    {
-        return $this->associations;
-    }
-
-    /**
-     * @param list<string> $associations
-     */
-    public function setAssociations(array $associations): self
-    {
-        $this->initialized['associations'] = true;
-        $this->associations = $associations;
-
-        return $this;
+        return ['name' => 'name', 'allowAllInbound' => 'allow_all_inbound', 'allowAllOutbound' => 'allow_all_outbound', 'associations' => 'associations'];
     }
 }

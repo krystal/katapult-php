@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinesVirtualMachineConsoleSessionsPostResponse201 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachinesVirtualMachineConsoleSessionsPostResponse201 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public PostVirtualMachineConsoleSessions201ResponseConsoleSession $consoleSession;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PostVirtualMachineConsoleSessions201ResponseConsoleSession
-     */
-    protected $consoleSession;
-
-    public function getConsoleSession(): PostVirtualMachineConsoleSessions201ResponseConsoleSession
-    {
-        return $this->consoleSession;
-    }
-
-    public function setConsoleSession(PostVirtualMachineConsoleSessions201ResponseConsoleSession $consoleSession): self
-    {
-        $this->initialized['consoleSession'] = true;
-        $this->consoleSession = $consoleSession;
-
-        return $this;
+        return ['consoleSession' => 'console_session'];
     }
 }

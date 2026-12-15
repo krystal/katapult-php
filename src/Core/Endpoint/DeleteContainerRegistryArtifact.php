@@ -15,10 +15,11 @@ class DeleteContainerRegistryArtifact extends \KatapultAPI\Core\Runtime\Client\B
     use \KatapultAPI\Core\Runtime\Client\EndpointTrait;
 
     /**
+     * Delete a container registry artifact.
+     *
      * Deletes a container registry artifact
      * ## Scopes
-     * - `container_registry`.
-     *
+     * - `container_registry`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      */
@@ -37,10 +38,10 @@ class DeleteContainerRegistryArtifact extends \KatapultAPI\Core\Runtime\Client\B
         return '/container_registry/artifacts/artifact';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteBody) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+            return [['Content-Type' => ['application/json']], \KatapultAPI\Core\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
 
         return [[], null];
@@ -52,40 +53,88 @@ class DeleteContainerRegistryArtifact extends \KatapultAPI\Core\Runtime\Client\B
     }
 
     /**
-     * @return \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteResponse200|null
+     * @return \KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteResponse200
      *
      * @throws \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactBadRequestException
      * @throws \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactForbiddenException
      * @throws \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactNotFoundException
      * @throws \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactTooManyRequestsException
      * @throws \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactServiceUnavailableException
+     * @throws \KatapultAPI\Core\Exception\BadResponseException
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteResponse200', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ContainerRegistryArtifactsArtifactDeleteResponse200', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactBadRequestException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactBadRequestException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactForbiddenException($response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'unauthorized_network_for_api_token':
+                            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+                        case 'invalid_api_token':
+                            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidAPITokenSchema', 'json'), $response);
+                        case 'token_owner_suspended':
+                            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\TokenOwnerSuspendedSchema', 'json'), $response);
+                        case 'invalid_capabilities_token':
+                            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema', 'json'), $response);
+                        case 'scope_not_granted':
+                            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema', 'json'), $response);
+                        case 'permission_denied':
+                            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\PermissionDeniedSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (404 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactNotFoundException($response);
+        if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'container_registry_region_not_found':
+                            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ContainerRegistryRegionNotFoundSchema', 'json'), $response);
+                        case 'repository_not_found':
+                            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\RepositoryNotFoundSchema', 'json'), $response);
+                        case 'artifact_not_found':
+                            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ArtifactNotFoundSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ContainerRegistryRegionNotFoundSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactTooManyRequestsException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactTooManyRequestsException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactServiceUnavailableException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\DeleteContainerRegistryArtifactServiceUnavailableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
         }
+        throw new \KatapultAPI\Core\Exception\BadResponseException($status, $body, $response);
     }
 
     public function getAuthenticationScopes(): array
     {
-        return ['OAuth2', 'Authenticator'];
+        return [['OAuth2'], ['Authenticator']];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

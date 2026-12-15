@@ -10,132 +10,32 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationIpAddressesPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationsOrganizationIpAddressesPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var OrganizationLookup
-     */
-    protected $organization;
-    /**
-     * All 'network[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var NetworkLookup
-     */
-    protected $network;
-    /**
-     * @var string
-     */
-    protected $version;
-    /**
-     * Whether or not to set this address as a VIP.
-     *
-     * @var bool
-     */
-    protected $vip;
-    /**
-     * The label to give this address if setting it as a VIP.
-     *
-     * @var string
-     */
-    protected $label;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'organization[]' params are mutually exclusive, only one can be provided.
      */
-    public function getOrganization(): OrganizationLookup
-    {
-        return $this->organization;
-    }
-
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setOrganization(OrganizationLookup $organization): self
-    {
-        $this->initialized['organization'] = true;
-        $this->organization = $organization;
-
-        return $this;
-    }
-
+    public OrganizationLookup $organization;
     /**
      * All 'network[]' params are mutually exclusive, only one can be provided.
      */
-    public function getNetwork(): NetworkLookup
-    {
-        return $this->network;
-    }
-
-    /**
-     * All 'network[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setNetwork(NetworkLookup $network): self
-    {
-        $this->initialized['network'] = true;
-        $this->network = $network;
-
-        return $this;
-    }
-
-    public function getVersion(): string
-    {
-        return $this->version;
-    }
-
-    public function setVersion(string $version): self
-    {
-        $this->initialized['version'] = true;
-        $this->version = $version;
-
-        return $this;
-    }
-
+    public NetworkLookup $network;
+    public string $version;
     /**
      * Whether or not to set this address as a VIP.
      */
-    public function getVip(): bool
-    {
-        return $this->vip;
-    }
-
-    /**
-     * Whether or not to set this address as a VIP.
-     */
-    public function setVip(bool $vip): self
-    {
-        $this->initialized['vip'] = true;
-        $this->vip = $vip;
-
-        return $this;
-    }
-
+    public bool $vip;
     /**
      * The label to give this address if setting it as a VIP.
      */
-    public function getLabel(): string
-    {
-        return $this->label;
-    }
+    public string $label;
 
-    /**
-     * The label to give this address if setting it as a VIP.
-     */
-    public function setLabel(string $label): self
+    public function definedProperties(): array
     {
-        $this->initialized['label'] = true;
-        $this->label = $label;
-
-        return $this;
+        return ['organization' => 'organization', 'network' => 'network', 'version' => 'version', 'vip' => 'vip', 'label' => 'label'];
     }
 }

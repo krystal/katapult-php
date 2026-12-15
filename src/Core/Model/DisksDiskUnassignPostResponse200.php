@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DisksDiskUnassignPostResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DisksDiskUnassignPostResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The disk that has been unassigned from a virtual machine.
-     *
-     * @var DisksDiskUnassignPostResponse200Disk
-     */
-    protected $disk;
-
+    use AdditionalAndPatternProperties;
     /**
      * The disk that has been unassigned from a virtual machine.
      */
-    public function getDisk(): DisksDiskUnassignPostResponse200Disk
-    {
-        return $this->disk;
-    }
+    public PostDiskUnassign200ResponseDisk $disk;
 
-    /**
-     * The disk that has been unassigned from a virtual machine.
-     */
-    public function setDisk(DisksDiskUnassignPostResponse200Disk $disk): self
+    public function definedProperties(): array
     {
-        $this->initialized['disk'] = true;
-        $this->disk = $disk;
-
-        return $this;
+        return ['disk' => 'disk'];
     }
 }

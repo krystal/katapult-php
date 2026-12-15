@@ -10,262 +10,40 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ContainerRegistryArtifact extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ContainerRegistryArtifact implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $digest;
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $digest;
     /**
      * Size of the artifact in bytes.
-     *
-     * @var int|null
      */
-    protected $size;
+    public ?int $size;
+    public ?string $mediaType;
+    public ?string $os;
+    public ?string $architecture;
+    public ?string $variant;
     /**
-     * @var string|null
+     * @var list<KeyValue|null>
      */
-    protected $mediaType;
-    /**
-     * @var string|null
-     */
-    protected $os;
-    /**
-     * @var string|null
-     */
-    protected $architecture;
-    /**
-     * @var string|null
-     */
-    protected $variant;
-    /**
-     * @var list<ContainerRegistryArtifactAnnotationsItem>
-     */
-    protected $annotations;
-    /**
-     * @var int|null
-     */
-    protected $lastPushedAt;
-    /**
-     * @var int|null
-     */
-    protected $lastPulledAt;
-    /**
-     * @var int|null
-     */
-    protected $lastReconciledAt;
+    public array $annotations;
+    public ?int $lastPushedAt;
+    public ?int $lastPulledAt;
+    public ?int $lastReconciledAt;
     /**
      * @var list<string>
      */
-    protected $tags;
+    public array $tags;
     /**
      * @var list<string>
      */
-    protected $childIds;
+    public array $childIds;
 
-    public function getId(): string
+    public function definedProperties(): array
     {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getDigest(): string
-    {
-        return $this->digest;
-    }
-
-    public function setDigest(string $digest): self
-    {
-        $this->initialized['digest'] = true;
-        $this->digest = $digest;
-
-        return $this;
-    }
-
-    /**
-     * Size of the artifact in bytes.
-     */
-    public function getSize(): ?int
-    {
-        return $this->size;
-    }
-
-    /**
-     * Size of the artifact in bytes.
-     */
-    public function setSize(?int $size): self
-    {
-        $this->initialized['size'] = true;
-        $this->size = $size;
-
-        return $this;
-    }
-
-    public function getMediaType(): ?string
-    {
-        return $this->mediaType;
-    }
-
-    public function setMediaType(?string $mediaType): self
-    {
-        $this->initialized['mediaType'] = true;
-        $this->mediaType = $mediaType;
-
-        return $this;
-    }
-
-    public function getOs(): ?string
-    {
-        return $this->os;
-    }
-
-    public function setOs(?string $os): self
-    {
-        $this->initialized['os'] = true;
-        $this->os = $os;
-
-        return $this;
-    }
-
-    public function getArchitecture(): ?string
-    {
-        return $this->architecture;
-    }
-
-    public function setArchitecture(?string $architecture): self
-    {
-        $this->initialized['architecture'] = true;
-        $this->architecture = $architecture;
-
-        return $this;
-    }
-
-    public function getVariant(): ?string
-    {
-        return $this->variant;
-    }
-
-    public function setVariant(?string $variant): self
-    {
-        $this->initialized['variant'] = true;
-        $this->variant = $variant;
-
-        return $this;
-    }
-
-    /**
-     * @return list<ContainerRegistryArtifactAnnotationsItem>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * @param list<ContainerRegistryArtifactAnnotationsItem> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
-    }
-
-    public function getLastPushedAt(): ?int
-    {
-        return $this->lastPushedAt;
-    }
-
-    public function setLastPushedAt(?int $lastPushedAt): self
-    {
-        $this->initialized['lastPushedAt'] = true;
-        $this->lastPushedAt = $lastPushedAt;
-
-        return $this;
-    }
-
-    public function getLastPulledAt(): ?int
-    {
-        return $this->lastPulledAt;
-    }
-
-    public function setLastPulledAt(?int $lastPulledAt): self
-    {
-        $this->initialized['lastPulledAt'] = true;
-        $this->lastPulledAt = $lastPulledAt;
-
-        return $this;
-    }
-
-    public function getLastReconciledAt(): ?int
-    {
-        return $this->lastReconciledAt;
-    }
-
-    public function setLastReconciledAt(?int $lastReconciledAt): self
-    {
-        $this->initialized['lastReconciledAt'] = true;
-        $this->lastReconciledAt = $lastReconciledAt;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getTags(): array
-    {
-        return $this->tags;
-    }
-
-    /**
-     * @param list<string> $tags
-     */
-    public function setTags(array $tags): self
-    {
-        $this->initialized['tags'] = true;
-        $this->tags = $tags;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getChildIds(): array
-    {
-        return $this->childIds;
-    }
-
-    /**
-     * @param list<string> $childIds
-     */
-    public function setChildIds(array $childIds): self
-    {
-        $this->initialized['childIds'] = true;
-        $this->childIds = $childIds;
-
-        return $this;
+        return ['id' => 'id', 'digest' => 'digest', 'size' => 'size', 'mediaType' => 'media_type', 'os' => 'os', 'architecture' => 'architecture', 'variant' => 'variant', 'annotations' => 'annotations', 'lastPushedAt' => 'last_pushed_at', 'lastPulledAt' => 'last_pulled_at', 'lastReconciledAt' => 'last_reconciled_at', 'tags' => 'tags', 'childIds' => 'child_ids'];
     }
 }

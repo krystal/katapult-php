@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ApiTokensApiTokenDeleteResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ApiTokensApiTokenDeleteResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The API token that has been destroyed.
-     *
-     * @var ApiTokensApiTokenDeleteResponse200ApiToken
-     */
-    protected $apiToken;
-
+    use AdditionalAndPatternProperties;
     /**
      * The API token that has been destroyed.
      */
-    public function getApiToken(): ApiTokensApiTokenDeleteResponse200ApiToken
-    {
-        return $this->apiToken;
-    }
+    public DeleteAPIToken200ResponseAPIToken $apiToken;
 
-    /**
-     * The API token that has been destroyed.
-     */
-    public function setApiToken(ApiTokensApiTokenDeleteResponse200ApiToken $apiToken): self
+    public function definedProperties(): array
     {
-        $this->initialized['apiToken'] = true;
-        $this->apiToken = $apiToken;
-
-        return $this;
+        return ['apiToken' => 'api_token'];
     }
 }

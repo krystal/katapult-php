@@ -10,66 +10,18 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ContainerRegistryArtifactLookup extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ContainerRegistryArtifactLookup implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $digest;
+    public string $tag;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $digest;
-    /**
-     * @var string
-     */
-    protected $tag;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getDigest(): string
-    {
-        return $this->digest;
-    }
-
-    public function setDigest(string $digest): self
-    {
-        $this->initialized['digest'] = true;
-        $this->digest = $digest;
-
-        return $this;
-    }
-
-    public function getTag(): string
-    {
-        return $this->tag;
-    }
-
-    public function setTag(string $tag): self
-    {
-        $this->initialized['tag'] = true;
-        $this->tag = $tag;
-
-        return $this;
+        return ['id' => 'id', 'digest' => 'digest', 'tag' => 'tag'];
     }
 }

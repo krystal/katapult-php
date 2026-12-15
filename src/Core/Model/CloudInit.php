@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class CloudInit extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class CloudInit implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public ?string $userData;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string|null
-     */
-    protected $userData;
-
-    public function getUserData(): ?string
-    {
-        return $this->userData;
-    }
-
-    public function setUserData(?string $userData): self
-    {
-        $this->initialized['userData'] = true;
-        $this->userData = $userData;
-
-        return $this;
+        return ['userData' => 'user_data'];
     }
 }

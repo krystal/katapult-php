@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class CountryStatesCountryStateGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class CountryStatesCountryStateGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The country state details.
-     *
-     * @var CountryStatesCountryStateGetResponse200CountryState
-     */
-    protected $countryState;
-
+    use AdditionalAndPatternProperties;
     /**
      * The country state details.
      */
-    public function getCountryState(): CountryStatesCountryStateGetResponse200CountryState
-    {
-        return $this->countryState;
-    }
+    public CountryState $countryState;
 
-    /**
-     * The country state details.
-     */
-    public function setCountryState(CountryStatesCountryStateGetResponse200CountryState $countryState): self
+    public function definedProperties(): array
     {
-        $this->initialized['countryState'] = true;
-        $this->countryState = $countryState;
-
-        return $this;
+        return ['countryState' => 'country_state'];
     }
 }

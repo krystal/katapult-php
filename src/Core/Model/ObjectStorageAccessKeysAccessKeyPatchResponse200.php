@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ObjectStorageAccessKeysAccessKeyPatchResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ObjectStorageAccessKeysAccessKeyPatchResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The new properties for the object storage access key.
-     *
-     * @var ObjectStorageAccessKeysAccessKeyPatchResponse200ObjectStorageAccessKey
-     */
-    protected $objectStorageAccessKey;
-
+    use AdditionalAndPatternProperties;
     /**
      * The new properties for the object storage access key.
      */
-    public function getObjectStorageAccessKey(): ObjectStorageAccessKeysAccessKeyPatchResponse200ObjectStorageAccessKey
-    {
-        return $this->objectStorageAccessKey;
-    }
+    public ObjectStorageAccessKey $objectStorageAccessKey;
 
-    /**
-     * The new properties for the object storage access key.
-     */
-    public function setObjectStorageAccessKey(ObjectStorageAccessKeysAccessKeyPatchResponse200ObjectStorageAccessKey $objectStorageAccessKey): self
+    public function definedProperties(): array
     {
-        $this->initialized['objectStorageAccessKey'] = true;
-        $this->objectStorageAccessKey = $objectStorageAccessKey;
-
-        return $this;
+        return ['objectStorageAccessKey' => 'object_storage_access_key'];
     }
 }

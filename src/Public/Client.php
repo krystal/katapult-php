@@ -13,84 +13,99 @@ namespace KatapultAPI\Public;
 class Client extends Runtime\Client\Client
 {
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
+     * List data centers.
      *
-     * @return Model\DataCentersGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * Provides a full list of all data centers
+     *
+     * @return Model\DataCentersGetResponse200
      *
      * @throws Exception\GetDataCentersForbiddenException
      * @throws Exception\GetDataCentersTooManyRequestsException
+     * @throws Exception\BadResponseException
      */
-    public function getDataCenters(string $fetch = self::FETCH_OBJECT)
+    public function getDataCenters()
     {
-        return $this->executeEndpoint(new Endpoint\GetDataCenters(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetDataCenters());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
+     * Available Prices.
      *
-     * @return Model\PricingPricesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * Return available prices for the system
+     *
+     * @return Model\PricingPricesGetResponse200
      *
      * @throws Exception\GetPricingPricesForbiddenException
      * @throws Exception\GetPricingPricesTooManyRequestsException
+     * @throws Exception\BadResponseException
      */
-    public function getPricingPrices(string $fetch = self::FETCH_OBJECT)
+    public function getPricingPrices()
     {
-        return $this->executeEndpoint(new Endpoint\GetPricingPrices(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetPricingPrices());
     }
 
     /**
-     * @param string $fetch Fetch mode to use (can be OBJECT or RESPONSE)
+     * Global stats.
      *
-     * @return Model\StatsGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * Return some key statistics about the platform
+     *
+     * @return Model\StatsGetResponse200
      *
      * @throws Exception\GetStatsForbiddenException
      * @throws Exception\GetStatsTooManyRequestsException
+     * @throws Exception\BadResponseException
      */
-    public function getStats(string $fetch = self::FETCH_OBJECT)
+    public function getStats()
     {
-        return $this->executeEndpoint(new Endpoint\GetStats(), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetStats());
     }
 
     /**
-     * Return the currently available virtual machine packages.
+     * Virtual machine packages.
      *
-     * @param array  $queryParameters {
-     *                                'page': int, The page number to request. If not provided, the first page will be returned.
-     *                                'per_page': int, The number of items to return per page. If not provided, the default value will be used.
-     *                                }
-     * @param string $fetch           Fetch mode to use (can be OBJECT or RESPONSE)
+     * Return the currently available virtual machine packages
      *
-     * @return Model\VirtualMachinePackagesGetResponse200|\Psr\Http\Message\ResponseInterface|null
+     * @param array{
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
+     *
+     * @return Model\VirtualMachinePackagesGetResponse200
      *
      * @throws Exception\GetVirtualMachinePackagesForbiddenException
      * @throws Exception\GetVirtualMachinePackagesTooManyRequestsException
+     * @throws Exception\BadResponseException
      */
-    public function getVirtualMachinePackages(array $queryParameters = [], string $fetch = self::FETCH_OBJECT)
+    public function getVirtualMachinePackages(array $queryParameters = [])
     {
-        return $this->executeEndpoint(new Endpoint\GetVirtualMachinePackages($queryParameters), $fetch);
+        return $this->executeEndpoint(new Endpoint\GetVirtualMachinePackages($queryParameters));
     }
 
-    public static function create($httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [])
+    /**
+     * @param list<callable(\Symfony\Contracts\HttpClient\HttpClientInterface): \Symfony\Contracts\HttpClient\HttpClientInterface>              $additionalPlugins     HttpClientInterface decorator factories, applied left-to-right after the server URL decorator
+     * @param list<\Symfony\Component\Serializer\Normalizer\NormalizerInterface|\Symfony\Component\Serializer\Normalizer\DenormalizerInterface> $additionalNormalizers
+     */
+    public static function create(?\Symfony\Contracts\HttpClient\HttpClientInterface $httpClient = null, array $additionalPlugins = [], array $additionalNormalizers = [], bool $applyServerPlugins = true)
     {
+        $plugins = [];
         if (null === $httpClient) {
-            $httpClient = \Http\Discovery\Psr18ClientDiscovery::find();
-            $plugins = [];
-            $uri = \Http\Discovery\Psr17FactoryDiscovery::findUriFactory()->createUri('https://api.katapult.io/public/v1');
-            $plugins[] = new \Http\Client\Common\Plugin\AddHostPlugin($uri);
-            $plugins[] = new \Http\Client\Common\Plugin\AddPathPlugin($uri);
-            if (count($additionalPlugins) > 0) {
-                $plugins = array_merge($plugins, $additionalPlugins);
-            }
-            $httpClient = new \Http\Client\Common\PluginClient($httpClient, $plugins);
+            $httpClient = \Symfony\Component\HttpClient\HttpClient::create();
         }
-        $requestFactory = \Http\Discovery\Psr17FactoryDiscovery::findRequestFactory();
-        $streamFactory = \Http\Discovery\Psr17FactoryDiscovery::findStreamFactory();
-        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new Normalizer\JaneObjectNormalizer()];
+        if ($applyServerPlugins) {
+            $plugins[] = new \Jane\Component\OpenApiRuntime\Client\Plugin\ServerUrlHttpClient('https://api.katapult.io/public/v1');
+        }
+        if (count($additionalPlugins) > 0) {
+            $plugins = array_merge($plugins, $additionalPlugins);
+        }
+        foreach ($plugins as $plugin) {
+            $httpClient = $plugin($httpClient);
+        }
+        $normalizers = [new \Symfony\Component\Serializer\Normalizer\ArrayDenormalizer(), new Normalizer\JaneObjectNormalizer(), new \Symfony\Component\Serializer\Normalizer\BackedEnumNormalizer(), new \Jane\Component\JsonSchemaRuntime\Normalizer\StdClassNormalizer()];
         if (count($additionalNormalizers) > 0) {
             $normalizers = array_merge($normalizers, $additionalNormalizers);
         }
-        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true]))]);
+        $serializer = new \Symfony\Component\Serializer\Serializer($normalizers, [new \Symfony\Component\Serializer\Encoder\JsonEncoder(new \Symfony\Component\Serializer\Encoder\JsonEncode(), new \Symfony\Component\Serializer\Encoder\JsonDecode(['json_decode_associative' => true])), new Runtime\Client\FormEncoder()]);
 
-        return new static($httpClient, $requestFactory, $serializer, $streamFactory);
+        return new static($httpClient, $serializer);
     }
 }

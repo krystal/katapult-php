@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PostDiskDetachUnprocessableEntityException extends UnprocessableEntityException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseUnassignedDiskResponse
-     */
-    private $responseUnassignedDiskResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseUnassignedDiskResponse $responseUnassignedDiskResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseUnassignedDiskResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseUnassignedDiskResponse $responseUnassignedDiskResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('Disk is not assigned to a virtual machine.');
-        $this->responseUnassignedDiskResponse = $responseUnassignedDiskResponse;
-        $this->response = $response;
     }
 
     public function getResponseUnassignedDiskResponse(): \KatapultAPI\Core\Model\ResponseUnassignedDiskResponse
@@ -33,7 +30,7 @@ class PostDiskDetachUnprocessableEntityException extends UnprocessableEntityExce
         return $this->responseUnassignedDiskResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

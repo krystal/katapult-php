@@ -10,83 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetContainerRegistryRegions200ResponseRegions extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GetContainerRegistryRegions200ResponseRegions implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
+    public string $permalink;
+    public GetContainerRegistryRegionsPartDataCenter $dataCenter;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var string
-     */
-    protected $permalink;
-    /**
-     * @var GetContainerRegistryRegionsPartDataCenter
-     */
-    protected $dataCenter;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getPermalink(): string
-    {
-        return $this->permalink;
-    }
-
-    public function setPermalink(string $permalink): self
-    {
-        $this->initialized['permalink'] = true;
-        $this->permalink = $permalink;
-
-        return $this;
-    }
-
-    public function getDataCenter(): GetContainerRegistryRegionsPartDataCenter
-    {
-        return $this->dataCenter;
-    }
-
-    public function setDataCenter(GetContainerRegistryRegionsPartDataCenter $dataCenter): self
-    {
-        $this->initialized['dataCenter'] = true;
-        $this->dataCenter = $dataCenter;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'permalink' => 'permalink', 'dataCenter' => 'data_center'];
     }
 }

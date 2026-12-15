@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetTaskNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseTaskNotFoundResponse
-     */
-    private $responseTaskNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseTaskNotFoundResponse $responseTaskNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseTaskNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseTaskNotFoundResponse $responseTaskNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No task was found matching any of the criteria provided in the arguments');
-        $this->responseTaskNotFoundResponse = $responseTaskNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseTaskNotFoundResponse(): \KatapultAPI\Core\Model\ResponseTaskNotFoundResponse
@@ -33,7 +30,7 @@ class GetTaskNotFoundException extends NotFoundException
         return $this->responseTaskNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

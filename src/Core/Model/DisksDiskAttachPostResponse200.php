@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DisksDiskAttachPostResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DisksDiskAttachPostResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The disk that will be attached to its virtual machine.
-     *
-     * @var DisksDiskAttachPostResponse200Disk
-     */
-    protected $disk;
-    /**
-     * @var Task
-     */
-    protected $task;
-
+    use AdditionalAndPatternProperties;
     /**
      * The disk that will be attached to its virtual machine.
      */
-    public function getDisk(): DisksDiskAttachPostResponse200Disk
+    public PostDiskAttach200ResponseDisk $disk;
+    public Task $task;
+
+    public function definedProperties(): array
     {
-        return $this->disk;
-    }
-
-    /**
-     * The disk that will be attached to its virtual machine.
-     */
-    public function setDisk(DisksDiskAttachPostResponse200Disk $disk): self
-    {
-        $this->initialized['disk'] = true;
-        $this->disk = $disk;
-
-        return $this;
-    }
-
-    public function getTask(): Task
-    {
-        return $this->task;
-    }
-
-    public function setTask(Task $task): self
-    {
-        $this->initialized['task'] = true;
-        $this->task = $task;
-
-        return $this;
+        return ['disk' => 'disk', 'task' => 'task'];
     }
 }

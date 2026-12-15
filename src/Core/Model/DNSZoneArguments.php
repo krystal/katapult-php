@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DNSZoneArguments extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DNSZoneArguments implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The name of the zone (only available for creation).
-     *
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var int
-     */
-    protected $defaultTtl;
-
+    use AdditionalAndPatternProperties;
     /**
      * The name of the zone (only available for creation).
      */
-    public function getName(): string
+    public string $name;
+    public int $defaultTtl;
+
+    public function definedProperties(): array
     {
-        return $this->name;
-    }
-
-    /**
-     * The name of the zone (only available for creation).
-     */
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getDefaultTtl(): int
-    {
-        return $this->defaultTtl;
-    }
-
-    public function setDefaultTtl(int $defaultTtl): self
-    {
-        $this->initialized['defaultTtl'] = true;
-        $this->defaultTtl = $defaultTtl;
-
-        return $this;
+        return ['name' => 'name', 'defaultTtl' => 'default_ttl'];
     }
 }

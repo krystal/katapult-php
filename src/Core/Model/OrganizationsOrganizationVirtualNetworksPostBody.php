@@ -10,82 +10,24 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationVirtualNetworksPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationsOrganizationVirtualNetworksPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var OrganizationLookup
-     */
-    protected $organization;
-    /**
-     * All 'data_center[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var DataCenterLookup
-     */
-    protected $dataCenter;
-    /**
-     * @var VirtualNetworkArguments
-     */
-    protected $properties;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'organization[]' params are mutually exclusive, only one can be provided.
      */
-    public function getOrganization(): OrganizationLookup
-    {
-        return $this->organization;
-    }
-
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setOrganization(OrganizationLookup $organization): self
-    {
-        $this->initialized['organization'] = true;
-        $this->organization = $organization;
-
-        return $this;
-    }
-
+    public OrganizationLookup $organization;
     /**
      * All 'data_center[]' params are mutually exclusive, only one can be provided.
      */
-    public function getDataCenter(): DataCenterLookup
+    public DataCenterLookup $dataCenter;
+    public VirtualNetworkArguments $properties;
+
+    public function definedProperties(): array
     {
-        return $this->dataCenter;
-    }
-
-    /**
-     * All 'data_center[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setDataCenter(DataCenterLookup $dataCenter): self
-    {
-        $this->initialized['dataCenter'] = true;
-        $this->dataCenter = $dataCenter;
-
-        return $this;
-    }
-
-    public function getProperties(): VirtualNetworkArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(VirtualNetworkArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
+        return ['organization' => 'organization', 'dataCenter' => 'data_center', 'properties' => 'properties'];
     }
 }

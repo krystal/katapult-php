@@ -12,18 +12,25 @@ namespace KatapultAPI\Core\Exception;
 
 class PatchSecurityGroupsRulesSecurityGroupRuleForbiddenException extends ForbiddenException
 {
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(?\Psr\Http\Message\ResponseInterface $response = null)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema|\KatapultAPI\Core\Model\InvalidAPITokenSchema|\KatapultAPI\Core\Model\TokenOwnerSuspendedSchema|\KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema|\KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema|\KatapultAPI\Core\Model\PermissionDeniedSchema
+         */
+        private readonly \KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema|\KatapultAPI\Core\Model\InvalidAPITokenSchema|\KatapultAPI\Core\Model\TokenOwnerSuspendedSchema|\KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema|\KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema|\KatapultAPI\Core\Model\PermissionDeniedSchema $model,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('403 error response');
-        $this->response = $response;
     }
 
-    public function getResponse(): ?\Psr\Http\Message\ResponseInterface
+    public function getModel(): \KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema|\KatapultAPI\Core\Model\InvalidAPITokenSchema|\KatapultAPI\Core\Model\TokenOwnerSuspendedSchema|\KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema|\KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema|\KatapultAPI\Core\Model\PermissionDeniedSchema
+    {
+        return $this->model;
+    }
+
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

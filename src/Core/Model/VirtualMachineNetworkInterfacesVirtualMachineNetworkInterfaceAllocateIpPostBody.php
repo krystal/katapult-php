@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAllocateIpPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var VirtualMachineNetworkInterfaceLookup
-     */
-    protected $virtualMachineNetworkInterface;
-    /**
-     * All 'ip_address[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var IPAddressLookup
-     */
-    protected $ipAddress;
-
-    public function getVirtualMachineNetworkInterface(): VirtualMachineNetworkInterfaceLookup
-    {
-        return $this->virtualMachineNetworkInterface;
-    }
-
-    public function setVirtualMachineNetworkInterface(VirtualMachineNetworkInterfaceLookup $virtualMachineNetworkInterface): self
-    {
-        $this->initialized['virtualMachineNetworkInterface'] = true;
-        $this->virtualMachineNetworkInterface = $virtualMachineNetworkInterface;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public VirtualMachineNetworkInterfaceLookup $virtualMachineNetworkInterface;
     /**
      * All 'ip_address[]' params are mutually exclusive, only one can be provided.
      */
-    public function getIpAddress(): IPAddressLookup
-    {
-        return $this->ipAddress;
-    }
+    public IPAddressLookup $ipAddress;
 
-    /**
-     * All 'ip_address[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setIpAddress(IPAddressLookup $ipAddress): self
+    public function definedProperties(): array
     {
-        $this->initialized['ipAddress'] = true;
-        $this->ipAddress = $ipAddress;
-
-        return $this;
+        return ['virtualMachineNetworkInterface' => 'virtual_machine_network_interface', 'ipAddress' => 'ip_address'];
     }
 }

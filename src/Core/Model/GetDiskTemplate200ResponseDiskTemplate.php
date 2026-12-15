@@ -10,168 +10,24 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetDiskTemplate200ResponseDiskTemplate extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GetDiskTemplate200ResponseDiskTemplate implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
+    public ?string $description;
+    public string $permalink;
+    public bool $universal;
+    public ?int $endOfLife;
+    public ?int $sizeInGb;
+    public ?GetDiskTemplatePartLatestVersion $latestVersion;
+    public ?OperatingSystem $operatingSystem;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var string|null
-     */
-    protected $description;
-    /**
-     * @var string
-     */
-    protected $permalink;
-    /**
-     * @var bool
-     */
-    protected $universal;
-    /**
-     * @var int|null
-     */
-    protected $endOfLife;
-    /**
-     * @var int|null
-     */
-    protected $sizeInGb;
-    /**
-     * @var GetDiskTemplate200ResponseDiskTemplateLatestVersion|null
-     */
-    protected $latestVersion;
-    /**
-     * @var GetDiskTemplate200ResponseDiskTemplateOperatingSystem|null
-     */
-    protected $operatingSystem;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getDescription(): ?string
-    {
-        return $this->description;
-    }
-
-    public function setDescription(?string $description): self
-    {
-        $this->initialized['description'] = true;
-        $this->description = $description;
-
-        return $this;
-    }
-
-    public function getPermalink(): string
-    {
-        return $this->permalink;
-    }
-
-    public function setPermalink(string $permalink): self
-    {
-        $this->initialized['permalink'] = true;
-        $this->permalink = $permalink;
-
-        return $this;
-    }
-
-    public function getUniversal(): bool
-    {
-        return $this->universal;
-    }
-
-    public function setUniversal(bool $universal): self
-    {
-        $this->initialized['universal'] = true;
-        $this->universal = $universal;
-
-        return $this;
-    }
-
-    public function getEndOfLife(): ?int
-    {
-        return $this->endOfLife;
-    }
-
-    public function setEndOfLife(?int $endOfLife): self
-    {
-        $this->initialized['endOfLife'] = true;
-        $this->endOfLife = $endOfLife;
-
-        return $this;
-    }
-
-    public function getSizeInGb(): ?int
-    {
-        return $this->sizeInGb;
-    }
-
-    public function setSizeInGb(?int $sizeInGb): self
-    {
-        $this->initialized['sizeInGb'] = true;
-        $this->sizeInGb = $sizeInGb;
-
-        return $this;
-    }
-
-    public function getLatestVersion(): ?GetDiskTemplate200ResponseDiskTemplateLatestVersion
-    {
-        return $this->latestVersion;
-    }
-
-    public function setLatestVersion(?GetDiskTemplate200ResponseDiskTemplateLatestVersion $latestVersion): self
-    {
-        $this->initialized['latestVersion'] = true;
-        $this->latestVersion = $latestVersion;
-
-        return $this;
-    }
-
-    public function getOperatingSystem(): ?GetDiskTemplate200ResponseDiskTemplateOperatingSystem
-    {
-        return $this->operatingSystem;
-    }
-
-    public function setOperatingSystem(?GetDiskTemplate200ResponseDiskTemplateOperatingSystem $operatingSystem): self
-    {
-        $this->initialized['operatingSystem'] = true;
-        $this->operatingSystem = $operatingSystem;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'description' => 'description', 'permalink' => 'permalink', 'universal' => 'universal', 'endOfLife' => 'end_of_life', 'sizeInGb' => 'size_in_gb', 'latestVersion' => 'latest_version', 'operatingSystem' => 'operating_system'];
     }
 }
