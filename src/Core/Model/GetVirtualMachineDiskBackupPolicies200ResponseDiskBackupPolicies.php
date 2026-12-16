@@ -10,100 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicies extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GetVirtualMachineDiskBackupPolicies200ResponseDiskBackupPolicies implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public ?string $description;
+    public int $retention;
+    public float $totalSize;
+    public ?DiskBackupPolicyTarget $target;
+    public GetVirtualMachineDiskBackupPoliciesPartSchedule $schedule;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var int
-     */
-    protected $retention;
-    /**
-     * @var float
-     */
-    protected $totalSize;
-    /**
-     * @var DiskBackupPolicyTarget
-     */
-    protected $target;
-    /**
-     * @var GetVirtualMachineDiskBackupPoliciesPartSchedule
-     */
-    protected $schedule;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getRetention(): int
-    {
-        return $this->retention;
-    }
-
-    public function setRetention(int $retention): self
-    {
-        $this->initialized['retention'] = true;
-        $this->retention = $retention;
-
-        return $this;
-    }
-
-    public function getTotalSize(): float
-    {
-        return $this->totalSize;
-    }
-
-    public function setTotalSize(float $totalSize): self
-    {
-        $this->initialized['totalSize'] = true;
-        $this->totalSize = $totalSize;
-
-        return $this;
-    }
-
-    public function getTarget(): DiskBackupPolicyTarget
-    {
-        return $this->target;
-    }
-
-    public function setTarget(DiskBackupPolicyTarget $target): self
-    {
-        $this->initialized['target'] = true;
-        $this->target = $target;
-
-        return $this;
-    }
-
-    public function getSchedule(): GetVirtualMachineDiskBackupPoliciesPartSchedule
-    {
-        return $this->schedule;
-    }
-
-    public function setSchedule(GetVirtualMachineDiskBackupPoliciesPartSchedule $schedule): self
-    {
-        $this->initialized['schedule'] = true;
-        $this->schedule = $schedule;
-
-        return $this;
+        return ['id' => 'id', 'description' => 'description', 'retention' => 'retention', 'totalSize' => 'total_size', 'target' => 'target', 'schedule' => 'schedule'];
     }
 }

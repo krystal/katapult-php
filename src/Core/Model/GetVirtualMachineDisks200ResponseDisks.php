@@ -10,83 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetVirtualMachineDisks200ResponseDisks extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GetVirtualMachineDisks200ResponseDisks implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public GetVirtualMachineDisksPartDisk $disk;
+    public bool $attachOnBoot;
+    public bool $boot;
+    public string $state;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var GetVirtualMachineDisksPartDisk
-     */
-    protected $disk;
-    /**
-     * @var bool
-     */
-    protected $attachOnBoot;
-    /**
-     * @var bool
-     */
-    protected $boot;
-    /**
-     * @var string
-     */
-    protected $state;
-
-    public function getDisk(): GetVirtualMachineDisksPartDisk
-    {
-        return $this->disk;
-    }
-
-    public function setDisk(GetVirtualMachineDisksPartDisk $disk): self
-    {
-        $this->initialized['disk'] = true;
-        $this->disk = $disk;
-
-        return $this;
-    }
-
-    public function getAttachOnBoot(): bool
-    {
-        return $this->attachOnBoot;
-    }
-
-    public function setAttachOnBoot(bool $attachOnBoot): self
-    {
-        $this->initialized['attachOnBoot'] = true;
-        $this->attachOnBoot = $attachOnBoot;
-
-        return $this;
-    }
-
-    public function getBoot(): bool
-    {
-        return $this->boot;
-    }
-
-    public function setBoot(bool $boot): self
-    {
-        $this->initialized['boot'] = true;
-        $this->boot = $boot;
-
-        return $this;
-    }
-
-    public function getState(): string
-    {
-        return $this->state;
-    }
-
-    public function setState(string $state): self
-    {
-        $this->initialized['state'] = true;
-        $this->state = $state;
-
-        return $this;
+        return ['disk' => 'disk', 'attachOnBoot' => 'attach_on_boot', 'boot' => 'boot', 'state' => 'state'];
     }
 }

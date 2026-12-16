@@ -10,107 +10,28 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinesVirtualMachineNetworkInterfacesPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachinesVirtualMachineNetworkInterfacesPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var VirtualMachineLookup
-     */
-    protected $virtualMachine;
-    /**
-     * All 'network[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var NetworkLookup
-     */
-    protected $network;
-    /**
-     * @var VirtualNetworkLookup
-     */
-    protected $virtualNetwork;
-    /**
-     * All 'speed_profile[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var NetworkSpeedProfileLookup
-     */
-    protected $speedProfile;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
      */
-    public function getVirtualMachine(): VirtualMachineLookup
-    {
-        return $this->virtualMachine;
-    }
-
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setVirtualMachine(VirtualMachineLookup $virtualMachine): self
-    {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
-    }
-
+    public VirtualMachineLookup $virtualMachine;
     /**
      * All 'network[]' params are mutually exclusive, only one can be provided.
      */
-    public function getNetwork(): NetworkLookup
-    {
-        return $this->network;
-    }
-
-    /**
-     * All 'network[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setNetwork(NetworkLookup $network): self
-    {
-        $this->initialized['network'] = true;
-        $this->network = $network;
-
-        return $this;
-    }
-
-    public function getVirtualNetwork(): VirtualNetworkLookup
-    {
-        return $this->virtualNetwork;
-    }
-
-    public function setVirtualNetwork(VirtualNetworkLookup $virtualNetwork): self
-    {
-        $this->initialized['virtualNetwork'] = true;
-        $this->virtualNetwork = $virtualNetwork;
-
-        return $this;
-    }
-
+    public NetworkLookup $network;
+    public VirtualNetworkLookup $virtualNetwork;
     /**
      * All 'speed_profile[]' params are mutually exclusive, only one can be provided.
      */
-    public function getSpeedProfile(): NetworkSpeedProfileLookup
-    {
-        return $this->speedProfile;
-    }
+    public NetworkSpeedProfileLookup $speedProfile;
 
-    /**
-     * All 'speed_profile[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setSpeedProfile(NetworkSpeedProfileLookup $speedProfile): self
+    public function definedProperties(): array
     {
-        $this->initialized['speedProfile'] = true;
-        $this->speedProfile = $speedProfile;
-
-        return $this;
+        return ['virtualMachine' => 'virtual_machine', 'network' => 'network', 'virtualNetwork' => 'virtual_network', 'speedProfile' => 'speed_profile'];
     }
 }

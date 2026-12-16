@@ -10,115 +10,31 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ObjectStorageAccessKeyArguments extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ObjectStorageAccessKeyArguments implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The name of the access key.
-     *
-     * @var string
-     */
-    protected $name;
-    /**
-     * Some S3 clients require this permission to successfully connect to your account.
-     *
-     * @var bool
-     */
-    protected $allBucketsRead;
-    /**
-     * Global read access for objects in all buckets.
-     *
-     * @var bool
-     */
-    protected $allObjectsRead;
-    /**
-     * Global write access to create and delete objects in all buckets.
-     *
-     * @var bool
-     */
-    protected $allObjectsWrite;
-
+    use AdditionalAndPatternProperties;
     /**
      * The name of the access key.
      */
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
+    public string $name;
     /**
-     * The name of the access key.
+     * Some S3 clients require this permission to successfully connect to your account. Defaults to true when creating a key.
      */
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
+    public bool $allBucketsRead;
     /**
-     * Some S3 clients require this permission to successfully connect to your account.
+     * Global read access for objects in all buckets. Defaults to false when creating a key.
      */
-    public function getAllBucketsRead(): bool
-    {
-        return $this->allBucketsRead;
-    }
-
+    public bool $allObjectsRead;
     /**
-     * Some S3 clients require this permission to successfully connect to your account.
+     * Global write access to create and delete objects in all buckets. Defaults to false when creating a key.
      */
-    public function setAllBucketsRead(bool $allBucketsRead): self
+    public bool $allObjectsWrite;
+
+    public function definedProperties(): array
     {
-        $this->initialized['allBucketsRead'] = true;
-        $this->allBucketsRead = $allBucketsRead;
-
-        return $this;
-    }
-
-    /**
-     * Global read access for objects in all buckets.
-     */
-    public function getAllObjectsRead(): bool
-    {
-        return $this->allObjectsRead;
-    }
-
-    /**
-     * Global read access for objects in all buckets.
-     */
-    public function setAllObjectsRead(bool $allObjectsRead): self
-    {
-        $this->initialized['allObjectsRead'] = true;
-        $this->allObjectsRead = $allObjectsRead;
-
-        return $this;
-    }
-
-    /**
-     * Global write access to create and delete objects in all buckets.
-     */
-    public function getAllObjectsWrite(): bool
-    {
-        return $this->allObjectsWrite;
-    }
-
-    /**
-     * Global write access to create and delete objects in all buckets.
-     */
-    public function setAllObjectsWrite(bool $allObjectsWrite): self
-    {
-        $this->initialized['allObjectsWrite'] = true;
-        $this->allObjectsWrite = $allObjectsWrite;
-
-        return $this;
+        return ['name' => 'name', 'allBucketsRead' => 'all_buckets_read', 'allObjectsRead' => 'all_objects_read', 'allObjectsWrite' => 'all_objects_write'];
     }
 }

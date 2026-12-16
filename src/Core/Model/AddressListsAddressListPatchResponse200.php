@@ -10,63 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class AddressListsAddressListPatchResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class AddressListsAddressListPatchResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * The address list.
-     *
-     * @var AddressListsAddressListPatchResponse200AddressList
      */
-    protected $addressList;
+    public AddressList $addressList;
     /**
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    /**
-     * The address list.
-     */
-    public function getAddressList(): AddressListsAddressListPatchResponse200AddressList
+    public function definedProperties(): array
     {
-        return $this->addressList;
-    }
-
-    /**
-     * The address list.
-     */
-    public function setAddressList(AddressListsAddressListPatchResponse200AddressList $addressList): self
-    {
-        $this->initialized['addressList'] = true;
-        $this->addressList = $addressList;
-
-        return $this;
-    }
-
-    /**
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['addressList' => 'address_list', 'annotations' => 'annotations'];
     }
 }

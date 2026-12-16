@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationSshKeysPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationsOrganizationSshKeysPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var OrganizationLookup
-     */
-    protected $organization;
-    /**
-     * @var AuthSSHKeyProperties
-     */
-    protected $sshKey;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'organization[]' params are mutually exclusive, only one can be provided.
      */
-    public function getOrganization(): OrganizationLookup
+    public OrganizationLookup $organization;
+    public AuthSSHKeyProperties $sshKey;
+
+    public function definedProperties(): array
     {
-        return $this->organization;
-    }
-
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setOrganization(OrganizationLookup $organization): self
-    {
-        $this->initialized['organization'] = true;
-        $this->organization = $organization;
-
-        return $this;
-    }
-
-    public function getSshKey(): AuthSSHKeyProperties
-    {
-        return $this->sshKey;
-    }
-
-    public function setSshKey(AuthSSHKeyProperties $sshKey): self
-    {
-        $this->initialized['sshKey'] = true;
-        $this->sshKey = $sshKey;
-
-        return $this;
+        return ['organization' => 'organization', 'sshKey' => 'ssh_key'];
     }
 }

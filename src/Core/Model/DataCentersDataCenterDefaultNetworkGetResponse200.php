@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DataCentersDataCenterDefaultNetworkGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DataCentersDataCenterDefaultNetworkGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The details for the requested network.
-     *
-     * @var DataCentersDataCenterDefaultNetworkGetResponse200Network
-     */
-    protected $network;
-
+    use AdditionalAndPatternProperties;
     /**
      * The details for the requested network.
      */
-    public function getNetwork(): DataCentersDataCenterDefaultNetworkGetResponse200Network
-    {
-        return $this->network;
-    }
+    public GetDataCenterDefaultNetwork200ResponseNetwork $network;
 
-    /**
-     * The details for the requested network.
-     */
-    public function setNetwork(DataCentersDataCenterDefaultNetworkGetResponse200Network $network): self
+    public function definedProperties(): array
     {
-        $this->initialized['network'] = true;
-        $this->network = $network;
-
-        return $this;
+        return ['network' => 'network'];
     }
 }

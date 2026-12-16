@@ -15,18 +15,18 @@ class GetAddressList extends \KatapultAPI\Core\Runtime\Client\BaseEndpoint imple
     use \KatapultAPI\Core\Runtime\Client\EndpointTrait;
 
     /**
+     * Get address list.
+     *
      * Returns details for a address list.
      * ## Scopes
      * - `address_lists`
-     * - `address_lists:read`.
-     *
+     * - `address_lists:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *
-     * @var string $address_list[id] The address list to return.
-     *             }
+     * @param array{
+     *    "address_list[id]"?: string, //The address list to return.
+     * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
     {
@@ -43,7 +43,7 @@ class GetAddressList extends \KatapultAPI\Core\Runtime\Client\BaseEndpoint imple
         return '/address_lists/address_list';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -65,40 +65,71 @@ class GetAddressList extends \KatapultAPI\Core\Runtime\Client\BaseEndpoint imple
     }
 
     /**
-     * @return \KatapultAPI\Core\Model\AddressListsAddressListGetResponse200|null
+     * @return \KatapultAPI\Core\Model\AddressListsAddressListGetResponse200
      *
      * @throws \KatapultAPI\Core\Exception\GetAddressListBadRequestException
      * @throws \KatapultAPI\Core\Exception\GetAddressListForbiddenException
      * @throws \KatapultAPI\Core\Exception\GetAddressListNotFoundException
      * @throws \KatapultAPI\Core\Exception\GetAddressListTooManyRequestsException
      * @throws \KatapultAPI\Core\Exception\GetAddressListServiceUnavailableException
+     * @throws \KatapultAPI\Core\Exception\BadResponseException
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'KatapultAPI\Core\Model\AddressListsAddressListGetResponse200', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\AddressListsAddressListGetResponse200', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetAddressListBadRequestException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetAddressListBadRequestException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetAddressListForbiddenException($response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'unauthorized_network_for_api_token':
+                            throw new \KatapultAPI\Core\Exception\GetAddressListForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+                        case 'invalid_api_token':
+                            throw new \KatapultAPI\Core\Exception\GetAddressListForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidAPITokenSchema', 'json'), $response);
+                        case 'token_owner_suspended':
+                            throw new \KatapultAPI\Core\Exception\GetAddressListForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\TokenOwnerSuspendedSchema', 'json'), $response);
+                        case 'invalid_capabilities_token':
+                            throw new \KatapultAPI\Core\Exception\GetAddressListForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema', 'json'), $response);
+                        case 'scope_not_granted':
+                            throw new \KatapultAPI\Core\Exception\GetAddressListForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\GetAddressListForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (404 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetAddressListNotFoundException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAddressListNotFoundResponse', 'json'), $response);
+        if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetAddressListNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAddressListNotFoundResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetAddressListTooManyRequestsException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetAddressListTooManyRequestsException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetAddressListServiceUnavailableException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetAddressListServiceUnavailableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
         }
+        throw new \KatapultAPI\Core\Exception\BadResponseException($status, $body, $response);
     }
 
     public function getAuthenticationScopes(): array
     {
-        return ['OAuth2', 'Authenticator'];
+        return [['OAuth2'], ['Authenticator']];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return \KatapultAPI\Core\Model\AddressListsAddressListGetResponse200::class;
     }
 }

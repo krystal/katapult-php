@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class TagsTagPatchResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class TagsTagPatchResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The newly updated tag.
-     *
-     * @var TagsTagPatchResponse200Tag
-     */
-    protected $tag;
-
+    use AdditionalAndPatternProperties;
     /**
      * The newly updated tag.
      */
-    public function getTag(): TagsTagPatchResponse200Tag
-    {
-        return $this->tag;
-    }
+    public Tag $tag;
 
-    /**
-     * The newly updated tag.
-     */
-    public function setTag(TagsTagPatchResponse200Tag $tag): self
+    public function definedProperties(): array
     {
-        $this->initialized['tag'] = true;
-        $this->tag = $tag;
-
-        return $this;
+        return ['tag' => 'tag'];
     }
 }

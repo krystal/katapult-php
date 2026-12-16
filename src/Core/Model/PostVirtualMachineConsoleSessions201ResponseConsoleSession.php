@@ -10,83 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class PostVirtualMachineConsoleSessions201ResponseConsoleSession extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class PostVirtualMachineConsoleSessions201ResponseConsoleSession implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $url;
     /**
-     * @var array
+     * The console session cannot be opened after this time, and any console opened from it is closed at this time.
      */
-    protected $initialized = [];
+    public int $expiresAt;
+    public PostVirtualMachineConsoleSessionsPartVirtualMachine $virtualMachine;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $url;
-    /**
-     * @var int
-     */
-    protected $expiresAt;
-    /**
-     * @var PostVirtualMachineConsoleSessionsPartVirtualMachine
-     */
-    protected $virtualMachine;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getUrl(): string
-    {
-        return $this->url;
-    }
-
-    public function setUrl(string $url): self
-    {
-        $this->initialized['url'] = true;
-        $this->url = $url;
-
-        return $this;
-    }
-
-    public function getExpiresAt(): int
-    {
-        return $this->expiresAt;
-    }
-
-    public function setExpiresAt(int $expiresAt): self
-    {
-        $this->initialized['expiresAt'] = true;
-        $this->expiresAt = $expiresAt;
-
-        return $this;
-    }
-
-    public function getVirtualMachine(): PostVirtualMachineConsoleSessionsPartVirtualMachine
-    {
-        return $this->virtualMachine;
-    }
-
-    public function setVirtualMachine(PostVirtualMachineConsoleSessionsPartVirtualMachine $virtualMachine): self
-    {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
+        return ['id' => 'id', 'url' => 'url', 'expiresAt' => 'expires_at', 'virtualMachine' => 'virtual_machine'];
     }
 }

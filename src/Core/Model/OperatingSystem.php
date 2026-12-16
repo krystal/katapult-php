@@ -10,66 +10,18 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OperatingSystem extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OperatingSystem implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
+    public ?Attachment $badge;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var OperatingSystemBadge|null
-     */
-    protected $badge;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getBadge(): ?OperatingSystemBadge
-    {
-        return $this->badge;
-    }
-
-    public function setBadge(?OperatingSystemBadge $badge): self
-    {
-        $this->initialized['badge'] = true;
-        $this->badge = $badge;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'badge' => 'badge'];
     }
 }

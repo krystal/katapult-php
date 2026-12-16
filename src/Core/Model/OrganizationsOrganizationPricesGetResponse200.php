@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationPricesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var Currency
-     */
-    protected $currency;
+class OrganizationsOrganizationPricesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public Currency $currency;
     /**
      * The prices in the default price plan.
      *
      * @var list<PriceResourceWithSinglePriceVariant>
      */
-    protected $prices;
+    public array $prices;
 
-    public function getCurrency(): Currency
+    public function definedProperties(): array
     {
-        return $this->currency;
-    }
-
-    public function setCurrency(Currency $currency): self
-    {
-        $this->initialized['currency'] = true;
-        $this->currency = $currency;
-
-        return $this;
-    }
-
-    /**
-     * The prices in the default price plan.
-     *
-     * @return list<PriceResourceWithSinglePriceVariant>
-     */
-    public function getPrices(): array
-    {
-        return $this->prices;
-    }
-
-    /**
-     * The prices in the default price plan.
-     *
-     * @param list<PriceResourceWithSinglePriceVariant> $prices
-     */
-    public function setPrices(array $prices): self
-    {
-        $this->initialized['prices'] = true;
-        $this->prices = $prices;
-
-        return $this;
+        return ['currency' => 'currency', 'prices' => 'prices'];
     }
 }

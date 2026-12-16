@@ -13,7 +13,6 @@ namespace KatapultAPI\Public\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Public\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Public\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,197 +20,105 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class PaginationObjectNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class PaginationObjectNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Public\Model\PaginationObject::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Public\Model\PaginationObject::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Public\Model\PaginationObject();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('current_page', $data)) {
-                $object->setCurrentPage($data['current_page']);
-                unset($data['current_page']);
-            }
-            if (\array_key_exists('total_pages', $data) && $data['total_pages'] !== null) {
-                $object->setTotalPages($data['total_pages']);
-                unset($data['total_pages']);
-            } elseif (\array_key_exists('total_pages', $data) && $data['total_pages'] === null) {
-                $object->setTotalPages(null);
-            }
-            if (\array_key_exists('total', $data) && $data['total'] !== null) {
-                $object->setTotal($data['total']);
-                unset($data['total']);
-            } elseif (\array_key_exists('total', $data) && $data['total'] === null) {
-                $object->setTotal(null);
-            }
-            if (\array_key_exists('per_page', $data)) {
-                $object->setPerPage($data['per_page']);
-                unset($data['per_page']);
-            }
-            if (\array_key_exists('large_set', $data)) {
-                $object->setLargeSet($data['large_set']);
-                unset($data['large_set']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('currentPage') && null !== $object->getCurrentPage()) {
-                $data['current_page'] = $object->getCurrentPage();
-            }
-            if ($object->isInitialized('totalPages') && null !== $object->getTotalPages()) {
-                $data['total_pages'] = $object->getTotalPages();
-            }
-            if ($object->isInitialized('total') && null !== $object->getTotal()) {
-                $data['total'] = $object->getTotal();
-            }
-            if ($object->isInitialized('perPage') && null !== $object->getPerPage()) {
-                $data['per_page'] = $object->getPerPage();
-            }
-            if ($object->isInitialized('largeSet') && null !== $object->getLargeSet()) {
-                $data['large_set'] = $object->getLargeSet();
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Public\Model\PaginationObject::class => false];
-        }
+        return $type === \KatapultAPI\Public\Model\PaginationObject::class;
     }
-} else {
-    class PaginationObjectNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Public\Model\PaginationObject::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Public\Model\PaginationObject::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Public\Model\PaginationObject::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Public\Model\PaginationObject();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Public\Model\PaginationObject();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('current_page', $data)) {
-                $object->setCurrentPage($data['current_page']);
-                unset($data['current_page']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Public\Model\PaginationObject::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('large_set', $data) && \is_int($data['large_set'])) {
+            $data['large_set'] = (bool) $data['large_set'];
+        }
+        if (\array_key_exists('current_page', $data)) {
+            $object->currentPage = $data['current_page'];
+            unset($data['current_page']);
+        }
+        if (\array_key_exists('total_pages', $data) && $data['total_pages'] !== null) {
+            $object->totalPages = $data['total_pages'];
+            unset($data['total_pages']);
+        } elseif (\array_key_exists('total_pages', $data)) {
+            $object->totalPages = null;
+            unset($data['total_pages']);
+        }
+        if (\array_key_exists('total', $data) && $data['total'] !== null) {
+            $object->total = $data['total'];
+            unset($data['total']);
+        } elseif (\array_key_exists('total', $data)) {
+            $object->total = null;
+            unset($data['total']);
+        }
+        if (\array_key_exists('per_page', $data)) {
+            $object->perPage = $data['per_page'];
+            unset($data['per_page']);
+        }
+        if (\array_key_exists('large_set', $data)) {
+            $object->largeSet = $data['large_set'];
+            unset($data['large_set']);
+        }
+        foreach ($data as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value;
             }
-            if (\array_key_exists('total_pages', $data) && $data['total_pages'] !== null) {
-                $object->setTotalPages($data['total_pages']);
-                unset($data['total_pages']);
-            } elseif (\array_key_exists('total_pages', $data) && $data['total_pages'] === null) {
-                $object->setTotalPages(null);
-            }
-            if (\array_key_exists('total', $data) && $data['total'] !== null) {
-                $object->setTotal($data['total']);
-                unset($data['total']);
-            } elseif (\array_key_exists('total', $data) && $data['total'] === null) {
-                $object->setTotal(null);
-            }
-            if (\array_key_exists('per_page', $data)) {
-                $object->setPerPage($data['per_page']);
-                unset($data['per_page']);
-            }
-            if (\array_key_exists('large_set', $data)) {
-                $object->setLargeSet($data['large_set']);
-                unset($data['large_set']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('currentPage') && null !== $object->getCurrentPage()) {
-                $data['current_page'] = $object->getCurrentPage();
-            }
-            if ($object->isInitialized('totalPages') && null !== $object->getTotalPages()) {
-                $data['total_pages'] = $object->getTotalPages();
-            }
-            if ($object->isInitialized('total') && null !== $object->getTotal()) {
-                $data['total'] = $object->getTotal();
-            }
-            if ($object->isInitialized('perPage') && null !== $object->getPerPage()) {
-                $data['per_page'] = $object->getPerPage();
-            }
-            if ($object->isInitialized('largeSet') && null !== $object->getLargeSet()) {
-                $data['large_set'] = $object->getLargeSet();
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('currentPage', get_object_vars($data)) && null !== ($data->currentPage ?? null)) {
+            $dataArray['current_page'] = $data->currentPage;
+        }
+        if (array_key_exists('totalPages', get_object_vars($data)) && null !== ($data->totalPages ?? null)) {
+            $dataArray['total_pages'] = $data->totalPages;
+        }
+        if (array_key_exists('total', get_object_vars($data)) && null !== ($data->total ?? null)) {
+            $dataArray['total'] = $data->total;
+        }
+        if (array_key_exists('perPage', get_object_vars($data)) && null !== ($data->perPage ?? null)) {
+            $dataArray['per_page'] = $data->perPage;
+        }
+        if (array_key_exists('largeSet', get_object_vars($data)) && null !== ($data->largeSet ?? null)) {
+            $dataArray['large_set'] = $data->largeSet;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Public\Model\PaginationObject::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Public\Model\PaginationObject::class => false];
     }
 }

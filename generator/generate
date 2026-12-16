@@ -16,15 +16,19 @@ print_color() {
   printf "%b%s%b\n" "$1" "$2" "$ENDCOLOR"
 }
 
-# Setup the user for docker permissions
-USER="$(id -u):$(id -g)"
+# Rootless Docker maps the host user to container root, so passing the host
+# UID would run as an unmapped user that cannot write to the mount.
+DOCKER_USER=(-u "$(id -u):$(id -g)")
+if docker info --format '{{.SecurityOptions}}' | grep -q rootless; then
+  DOCKER_USER=()
+fi
 
 # Setup the volume mount for both docker runs
 VOLUME="$(pwd):/app"
 
 # Install JanePHP's dependencies
 docker run \
--u "${USER}" \
+"${DOCKER_USER[@]}" \
 -v "${VOLUME}" \
 -w /app/generator \
 composer:2 \
@@ -40,20 +44,20 @@ print_color "${LIGHT_MAGENTA}" "⚙️  Generating new client..."
 
 # Run the generator for Core
 docker run \
--u "${USER}" \
+"${DOCKER_USER[@]}" \
 -v "${VOLUME}" \
 -w /app/generator \
-"php:8.2-cli" \
+"php:8.4-cli" \
 php -d memory_limit=1G vendor/bin/jane-openapi generate -c jane-openapi-core.php
 
 print_color "${YELLOW}" "✅ New core client successfully generated"
 
 # Run the generator for Public
 docker run \
--u "${USER}" \
+"${DOCKER_USER[@]}" \
 -v "${VOLUME}" \
 -w /app/generator \
-"php:8.2-cli" \
+"php:8.4-cli" \
 php -d memory_limit=1G vendor/bin/jane-openapi generate -c jane-openapi-public.php
 
 print_color "${YELLOW}" "✅ New public client successfully generated"

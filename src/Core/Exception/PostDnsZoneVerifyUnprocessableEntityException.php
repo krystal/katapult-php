@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PostDnsZoneVerifyUnprocessableEntityException extends UnprocessableEntityException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseDNSZoneNotVerifiedResponse
-     */
-    private $responseDNSZoneNotVerifiedResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseDNSZoneNotVerifiedResponse $responseDNSZoneNotVerifiedResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
-        parent::__construct('The DNS zone could not be verified, check the nameservers are set correctly');
-        $this->responseDNSZoneNotVerifiedResponse = $responseDNSZoneNotVerifiedResponse;
-        $this->response = $response;
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseDNSZoneNotVerifiedResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseDNSZoneNotVerifiedResponse $responseDNSZoneNotVerifiedResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
+        parent::__construct('The DNS zone could not be verified, check the nameservers or root TXT record are set correctly');
     }
 
     public function getResponseDNSZoneNotVerifiedResponse(): \KatapultAPI\Core\Model\ResponseDNSZoneNotVerifiedResponse
@@ -33,7 +30,7 @@ class PostDnsZoneVerifyUnprocessableEntityException extends UnprocessableEntityE
         return $this->responseDNSZoneNotVerifiedResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

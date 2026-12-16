@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class TagsTagDeleteResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class TagsTagDeleteResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The newly deleted tag.
-     *
-     * @var TagsTagDeleteResponse200Tag
-     */
-    protected $tag;
-
+    use AdditionalAndPatternProperties;
     /**
      * The newly deleted tag.
      */
-    public function getTag(): TagsTagDeleteResponse200Tag
-    {
-        return $this->tag;
-    }
+    public Tag $tag;
 
-    /**
-     * The newly deleted tag.
-     */
-    public function setTag(TagsTagDeleteResponse200Tag $tag): self
+    public function definedProperties(): array
     {
-        $this->initialized['tag'] = true;
-        $this->tag = $tag;
-
-        return $this;
+        return ['tag' => 'tag'];
     }
 }

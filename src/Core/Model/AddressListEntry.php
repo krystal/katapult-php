@@ -10,82 +10,24 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class AddressListEntry extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class AddressListEntry implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * Address or network.
-     *
-     * @var string
-     */
-    protected $address;
-    /**
-     * Optional name/comment.
-     *
-     * @var string
-     */
-    protected $name;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public string $id;
     /**
      * Address or network.
      */
-    public function getAddress(): string
-    {
-        return $this->address;
-    }
-
-    /**
-     * Address or network.
-     */
-    public function setAddress(string $address): self
-    {
-        $this->initialized['address'] = true;
-        $this->address = $address;
-
-        return $this;
-    }
-
+    public string $address;
     /**
      * Optional name/comment.
      */
-    public function getName(): string
-    {
-        return $this->name;
-    }
+    public string $name;
 
-    /**
-     * Optional name/comment.
-     */
-    public function setName(string $name): self
+    public function definedProperties(): array
     {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
+        return ['id' => 'id', 'address' => 'address', 'name' => 'name'];
     }
 }

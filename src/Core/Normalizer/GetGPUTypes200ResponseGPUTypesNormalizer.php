@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,233 +20,123 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class GetGPUTypes200ResponseGPUTypesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class GetGPUTypes200ResponseGPUTypesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('manufacturer', $data)) {
-                $object->setManufacturer($data['manufacturer']);
-                unset($data['manufacturer']);
-            }
-            if (\array_key_exists('memory_in_gb', $data)) {
-                $object->setMemoryInGb($data['memory_in_gb']);
-                unset($data['memory_in_gb']);
-            }
-            if (\array_key_exists('memory_type', $data)) {
-                $object->setMemoryType($data['memory_type']);
-                unset($data['memory_type']);
-            }
-            if (\array_key_exists('permalink', $data)) {
-                $object->setPermalink($data['permalink']);
-                unset($data['permalink']);
-            }
-            if (\array_key_exists('data_centers', $data)) {
-                $values = [];
-                foreach ($data['data_centers'] as $value) {
-                    $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypesDataCentersItem::class, 'json', $context);
-                }
-                $object->setDataCenters($values);
-                unset($data['data_centers']);
-            }
-            foreach ($data as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('manufacturer') && null !== $object->getManufacturer()) {
-                $data['manufacturer'] = $object->getManufacturer();
-            }
-            if ($object->isInitialized('memoryInGb') && null !== $object->getMemoryInGb()) {
-                $data['memory_in_gb'] = $object->getMemoryInGb();
-            }
-            if ($object->isInitialized('memoryType') && null !== $object->getMemoryType()) {
-                $data['memory_type'] = $object->getMemoryType();
-            }
-            if ($object->isInitialized('permalink') && null !== $object->getPermalink()) {
-                $data['permalink'] = $object->getPermalink();
-            }
-            if ($object->isInitialized('dataCenters') && null !== $object->getDataCenters()) {
-                $values = [];
-                foreach ($object->getDataCenters() as $value) {
-                    $values[] = $this->normalizer->normalize($value, 'json', $context);
-                }
-                $data['data_centers'] = $values;
-            }
-            foreach ($object as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class;
     }
-} else {
-    class GetGPUTypes200ResponseGPUTypesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('manufacturer', $data)) {
-                $object->setManufacturer($data['manufacturer']);
-                unset($data['manufacturer']);
-            }
-            if (\array_key_exists('memory_in_gb', $data)) {
-                $object->setMemoryInGb($data['memory_in_gb']);
-                unset($data['memory_in_gb']);
-            }
-            if (\array_key_exists('memory_type', $data)) {
-                $object->setMemoryType($data['memory_type']);
-                unset($data['memory_type']);
-            }
-            if (\array_key_exists('permalink', $data)) {
-                $object->setPermalink($data['permalink']);
-                unset($data['permalink']);
-            }
-            if (\array_key_exists('data_centers', $data)) {
-                $values = [];
-                foreach ($data['data_centers'] as $value) {
-                    $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypesDataCentersItem::class, 'json', $context);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
+            unset($data['id']);
+        }
+        if (\array_key_exists('name', $data)) {
+            $object->name = $data['name'];
+            unset($data['name']);
+        }
+        if (\array_key_exists('manufacturer', $data)) {
+            $object->manufacturer = $data['manufacturer'];
+            unset($data['manufacturer']);
+        }
+        if (\array_key_exists('memory_in_gb', $data)) {
+            $object->memoryInGb = $data['memory_in_gb'];
+            unset($data['memory_in_gb']);
+        }
+        if (\array_key_exists('memory_type', $data)) {
+            $object->memoryType = $data['memory_type'];
+            unset($data['memory_type']);
+        }
+        if (\array_key_exists('permalink', $data)) {
+            $object->permalink = $data['permalink'];
+            unset($data['permalink']);
+        }
+        if (\array_key_exists('data_centers', $data)) {
+            $values = [];
+            foreach ($data['data_centers'] as $value) {
+                if (null === $value) {
+                    $values[] = null;
+                    continue;
                 }
-                $object->setDataCenters($values);
-                unset($data['data_centers']);
+                $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\GetGPUTypesPartDataCenters::class, 'json', $context);
             }
-            foreach ($data as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
-                }
+            $object->dataCenters = $values;
+            unset($data['data_centers']);
+        }
+        foreach ($data as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_1;
             }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('manufacturer') && null !== $object->getManufacturer()) {
-                $data['manufacturer'] = $object->getManufacturer();
-            }
-            if ($object->isInitialized('memoryInGb') && null !== $object->getMemoryInGb()) {
-                $data['memory_in_gb'] = $object->getMemoryInGb();
-            }
-            if ($object->isInitialized('memoryType') && null !== $object->getMemoryType()) {
-                $data['memory_type'] = $object->getMemoryType();
-            }
-            if ($object->isInitialized('permalink') && null !== $object->getPermalink()) {
-                $data['permalink'] = $object->getPermalink();
-            }
-            if ($object->isInitialized('dataCenters') && null !== $object->getDataCenters()) {
-                $values = [];
-                foreach ($object->getDataCenters() as $value) {
-                    $values[] = $this->normalizer->normalize($value, 'json', $context);
-                }
-                $data['data_centers'] = $values;
-            }
-            foreach ($object as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
+            $dataArray['id'] = $data->id;
+        }
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['name'] = $data->name;
+        }
+        if (array_key_exists('manufacturer', get_object_vars($data)) && null !== ($data->manufacturer ?? null)) {
+            $dataArray['manufacturer'] = $data->manufacturer;
+        }
+        if (array_key_exists('memoryInGb', get_object_vars($data)) && null !== ($data->memoryInGb ?? null)) {
+            $dataArray['memory_in_gb'] = $data->memoryInGb;
+        }
+        if (array_key_exists('memoryType', get_object_vars($data)) && null !== ($data->memoryType ?? null)) {
+            $dataArray['memory_type'] = $data->memoryType;
+        }
+        if (array_key_exists('permalink', get_object_vars($data)) && null !== ($data->permalink ?? null)) {
+            $dataArray['permalink'] = $data->permalink;
+        }
+        if (array_key_exists('dataCenters', get_object_vars($data)) && null !== ($data->dataCenters ?? null)) {
+            $values = [];
+            foreach ($data->dataCenters as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['data_centers'] = $values;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_1;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\GetGPUTypes200ResponseGPUTypes::class => false];
     }
 }

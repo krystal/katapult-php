@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PatchAddressListNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseAddressListNotFoundResponse
-     */
-    private $responseAddressListNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseAddressListNotFoundResponse $responseAddressListNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseAddressListNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseAddressListNotFoundResponse $responseAddressListNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No address list was found matching any of the criteria provided in the arguments.');
-        $this->responseAddressListNotFoundResponse = $responseAddressListNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseAddressListNotFoundResponse(): \KatapultAPI\Core\Model\ResponseAddressListNotFoundResponse
@@ -33,7 +30,7 @@ class PatchAddressListNotFoundException extends NotFoundException
         return $this->responseAddressListNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

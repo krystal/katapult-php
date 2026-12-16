@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class SshKeysSshKeyDeleteResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class SshKeysSshKeyDeleteResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public AuthSSHKey $sshKey;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var AuthSSHKey
-     */
-    protected $sshKey;
-
-    public function getSshKey(): AuthSSHKey
-    {
-        return $this->sshKey;
-    }
-
-    public function setSshKey(AuthSSHKey $sshKey): self
-    {
-        $this->initialized['sshKey'] = true;
-        $this->sshKey = $sshKey;
-
-        return $this;
+        return ['sshKey' => 'ssh_key'];
     }
 }

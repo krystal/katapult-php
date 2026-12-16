@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinesBuildsVirtualMachineBuildGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuild
-     */
-    protected $virtualMachineBuild;
+class VirtualMachinesBuildsVirtualMachineBuildGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuild $virtualMachineBuild;
     /**
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    public function getVirtualMachineBuild(): GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuild
+    public function definedProperties(): array
     {
-        return $this->virtualMachineBuild;
-    }
-
-    public function setVirtualMachineBuild(GetVirtualMachinesBuildsVirtualMachineBuild200ResponseVirtualMachineBuild $virtualMachineBuild): self
-    {
-        $this->initialized['virtualMachineBuild'] = true;
-        $this->virtualMachineBuild = $virtualMachineBuild;
-
-        return $this;
-    }
-
-    /**
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['virtualMachineBuild' => 'virtual_machine_build', 'annotations' => 'annotations'];
     }
 }

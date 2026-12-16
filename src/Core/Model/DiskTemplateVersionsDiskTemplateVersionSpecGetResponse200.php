@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The disk template version details.
-     *
-     * @var DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200DiskTemplateVersion
-     */
-    protected $diskTemplateVersion;
-    /**
-     * @var TemplateSpec
-     */
-    protected $spec;
-
+    use AdditionalAndPatternProperties;
     /**
      * The disk template version details.
      */
-    public function getDiskTemplateVersion(): DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200DiskTemplateVersion
+    public GetDiskTemplateVersionSpec200ResponseDiskTemplateVersion $diskTemplateVersion;
+    public TemplateSpec $spec;
+
+    public function definedProperties(): array
     {
-        return $this->diskTemplateVersion;
-    }
-
-    /**
-     * The disk template version details.
-     */
-    public function setDiskTemplateVersion(DiskTemplateVersionsDiskTemplateVersionSpecGetResponse200DiskTemplateVersion $diskTemplateVersion): self
-    {
-        $this->initialized['diskTemplateVersion'] = true;
-        $this->diskTemplateVersion = $diskTemplateVersion;
-
-        return $this;
-    }
-
-    public function getSpec(): TemplateSpec
-    {
-        return $this->spec;
-    }
-
-    public function setSpec(TemplateSpec $spec): self
-    {
-        $this->initialized['spec'] = true;
-        $this->spec = $spec;
-
-        return $this;
+        return ['diskTemplateVersion' => 'disk_template_version', 'spec' => 'spec'];
     }
 }

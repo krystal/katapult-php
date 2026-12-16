@@ -10,65 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinesVirtualMachineAllocateIpPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachinesVirtualMachineAllocateIpPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var VirtualMachineLookup
-     */
-    protected $virtualMachine;
-    /**
-     * All 'ip_address[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var IPAddressLookup
-     */
-    protected $ipAddress;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
      */
-    public function getVirtualMachine(): VirtualMachineLookup
-    {
-        return $this->virtualMachine;
-    }
-
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setVirtualMachine(VirtualMachineLookup $virtualMachine): self
-    {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
-    }
-
+    public VirtualMachineLookup $virtualMachine;
     /**
      * All 'ip_address[]' params are mutually exclusive, only one can be provided.
      */
-    public function getIpAddress(): IPAddressLookup
-    {
-        return $this->ipAddress;
-    }
+    public IPAddressLookup $ipAddress;
 
-    /**
-     * All 'ip_address[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setIpAddress(IPAddressLookup $ipAddress): self
+    public function definedProperties(): array
     {
-        $this->initialized['ipAddress'] = true;
-        $this->ipAddress = $ipAddress;
-
-        return $this;
+        return ['virtualMachine' => 'virtual_machine', 'ipAddress' => 'ip_address'];
     }
 }

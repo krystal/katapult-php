@@ -10,66 +10,18 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class RecordContentAttributesForCAA extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class RecordContentAttributesForCAA implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public ?string $flag;
+    public ?string $tag;
+    public ?string $value;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string|null
-     */
-    protected $flag;
-    /**
-     * @var string|null
-     */
-    protected $tag;
-    /**
-     * @var string|null
-     */
-    protected $value;
-
-    public function getFlag(): ?string
-    {
-        return $this->flag;
-    }
-
-    public function setFlag(?string $flag): self
-    {
-        $this->initialized['flag'] = true;
-        $this->flag = $flag;
-
-        return $this;
-    }
-
-    public function getTag(): ?string
-    {
-        return $this->tag;
-    }
-
-    public function setTag(?string $tag): self
-    {
-        $this->initialized['tag'] = true;
-        $this->tag = $tag;
-
-        return $this;
-    }
-
-    public function getValue(): ?string
-    {
-        return $this->value;
-    }
-
-    public function setValue(?string $value): self
-    {
-        $this->initialized['value'] = true;
-        $this->value = $value;
-
-        return $this;
+        return ['flag' => 'flag', 'tag' => 'tag', 'value' => 'value'];
     }
 }

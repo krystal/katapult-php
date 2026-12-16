@@ -10,66 +10,18 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class FinancialPolicyLimit extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class FinancialPolicyLimit implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public float $limit;
+    public float $current;
+    public Currency $currency;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var float
-     */
-    protected $limit;
-    /**
-     * @var float
-     */
-    protected $current;
-    /**
-     * @var Currency
-     */
-    protected $currency;
-
-    public function getLimit(): float
-    {
-        return $this->limit;
-    }
-
-    public function setLimit(float $limit): self
-    {
-        $this->initialized['limit'] = true;
-        $this->limit = $limit;
-
-        return $this;
-    }
-
-    public function getCurrent(): float
-    {
-        return $this->current;
-    }
-
-    public function setCurrent(float $current): self
-    {
-        $this->initialized['current'] = true;
-        $this->current = $current;
-
-        return $this;
-    }
-
-    public function getCurrency(): Currency
-    {
-        return $this->currency;
-    }
-
-    public function setCurrency(Currency $currency): self
-    {
-        $this->initialized['currency'] = true;
-        $this->currency = $currency;
-
-        return $this;
+        return ['limit' => 'limit', 'current' => 'current', 'currency' => 'currency'];
     }
 }

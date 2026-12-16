@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class AddressListsAddressListEntriesPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class AddressListsAddressListEntriesPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public AddressListLookup $addressList;
+    public AddressListEntryArguments $properties;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var AddressListLookup
-     */
-    protected $addressList;
-    /**
-     * @var AddressListEntryArguments
-     */
-    protected $properties;
-
-    public function getAddressList(): AddressListLookup
-    {
-        return $this->addressList;
-    }
-
-    public function setAddressList(AddressListLookup $addressList): self
-    {
-        $this->initialized['addressList'] = true;
-        $this->addressList = $addressList;
-
-        return $this;
-    }
-
-    public function getProperties(): AddressListEntryArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(AddressListEntryArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
+        return ['addressList' => 'address_list', 'properties' => 'properties'];
     }
 }

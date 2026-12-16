@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,267 +20,139 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class GetOrganizationLoadBalancers200ResponseLoadBalancersNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class GetOrganizationLoadBalancers200ResponseLoadBalancersNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('api_reference', $data) && $data['api_reference'] !== null) {
-                $object->setApiReference($data['api_reference']);
-                unset($data['api_reference']);
-            } elseif (\array_key_exists('api_reference', $data) && $data['api_reference'] === null) {
-                $object->setApiReference(null);
-            }
-            if (\array_key_exists('resource_type', $data)) {
-                $object->setResourceType($data['resource_type']);
-                unset($data['resource_type']);
-            }
-            if (\array_key_exists('resources', $data)) {
-                $values = [];
-                foreach ($data['resources'] as $value) {
-                    $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\LoadBalancerResource::class, 'json', $context);
-                }
-                $object->setResources($values);
-                unset($data['resources']);
-            }
-            if (\array_key_exists('resource_ids', $data)) {
-                $values_1 = [];
-                foreach ($data['resource_ids'] as $value_1) {
-                    $values_1[] = $value_1;
-                }
-                $object->setResourceIds($values_1);
-                unset($data['resource_ids']);
-            }
-            if (\array_key_exists('ip_address', $data)) {
-                $object->setIpAddress($this->denormalizer->denormalize($data['ip_address'], \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartIPAddress::class, 'json', $context));
-                unset($data['ip_address']);
-            }
-            if (\array_key_exists('data_center', $data)) {
-                $object->setDataCenter($this->denormalizer->denormalize($data['data_center'], \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartDataCenter::class, 'json', $context));
-                unset($data['data_center']);
-            }
-            foreach ($data as $key => $value_2) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_2;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('apiReference') && null !== $object->getApiReference()) {
-                $data['api_reference'] = $object->getApiReference();
-            }
-            if ($object->isInitialized('resourceType') && null !== $object->getResourceType()) {
-                $data['resource_type'] = $object->getResourceType();
-            }
-            if ($object->isInitialized('resources') && null !== $object->getResources()) {
-                $values = [];
-                foreach ($object->getResources() as $value) {
-                    $values[] = $this->normalizer->normalize($value, 'json', $context);
-                }
-                $data['resources'] = $values;
-            }
-            if ($object->isInitialized('resourceIds') && null !== $object->getResourceIds()) {
-                $values_1 = [];
-                foreach ($object->getResourceIds() as $value_1) {
-                    $values_1[] = $value_1;
-                }
-                $data['resource_ids'] = $values_1;
-            }
-            if ($object->isInitialized('ipAddress') && null !== $object->getIpAddress()) {
-                $data['ip_address'] = $this->normalizer->normalize($object->getIpAddress(), 'json', $context);
-            }
-            if ($object->isInitialized('dataCenter') && null !== $object->getDataCenter()) {
-                $data['data_center'] = $this->normalizer->normalize($object->getDataCenter(), 'json', $context);
-            }
-            foreach ($object as $key => $value_2) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_2;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class;
     }
-} else {
-    class GetOrganizationLoadBalancers200ResponseLoadBalancersNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
+            unset($data['id']);
+        }
+        if (\array_key_exists('name', $data)) {
+            $object->name = $data['name'];
+            unset($data['name']);
+        }
+        if (\array_key_exists('api_reference', $data) && $data['api_reference'] !== null) {
+            $object->apiReference = $data['api_reference'];
+            unset($data['api_reference']);
+        } elseif (\array_key_exists('api_reference', $data)) {
+            $object->apiReference = null;
+            unset($data['api_reference']);
+        }
+        if (\array_key_exists('resource_type', $data)) {
+            $object->resourceType = $data['resource_type'];
+            unset($data['resource_type']);
+        }
+        if (\array_key_exists('resources', $data)) {
+            $values = [];
+            foreach ($data['resources'] as $value) {
+                $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\LoadBalancerResource::class, 'json', $context);
             }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
+            $object->resources = $values;
+            unset($data['resources']);
+        }
+        if (\array_key_exists('resource_ids', $data)) {
+            $values_1 = [];
+            foreach ($data['resource_ids'] as $value_1) {
+                $values_1[] = $value_1;
             }
-            if (\array_key_exists('api_reference', $data) && $data['api_reference'] !== null) {
-                $object->setApiReference($data['api_reference']);
-                unset($data['api_reference']);
-            } elseif (\array_key_exists('api_reference', $data) && $data['api_reference'] === null) {
-                $object->setApiReference(null);
+            $object->resourceIds = $values_1;
+            unset($data['resource_ids']);
+        }
+        if (\array_key_exists('ip_address', $data)) {
+            $object->ipAddress = $this->denormalizer->denormalize($data['ip_address'], \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartIPAddress::class, 'json', $context);
+            unset($data['ip_address']);
+        }
+        if (\array_key_exists('data_center', $data)) {
+            $object->dataCenter = $this->denormalizer->denormalize($data['data_center'], \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartDataCenter::class, 'json', $context);
+            unset($data['data_center']);
+        }
+        foreach ($data as $key => $value_2) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_2;
             }
-            if (\array_key_exists('resource_type', $data)) {
-                $object->setResourceType($data['resource_type']);
-                unset($data['resource_type']);
-            }
-            if (\array_key_exists('resources', $data)) {
-                $values = [];
-                foreach ($data['resources'] as $value) {
-                    $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\LoadBalancerResource::class, 'json', $context);
-                }
-                $object->setResources($values);
-                unset($data['resources']);
-            }
-            if (\array_key_exists('resource_ids', $data)) {
-                $values_1 = [];
-                foreach ($data['resource_ids'] as $value_1) {
-                    $values_1[] = $value_1;
-                }
-                $object->setResourceIds($values_1);
-                unset($data['resource_ids']);
-            }
-            if (\array_key_exists('ip_address', $data)) {
-                $object->setIpAddress($this->denormalizer->denormalize($data['ip_address'], \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartIPAddress::class, 'json', $context));
-                unset($data['ip_address']);
-            }
-            if (\array_key_exists('data_center', $data)) {
-                $object->setDataCenter($this->denormalizer->denormalize($data['data_center'], \KatapultAPI\Core\Model\GetOrganizationLoadBalancersPartDataCenter::class, 'json', $context));
-                unset($data['data_center']);
-            }
-            foreach ($data as $key => $value_2) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_2;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('apiReference') && null !== $object->getApiReference()) {
-                $data['api_reference'] = $object->getApiReference();
-            }
-            if ($object->isInitialized('resourceType') && null !== $object->getResourceType()) {
-                $data['resource_type'] = $object->getResourceType();
-            }
-            if ($object->isInitialized('resources') && null !== $object->getResources()) {
-                $values = [];
-                foreach ($object->getResources() as $value) {
-                    $values[] = $this->normalizer->normalize($value, 'json', $context);
-                }
-                $data['resources'] = $values;
-            }
-            if ($object->isInitialized('resourceIds') && null !== $object->getResourceIds()) {
-                $values_1 = [];
-                foreach ($object->getResourceIds() as $value_1) {
-                    $values_1[] = $value_1;
-                }
-                $data['resource_ids'] = $values_1;
-            }
-            if ($object->isInitialized('ipAddress') && null !== $object->getIpAddress()) {
-                $data['ip_address'] = $this->normalizer->normalize($object->getIpAddress(), 'json', $context);
-            }
-            if ($object->isInitialized('dataCenter') && null !== $object->getDataCenter()) {
-                $data['data_center'] = $this->normalizer->normalize($object->getDataCenter(), 'json', $context);
-            }
-            foreach ($object as $key => $value_2) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_2;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
+            $dataArray['id'] = $data->id;
+        }
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['name'] = $data->name;
+        }
+        if (array_key_exists('apiReference', get_object_vars($data)) && null !== ($data->apiReference ?? null)) {
+            $dataArray['api_reference'] = $data->apiReference;
+        }
+        if (array_key_exists('resourceType', get_object_vars($data)) && null !== ($data->resourceType ?? null)) {
+            $dataArray['resource_type'] = $data->resourceType;
+        }
+        if (array_key_exists('resources', get_object_vars($data)) && null !== ($data->resources ?? null)) {
+            $values = [];
+            foreach ($data->resources as $value) {
+                $normalized = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+            }
+            $dataArray['resources'] = $values;
+        }
+        if (array_key_exists('resourceIds', get_object_vars($data)) && null !== ($data->resourceIds ?? null)) {
+            $values_1 = [];
+            foreach ($data->resourceIds as $value_1) {
+                $values_1[] = $value_1;
+            }
+            $dataArray['resource_ids'] = $values_1;
+        }
+        if (array_key_exists('ipAddress', get_object_vars($data)) && null !== ($data->ipAddress ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->ipAddress, 'json', $context);
+            $dataArray['ip_address'] = \is_iterable($normalized_1) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        if (array_key_exists('dataCenter', get_object_vars($data)) && null !== ($data->dataCenter ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->dataCenter, 'json', $context);
+            $dataArray['data_center'] = \is_iterable($normalized_2) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_2) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_2;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\GetOrganizationLoadBalancers200ResponseLoadBalancers::class => false];
     }
 }

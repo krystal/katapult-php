@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PatchVirtualMachineNetworkInterfaceUpdateSpeedProfileUnprocessableEntityException extends UnprocessableEntityException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseSpeedProfileAlreadyAssignedResponse
-     */
-    private $responseSpeedProfileAlreadyAssignedResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseSpeedProfileAlreadyAssignedResponse $responseSpeedProfileAlreadyAssignedResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseSpeedProfileAlreadyAssignedResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseSpeedProfileAlreadyAssignedResponse $responseSpeedProfileAlreadyAssignedResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('This network speed profile is already assigned to this virtual machine network interface.');
-        $this->responseSpeedProfileAlreadyAssignedResponse = $responseSpeedProfileAlreadyAssignedResponse;
-        $this->response = $response;
     }
 
     public function getResponseSpeedProfileAlreadyAssignedResponse(): \KatapultAPI\Core\Model\ResponseSpeedProfileAlreadyAssignedResponse
@@ -33,7 +30,7 @@ class PatchVirtualMachineNetworkInterfaceUpdateSpeedProfileUnprocessableEntityEx
         return $this->responseSpeedProfileAlreadyAssignedResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

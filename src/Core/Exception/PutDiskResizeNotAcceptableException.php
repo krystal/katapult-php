@@ -12,18 +12,25 @@ namespace KatapultAPI\Core\Exception;
 
 class PutDiskResizeNotAcceptableException extends NotAcceptableException
 {
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(?\Psr\Http\Message\ResponseInterface $response = null)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ObjectInTrashSchema|\KatapultAPI\Core\Model\TaskQueueingErrorSchema
+         */
+        private readonly \KatapultAPI\Core\Model\ObjectInTrashSchema|\KatapultAPI\Core\Model\TaskQueueingErrorSchema $model,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('406 error response');
-        $this->response = $response;
     }
 
-    public function getResponse(): ?\Psr\Http\Message\ResponseInterface
+    public function getModel(): \KatapultAPI\Core\Model\ObjectInTrashSchema|\KatapultAPI\Core\Model\TaskQueueingErrorSchema
+    {
+        return $this->model;
+    }
+
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

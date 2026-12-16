@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DnsZonesDnsZoneDeleteBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DnsZonesDnsZoneDeleteBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'dns_zone[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var DNSZoneLookup
-     */
-    protected $dnsZone;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'dns_zone[]' params are mutually exclusive, only one can be provided.
      */
-    public function getDnsZone(): DNSZoneLookup
-    {
-        return $this->dnsZone;
-    }
+    public DNSZoneLookup $dnsZone;
 
-    /**
-     * All 'dns_zone[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setDnsZone(DNSZoneLookup $dnsZone): self
+    public function definedProperties(): array
     {
-        $this->initialized['dnsZone'] = true;
-        $this->dnsZone = $dnsZone;
-
-        return $this;
+        return ['dnsZone' => 'dns_zone'];
     }
 }

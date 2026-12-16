@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,329 +20,197 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class OrganizationDeletionStepsNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class OrganizationDeletionStepsNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\OrganizationDeletionSteps::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationDeletionSteps::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\OrganizationDeletionSteps();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('managed_organizations', $data)) {
-                $object->setManagedOrganizations($this->denormalizer->denormalize($data['managed_organizations'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['managed_organizations']);
-            }
-            if (\array_key_exists('virtual_machines', $data)) {
-                $object->setVirtualMachines($this->denormalizer->denormalize($data['virtual_machines'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['virtual_machines']);
-            }
-            if (\array_key_exists('disks', $data)) {
-                $object->setDisks($this->denormalizer->denormalize($data['disks'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['disks']);
-            }
-            if (\array_key_exists('file_storage_volumes', $data)) {
-                $object->setFileStorageVolumes($this->denormalizer->denormalize($data['file_storage_volumes'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['file_storage_volumes']);
-            }
-            if (\array_key_exists('disk_backup_policies', $data)) {
-                $object->setDiskBackupPolicies($this->denormalizer->denormalize($data['disk_backup_policies'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['disk_backup_policies']);
-            }
-            if (\array_key_exists('isos', $data)) {
-                $object->setIsos($this->denormalizer->denormalize($data['isos'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['isos']);
-            }
-            if (\array_key_exists('disk_templates', $data)) {
-                $object->setDiskTemplates($this->denormalizer->denormalize($data['disk_templates'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['disk_templates']);
-            }
-            if (\array_key_exists('load_balancers', $data)) {
-                $object->setLoadBalancers($this->denormalizer->denormalize($data['load_balancers'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['load_balancers']);
-            }
-            if (\array_key_exists('dns_zones', $data)) {
-                $object->setDnsZones($this->denormalizer->denormalize($data['dns_zones'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['dns_zones']);
-            }
-            if (\array_key_exists('empty_trash', $data)) {
-                $object->setEmptyTrash($this->denormalizer->denormalize($data['empty_trash'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['empty_trash']);
-            }
-            if (\array_key_exists('virtual_networks', $data)) {
-                $object->setVirtualNetworks($this->denormalizer->denormalize($data['virtual_networks'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['virtual_networks']);
-            }
-            if (\array_key_exists('ip_addresses', $data)) {
-                $object->setIpAddresses($this->denormalizer->denormalize($data['ip_addresses'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['ip_addresses']);
-            }
-            if (\array_key_exists('object_storage', $data)) {
-                $object->setObjectStorage($this->denormalizer->denormalize($data['object_storage'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['object_storage']);
-            }
-            if (\array_key_exists('ensure_zero_balance', $data)) {
-                $object->setEnsureZeroBalance($this->denormalizer->denormalize($data['ensure_zero_balance'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['ensure_zero_balance']);
-            }
-            if (\array_key_exists('ensure_no_outstanding_invoices', $data)) {
-                $object->setEnsureNoOutstandingInvoices($this->denormalizer->denormalize($data['ensure_no_outstanding_invoices'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['ensure_no_outstanding_invoices']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('managedOrganizations') && null !== $object->getManagedOrganizations()) {
-                $data['managed_organizations'] = $this->normalizer->normalize($object->getManagedOrganizations(), 'json', $context);
-            }
-            if ($object->isInitialized('virtualMachines') && null !== $object->getVirtualMachines()) {
-                $data['virtual_machines'] = $this->normalizer->normalize($object->getVirtualMachines(), 'json', $context);
-            }
-            if ($object->isInitialized('disks') && null !== $object->getDisks()) {
-                $data['disks'] = $this->normalizer->normalize($object->getDisks(), 'json', $context);
-            }
-            if ($object->isInitialized('fileStorageVolumes') && null !== $object->getFileStorageVolumes()) {
-                $data['file_storage_volumes'] = $this->normalizer->normalize($object->getFileStorageVolumes(), 'json', $context);
-            }
-            if ($object->isInitialized('diskBackupPolicies') && null !== $object->getDiskBackupPolicies()) {
-                $data['disk_backup_policies'] = $this->normalizer->normalize($object->getDiskBackupPolicies(), 'json', $context);
-            }
-            if ($object->isInitialized('isos') && null !== $object->getIsos()) {
-                $data['isos'] = $this->normalizer->normalize($object->getIsos(), 'json', $context);
-            }
-            if ($object->isInitialized('diskTemplates') && null !== $object->getDiskTemplates()) {
-                $data['disk_templates'] = $this->normalizer->normalize($object->getDiskTemplates(), 'json', $context);
-            }
-            if ($object->isInitialized('loadBalancers') && null !== $object->getLoadBalancers()) {
-                $data['load_balancers'] = $this->normalizer->normalize($object->getLoadBalancers(), 'json', $context);
-            }
-            if ($object->isInitialized('dnsZones') && null !== $object->getDnsZones()) {
-                $data['dns_zones'] = $this->normalizer->normalize($object->getDnsZones(), 'json', $context);
-            }
-            if ($object->isInitialized('emptyTrash') && null !== $object->getEmptyTrash()) {
-                $data['empty_trash'] = $this->normalizer->normalize($object->getEmptyTrash(), 'json', $context);
-            }
-            if ($object->isInitialized('virtualNetworks') && null !== $object->getVirtualNetworks()) {
-                $data['virtual_networks'] = $this->normalizer->normalize($object->getVirtualNetworks(), 'json', $context);
-            }
-            if ($object->isInitialized('ipAddresses') && null !== $object->getIpAddresses()) {
-                $data['ip_addresses'] = $this->normalizer->normalize($object->getIpAddresses(), 'json', $context);
-            }
-            if ($object->isInitialized('objectStorage') && null !== $object->getObjectStorage()) {
-                $data['object_storage'] = $this->normalizer->normalize($object->getObjectStorage(), 'json', $context);
-            }
-            if ($object->isInitialized('ensureZeroBalance') && null !== $object->getEnsureZeroBalance()) {
-                $data['ensure_zero_balance'] = $this->normalizer->normalize($object->getEnsureZeroBalance(), 'json', $context);
-            }
-            if ($object->isInitialized('ensureNoOutstandingInvoices') && null !== $object->getEnsureNoOutstandingInvoices()) {
-                $data['ensure_no_outstanding_invoices'] = $this->normalizer->normalize($object->getEnsureNoOutstandingInvoices(), 'json', $context);
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\OrganizationDeletionSteps::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\OrganizationDeletionSteps::class;
     }
-} else {
-    class OrganizationDeletionStepsNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationDeletionSteps::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\OrganizationDeletionSteps::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationDeletionSteps::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\OrganizationDeletionSteps();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\OrganizationDeletionSteps();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('managed_organizations', $data)) {
-                $object->setManagedOrganizations($this->denormalizer->denormalize($data['managed_organizations'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['managed_organizations']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\OrganizationDeletionSteps::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('billing_events_processed', $data)) {
+            $object->billingEventsProcessed = $this->denormalizer->denormalize($data['billing_events_processed'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['billing_events_processed']);
+        }
+        if (\array_key_exists('managed_organizations', $data)) {
+            $object->managedOrganizations = $this->denormalizer->denormalize($data['managed_organizations'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['managed_organizations']);
+        }
+        if (\array_key_exists('virtual_machines', $data)) {
+            $object->virtualMachines = $this->denormalizer->denormalize($data['virtual_machines'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['virtual_machines']);
+        }
+        if (\array_key_exists('disks', $data)) {
+            $object->disks = $this->denormalizer->denormalize($data['disks'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['disks']);
+        }
+        if (\array_key_exists('file_storage_volumes', $data)) {
+            $object->fileStorageVolumes = $this->denormalizer->denormalize($data['file_storage_volumes'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['file_storage_volumes']);
+        }
+        if (\array_key_exists('disk_backup_policies', $data)) {
+            $object->diskBackupPolicies = $this->denormalizer->denormalize($data['disk_backup_policies'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['disk_backup_policies']);
+        }
+        if (\array_key_exists('isos', $data)) {
+            $object->isos = $this->denormalizer->denormalize($data['isos'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['isos']);
+        }
+        if (\array_key_exists('disk_templates', $data)) {
+            $object->diskTemplates = $this->denormalizer->denormalize($data['disk_templates'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['disk_templates']);
+        }
+        if (\array_key_exists('load_balancers', $data)) {
+            $object->loadBalancers = $this->denormalizer->denormalize($data['load_balancers'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['load_balancers']);
+        }
+        if (\array_key_exists('dns_zones', $data)) {
+            $object->dnsZones = $this->denormalizer->denormalize($data['dns_zones'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['dns_zones']);
+        }
+        if (\array_key_exists('empty_trash', $data)) {
+            $object->emptyTrash = $this->denormalizer->denormalize($data['empty_trash'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['empty_trash']);
+        }
+        if (\array_key_exists('virtual_networks', $data)) {
+            $object->virtualNetworks = $this->denormalizer->denormalize($data['virtual_networks'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['virtual_networks']);
+        }
+        if (\array_key_exists('ip_addresses', $data)) {
+            $object->ipAddresses = $this->denormalizer->denormalize($data['ip_addresses'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['ip_addresses']);
+        }
+        if (\array_key_exists('object_storage', $data)) {
+            $object->objectStorage = $this->denormalizer->denormalize($data['object_storage'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['object_storage']);
+        }
+        if (\array_key_exists('container_registry', $data)) {
+            $object->containerRegistry = $this->denormalizer->denormalize($data['container_registry'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['container_registry']);
+        }
+        if (\array_key_exists('ensure_zero_balance', $data)) {
+            $object->ensureZeroBalance = $this->denormalizer->denormalize($data['ensure_zero_balance'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['ensure_zero_balance']);
+        }
+        if (\array_key_exists('ensure_no_outstanding_invoices', $data)) {
+            $object->ensureNoOutstandingInvoices = $this->denormalizer->denormalize($data['ensure_no_outstanding_invoices'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context);
+            unset($data['ensure_no_outstanding_invoices']);
+        }
+        foreach ($data as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value;
             }
-            if (\array_key_exists('virtual_machines', $data)) {
-                $object->setVirtualMachines($this->denormalizer->denormalize($data['virtual_machines'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['virtual_machines']);
-            }
-            if (\array_key_exists('disks', $data)) {
-                $object->setDisks($this->denormalizer->denormalize($data['disks'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['disks']);
-            }
-            if (\array_key_exists('file_storage_volumes', $data)) {
-                $object->setFileStorageVolumes($this->denormalizer->denormalize($data['file_storage_volumes'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['file_storage_volumes']);
-            }
-            if (\array_key_exists('disk_backup_policies', $data)) {
-                $object->setDiskBackupPolicies($this->denormalizer->denormalize($data['disk_backup_policies'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['disk_backup_policies']);
-            }
-            if (\array_key_exists('isos', $data)) {
-                $object->setIsos($this->denormalizer->denormalize($data['isos'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['isos']);
-            }
-            if (\array_key_exists('disk_templates', $data)) {
-                $object->setDiskTemplates($this->denormalizer->denormalize($data['disk_templates'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['disk_templates']);
-            }
-            if (\array_key_exists('load_balancers', $data)) {
-                $object->setLoadBalancers($this->denormalizer->denormalize($data['load_balancers'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['load_balancers']);
-            }
-            if (\array_key_exists('dns_zones', $data)) {
-                $object->setDnsZones($this->denormalizer->denormalize($data['dns_zones'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['dns_zones']);
-            }
-            if (\array_key_exists('empty_trash', $data)) {
-                $object->setEmptyTrash($this->denormalizer->denormalize($data['empty_trash'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['empty_trash']);
-            }
-            if (\array_key_exists('virtual_networks', $data)) {
-                $object->setVirtualNetworks($this->denormalizer->denormalize($data['virtual_networks'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['virtual_networks']);
-            }
-            if (\array_key_exists('ip_addresses', $data)) {
-                $object->setIpAddresses($this->denormalizer->denormalize($data['ip_addresses'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['ip_addresses']);
-            }
-            if (\array_key_exists('object_storage', $data)) {
-                $object->setObjectStorage($this->denormalizer->denormalize($data['object_storage'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['object_storage']);
-            }
-            if (\array_key_exists('ensure_zero_balance', $data)) {
-                $object->setEnsureZeroBalance($this->denormalizer->denormalize($data['ensure_zero_balance'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['ensure_zero_balance']);
-            }
-            if (\array_key_exists('ensure_no_outstanding_invoices', $data)) {
-                $object->setEnsureNoOutstandingInvoices($this->denormalizer->denormalize($data['ensure_no_outstanding_invoices'], \KatapultAPI\Core\Model\OrganizationDeletionStep::class, 'json', $context));
-                unset($data['ensure_no_outstanding_invoices']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('managedOrganizations') && null !== $object->getManagedOrganizations()) {
-                $data['managed_organizations'] = $this->normalizer->normalize($object->getManagedOrganizations(), 'json', $context);
-            }
-            if ($object->isInitialized('virtualMachines') && null !== $object->getVirtualMachines()) {
-                $data['virtual_machines'] = $this->normalizer->normalize($object->getVirtualMachines(), 'json', $context);
-            }
-            if ($object->isInitialized('disks') && null !== $object->getDisks()) {
-                $data['disks'] = $this->normalizer->normalize($object->getDisks(), 'json', $context);
-            }
-            if ($object->isInitialized('fileStorageVolumes') && null !== $object->getFileStorageVolumes()) {
-                $data['file_storage_volumes'] = $this->normalizer->normalize($object->getFileStorageVolumes(), 'json', $context);
-            }
-            if ($object->isInitialized('diskBackupPolicies') && null !== $object->getDiskBackupPolicies()) {
-                $data['disk_backup_policies'] = $this->normalizer->normalize($object->getDiskBackupPolicies(), 'json', $context);
-            }
-            if ($object->isInitialized('isos') && null !== $object->getIsos()) {
-                $data['isos'] = $this->normalizer->normalize($object->getIsos(), 'json', $context);
-            }
-            if ($object->isInitialized('diskTemplates') && null !== $object->getDiskTemplates()) {
-                $data['disk_templates'] = $this->normalizer->normalize($object->getDiskTemplates(), 'json', $context);
-            }
-            if ($object->isInitialized('loadBalancers') && null !== $object->getLoadBalancers()) {
-                $data['load_balancers'] = $this->normalizer->normalize($object->getLoadBalancers(), 'json', $context);
-            }
-            if ($object->isInitialized('dnsZones') && null !== $object->getDnsZones()) {
-                $data['dns_zones'] = $this->normalizer->normalize($object->getDnsZones(), 'json', $context);
-            }
-            if ($object->isInitialized('emptyTrash') && null !== $object->getEmptyTrash()) {
-                $data['empty_trash'] = $this->normalizer->normalize($object->getEmptyTrash(), 'json', $context);
-            }
-            if ($object->isInitialized('virtualNetworks') && null !== $object->getVirtualNetworks()) {
-                $data['virtual_networks'] = $this->normalizer->normalize($object->getVirtualNetworks(), 'json', $context);
-            }
-            if ($object->isInitialized('ipAddresses') && null !== $object->getIpAddresses()) {
-                $data['ip_addresses'] = $this->normalizer->normalize($object->getIpAddresses(), 'json', $context);
-            }
-            if ($object->isInitialized('objectStorage') && null !== $object->getObjectStorage()) {
-                $data['object_storage'] = $this->normalizer->normalize($object->getObjectStorage(), 'json', $context);
-            }
-            if ($object->isInitialized('ensureZeroBalance') && null !== $object->getEnsureZeroBalance()) {
-                $data['ensure_zero_balance'] = $this->normalizer->normalize($object->getEnsureZeroBalance(), 'json', $context);
-            }
-            if ($object->isInitialized('ensureNoOutstandingInvoices') && null !== $object->getEnsureNoOutstandingInvoices()) {
-                $data['ensure_no_outstanding_invoices'] = $this->normalizer->normalize($object->getEnsureNoOutstandingInvoices(), 'json', $context);
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('billingEventsProcessed', get_object_vars($data)) && null !== ($data->billingEventsProcessed ?? null)) {
+            $normalized = $this->normalizer->normalize($data->billingEventsProcessed, 'json', $context);
+            $dataArray['billing_events_processed'] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+        }
+        if (array_key_exists('managedOrganizations', get_object_vars($data)) && null !== ($data->managedOrganizations ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->managedOrganizations, 'json', $context);
+            $dataArray['managed_organizations'] = \is_iterable($normalized_1) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        if (array_key_exists('virtualMachines', get_object_vars($data)) && null !== ($data->virtualMachines ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->virtualMachines, 'json', $context);
+            $dataArray['virtual_machines'] = \is_iterable($normalized_2) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        if (array_key_exists('disks', get_object_vars($data)) && null !== ($data->disks ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->disks, 'json', $context);
+            $dataArray['disks'] = \is_iterable($normalized_3) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        if (array_key_exists('fileStorageVolumes', get_object_vars($data)) && null !== ($data->fileStorageVolumes ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->fileStorageVolumes, 'json', $context);
+            $dataArray['file_storage_volumes'] = \is_iterable($normalized_4) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_4) : $normalized_4;
+        }
+        if (array_key_exists('diskBackupPolicies', get_object_vars($data)) && null !== ($data->diskBackupPolicies ?? null)) {
+            $normalized_5 = $this->normalizer->normalize($data->diskBackupPolicies, 'json', $context);
+            $dataArray['disk_backup_policies'] = \is_iterable($normalized_5) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_5) : $normalized_5;
+        }
+        if (array_key_exists('isos', get_object_vars($data)) && null !== ($data->isos ?? null)) {
+            $normalized_6 = $this->normalizer->normalize($data->isos, 'json', $context);
+            $dataArray['isos'] = \is_iterable($normalized_6) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_6) : $normalized_6;
+        }
+        if (array_key_exists('diskTemplates', get_object_vars($data)) && null !== ($data->diskTemplates ?? null)) {
+            $normalized_7 = $this->normalizer->normalize($data->diskTemplates, 'json', $context);
+            $dataArray['disk_templates'] = \is_iterable($normalized_7) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_7) : $normalized_7;
+        }
+        if (array_key_exists('loadBalancers', get_object_vars($data)) && null !== ($data->loadBalancers ?? null)) {
+            $normalized_8 = $this->normalizer->normalize($data->loadBalancers, 'json', $context);
+            $dataArray['load_balancers'] = \is_iterable($normalized_8) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_8) : $normalized_8;
+        }
+        if (array_key_exists('dnsZones', get_object_vars($data)) && null !== ($data->dnsZones ?? null)) {
+            $normalized_9 = $this->normalizer->normalize($data->dnsZones, 'json', $context);
+            $dataArray['dns_zones'] = \is_iterable($normalized_9) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_9) : $normalized_9;
+        }
+        if (array_key_exists('emptyTrash', get_object_vars($data)) && null !== ($data->emptyTrash ?? null)) {
+            $normalized_10 = $this->normalizer->normalize($data->emptyTrash, 'json', $context);
+            $dataArray['empty_trash'] = \is_iterable($normalized_10) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_10) : $normalized_10;
+        }
+        if (array_key_exists('virtualNetworks', get_object_vars($data)) && null !== ($data->virtualNetworks ?? null)) {
+            $normalized_11 = $this->normalizer->normalize($data->virtualNetworks, 'json', $context);
+            $dataArray['virtual_networks'] = \is_iterable($normalized_11) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_11) : $normalized_11;
+        }
+        if (array_key_exists('ipAddresses', get_object_vars($data)) && null !== ($data->ipAddresses ?? null)) {
+            $normalized_12 = $this->normalizer->normalize($data->ipAddresses, 'json', $context);
+            $dataArray['ip_addresses'] = \is_iterable($normalized_12) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_12) : $normalized_12;
+        }
+        if (array_key_exists('objectStorage', get_object_vars($data)) && null !== ($data->objectStorage ?? null)) {
+            $normalized_13 = $this->normalizer->normalize($data->objectStorage, 'json', $context);
+            $dataArray['object_storage'] = \is_iterable($normalized_13) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_13) : $normalized_13;
+        }
+        if (array_key_exists('containerRegistry', get_object_vars($data)) && null !== ($data->containerRegistry ?? null)) {
+            $normalized_14 = $this->normalizer->normalize($data->containerRegistry, 'json', $context);
+            $dataArray['container_registry'] = \is_iterable($normalized_14) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_14) : $normalized_14;
+        }
+        if (array_key_exists('ensureZeroBalance', get_object_vars($data)) && null !== ($data->ensureZeroBalance ?? null)) {
+            $normalized_15 = $this->normalizer->normalize($data->ensureZeroBalance, 'json', $context);
+            $dataArray['ensure_zero_balance'] = \is_iterable($normalized_15) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_15) : $normalized_15;
+        }
+        if (array_key_exists('ensureNoOutstandingInvoices', get_object_vars($data)) && null !== ($data->ensureNoOutstandingInvoices ?? null)) {
+            $normalized_16 = $this->normalizer->normalize($data->ensureNoOutstandingInvoices, 'json', $context);
+            $dataArray['ensure_no_outstanding_invoices'] = \is_iterable($normalized_16) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_16) : $normalized_16;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\OrganizationDeletionSteps::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\OrganizationDeletionSteps::class => false];
     }
 }

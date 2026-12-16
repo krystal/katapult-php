@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetZoneNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseZoneNotFoundResponse
-     */
-    private $responseZoneNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseZoneNotFoundResponse $responseZoneNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseZoneNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseZoneNotFoundResponse $responseZoneNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No zone was found matching any of the criteria provided in the arguments');
-        $this->responseZoneNotFoundResponse = $responseZoneNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseZoneNotFoundResponse(): \KatapultAPI\Core\Model\ResponseZoneNotFoundResponse
@@ -33,7 +30,7 @@ class GetZoneNotFoundException extends NotFoundException
         return $this->responseZoneNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

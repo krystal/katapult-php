@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationDeletionStepsGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationsOrganizationDeletionStepsGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public OrganizationDeletionSteps $steps;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var OrganizationDeletionSteps
-     */
-    protected $steps;
-
-    public function getSteps(): OrganizationDeletionSteps
-    {
-        return $this->steps;
-    }
-
-    public function setSteps(OrganizationDeletionSteps $steps): self
-    {
-        $this->initialized['steps'] = true;
-        $this->steps = $steps;
-
-        return $this;
+        return ['steps' => 'steps'];
     }
 }

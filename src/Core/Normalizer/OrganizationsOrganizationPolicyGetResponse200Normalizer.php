@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,189 +20,114 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class OrganizationsOrganizationPolicyGetResponse200Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class OrganizationsOrganizationPolicyGetResponse200Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('policy_type', $data)) {
-                $object->setPolicyType($data['policy_type']);
-                unset($data['policy_type']);
-            }
-            if (\array_key_exists('policy_name', $data) && $data['policy_name'] !== null) {
-                $object->setPolicyName($data['policy_name']);
-                unset($data['policy_name']);
-            } elseif (\array_key_exists('policy_name', $data) && $data['policy_name'] === null) {
-                $object->setPolicyName(null);
-            }
-            if (\array_key_exists('limits', $data)) {
-                $object->setLimits($this->denormalizer->denormalize($data['limits'], \KatapultAPI\Core\Model\PolicyLimits::class, 'json', $context));
-                unset($data['limits']);
-            }
-            if (\array_key_exists('features', $data)) {
-                $object->setFeatures($this->denormalizer->denormalize($data['features'], \KatapultAPI\Core\Model\PolicyFeatures::class, 'json', $context));
-                unset($data['features']);
-            }
-            if (\array_key_exists('reasons_for_disallowing_resource_creation', $data)) {
-                $values = [];
-                foreach ($data['reasons_for_disallowing_resource_creation'] as $value) {
-                    $values[] = $value;
-                }
-                $object->setReasonsForDisallowingResourceCreation($values);
-                unset($data['reasons_for_disallowing_resource_creation']);
-            }
-            foreach ($data as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            $data['policy_type'] = $object->getPolicyType();
-            $data['policy_name'] = $object->getPolicyName();
-            $data['limits'] = $this->normalizer->normalize($object->getLimits(), 'json', $context);
-            $data['features'] = $this->normalizer->normalize($object->getFeatures(), 'json', $context);
-            $values = [];
-            foreach ($object->getReasonsForDisallowingResourceCreation() as $value) {
-                $values[] = $value;
-            }
-            $data['reasons_for_disallowing_resource_creation'] = $values;
-            foreach ($object as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class;
     }
-} else {
-    class OrganizationsOrganizationPolicyGetResponse200Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('policy_type', $data)) {
-                $object->setPolicyType($data['policy_type']);
-                unset($data['policy_type']);
-            }
-            if (\array_key_exists('policy_name', $data) && $data['policy_name'] !== null) {
-                $object->setPolicyName($data['policy_name']);
-                unset($data['policy_name']);
-            } elseif (\array_key_exists('policy_name', $data) && $data['policy_name'] === null) {
-                $object->setPolicyName(null);
-            }
-            if (\array_key_exists('limits', $data)) {
-                $object->setLimits($this->denormalizer->denormalize($data['limits'], \KatapultAPI\Core\Model\PolicyLimits::class, 'json', $context));
-                unset($data['limits']);
-            }
-            if (\array_key_exists('features', $data)) {
-                $object->setFeatures($this->denormalizer->denormalize($data['features'], \KatapultAPI\Core\Model\PolicyFeatures::class, 'json', $context));
-                unset($data['features']);
-            }
-            if (\array_key_exists('reasons_for_disallowing_resource_creation', $data)) {
-                $values = [];
-                foreach ($data['reasons_for_disallowing_resource_creation'] as $value) {
-                    $values[] = $value;
-                }
-                $object->setReasonsForDisallowingResourceCreation($values);
-                unset($data['reasons_for_disallowing_resource_creation']);
-            }
-            foreach ($data as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_1;
-                }
-            }
-
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200();
+        if (null === $data || false === \is_array($data)) {
             return $object;
         }
-
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            $data['policy_type'] = $object->getPolicyType();
-            $data['policy_name'] = $object->getPolicyName();
-            $data['limits'] = $this->normalizer->normalize($object->getLimits(), 'json', $context);
-            $data['features'] = $this->normalizer->normalize($object->getFeatures(), 'json', $context);
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('policy_type', $data)) {
+            $object->policyType = $data['policy_type'];
+            unset($data['policy_type']);
+        }
+        if (\array_key_exists('policy_name', $data) && $data['policy_name'] !== null) {
+            $object->policyName = $data['policy_name'];
+            unset($data['policy_name']);
+        } elseif (\array_key_exists('policy_name', $data)) {
+            $object->policyName = null;
+            unset($data['policy_name']);
+        }
+        if (\array_key_exists('limits', $data)) {
+            $object->limits = $this->denormalizer->denormalize($data['limits'], \KatapultAPI\Core\Model\PolicyLimits::class, 'json', $context);
+            unset($data['limits']);
+        }
+        if (\array_key_exists('features', $data)) {
+            $object->features = $this->denormalizer->denormalize($data['features'], \KatapultAPI\Core\Model\PolicyFeatures::class, 'json', $context);
+            unset($data['features']);
+        }
+        if (\array_key_exists('reasons_for_disallowing_resource_creation', $data)) {
             $values = [];
-            foreach ($object->getReasonsForDisallowingResourceCreation() as $value) {
+            foreach ($data['reasons_for_disallowing_resource_creation'] as $value) {
                 $values[] = $value;
             }
-            $data['reasons_for_disallowing_resource_creation'] = $values;
-            foreach ($object as $key => $value_1) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_1;
-                }
+            $object->reasonsForDisallowingResourceCreation = $values;
+            unset($data['reasons_for_disallowing_resource_creation']);
+        }
+        foreach ($data as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_1;
             }
-
-            return $data;
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class => false];
+        return $object;
+    }
+
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (!array_key_exists('policyType', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class, 'policyType');
         }
+        $dataArray['policy_type'] = $data->policyType;
+        if (!array_key_exists('policyName', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class, 'policyName');
+        }
+        $dataArray['policy_name'] = $data->policyName;
+        if (!array_key_exists('limits', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class, 'limits');
+        }
+        $normalized = $data->limits === null ? null : $this->normalizer->normalize($data->limits, 'json', $context);
+        $dataArray['limits'] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+        if (!array_key_exists('features', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class, 'features');
+        }
+        $normalized_1 = $data->features === null ? null : $this->normalizer->normalize($data->features, 'json', $context);
+        $dataArray['features'] = \is_iterable($normalized_1) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_1) : $normalized_1;
+        if (!array_key_exists('reasonsForDisallowingResourceCreation', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class, 'reasonsForDisallowingResourceCreation');
+        }
+        $values = null;
+        if (null !== $data->reasonsForDisallowingResourceCreation) {
+            $values = [];
+            foreach ($data->reasonsForDisallowingResourceCreation as $value) {
+                $values[] = $value;
+            }
+        }
+        $dataArray['reasons_for_disallowing_resource_creation'] = $values;
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_1;
+            }
+        }
+
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\OrganizationsOrganizationPolicyGetResponse200::class => false];
     }
 }

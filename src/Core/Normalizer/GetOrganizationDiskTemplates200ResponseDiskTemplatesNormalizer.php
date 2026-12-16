@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,247 +20,134 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class GetOrganizationDiskTemplates200ResponseDiskTemplatesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class GetOrganizationDiskTemplates200ResponseDiskTemplatesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('description', $data) && $data['description'] !== null) {
-                $object->setDescription($data['description']);
-                unset($data['description']);
-            } elseif (\array_key_exists('description', $data) && $data['description'] === null) {
-                $object->setDescription(null);
-            }
-            if (\array_key_exists('permalink', $data)) {
-                $object->setPermalink($data['permalink']);
-                unset($data['permalink']);
-            }
-            if (\array_key_exists('universal', $data)) {
-                $object->setUniversal($data['universal']);
-                unset($data['universal']);
-            }
-            if (\array_key_exists('size_in_gb', $data) && $data['size_in_gb'] !== null) {
-                $object->setSizeInGb($data['size_in_gb']);
-                unset($data['size_in_gb']);
-            } elseif (\array_key_exists('size_in_gb', $data) && $data['size_in_gb'] === null) {
-                $object->setSizeInGb(null);
-            }
-            if (\array_key_exists('latest_version', $data) && $data['latest_version'] !== null) {
-                $object->setLatestVersion($this->denormalizer->denormalize($data['latest_version'], \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplatesLatestVersion::class, 'json', $context));
-                unset($data['latest_version']);
-            } elseif (\array_key_exists('latest_version', $data) && $data['latest_version'] === null) {
-                $object->setLatestVersion(null);
-            }
-            if (\array_key_exists('operating_system', $data) && $data['operating_system'] !== null) {
-                $object->setOperatingSystem($this->denormalizer->denormalize($data['operating_system'], \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplatesOperatingSystem::class, 'json', $context));
-                unset($data['operating_system']);
-            } elseif (\array_key_exists('operating_system', $data) && $data['operating_system'] === null) {
-                $object->setOperatingSystem(null);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('description') && null !== $object->getDescription()) {
-                $data['description'] = $object->getDescription();
-            }
-            if ($object->isInitialized('permalink') && null !== $object->getPermalink()) {
-                $data['permalink'] = $object->getPermalink();
-            }
-            if ($object->isInitialized('universal') && null !== $object->getUniversal()) {
-                $data['universal'] = $object->getUniversal();
-            }
-            if ($object->isInitialized('sizeInGb') && null !== $object->getSizeInGb()) {
-                $data['size_in_gb'] = $object->getSizeInGb();
-            }
-            if ($object->isInitialized('latestVersion') && null !== $object->getLatestVersion()) {
-                $data['latest_version'] = $this->normalizer->normalize($object->getLatestVersion(), 'json', $context);
-            }
-            if ($object->isInitialized('operatingSystem') && null !== $object->getOperatingSystem()) {
-                $data['operating_system'] = $this->normalizer->normalize($object->getOperatingSystem(), 'json', $context);
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class;
     }
-} else {
-    class GetOrganizationDiskTemplates200ResponseDiskTemplatesNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('universal', $data) && \is_int($data['universal'])) {
+            $data['universal'] = (bool) $data['universal'];
+        }
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
+            unset($data['id']);
+        }
+        if (\array_key_exists('name', $data)) {
+            $object->name = $data['name'];
+            unset($data['name']);
+        }
+        if (\array_key_exists('description', $data) && $data['description'] !== null) {
+            $object->description = $data['description'];
+            unset($data['description']);
+        } elseif (\array_key_exists('description', $data)) {
+            $object->description = null;
+            unset($data['description']);
+        }
+        if (\array_key_exists('permalink', $data)) {
+            $object->permalink = $data['permalink'];
+            unset($data['permalink']);
+        }
+        if (\array_key_exists('universal', $data)) {
+            $object->universal = $data['universal'];
+            unset($data['universal']);
+        }
+        if (\array_key_exists('size_in_gb', $data) && $data['size_in_gb'] !== null) {
+            $object->sizeInGb = $data['size_in_gb'];
+            unset($data['size_in_gb']);
+        } elseif (\array_key_exists('size_in_gb', $data)) {
+            $object->sizeInGb = null;
+            unset($data['size_in_gb']);
+        }
+        if (\array_key_exists('latest_version', $data) && $data['latest_version'] !== null) {
+            $object->latestVersion = $this->denormalizer->denormalize($data['latest_version'], \KatapultAPI\Core\Model\GetOrganizationDiskTemplatesPartLatestVersion::class, 'json', $context);
+            unset($data['latest_version']);
+        } elseif (\array_key_exists('latest_version', $data)) {
+            $object->latestVersion = null;
+            unset($data['latest_version']);
+        }
+        if (\array_key_exists('operating_system', $data) && $data['operating_system'] !== null) {
+            $object->operatingSystem = $this->denormalizer->denormalize($data['operating_system'], \KatapultAPI\Core\Model\GetOrganizationDiskTemplatesPartOperatingSystem::class, 'json', $context);
+            unset($data['operating_system']);
+        } elseif (\array_key_exists('operating_system', $data)) {
+            $object->operatingSystem = null;
+            unset($data['operating_system']);
+        }
+        foreach ($data as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value;
             }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('description', $data) && $data['description'] !== null) {
-                $object->setDescription($data['description']);
-                unset($data['description']);
-            } elseif (\array_key_exists('description', $data) && $data['description'] === null) {
-                $object->setDescription(null);
-            }
-            if (\array_key_exists('permalink', $data)) {
-                $object->setPermalink($data['permalink']);
-                unset($data['permalink']);
-            }
-            if (\array_key_exists('universal', $data)) {
-                $object->setUniversal($data['universal']);
-                unset($data['universal']);
-            }
-            if (\array_key_exists('size_in_gb', $data) && $data['size_in_gb'] !== null) {
-                $object->setSizeInGb($data['size_in_gb']);
-                unset($data['size_in_gb']);
-            } elseif (\array_key_exists('size_in_gb', $data) && $data['size_in_gb'] === null) {
-                $object->setSizeInGb(null);
-            }
-            if (\array_key_exists('latest_version', $data) && $data['latest_version'] !== null) {
-                $object->setLatestVersion($this->denormalizer->denormalize($data['latest_version'], \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplatesLatestVersion::class, 'json', $context));
-                unset($data['latest_version']);
-            } elseif (\array_key_exists('latest_version', $data) && $data['latest_version'] === null) {
-                $object->setLatestVersion(null);
-            }
-            if (\array_key_exists('operating_system', $data) && $data['operating_system'] !== null) {
-                $object->setOperatingSystem($this->denormalizer->denormalize($data['operating_system'], \KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplatesOperatingSystem::class, 'json', $context));
-                unset($data['operating_system']);
-            } elseif (\array_key_exists('operating_system', $data) && $data['operating_system'] === null) {
-                $object->setOperatingSystem(null);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('description') && null !== $object->getDescription()) {
-                $data['description'] = $object->getDescription();
-            }
-            if ($object->isInitialized('permalink') && null !== $object->getPermalink()) {
-                $data['permalink'] = $object->getPermalink();
-            }
-            if ($object->isInitialized('universal') && null !== $object->getUniversal()) {
-                $data['universal'] = $object->getUniversal();
-            }
-            if ($object->isInitialized('sizeInGb') && null !== $object->getSizeInGb()) {
-                $data['size_in_gb'] = $object->getSizeInGb();
-            }
-            if ($object->isInitialized('latestVersion') && null !== $object->getLatestVersion()) {
-                $data['latest_version'] = $this->normalizer->normalize($object->getLatestVersion(), 'json', $context);
-            }
-            if ($object->isInitialized('operatingSystem') && null !== $object->getOperatingSystem()) {
-                $data['operating_system'] = $this->normalizer->normalize($object->getOperatingSystem(), 'json', $context);
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
+            $dataArray['id'] = $data->id;
+        }
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['name'] = $data->name;
+        }
+        if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
+            $dataArray['description'] = $data->description;
+        }
+        if (array_key_exists('permalink', get_object_vars($data)) && null !== ($data->permalink ?? null)) {
+            $dataArray['permalink'] = $data->permalink;
+        }
+        if (array_key_exists('universal', get_object_vars($data)) && null !== ($data->universal ?? null)) {
+            $dataArray['universal'] = $data->universal;
+        }
+        if (array_key_exists('sizeInGb', get_object_vars($data)) && null !== ($data->sizeInGb ?? null)) {
+            $dataArray['size_in_gb'] = $data->sizeInGb;
+        }
+        if (array_key_exists('latestVersion', get_object_vars($data)) && null !== ($data->latestVersion ?? null)) {
+            $normalized = $this->normalizer->normalize($data->latestVersion, 'json', $context);
+            $dataArray['latest_version'] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+        }
+        if (array_key_exists('operatingSystem', get_object_vars($data)) && null !== ($data->operatingSystem ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->operatingSystem, 'json', $context);
+            $dataArray['operating_system'] = \is_iterable($normalized_1) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\GetOrganizationDiskTemplates200ResponseDiskTemplates::class => false];
     }
 }

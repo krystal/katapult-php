@@ -12,28 +12,25 @@ namespace KatapultAPI\Core\Exception;
 
 class PostVirtualMachineConsoleSessionsServiceUnavailableException extends ServiceUnavailableException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response
-     */
-    private $responseAPIAuthenticator503Response;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response $responseAPIAuthenticator503Response, \Psr\Http\Message\ResponseInterface $response)
-    {
-        parent::__construct('The service is currently unavailable, please try again later');
-        $this->responseAPIAuthenticator503Response = $responseAPIAuthenticator503Response;
-        $this->response = $response;
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\APIAuthenticator503Schema|\KatapultAPI\Core\Model\IdentityUnavailableSchema
+         */
+        private readonly \KatapultAPI\Core\Model\APIAuthenticator503Schema|\KatapultAPI\Core\Model\IdentityUnavailableSchema $model,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
+        parent::__construct('503 error response');
     }
 
-    public function getResponseAPIAuthenticator503Response(): \KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response
+    public function getModel(): \KatapultAPI\Core\Model\APIAuthenticator503Schema|\KatapultAPI\Core\Model\IdentityUnavailableSchema
     {
-        return $this->responseAPIAuthenticator503Response;
+        return $this->model;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class LoadBalancersLoadBalancerDeleteResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class LoadBalancersLoadBalancerDeleteResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The load balancer that has been destroyed.
-     *
-     * @var LoadBalancersLoadBalancerDeleteResponse200LoadBalancer
-     */
-    protected $loadBalancer;
-
+    use AdditionalAndPatternProperties;
     /**
      * The load balancer that has been destroyed.
      */
-    public function getLoadBalancer(): LoadBalancersLoadBalancerDeleteResponse200LoadBalancer
-    {
-        return $this->loadBalancer;
-    }
+    public DeleteLoadBalancer200ResponseLoadBalancer $loadBalancer;
 
-    /**
-     * The load balancer that has been destroyed.
-     */
-    public function setLoadBalancer(LoadBalancersLoadBalancerDeleteResponse200LoadBalancer $loadBalancer): self
+    public function definedProperties(): array
     {
-        $this->initialized['loadBalancer'] = true;
-        $this->loadBalancer = $loadBalancer;
-
-        return $this;
+        return ['loadBalancer' => 'load_balancer'];
     }
 }

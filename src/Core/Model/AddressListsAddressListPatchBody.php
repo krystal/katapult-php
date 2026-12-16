@@ -10,72 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class AddressListsAddressListPatchBody extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var AddressListLookup
-     */
-    protected $addressList;
-    /**
-     * @var AddressListArguments
-     */
-    protected $properties;
+class AddressListsAddressListPatchBody implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public AddressListLookup $addressList;
+    public AddressListArguments $properties;
     /**
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    public function getAddressList(): AddressListLookup
+    public function definedProperties(): array
     {
-        return $this->addressList;
-    }
-
-    public function setAddressList(AddressListLookup $addressList): self
-    {
-        $this->initialized['addressList'] = true;
-        $this->addressList = $addressList;
-
-        return $this;
-    }
-
-    public function getProperties(): AddressListArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(AddressListArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
-    }
-
-    /**
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['addressList' => 'address_list', 'properties' => 'properties', 'annotations' => 'annotations'];
     }
 }

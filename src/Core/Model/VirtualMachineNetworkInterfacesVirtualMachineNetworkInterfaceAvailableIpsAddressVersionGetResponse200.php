@@ -10,44 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAvailableIpsAddressVersionGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceAvailableIpsAddressVersionGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * The IP addresses available for this network interface.
      *
      * @var list<IPAddress>
      */
-    protected $ipAddresses;
+    public array $ipAddresses;
 
-    /**
-     * The IP addresses available for this network interface.
-     *
-     * @return list<IPAddress>
-     */
-    public function getIpAddresses(): array
+    public function definedProperties(): array
     {
-        return $this->ipAddresses;
-    }
-
-    /**
-     * The IP addresses available for this network interface.
-     *
-     * @param list<IPAddress> $ipAddresses
-     */
-    public function setIpAddresses(array $ipAddresses): self
-    {
-        $this->initialized['ipAddresses'] = true;
-        $this->ipAddresses = $ipAddresses;
-
-        return $this;
+        return ['ipAddresses' => 'ip_addresses'];
     }
 }

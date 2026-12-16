@@ -10,171 +10,32 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class APIToken extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class APIToken implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var string|null
-     */
-    protected $organizationId;
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
+    public ?string $organizationId;
     /**
      * @var list<string>
      */
-    protected $authorizedIpAddresses;
-    /**
-     * @var int|null
-     */
-    protected $expiresAt;
-    /**
-     * @var int
-     */
-    protected $rateLimit;
+    public array $authorizedIpAddresses;
+    public ?int $expiresAt;
+    public int $rateLimit;
     /**
      * @var list<string>
      */
-    protected $scopes;
-    /**
-     * The secret will only be returned on token creation or when a new secret is generated.
-     *
-     * @var string|null
-     */
-    protected $secret;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getOrganizationId(): ?string
-    {
-        return $this->organizationId;
-    }
-
-    public function setOrganizationId(?string $organizationId): self
-    {
-        $this->initialized['organizationId'] = true;
-        $this->organizationId = $organizationId;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getAuthorizedIpAddresses(): array
-    {
-        return $this->authorizedIpAddresses;
-    }
-
-    /**
-     * @param list<string> $authorizedIpAddresses
-     */
-    public function setAuthorizedIpAddresses(array $authorizedIpAddresses): self
-    {
-        $this->initialized['authorizedIpAddresses'] = true;
-        $this->authorizedIpAddresses = $authorizedIpAddresses;
-
-        return $this;
-    }
-
-    public function getExpiresAt(): ?int
-    {
-        return $this->expiresAt;
-    }
-
-    public function setExpiresAt(?int $expiresAt): self
-    {
-        $this->initialized['expiresAt'] = true;
-        $this->expiresAt = $expiresAt;
-
-        return $this;
-    }
-
-    public function getRateLimit(): int
-    {
-        return $this->rateLimit;
-    }
-
-    public function setRateLimit(int $rateLimit): self
-    {
-        $this->initialized['rateLimit'] = true;
-        $this->rateLimit = $rateLimit;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getScopes(): array
-    {
-        return $this->scopes;
-    }
-
-    /**
-     * @param list<string> $scopes
-     */
-    public function setScopes(array $scopes): self
-    {
-        $this->initialized['scopes'] = true;
-        $this->scopes = $scopes;
-
-        return $this;
-    }
-
+    public array $scopes;
     /**
      * The secret will only be returned on token creation or when a new secret is generated.
      */
-    public function getSecret(): ?string
-    {
-        return $this->secret;
-    }
+    public ?string $secret;
 
-    /**
-     * The secret will only be returned on token creation or when a new secret is generated.
-     */
-    public function setSecret(?string $secret): self
+    public function definedProperties(): array
     {
-        $this->initialized['secret'] = true;
-        $this->secret = $secret;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'organizationId' => 'organization_id', 'authorizedIpAddresses' => 'authorized_ip_addresses', 'expiresAt' => 'expires_at', 'rateLimit' => 'rate_limit', 'scopes' => 'scopes', 'secret' => 'secret'];
     }
 }

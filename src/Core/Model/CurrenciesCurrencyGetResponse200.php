@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class CurrenciesCurrencyGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class CurrenciesCurrencyGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The currency details.
-     *
-     * @var CurrenciesCurrencyGetResponse200Currency
-     */
-    protected $currency;
-
+    use AdditionalAndPatternProperties;
     /**
      * The currency details.
      */
-    public function getCurrency(): CurrenciesCurrencyGetResponse200Currency
-    {
-        return $this->currency;
-    }
+    public Currency $currency;
 
-    /**
-     * The currency details.
-     */
-    public function setCurrency(CurrenciesCurrencyGetResponse200Currency $currency): self
+    public function definedProperties(): array
     {
-        $this->initialized['currency'] = true;
-        $this->currency = $currency;
-
-        return $this;
+        return ['currency' => 'currency'];
     }
 }

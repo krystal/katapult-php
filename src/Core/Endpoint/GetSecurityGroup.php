@@ -15,18 +15,18 @@ class GetSecurityGroup extends \KatapultAPI\Core\Runtime\Client\BaseEndpoint imp
     use \KatapultAPI\Core\Runtime\Client\EndpointTrait;
 
     /**
+     * Get security group.
+     *
      * Returns details about a security group
      * ## Scopes
      * - `security_groups`
-     * - `security_groups:read`.
-     *
+     * - `security_groups:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *
-     * @var string $security_group[id] The security group to return the details for.
-     *             }
+     * @param array{
+     *    "security_group[id]"?: string, //The security group to return the details for.
+     * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
     {
@@ -43,7 +43,7 @@ class GetSecurityGroup extends \KatapultAPI\Core\Runtime\Client\BaseEndpoint imp
         return '/security_groups/security_group';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -65,40 +65,71 @@ class GetSecurityGroup extends \KatapultAPI\Core\Runtime\Client\BaseEndpoint imp
     }
 
     /**
-     * @return \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupGetResponse200|null
+     * @return \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupGetResponse200
      *
      * @throws \KatapultAPI\Core\Exception\GetSecurityGroupBadRequestException
      * @throws \KatapultAPI\Core\Exception\GetSecurityGroupForbiddenException
      * @throws \KatapultAPI\Core\Exception\GetSecurityGroupNotFoundException
      * @throws \KatapultAPI\Core\Exception\GetSecurityGroupTooManyRequestsException
      * @throws \KatapultAPI\Core\Exception\GetSecurityGroupServiceUnavailableException
+     * @throws \KatapultAPI\Core\Exception\BadResponseException
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'KatapultAPI\Core\Model\SecurityGroupsSecurityGroupGetResponse200', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\SecurityGroupsSecurityGroupGetResponse200', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetSecurityGroupBadRequestException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetSecurityGroupBadRequestException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetSecurityGroupForbiddenException($response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'unauthorized_network_for_api_token':
+                            throw new \KatapultAPI\Core\Exception\GetSecurityGroupForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+                        case 'invalid_api_token':
+                            throw new \KatapultAPI\Core\Exception\GetSecurityGroupForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidAPITokenSchema', 'json'), $response);
+                        case 'token_owner_suspended':
+                            throw new \KatapultAPI\Core\Exception\GetSecurityGroupForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\TokenOwnerSuspendedSchema', 'json'), $response);
+                        case 'invalid_capabilities_token':
+                            throw new \KatapultAPI\Core\Exception\GetSecurityGroupForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema', 'json'), $response);
+                        case 'scope_not_granted':
+                            throw new \KatapultAPI\Core\Exception\GetSecurityGroupForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\GetSecurityGroupForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (404 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetSecurityGroupNotFoundException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseSecurityGroupNotFoundResponse', 'json'), $response);
+        if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetSecurityGroupNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseSecurityGroupNotFoundResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetSecurityGroupTooManyRequestsException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetSecurityGroupTooManyRequestsException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetSecurityGroupServiceUnavailableException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetSecurityGroupServiceUnavailableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
         }
+        throw new \KatapultAPI\Core\Exception\BadResponseException($status, $body, $response);
     }
 
     public function getAuthenticationScopes(): array
     {
-        return ['OAuth2', 'Authenticator'];
+        return [['OAuth2'], ['Authenticator']];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return \KatapultAPI\Core\Model\SecurityGroupsSecurityGroupGetResponse200::class;
     }
 }

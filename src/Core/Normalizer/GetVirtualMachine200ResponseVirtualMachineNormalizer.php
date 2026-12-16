@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,531 +20,321 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class GetVirtualMachine200ResponseVirtualMachineNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class GetVirtualMachine200ResponseVirtualMachineNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('hostname', $data)) {
-                $object->setHostname($data['hostname']);
-                unset($data['hostname']);
-            }
-            if (\array_key_exists('fqdn', $data)) {
-                $object->setFqdn($data['fqdn']);
-                unset($data['fqdn']);
-            }
-            if (\array_key_exists('description', $data) && $data['description'] !== null) {
-                $object->setDescription($data['description']);
-                unset($data['description']);
-            } elseif (\array_key_exists('description', $data) && $data['description'] === null) {
-                $object->setDescription(null);
-            }
-            if (\array_key_exists('created_at', $data)) {
-                $object->setCreatedAt($data['created_at']);
-                unset($data['created_at']);
-            }
-            if (\array_key_exists('initial_root_password', $data) && $data['initial_root_password'] !== null) {
-                $object->setInitialRootPassword($data['initial_root_password']);
-                unset($data['initial_root_password']);
-            } elseif (\array_key_exists('initial_root_password', $data) && $data['initial_root_password'] === null) {
-                $object->setInitialRootPassword(null);
-            }
-            if (\array_key_exists('state', $data)) {
-                $object->setState($data['state']);
-                unset($data['state']);
-            }
-            if (\array_key_exists('zone', $data)) {
-                $object->setZone($this->denormalizer->denormalize($data['zone'], \KatapultAPI\Core\Model\Zone::class, 'json', $context));
-                unset($data['zone']);
-            }
-            if (\array_key_exists('organization', $data)) {
-                $object->setOrganization($this->denormalizer->denormalize($data['organization'], \KatapultAPI\Core\Model\Organization::class, 'json', $context));
-                unset($data['organization']);
-            }
-            if (\array_key_exists('group', $data) && $data['group'] !== null) {
-                $object->setGroup($this->denormalizer->denormalize($data['group'], \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineGroup::class, 'json', $context));
-                unset($data['group']);
-            } elseif (\array_key_exists('group', $data) && $data['group'] === null) {
-                $object->setGroup(null);
-            }
-            if (\array_key_exists('package', $data) && $data['package'] !== null) {
-                $object->setPackage($this->denormalizer->denormalize($data['package'], \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachinePackage::class, 'json', $context));
-                unset($data['package']);
-            } elseif (\array_key_exists('package', $data) && $data['package'] === null) {
-                $object->setPackage(null);
-            }
-            if (\array_key_exists('attached_iso', $data) && $data['attached_iso'] !== null) {
-                $object->setAttachedIso($this->denormalizer->denormalize($data['attached_iso'], \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineAttachedIso::class, 'json', $context));
-                unset($data['attached_iso']);
-            } elseif (\array_key_exists('attached_iso', $data) && $data['attached_iso'] === null) {
-                $object->setAttachedIso(null);
-            }
-            if (\array_key_exists('memory_in_gb', $data) && $data['memory_in_gb'] !== null) {
-                $object->setMemoryInGb($data['memory_in_gb']);
-                unset($data['memory_in_gb']);
-            } elseif (\array_key_exists('memory_in_gb', $data) && $data['memory_in_gb'] === null) {
-                $object->setMemoryInGb(null);
-            }
-            if (\array_key_exists('cpu_cores', $data) && $data['cpu_cores'] !== null) {
-                $object->setCpuCores($data['cpu_cores']);
-                unset($data['cpu_cores']);
-            } elseif (\array_key_exists('cpu_cores', $data) && $data['cpu_cores'] === null) {
-                $object->setCpuCores(null);
-            }
-            if (\array_key_exists('use_dedicated_cpus', $data) && $data['use_dedicated_cpus'] !== null) {
-                $object->setUseDedicatedCpus($data['use_dedicated_cpus']);
-                unset($data['use_dedicated_cpus']);
-            } elseif (\array_key_exists('use_dedicated_cpus', $data) && $data['use_dedicated_cpus'] === null) {
-                $object->setUseDedicatedCpus(null);
-            }
-            if (\array_key_exists('gpu_type', $data) && $data['gpu_type'] !== null) {
-                $object->setGpuType($this->denormalizer->denormalize($data['gpu_type'], \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineGpuType::class, 'json', $context));
-                unset($data['gpu_type']);
-            } elseif (\array_key_exists('gpu_type', $data) && $data['gpu_type'] === null) {
-                $object->setGpuType(null);
-            }
-            if (\array_key_exists('gpus', $data)) {
-                $values = [];
-                foreach ($data['gpus'] as $value) {
-                    $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\VirtualMachineGPU::class, 'json', $context);
-                }
-                $object->setGpus($values);
-                unset($data['gpus']);
-            }
-            if (\array_key_exists('tags', $data)) {
-                $values_1 = [];
-                foreach ($data['tags'] as $value_1) {
-                    $values_1[] = $this->denormalizer->denormalize($value_1, \KatapultAPI\Core\Model\Tag::class, 'json', $context);
-                }
-                $object->setTags($values_1);
-                unset($data['tags']);
-            }
-            if (\array_key_exists('tag_names', $data)) {
-                $values_2 = [];
-                foreach ($data['tag_names'] as $value_2) {
-                    $values_2[] = $value_2;
-                }
-                $object->setTagNames($values_2);
-                unset($data['tag_names']);
-            }
-            if (\array_key_exists('ip_addresses', $data)) {
-                $values_3 = [];
-                foreach ($data['ip_addresses'] as $value_3) {
-                    $values_3[] = $this->denormalizer->denormalize($value_3, \KatapultAPI\Core\Model\IPAddress::class, 'json', $context);
-                }
-                $object->setIpAddresses($values_3);
-                unset($data['ip_addresses']);
-            }
-            if (\array_key_exists('hypervisor', $data) && $data['hypervisor'] !== null) {
-                $object->setHypervisor($this->denormalizer->denormalize($data['hypervisor'], \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineHypervisor::class, 'json', $context));
-                unset($data['hypervisor']);
-            } elseif (\array_key_exists('hypervisor', $data) && $data['hypervisor'] === null) {
-                $object->setHypervisor(null);
-            }
-            foreach ($data as $key => $value_4) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_4;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('hostname') && null !== $object->getHostname()) {
-                $data['hostname'] = $object->getHostname();
-            }
-            if ($object->isInitialized('fqdn') && null !== $object->getFqdn()) {
-                $data['fqdn'] = $object->getFqdn();
-            }
-            if ($object->isInitialized('description') && null !== $object->getDescription()) {
-                $data['description'] = $object->getDescription();
-            }
-            if ($object->isInitialized('createdAt') && null !== $object->getCreatedAt()) {
-                $data['created_at'] = $object->getCreatedAt();
-            }
-            if ($object->isInitialized('initialRootPassword') && null !== $object->getInitialRootPassword()) {
-                $data['initial_root_password'] = $object->getInitialRootPassword();
-            }
-            if ($object->isInitialized('state') && null !== $object->getState()) {
-                $data['state'] = $object->getState();
-            }
-            if ($object->isInitialized('zone') && null !== $object->getZone()) {
-                $data['zone'] = $this->normalizer->normalize($object->getZone(), 'json', $context);
-            }
-            if ($object->isInitialized('organization') && null !== $object->getOrganization()) {
-                $data['organization'] = $this->normalizer->normalize($object->getOrganization(), 'json', $context);
-            }
-            if ($object->isInitialized('group') && null !== $object->getGroup()) {
-                $data['group'] = $this->normalizer->normalize($object->getGroup(), 'json', $context);
-            }
-            if ($object->isInitialized('package') && null !== $object->getPackage()) {
-                $data['package'] = $this->normalizer->normalize($object->getPackage(), 'json', $context);
-            }
-            if ($object->isInitialized('attachedIso') && null !== $object->getAttachedIso()) {
-                $data['attached_iso'] = $this->normalizer->normalize($object->getAttachedIso(), 'json', $context);
-            }
-            if ($object->isInitialized('memoryInGb') && null !== $object->getMemoryInGb()) {
-                $data['memory_in_gb'] = $object->getMemoryInGb();
-            }
-            if ($object->isInitialized('cpuCores') && null !== $object->getCpuCores()) {
-                $data['cpu_cores'] = $object->getCpuCores();
-            }
-            if ($object->isInitialized('useDedicatedCpus') && null !== $object->getUseDedicatedCpus()) {
-                $data['use_dedicated_cpus'] = $object->getUseDedicatedCpus();
-            }
-            if ($object->isInitialized('gpuType') && null !== $object->getGpuType()) {
-                $data['gpu_type'] = $this->normalizer->normalize($object->getGpuType(), 'json', $context);
-            }
-            if ($object->isInitialized('gpus') && null !== $object->getGpus()) {
-                $values = [];
-                foreach ($object->getGpus() as $value) {
-                    $values[] = $this->normalizer->normalize($value, 'json', $context);
-                }
-                $data['gpus'] = $values;
-            }
-            if ($object->isInitialized('tags') && null !== $object->getTags()) {
-                $values_1 = [];
-                foreach ($object->getTags() as $value_1) {
-                    $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
-                }
-                $data['tags'] = $values_1;
-            }
-            if ($object->isInitialized('tagNames') && null !== $object->getTagNames()) {
-                $values_2 = [];
-                foreach ($object->getTagNames() as $value_2) {
-                    $values_2[] = $value_2;
-                }
-                $data['tag_names'] = $values_2;
-            }
-            if ($object->isInitialized('ipAddresses') && null !== $object->getIpAddresses()) {
-                $values_3 = [];
-                foreach ($object->getIpAddresses() as $value_3) {
-                    $values_3[] = $this->normalizer->normalize($value_3, 'json', $context);
-                }
-                $data['ip_addresses'] = $values_3;
-            }
-            if ($object->isInitialized('hypervisor') && null !== $object->getHypervisor()) {
-                $data['hypervisor'] = $this->normalizer->normalize($object->getHypervisor(), 'json', $context);
-            }
-            foreach ($object as $key => $value_4) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_4;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class;
     }
-} else {
-    class GetVirtualMachine200ResponseVirtualMachineNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('suspended', $data) && \is_int($data['suspended'])) {
+            $data['suspended'] = (bool) $data['suspended'];
+        }
+        if (\array_key_exists('use_dedicated_cpus', $data) && \is_int($data['use_dedicated_cpus'])) {
+            $data['use_dedicated_cpus'] = (bool) $data['use_dedicated_cpus'];
+        }
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
+            unset($data['id']);
+        }
+        if (\array_key_exists('name', $data)) {
+            $object->name = $data['name'];
+            unset($data['name']);
+        }
+        if (\array_key_exists('hostname', $data)) {
+            $object->hostname = $data['hostname'];
+            unset($data['hostname']);
+        }
+        if (\array_key_exists('fqdn', $data)) {
+            $object->fqdn = $data['fqdn'];
+            unset($data['fqdn']);
+        }
+        if (\array_key_exists('description', $data) && $data['description'] !== null) {
+            $object->description = $data['description'];
+            unset($data['description']);
+        } elseif (\array_key_exists('description', $data)) {
+            $object->description = null;
+            unset($data['description']);
+        }
+        if (\array_key_exists('created_at', $data)) {
+            $object->createdAt = $data['created_at'];
+            unset($data['created_at']);
+        }
+        if (\array_key_exists('initial_root_password', $data) && $data['initial_root_password'] !== null) {
+            $object->initialRootPassword = $data['initial_root_password'];
+            unset($data['initial_root_password']);
+        } elseif (\array_key_exists('initial_root_password', $data)) {
+            $object->initialRootPassword = null;
+            unset($data['initial_root_password']);
+        }
+        if (\array_key_exists('state', $data)) {
+            $object->state = $data['state'];
+            unset($data['state']);
+        }
+        if (\array_key_exists('suspended', $data)) {
+            $object->suspended = $data['suspended'];
+            unset($data['suspended']);
+        }
+        if (\array_key_exists('suspended_at', $data) && $data['suspended_at'] !== null) {
+            $object->suspendedAt = $data['suspended_at'];
+            unset($data['suspended_at']);
+        } elseif (\array_key_exists('suspended_at', $data)) {
+            $object->suspendedAt = null;
+            unset($data['suspended_at']);
+        }
+        if (\array_key_exists('zone', $data)) {
+            $object->zone = $this->denormalizer->denormalize($data['zone'], \KatapultAPI\Core\Model\Zone::class, 'json', $context);
+            unset($data['zone']);
+        }
+        if (\array_key_exists('organization', $data)) {
+            $object->organization = $this->denormalizer->denormalize($data['organization'], \KatapultAPI\Core\Model\Organization::class, 'json', $context);
+            unset($data['organization']);
+        }
+        if (\array_key_exists('group', $data) && $data['group'] !== null) {
+            $object->group = $this->denormalizer->denormalize($data['group'], \KatapultAPI\Core\Model\VirtualMachineGroup::class, 'json', $context);
+            unset($data['group']);
+        } elseif (\array_key_exists('group', $data)) {
+            $object->group = null;
+            unset($data['group']);
+        }
+        if (\array_key_exists('package', $data) && $data['package'] !== null) {
+            $object->package = $this->denormalizer->denormalize($data['package'], \KatapultAPI\Core\Model\VirtualMachinePackage::class, 'json', $context);
+            unset($data['package']);
+        } elseif (\array_key_exists('package', $data)) {
+            $object->package = null;
+            unset($data['package']);
+        }
+        if (\array_key_exists('attached_iso', $data) && $data['attached_iso'] !== null) {
+            $object->attachedIso = $this->denormalizer->denormalize($data['attached_iso'], \KatapultAPI\Core\Model\ISO::class, 'json', $context);
+            unset($data['attached_iso']);
+        } elseif (\array_key_exists('attached_iso', $data)) {
+            $object->attachedIso = null;
+            unset($data['attached_iso']);
+        }
+        if (\array_key_exists('memory_in_gb', $data) && $data['memory_in_gb'] !== null) {
+            $object->memoryInGb = $data['memory_in_gb'];
+            unset($data['memory_in_gb']);
+        } elseif (\array_key_exists('memory_in_gb', $data)) {
+            $object->memoryInGb = null;
+            unset($data['memory_in_gb']);
+        }
+        if (\array_key_exists('cpu_cores', $data) && $data['cpu_cores'] !== null) {
+            $object->cpuCores = $data['cpu_cores'];
+            unset($data['cpu_cores']);
+        } elseif (\array_key_exists('cpu_cores', $data)) {
+            $object->cpuCores = null;
+            unset($data['cpu_cores']);
+        }
+        if (\array_key_exists('use_dedicated_cpus', $data) && $data['use_dedicated_cpus'] !== null) {
+            $object->useDedicatedCpus = $data['use_dedicated_cpus'];
+            unset($data['use_dedicated_cpus']);
+        } elseif (\array_key_exists('use_dedicated_cpus', $data)) {
+            $object->useDedicatedCpus = null;
+            unset($data['use_dedicated_cpus']);
+        }
+        if (\array_key_exists('gpu_type', $data) && $data['gpu_type'] !== null) {
+            $object->gpuType = $this->denormalizer->denormalize($data['gpu_type'], \KatapultAPI\Core\Model\GetVirtualMachinePartGPUType::class, 'json', $context);
+            unset($data['gpu_type']);
+        } elseif (\array_key_exists('gpu_type', $data)) {
+            $object->gpuType = null;
+            unset($data['gpu_type']);
+        }
+        if (\array_key_exists('gpus', $data)) {
+            $values = [];
+            foreach ($data['gpus'] as $value) {
+                $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\VirtualMachineGPU::class, 'json', $context);
             }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
+            $object->gpus = $values;
+            unset($data['gpus']);
+        }
+        if (\array_key_exists('tags', $data)) {
+            $values_1 = [];
+            foreach ($data['tags'] as $value_1) {
+                $values_1[] = $this->denormalizer->denormalize($value_1, \KatapultAPI\Core\Model\Tag::class, 'json', $context);
             }
-            if (\array_key_exists('hostname', $data)) {
-                $object->setHostname($data['hostname']);
-                unset($data['hostname']);
+            $object->tags = $values_1;
+            unset($data['tags']);
+        }
+        if (\array_key_exists('tag_names', $data)) {
+            $values_2 = [];
+            foreach ($data['tag_names'] as $value_2) {
+                $values_2[] = $value_2;
             }
-            if (\array_key_exists('fqdn', $data)) {
-                $object->setFqdn($data['fqdn']);
-                unset($data['fqdn']);
+            $object->tagNames = $values_2;
+            unset($data['tag_names']);
+        }
+        if (\array_key_exists('ip_addresses', $data)) {
+            $values_3 = [];
+            foreach ($data['ip_addresses'] as $value_3) {
+                $values_3[] = $this->denormalizer->denormalize($value_3, \KatapultAPI\Core\Model\IPAddress::class, 'json', $context);
             }
-            if (\array_key_exists('description', $data) && $data['description'] !== null) {
-                $object->setDescription($data['description']);
-                unset($data['description']);
-            } elseif (\array_key_exists('description', $data) && $data['description'] === null) {
-                $object->setDescription(null);
+            $object->ipAddresses = $values_3;
+            unset($data['ip_addresses']);
+        }
+        if (\array_key_exists('hypervisor', $data) && $data['hypervisor'] !== null) {
+            $object->hypervisor = $this->denormalizer->denormalize($data['hypervisor'], \KatapultAPI\Core\Model\Hypervisor::class, 'json', $context);
+            unset($data['hypervisor']);
+        } elseif (\array_key_exists('hypervisor', $data)) {
+            $object->hypervisor = null;
+            unset($data['hypervisor']);
+        }
+        if (\array_key_exists('cloud_init', $data) && $data['cloud_init'] !== null) {
+            $object->cloudInit = $this->denormalizer->denormalize($data['cloud_init'], \KatapultAPI\Core\Model\CloudInit::class, 'json', $context);
+            unset($data['cloud_init']);
+        } elseif (\array_key_exists('cloud_init', $data)) {
+            $object->cloudInit = null;
+            unset($data['cloud_init']);
+        }
+        foreach ($data as $key => $value_4) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_4;
             }
-            if (\array_key_exists('created_at', $data)) {
-                $object->setCreatedAt($data['created_at']);
-                unset($data['created_at']);
-            }
-            if (\array_key_exists('initial_root_password', $data) && $data['initial_root_password'] !== null) {
-                $object->setInitialRootPassword($data['initial_root_password']);
-                unset($data['initial_root_password']);
-            } elseif (\array_key_exists('initial_root_password', $data) && $data['initial_root_password'] === null) {
-                $object->setInitialRootPassword(null);
-            }
-            if (\array_key_exists('state', $data)) {
-                $object->setState($data['state']);
-                unset($data['state']);
-            }
-            if (\array_key_exists('zone', $data)) {
-                $object->setZone($this->denormalizer->denormalize($data['zone'], \KatapultAPI\Core\Model\Zone::class, 'json', $context));
-                unset($data['zone']);
-            }
-            if (\array_key_exists('organization', $data)) {
-                $object->setOrganization($this->denormalizer->denormalize($data['organization'], \KatapultAPI\Core\Model\Organization::class, 'json', $context));
-                unset($data['organization']);
-            }
-            if (\array_key_exists('group', $data) && $data['group'] !== null) {
-                $object->setGroup($this->denormalizer->denormalize($data['group'], \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineGroup::class, 'json', $context));
-                unset($data['group']);
-            } elseif (\array_key_exists('group', $data) && $data['group'] === null) {
-                $object->setGroup(null);
-            }
-            if (\array_key_exists('package', $data) && $data['package'] !== null) {
-                $object->setPackage($this->denormalizer->denormalize($data['package'], \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachinePackage::class, 'json', $context));
-                unset($data['package']);
-            } elseif (\array_key_exists('package', $data) && $data['package'] === null) {
-                $object->setPackage(null);
-            }
-            if (\array_key_exists('attached_iso', $data) && $data['attached_iso'] !== null) {
-                $object->setAttachedIso($this->denormalizer->denormalize($data['attached_iso'], \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineAttachedIso::class, 'json', $context));
-                unset($data['attached_iso']);
-            } elseif (\array_key_exists('attached_iso', $data) && $data['attached_iso'] === null) {
-                $object->setAttachedIso(null);
-            }
-            if (\array_key_exists('memory_in_gb', $data) && $data['memory_in_gb'] !== null) {
-                $object->setMemoryInGb($data['memory_in_gb']);
-                unset($data['memory_in_gb']);
-            } elseif (\array_key_exists('memory_in_gb', $data) && $data['memory_in_gb'] === null) {
-                $object->setMemoryInGb(null);
-            }
-            if (\array_key_exists('cpu_cores', $data) && $data['cpu_cores'] !== null) {
-                $object->setCpuCores($data['cpu_cores']);
-                unset($data['cpu_cores']);
-            } elseif (\array_key_exists('cpu_cores', $data) && $data['cpu_cores'] === null) {
-                $object->setCpuCores(null);
-            }
-            if (\array_key_exists('use_dedicated_cpus', $data) && $data['use_dedicated_cpus'] !== null) {
-                $object->setUseDedicatedCpus($data['use_dedicated_cpus']);
-                unset($data['use_dedicated_cpus']);
-            } elseif (\array_key_exists('use_dedicated_cpus', $data) && $data['use_dedicated_cpus'] === null) {
-                $object->setUseDedicatedCpus(null);
-            }
-            if (\array_key_exists('gpu_type', $data) && $data['gpu_type'] !== null) {
-                $object->setGpuType($this->denormalizer->denormalize($data['gpu_type'], \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineGpuType::class, 'json', $context));
-                unset($data['gpu_type']);
-            } elseif (\array_key_exists('gpu_type', $data) && $data['gpu_type'] === null) {
-                $object->setGpuType(null);
-            }
-            if (\array_key_exists('gpus', $data)) {
-                $values = [];
-                foreach ($data['gpus'] as $value) {
-                    $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\VirtualMachineGPU::class, 'json', $context);
-                }
-                $object->setGpus($values);
-                unset($data['gpus']);
-            }
-            if (\array_key_exists('tags', $data)) {
-                $values_1 = [];
-                foreach ($data['tags'] as $value_1) {
-                    $values_1[] = $this->denormalizer->denormalize($value_1, \KatapultAPI\Core\Model\Tag::class, 'json', $context);
-                }
-                $object->setTags($values_1);
-                unset($data['tags']);
-            }
-            if (\array_key_exists('tag_names', $data)) {
-                $values_2 = [];
-                foreach ($data['tag_names'] as $value_2) {
-                    $values_2[] = $value_2;
-                }
-                $object->setTagNames($values_2);
-                unset($data['tag_names']);
-            }
-            if (\array_key_exists('ip_addresses', $data)) {
-                $values_3 = [];
-                foreach ($data['ip_addresses'] as $value_3) {
-                    $values_3[] = $this->denormalizer->denormalize($value_3, \KatapultAPI\Core\Model\IPAddress::class, 'json', $context);
-                }
-                $object->setIpAddresses($values_3);
-                unset($data['ip_addresses']);
-            }
-            if (\array_key_exists('hypervisor', $data) && $data['hypervisor'] !== null) {
-                $object->setHypervisor($this->denormalizer->denormalize($data['hypervisor'], \KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachineHypervisor::class, 'json', $context));
-                unset($data['hypervisor']);
-            } elseif (\array_key_exists('hypervisor', $data) && $data['hypervisor'] === null) {
-                $object->setHypervisor(null);
-            }
-            foreach ($data as $key => $value_4) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_4;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('hostname') && null !== $object->getHostname()) {
-                $data['hostname'] = $object->getHostname();
-            }
-            if ($object->isInitialized('fqdn') && null !== $object->getFqdn()) {
-                $data['fqdn'] = $object->getFqdn();
-            }
-            if ($object->isInitialized('description') && null !== $object->getDescription()) {
-                $data['description'] = $object->getDescription();
-            }
-            if ($object->isInitialized('createdAt') && null !== $object->getCreatedAt()) {
-                $data['created_at'] = $object->getCreatedAt();
-            }
-            if ($object->isInitialized('initialRootPassword') && null !== $object->getInitialRootPassword()) {
-                $data['initial_root_password'] = $object->getInitialRootPassword();
-            }
-            if ($object->isInitialized('state') && null !== $object->getState()) {
-                $data['state'] = $object->getState();
-            }
-            if ($object->isInitialized('zone') && null !== $object->getZone()) {
-                $data['zone'] = $this->normalizer->normalize($object->getZone(), 'json', $context);
-            }
-            if ($object->isInitialized('organization') && null !== $object->getOrganization()) {
-                $data['organization'] = $this->normalizer->normalize($object->getOrganization(), 'json', $context);
-            }
-            if ($object->isInitialized('group') && null !== $object->getGroup()) {
-                $data['group'] = $this->normalizer->normalize($object->getGroup(), 'json', $context);
-            }
-            if ($object->isInitialized('package') && null !== $object->getPackage()) {
-                $data['package'] = $this->normalizer->normalize($object->getPackage(), 'json', $context);
-            }
-            if ($object->isInitialized('attachedIso') && null !== $object->getAttachedIso()) {
-                $data['attached_iso'] = $this->normalizer->normalize($object->getAttachedIso(), 'json', $context);
-            }
-            if ($object->isInitialized('memoryInGb') && null !== $object->getMemoryInGb()) {
-                $data['memory_in_gb'] = $object->getMemoryInGb();
-            }
-            if ($object->isInitialized('cpuCores') && null !== $object->getCpuCores()) {
-                $data['cpu_cores'] = $object->getCpuCores();
-            }
-            if ($object->isInitialized('useDedicatedCpus') && null !== $object->getUseDedicatedCpus()) {
-                $data['use_dedicated_cpus'] = $object->getUseDedicatedCpus();
-            }
-            if ($object->isInitialized('gpuType') && null !== $object->getGpuType()) {
-                $data['gpu_type'] = $this->normalizer->normalize($object->getGpuType(), 'json', $context);
-            }
-            if ($object->isInitialized('gpus') && null !== $object->getGpus()) {
-                $values = [];
-                foreach ($object->getGpus() as $value) {
-                    $values[] = $this->normalizer->normalize($value, 'json', $context);
-                }
-                $data['gpus'] = $values;
-            }
-            if ($object->isInitialized('tags') && null !== $object->getTags()) {
-                $values_1 = [];
-                foreach ($object->getTags() as $value_1) {
-                    $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
-                }
-                $data['tags'] = $values_1;
-            }
-            if ($object->isInitialized('tagNames') && null !== $object->getTagNames()) {
-                $values_2 = [];
-                foreach ($object->getTagNames() as $value_2) {
-                    $values_2[] = $value_2;
-                }
-                $data['tag_names'] = $values_2;
-            }
-            if ($object->isInitialized('ipAddresses') && null !== $object->getIpAddresses()) {
-                $values_3 = [];
-                foreach ($object->getIpAddresses() as $value_3) {
-                    $values_3[] = $this->normalizer->normalize($value_3, 'json', $context);
-                }
-                $data['ip_addresses'] = $values_3;
-            }
-            if ($object->isInitialized('hypervisor') && null !== $object->getHypervisor()) {
-                $data['hypervisor'] = $this->normalizer->normalize($object->getHypervisor(), 'json', $context);
-            }
-            foreach ($object as $key => $value_4) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_4;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
+            $dataArray['id'] = $data->id;
+        }
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['name'] = $data->name;
+        }
+        if (array_key_exists('hostname', get_object_vars($data)) && null !== ($data->hostname ?? null)) {
+            $dataArray['hostname'] = $data->hostname;
+        }
+        if (array_key_exists('fqdn', get_object_vars($data)) && null !== ($data->fqdn ?? null)) {
+            $dataArray['fqdn'] = $data->fqdn;
+        }
+        if (array_key_exists('description', get_object_vars($data)) && null !== ($data->description ?? null)) {
+            $dataArray['description'] = $data->description;
+        }
+        if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
+            $dataArray['created_at'] = $data->createdAt;
+        }
+        if (array_key_exists('initialRootPassword', get_object_vars($data)) && null !== ($data->initialRootPassword ?? null)) {
+            $dataArray['initial_root_password'] = $data->initialRootPassword;
+        }
+        if (array_key_exists('state', get_object_vars($data)) && null !== ($data->state ?? null)) {
+            $dataArray['state'] = $data->state;
+        }
+        if (array_key_exists('suspended', get_object_vars($data)) && null !== ($data->suspended ?? null)) {
+            $dataArray['suspended'] = $data->suspended;
+        }
+        if (array_key_exists('suspendedAt', get_object_vars($data)) && null !== ($data->suspendedAt ?? null)) {
+            $dataArray['suspended_at'] = $data->suspendedAt;
+        }
+        if (array_key_exists('zone', get_object_vars($data)) && null !== ($data->zone ?? null)) {
+            $normalized = $this->normalizer->normalize($data->zone, 'json', $context);
+            $dataArray['zone'] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+        }
+        if (array_key_exists('organization', get_object_vars($data)) && null !== ($data->organization ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->organization, 'json', $context);
+            $dataArray['organization'] = \is_iterable($normalized_1) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        if (array_key_exists('group', get_object_vars($data)) && null !== ($data->group ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->group, 'json', $context);
+            $dataArray['group'] = \is_iterable($normalized_2) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        if (array_key_exists('package', get_object_vars($data)) && null !== ($data->package ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->package, 'json', $context);
+            $dataArray['package'] = \is_iterable($normalized_3) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        if (array_key_exists('attachedIso', get_object_vars($data)) && null !== ($data->attachedIso ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->attachedIso, 'json', $context);
+            $dataArray['attached_iso'] = \is_iterable($normalized_4) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_4) : $normalized_4;
+        }
+        if (array_key_exists('memoryInGb', get_object_vars($data)) && null !== ($data->memoryInGb ?? null)) {
+            $dataArray['memory_in_gb'] = $data->memoryInGb;
+        }
+        if (array_key_exists('cpuCores', get_object_vars($data)) && null !== ($data->cpuCores ?? null)) {
+            $dataArray['cpu_cores'] = $data->cpuCores;
+        }
+        if (array_key_exists('useDedicatedCpus', get_object_vars($data)) && null !== ($data->useDedicatedCpus ?? null)) {
+            $dataArray['use_dedicated_cpus'] = $data->useDedicatedCpus;
+        }
+        if (array_key_exists('gpuType', get_object_vars($data)) && null !== ($data->gpuType ?? null)) {
+            $normalized_5 = $this->normalizer->normalize($data->gpuType, 'json', $context);
+            $dataArray['gpu_type'] = \is_iterable($normalized_5) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_5) : $normalized_5;
+        }
+        if (array_key_exists('gpus', get_object_vars($data)) && null !== ($data->gpus ?? null)) {
+            $values = [];
+            foreach ($data->gpus as $value) {
+                $normalized_6 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_6) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_6) : $normalized_6;
+            }
+            $dataArray['gpus'] = $values;
+        }
+        if (array_key_exists('tags', get_object_vars($data)) && null !== ($data->tags ?? null)) {
+            $values_1 = [];
+            foreach ($data->tags as $value_1) {
+                $normalized_7 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_7) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_7) : $normalized_7;
+            }
+            $dataArray['tags'] = $values_1;
+        }
+        if (array_key_exists('tagNames', get_object_vars($data)) && null !== ($data->tagNames ?? null)) {
+            $values_2 = [];
+            foreach ($data->tagNames as $value_2) {
+                $values_2[] = $value_2;
+            }
+            $dataArray['tag_names'] = $values_2;
+        }
+        if (array_key_exists('ipAddresses', get_object_vars($data)) && null !== ($data->ipAddresses ?? null)) {
+            $values_3 = [];
+            foreach ($data->ipAddresses as $value_3) {
+                $normalized_8 = $value_3 === null ? null : $this->normalizer->normalize($value_3, 'json', $context);
+                $values_3[] = \is_iterable($normalized_8) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_8) : $normalized_8;
+            }
+            $dataArray['ip_addresses'] = $values_3;
+        }
+        if (array_key_exists('hypervisor', get_object_vars($data)) && null !== ($data->hypervisor ?? null)) {
+            $normalized_9 = $this->normalizer->normalize($data->hypervisor, 'json', $context);
+            $dataArray['hypervisor'] = \is_iterable($normalized_9) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_9) : $normalized_9;
+        }
+        if (array_key_exists('cloudInit', get_object_vars($data)) && null !== ($data->cloudInit ?? null)) {
+            $normalized_10 = $this->normalizer->normalize($data->cloudInit, 'json', $context);
+            $dataArray['cloud_init'] = \is_iterable($normalized_10) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_10) : $normalized_10;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_4) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_4;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\GetVirtualMachine200ResponseVirtualMachine::class => false];
     }
 }

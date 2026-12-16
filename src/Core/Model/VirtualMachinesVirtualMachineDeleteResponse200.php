@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinesVirtualMachineDeleteResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachinesVirtualMachineDeleteResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public TrashObject $trashObject;
+    public DeleteVirtualMachine200ResponseVirtualMachine $virtualMachine;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var TrashObject
-     */
-    protected $trashObject;
-    /**
-     * @var DeleteVirtualMachine200ResponseVirtualMachine
-     */
-    protected $virtualMachine;
-
-    public function getTrashObject(): TrashObject
-    {
-        return $this->trashObject;
-    }
-
-    public function setTrashObject(TrashObject $trashObject): self
-    {
-        $this->initialized['trashObject'] = true;
-        $this->trashObject = $trashObject;
-
-        return $this;
-    }
-
-    public function getVirtualMachine(): DeleteVirtualMachine200ResponseVirtualMachine
-    {
-        return $this->virtualMachine;
-    }
-
-    public function setVirtualMachine(DeleteVirtualMachine200ResponseVirtualMachine $virtualMachine): self
-    {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
+        return ['trashObject' => 'trash_object', 'virtualMachine' => 'virtual_machine'];
     }
 }

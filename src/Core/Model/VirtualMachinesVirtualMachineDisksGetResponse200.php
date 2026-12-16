@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinesVirtualMachineDisksGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class VirtualMachinesVirtualMachineDisksGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The list of disks.
      *
      * @var list<GetVirtualMachineDisks200ResponseDisks>
      */
-    protected $disks;
+    public array $disks;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The list of disks.
-     *
-     * @return list<GetVirtualMachineDisks200ResponseDisks>
-     */
-    public function getDisks(): array
-    {
-        return $this->disks;
-    }
-
-    /**
-     * The list of disks.
-     *
-     * @param list<GetVirtualMachineDisks200ResponseDisks> $disks
-     */
-    public function setDisks(array $disks): self
-    {
-        $this->initialized['disks'] = true;
-        $this->disks = $disks;
-
-        return $this;
+        return ['pagination' => 'pagination', 'disks' => 'disks'];
     }
 }

@@ -15,19 +15,25 @@ class GetOrganizationSshKeys extends \KatapultAPI\Core\Runtime\Client\BaseEndpoi
     use \KatapultAPI\Core\Runtime\Client\EndpointTrait;
 
     /**
-     * Returns a list of all SSH keys for an organization.
+     * List organization SSH keys.
      *
-     * @param array $queryParameters {
+     * Returns a list of all SSH keys for an organization
+     * ## Scopes
+     * - `ssh_keys`
+     * - `ssh_keys:read`
+     * ### OAuth2 Scopes
+     * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @var string $organization[id] The organization to list SSH keys for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     * @var string $organization[sub_domain] The organization to list SSH keys for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     * @var int $page The page number to request. If not provided, the first page will be returned.
-     * @var int $per_page The number of items to return per page. If not provided, the default value will be used.
-     *          }
+     * @param array{
+     *    "organization[id]"?: string, //The organization to list SSH keys for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to list SSH keys for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
     {
@@ -44,7 +50,7 @@ class GetOrganizationSshKeys extends \KatapultAPI\Core\Runtime\Client\BaseEndpoi
         return '/organizations/organization/ssh_keys';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -69,40 +75,77 @@ class GetOrganizationSshKeys extends \KatapultAPI\Core\Runtime\Client\BaseEndpoi
     }
 
     /**
-     * @return \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysGetResponse200|null
+     * @return \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysGetResponse200
      *
      * @throws \KatapultAPI\Core\Exception\GetOrganizationSshKeysBadRequestException
      * @throws \KatapultAPI\Core\Exception\GetOrganizationSshKeysForbiddenException
      * @throws \KatapultAPI\Core\Exception\GetOrganizationSshKeysNotFoundException
      * @throws \KatapultAPI\Core\Exception\GetOrganizationSshKeysTooManyRequestsException
      * @throws \KatapultAPI\Core\Exception\GetOrganizationSshKeysServiceUnavailableException
+     * @throws \KatapultAPI\Core\Exception\BadResponseException
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysGetResponse200', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysGetResponse200', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysBadRequestException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysBadRequestException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysForbiddenException($response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'unauthorized_network_for_api_token':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+                        case 'invalid_api_token':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidAPITokenSchema', 'json'), $response);
+                        case 'token_owner_suspended':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\TokenOwnerSuspendedSchema', 'json'), $response);
+                        case 'invalid_capabilities_token':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema', 'json'), $response);
+                        case 'scope_not_granted':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema', 'json'), $response);
+                        case 'organization_suspended':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationSuspendedSchema', 'json'), $response);
+                        case 'organization_not_activated':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationNotActivatedSchema', 'json'), $response);
+                        case 'permission_denied':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\PermissionDeniedSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (404 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysNotFoundException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse', 'json'), $response);
+        if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysTooManyRequestsException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysTooManyRequestsException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysServiceUnavailableException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetOrganizationSshKeysServiceUnavailableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
         }
+        throw new \KatapultAPI\Core\Exception\BadResponseException($status, $body, $response);
     }
 
     public function getAuthenticationScopes(): array
     {
-        return ['OAuth2', 'Authenticator'];
+        return [['OAuth2'], ['Authenticator']];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return \KatapultAPI\Core\Model\OrganizationsOrganizationSshKeysGetResponse200::class;
     }
 }

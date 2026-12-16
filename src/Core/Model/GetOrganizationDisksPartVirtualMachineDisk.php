@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetOrganizationDisksPartVirtualMachineDisk extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GetOrganizationDisksPartVirtualMachineDisk implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public GetOrganizationDisksPartVirtualMachine $virtualMachine;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var GetOrganizationDisksPartVirtualMachine
-     */
-    protected $virtualMachine;
-
-    public function getVirtualMachine(): GetOrganizationDisksPartVirtualMachine
-    {
-        return $this->virtualMachine;
-    }
-
-    public function setVirtualMachine(GetOrganizationDisksPartVirtualMachine $virtualMachine): self
-    {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
+        return ['virtualMachine' => 'virtual_machine'];
     }
 }

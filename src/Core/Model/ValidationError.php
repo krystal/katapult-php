@@ -10,38 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ValidationError extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class ValidationError implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<string>
      */
-    protected $errors;
+    public array $errors;
 
-    /**
-     * @return list<string>
-     */
-    public function getErrors(): array
+    public function definedProperties(): array
     {
-        return $this->errors;
-    }
-
-    /**
-     * @param list<string> $errors
-     */
-    public function setErrors(array $errors): self
-    {
-        $this->initialized['errors'] = true;
-        $this->errors = $errors;
-
-        return $this;
+        return ['errors' => 'errors'];
     }
 }

@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class IntegerOrUnlimited extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class IntegerOrUnlimited implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public ?int $value;
+    public bool $unlimited;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var int|null
-     */
-    protected $value;
-    /**
-     * @var bool
-     */
-    protected $unlimited;
-
-    public function getValue(): ?int
-    {
-        return $this->value;
-    }
-
-    public function setValue(?int $value): self
-    {
-        $this->initialized['value'] = true;
-        $this->value = $value;
-
-        return $this;
-    }
-
-    public function getUnlimited(): bool
-    {
-        return $this->unlimited;
-    }
-
-    public function setUnlimited(bool $unlimited): self
-    {
-        $this->initialized['unlimited'] = true;
-        $this->unlimited = $unlimited;
-
-        return $this;
+        return ['value' => 'value', 'unlimited' => 'unlimited'];
     }
 }

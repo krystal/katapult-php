@@ -10,38 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class TemplateSpec extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class TemplateSpec implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<TemplateSpecField>
      */
-    protected $fields;
+    public array $fields;
 
-    /**
-     * @return list<TemplateSpecField>
-     */
-    public function getFields(): array
+    public function definedProperties(): array
     {
-        return $this->fields;
-    }
-
-    /**
-     * @param list<TemplateSpecField> $fields
-     */
-    public function setFields(array $fields): self
-    {
-        $this->initialized['fields'] = true;
-        $this->fields = $fields;
-
-        return $this;
+        return ['fields' => 'fields'];
     }
 }

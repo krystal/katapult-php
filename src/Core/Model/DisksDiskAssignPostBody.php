@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DisksDiskAssignPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DisksDiskAssignPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var DiskLookup
-     */
-    protected $disk;
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var VirtualMachineLookup
-     */
-    protected $virtualMachine;
-
-    public function getDisk(): DiskLookup
-    {
-        return $this->disk;
-    }
-
-    public function setDisk(DiskLookup $disk): self
-    {
-        $this->initialized['disk'] = true;
-        $this->disk = $disk;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public DiskLookup $disk;
     /**
      * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
      */
-    public function getVirtualMachine(): VirtualMachineLookup
-    {
-        return $this->virtualMachine;
-    }
+    public VirtualMachineLookup $virtualMachine;
 
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setVirtualMachine(VirtualMachineLookup $virtualMachine): self
+    public function definedProperties(): array
     {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
+        return ['disk' => 'disk', 'virtualMachine' => 'virtual_machine'];
     }
 }

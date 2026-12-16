@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DataCentersDataCenterGpuTypesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class DataCentersDataCenterGpuTypesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * @var list<GetDataCenterGPUTypes200ResponseGPUTypes>
      */
-    protected $gpuTypes;
+    public array $gpuTypes;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * @return list<GetDataCenterGPUTypes200ResponseGPUTypes>
-     */
-    public function getGpuTypes(): array
-    {
-        return $this->gpuTypes;
-    }
-
-    /**
-     * @param list<GetDataCenterGPUTypes200ResponseGPUTypes> $gpuTypes
-     */
-    public function setGpuTypes(array $gpuTypes): self
-    {
-        $this->initialized['gpuTypes'] = true;
-        $this->gpuTypes = $gpuTypes;
-
-        return $this;
+        return ['pagination' => 'pagination', 'gpuTypes' => 'gpu_types'];
     }
 }

@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class CurrenciesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class CurrenciesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The list of currencies.
      *
      * @var list<GetCurrencies200ResponseCurrencies>
      */
-    protected $currencies;
+    public array $currencies;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The list of currencies.
-     *
-     * @return list<GetCurrencies200ResponseCurrencies>
-     */
-    public function getCurrencies(): array
-    {
-        return $this->currencies;
-    }
-
-    /**
-     * The list of currencies.
-     *
-     * @param list<GetCurrencies200ResponseCurrencies> $currencies
-     */
-    public function setCurrencies(array $currencies): self
-    {
-        $this->initialized['currencies'] = true;
-        $this->currencies = $currencies;
-
-        return $this;
+        return ['pagination' => 'pagination', 'currencies' => 'currencies'];
     }
 }

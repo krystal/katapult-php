@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DnsZonesDnsZonePatchBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DnsZonesDnsZonePatchBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'dns_zone[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var DNSZoneLookup
-     */
-    protected $dnsZone;
-    /**
-     * @var DNSZoneArguments
-     */
-    protected $properties;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'dns_zone[]' params are mutually exclusive, only one can be provided.
      */
-    public function getDnsZone(): DNSZoneLookup
+    public DNSZoneLookup $dnsZone;
+    public DNSZoneArguments $properties;
+
+    public function definedProperties(): array
     {
-        return $this->dnsZone;
-    }
-
-    /**
-     * All 'dns_zone[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setDnsZone(DNSZoneLookup $dnsZone): self
-    {
-        $this->initialized['dnsZone'] = true;
-        $this->dnsZone = $dnsZone;
-
-        return $this;
-    }
-
-    public function getProperties(): DNSZoneArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(DNSZoneArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
+        return ['dnsZone' => 'dns_zone', 'properties' => 'properties'];
     }
 }

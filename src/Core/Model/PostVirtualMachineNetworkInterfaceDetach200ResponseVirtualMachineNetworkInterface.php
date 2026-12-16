@@ -10,174 +10,27 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterface extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var PostVirtualMachineNetworkInterfaceDetachPartVirtualMachine
-     */
-    protected $virtualMachine;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceNetwork|null
-     */
-    protected $network;
-    /**
-     * @var PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceVirtualNetwork|null
-     */
-    protected $virtualNetwork;
-    /**
-     * @var string
-     */
-    protected $macAddress;
-    /**
-     * @var string
-     */
-    protected $state;
+class PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterface implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public PostVirtualMachineNetworkInterfaceDetachPartVirtualMachine $virtualMachine;
+    public string $name;
+    public ?PostVirtualMachineNetworkInterfaceDetachPartNetwork $network;
+    public ?PostVirtualMachineNetworkInterfaceDetachPartVirtualNetwork $virtualNetwork;
+    public string $macAddress;
+    public string $state;
     /**
      * @var list<PostVirtualMachineNetworkInterfaceDetachPartIPAddresses>
      */
-    protected $ipAddresses;
-    /**
-     * @var PostVirtualMachineNetworkInterfaceDetachPartSpeedProfile
-     */
-    protected $speedProfile;
+    public array $ipAddresses;
+    public PostVirtualMachineNetworkInterfaceDetachPartSpeedProfile $speedProfile;
 
-    public function getId(): string
+    public function definedProperties(): array
     {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getVirtualMachine(): PostVirtualMachineNetworkInterfaceDetachPartVirtualMachine
-    {
-        return $this->virtualMachine;
-    }
-
-    public function setVirtualMachine(PostVirtualMachineNetworkInterfaceDetachPartVirtualMachine $virtualMachine): self
-    {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getNetwork(): ?PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceNetwork
-    {
-        return $this->network;
-    }
-
-    public function setNetwork(?PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceNetwork $network): self
-    {
-        $this->initialized['network'] = true;
-        $this->network = $network;
-
-        return $this;
-    }
-
-    public function getVirtualNetwork(): ?PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceVirtualNetwork
-    {
-        return $this->virtualNetwork;
-    }
-
-    public function setVirtualNetwork(?PostVirtualMachineNetworkInterfaceDetach200ResponseVirtualMachineNetworkInterfaceVirtualNetwork $virtualNetwork): self
-    {
-        $this->initialized['virtualNetwork'] = true;
-        $this->virtualNetwork = $virtualNetwork;
-
-        return $this;
-    }
-
-    public function getMacAddress(): string
-    {
-        return $this->macAddress;
-    }
-
-    public function setMacAddress(string $macAddress): self
-    {
-        $this->initialized['macAddress'] = true;
-        $this->macAddress = $macAddress;
-
-        return $this;
-    }
-
-    public function getState(): string
-    {
-        return $this->state;
-    }
-
-    public function setState(string $state): self
-    {
-        $this->initialized['state'] = true;
-        $this->state = $state;
-
-        return $this;
-    }
-
-    /**
-     * @return list<PostVirtualMachineNetworkInterfaceDetachPartIPAddresses>
-     */
-    public function getIpAddresses(): array
-    {
-        return $this->ipAddresses;
-    }
-
-    /**
-     * @param list<PostVirtualMachineNetworkInterfaceDetachPartIPAddresses> $ipAddresses
-     */
-    public function setIpAddresses(array $ipAddresses): self
-    {
-        $this->initialized['ipAddresses'] = true;
-        $this->ipAddresses = $ipAddresses;
-
-        return $this;
-    }
-
-    public function getSpeedProfile(): PostVirtualMachineNetworkInterfaceDetachPartSpeedProfile
-    {
-        return $this->speedProfile;
-    }
-
-    public function setSpeedProfile(PostVirtualMachineNetworkInterfaceDetachPartSpeedProfile $speedProfile): self
-    {
-        $this->initialized['speedProfile'] = true;
-        $this->speedProfile = $speedProfile;
-
-        return $this;
+        return ['id' => 'id', 'virtualMachine' => 'virtual_machine', 'name' => 'name', 'network' => 'network', 'virtualNetwork' => 'virtual_network', 'macAddress' => 'mac_address', 'state' => 'state', 'ipAddresses' => 'ip_addresses', 'speedProfile' => 'speed_profile'];
     }
 }

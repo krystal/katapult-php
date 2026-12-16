@@ -12,28 +12,25 @@ namespace KatapultAPI\Core\Exception;
 
 class PostVirtualMachineConsoleSessionsNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse
-     */
-    private $responseVirtualMachineNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse $responseVirtualMachineNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
-        parent::__construct('No virtual machine was found matching any of the criteria provided in the arguments');
-        $this->responseVirtualMachineNotFoundResponse = $responseVirtualMachineNotFoundResponse;
-        $this->response = $response;
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\VirtualMachineNotFoundSchema|\KatapultAPI\Core\Model\UserNotFoundSchema
+         */
+        private readonly \KatapultAPI\Core\Model\VirtualMachineNotFoundSchema|\KatapultAPI\Core\Model\UserNotFoundSchema $model,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
+        parent::__construct('404 error response');
     }
 
-    public function getResponseVirtualMachineNotFoundResponse(): \KatapultAPI\Core\Model\ResponseVirtualMachineNotFoundResponse
+    public function getModel(): \KatapultAPI\Core\Model\VirtualMachineNotFoundSchema|\KatapultAPI\Core\Model\UserNotFoundSchema
     {
-        return $this->responseVirtualMachineNotFoundResponse;
+        return $this->model;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

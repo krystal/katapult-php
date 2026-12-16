@@ -10,66 +10,18 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachineGroupArguments extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachineGroupArguments implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $name;
+    public bool $segregate;
+    public bool $autoSegregate;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var bool
-     */
-    protected $segregate;
-    /**
-     * @var bool
-     */
-    protected $autoSegregate;
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getSegregate(): bool
-    {
-        return $this->segregate;
-    }
-
-    public function setSegregate(bool $segregate): self
-    {
-        $this->initialized['segregate'] = true;
-        $this->segregate = $segregate;
-
-        return $this;
-    }
-
-    public function getAutoSegregate(): bool
-    {
-        return $this->autoSegregate;
-    }
-
-    public function setAutoSegregate(bool $autoSegregate): self
-    {
-        $this->initialized['autoSegregate'] = true;
-        $this->autoSegregate = $autoSegregate;
-
-        return $this;
+        return ['name' => 'name', 'segregate' => 'segregate', 'autoSegregate' => 'auto_segregate'];
     }
 }

@@ -10,117 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetVirtualMachinePartGPUType extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GetVirtualMachinePartGPUType implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
+    public string $manufacturer;
+    public int $memoryInGb;
+    public string $memoryType;
+    public string $permalink;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var string
-     */
-    protected $manufacturer;
-    /**
-     * @var int
-     */
-    protected $memoryInGb;
-    /**
-     * @var string
-     */
-    protected $memoryType;
-    /**
-     * @var string
-     */
-    protected $permalink;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getManufacturer(): string
-    {
-        return $this->manufacturer;
-    }
-
-    public function setManufacturer(string $manufacturer): self
-    {
-        $this->initialized['manufacturer'] = true;
-        $this->manufacturer = $manufacturer;
-
-        return $this;
-    }
-
-    public function getMemoryInGb(): int
-    {
-        return $this->memoryInGb;
-    }
-
-    public function setMemoryInGb(int $memoryInGb): self
-    {
-        $this->initialized['memoryInGb'] = true;
-        $this->memoryInGb = $memoryInGb;
-
-        return $this;
-    }
-
-    public function getMemoryType(): string
-    {
-        return $this->memoryType;
-    }
-
-    public function setMemoryType(string $memoryType): self
-    {
-        $this->initialized['memoryType'] = true;
-        $this->memoryType = $memoryType;
-
-        return $this;
-    }
-
-    public function getPermalink(): string
-    {
-        return $this->permalink;
-    }
-
-    public function setPermalink(string $permalink): self
-    {
-        $this->initialized['permalink'] = true;
-        $this->permalink = $permalink;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'manufacturer' => 'manufacturer', 'memoryInGb' => 'memory_in_gb', 'memoryType' => 'memory_type', 'permalink' => 'permalink'];
     }
 }

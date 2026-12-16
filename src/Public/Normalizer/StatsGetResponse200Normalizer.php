@@ -13,7 +13,6 @@ namespace KatapultAPI\Public\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Public\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Public\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,179 +20,106 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class StatsGetResponse200Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class StatsGetResponse200Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Public\Model\StatsGetResponse200::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Public\Model\StatsGetResponse200::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Public\Model\StatsGetResponse200();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('total_virtual_machines_launched', $data)) {
-                $object->setTotalVirtualMachinesLaunched($data['total_virtual_machines_launched']);
-                unset($data['total_virtual_machines_launched']);
-            }
-            if (\array_key_exists('total_virtual_machines_launched_today', $data)) {
-                $object->setTotalVirtualMachinesLaunchedToday($data['total_virtual_machines_launched_today']);
-                unset($data['total_virtual_machines_launched_today']);
-            }
-            if (\array_key_exists('total_memory', $data)) {
-                $object->setTotalMemory($data['total_memory']);
-                unset($data['total_memory']);
-            }
-            if (\array_key_exists('total_cpu_cores', $data)) {
-                $object->setTotalCpuCores($data['total_cpu_cores']);
-                unset($data['total_cpu_cores']);
-            }
-            if (\array_key_exists('total_block_storage', $data)) {
-                $object->setTotalBlockStorage($data['total_block_storage']);
-                unset($data['total_block_storage']);
-            }
-            if (\array_key_exists('total_organizations', $data)) {
-                $object->setTotalOrganizations($data['total_organizations']);
-                unset($data['total_organizations']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            $data['total_virtual_machines_launched'] = $object->getTotalVirtualMachinesLaunched();
-            $data['total_virtual_machines_launched_today'] = $object->getTotalVirtualMachinesLaunchedToday();
-            $data['total_memory'] = $object->getTotalMemory();
-            $data['total_cpu_cores'] = $object->getTotalCpuCores();
-            $data['total_block_storage'] = $object->getTotalBlockStorage();
-            $data['total_organizations'] = $object->getTotalOrganizations();
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Public\Model\StatsGetResponse200::class => false];
-        }
+        return $type === \KatapultAPI\Public\Model\StatsGetResponse200::class;
     }
-} else {
-    class StatsGetResponse200Normalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Public\Model\StatsGetResponse200::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Public\Model\StatsGetResponse200::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Public\Model\StatsGetResponse200::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Public\Model\StatsGetResponse200();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('total_virtual_machines_launched', $data)) {
-                $object->setTotalVirtualMachinesLaunched($data['total_virtual_machines_launched']);
-                unset($data['total_virtual_machines_launched']);
-            }
-            if (\array_key_exists('total_virtual_machines_launched_today', $data)) {
-                $object->setTotalVirtualMachinesLaunchedToday($data['total_virtual_machines_launched_today']);
-                unset($data['total_virtual_machines_launched_today']);
-            }
-            if (\array_key_exists('total_memory', $data)) {
-                $object->setTotalMemory($data['total_memory']);
-                unset($data['total_memory']);
-            }
-            if (\array_key_exists('total_cpu_cores', $data)) {
-                $object->setTotalCpuCores($data['total_cpu_cores']);
-                unset($data['total_cpu_cores']);
-            }
-            if (\array_key_exists('total_block_storage', $data)) {
-                $object->setTotalBlockStorage($data['total_block_storage']);
-                unset($data['total_block_storage']);
-            }
-            if (\array_key_exists('total_organizations', $data)) {
-                $object->setTotalOrganizations($data['total_organizations']);
-                unset($data['total_organizations']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Public\Model\StatsGetResponse200();
+        if (null === $data || false === \is_array($data)) {
             return $object;
         }
-
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            $data['total_virtual_machines_launched'] = $object->getTotalVirtualMachinesLaunched();
-            $data['total_virtual_machines_launched_today'] = $object->getTotalVirtualMachinesLaunchedToday();
-            $data['total_memory'] = $object->getTotalMemory();
-            $data['total_cpu_cores'] = $object->getTotalCpuCores();
-            $data['total_block_storage'] = $object->getTotalBlockStorage();
-            $data['total_organizations'] = $object->getTotalOrganizations();
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('total_virtual_machines_launched', $data)) {
+            $object->totalVirtualMachinesLaunched = $data['total_virtual_machines_launched'];
+            unset($data['total_virtual_machines_launched']);
+        }
+        if (\array_key_exists('total_virtual_machines_launched_today', $data)) {
+            $object->totalVirtualMachinesLaunchedToday = $data['total_virtual_machines_launched_today'];
+            unset($data['total_virtual_machines_launched_today']);
+        }
+        if (\array_key_exists('total_memory', $data)) {
+            $object->totalMemory = $data['total_memory'];
+            unset($data['total_memory']);
+        }
+        if (\array_key_exists('total_cpu_cores', $data)) {
+            $object->totalCpuCores = $data['total_cpu_cores'];
+            unset($data['total_cpu_cores']);
+        }
+        if (\array_key_exists('total_block_storage', $data)) {
+            $object->totalBlockStorage = $data['total_block_storage'];
+            unset($data['total_block_storage']);
+        }
+        if (\array_key_exists('total_organizations', $data)) {
+            $object->totalOrganizations = $data['total_organizations'];
+            unset($data['total_organizations']);
+        }
+        foreach ($data as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value;
             }
-
-            return $data;
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Public\Model\StatsGetResponse200::class => false];
+        return $object;
+    }
+
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (!array_key_exists('totalVirtualMachinesLaunched', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\KatapultAPI\Public\Model\StatsGetResponse200::class, 'totalVirtualMachinesLaunched');
         }
+        $dataArray['total_virtual_machines_launched'] = $data->totalVirtualMachinesLaunched;
+        if (!array_key_exists('totalVirtualMachinesLaunchedToday', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\KatapultAPI\Public\Model\StatsGetResponse200::class, 'totalVirtualMachinesLaunchedToday');
+        }
+        $dataArray['total_virtual_machines_launched_today'] = $data->totalVirtualMachinesLaunchedToday;
+        if (!array_key_exists('totalMemory', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\KatapultAPI\Public\Model\StatsGetResponse200::class, 'totalMemory');
+        }
+        $dataArray['total_memory'] = $data->totalMemory;
+        if (!array_key_exists('totalCpuCores', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\KatapultAPI\Public\Model\StatsGetResponse200::class, 'totalCpuCores');
+        }
+        $dataArray['total_cpu_cores'] = $data->totalCpuCores;
+        if (!array_key_exists('totalBlockStorage', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\KatapultAPI\Public\Model\StatsGetResponse200::class, 'totalBlockStorage');
+        }
+        $dataArray['total_block_storage'] = $data->totalBlockStorage;
+        if (!array_key_exists('totalOrganizations', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\KatapultAPI\Public\Model\StatsGetResponse200::class, 'totalOrganizations');
+        }
+        $dataArray['total_organizations'] = $data->totalOrganizations;
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value;
+            }
+        }
+
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Public\Model\StatsGetResponse200::class => false];
     }
 }

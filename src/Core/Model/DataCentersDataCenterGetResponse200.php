@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DataCentersDataCenterGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DataCentersDataCenterGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public GetDataCenter200ResponseDataCenter $dataCenter;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var GetDataCenter200ResponseDataCenter
-     */
-    protected $dataCenter;
-
-    public function getDataCenter(): GetDataCenter200ResponseDataCenter
-    {
-        return $this->dataCenter;
-    }
-
-    public function setDataCenter(GetDataCenter200ResponseDataCenter $dataCenter): self
-    {
-        $this->initialized['dataCenter'] = true;
-        $this->dataCenter = $dataCenter;
-
-        return $this;
+        return ['dataCenter' => 'data_center'];
     }
 }

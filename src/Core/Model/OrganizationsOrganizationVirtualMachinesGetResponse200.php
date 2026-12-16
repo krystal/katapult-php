@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationVirtualMachinesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OrganizationsOrganizationVirtualMachinesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * @var list<GetOrganizationVirtualMachines200ResponseVirtualMachines>
      */
-    protected $virtualMachines;
+    public array $virtualMachines;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * @return list<GetOrganizationVirtualMachines200ResponseVirtualMachines>
-     */
-    public function getVirtualMachines(): array
-    {
-        return $this->virtualMachines;
-    }
-
-    /**
-     * @param list<GetOrganizationVirtualMachines200ResponseVirtualMachines> $virtualMachines
-     */
-    public function setVirtualMachines(array $virtualMachines): self
-    {
-        $this->initialized['virtualMachines'] = true;
-        $this->virtualMachines = $virtualMachines;
-
-        return $this;
+        return ['pagination' => 'pagination', 'virtualMachines' => 'virtual_machines'];
     }
 }

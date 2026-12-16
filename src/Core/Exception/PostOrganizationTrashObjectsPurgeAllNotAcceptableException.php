@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PostOrganizationTrashObjectsPurgeAllNotAcceptableException extends NotAcceptableException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseTaskQueueingErrorResponse
-     */
-    private $responseTaskQueueingErrorResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseTaskQueueingErrorResponse $responseTaskQueueingErrorResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseTaskQueueingErrorResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseTaskQueueingErrorResponse $responseTaskQueueingErrorResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('This error means that a background task that was needed to complete your request could not be queued');
-        $this->responseTaskQueueingErrorResponse = $responseTaskQueueingErrorResponse;
-        $this->response = $response;
     }
 
     public function getResponseTaskQueueingErrorResponse(): \KatapultAPI\Core\Model\ResponseTaskQueueingErrorResponse
@@ -33,7 +30,7 @@ class PostOrganizationTrashObjectsPurgeAllNotAcceptableException extends NotAcce
         return $this->responseTaskQueueingErrorResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

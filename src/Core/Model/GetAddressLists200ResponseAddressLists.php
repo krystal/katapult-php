@@ -10,82 +10,24 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetAddressLists200ResponseAddressLists extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GetAddressLists200ResponseAddressLists implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * Name of the address list.
-     *
-     * @var string
-     */
-    protected $name;
-    /**
-     * Whether the address list is global or not.
-     *
-     * @var bool
-     */
-    protected $global;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public string $id;
     /**
      * Name of the address list.
      */
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    /**
-     * Name of the address list.
-     */
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
+    public string $name;
     /**
      * Whether the address list is global or not.
      */
-    public function getGlobal(): bool
-    {
-        return $this->global;
-    }
+    public bool $global;
 
-    /**
-     * Whether the address list is global or not.
-     */
-    public function setGlobal(bool $global): self
+    public function definedProperties(): array
     {
-        $this->initialized['global'] = true;
-        $this->global = $global;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'global' => 'global'];
     }
 }

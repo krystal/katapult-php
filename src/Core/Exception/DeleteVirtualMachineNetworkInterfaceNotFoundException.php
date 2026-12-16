@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class DeleteVirtualMachineNetworkInterfaceNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceNotFoundResponse
-     */
-    private $responseVirtualMachineNetworkInterfaceNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceNotFoundResponse $responseVirtualMachineNetworkInterfaceNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceNotFoundResponse $responseVirtualMachineNetworkInterfaceNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No network interface was found matching any of the criteria provided in the arguments');
-        $this->responseVirtualMachineNetworkInterfaceNotFoundResponse = $responseVirtualMachineNetworkInterfaceNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseVirtualMachineNetworkInterfaceNotFoundResponse(): \KatapultAPI\Core\Model\ResponseVirtualMachineNetworkInterfaceNotFoundResponse
@@ -33,7 +30,7 @@ class DeleteVirtualMachineNetworkInterfaceNotFoundException extends NotFoundExce
         return $this->responseVirtualMachineNetworkInterfaceNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,303 +20,161 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class PatchDisk200ResponseDiskNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class PatchDisk200ResponseDiskNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\PatchDisk200ResponseDisk();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('size_in_gb', $data)) {
-                $object->setSizeInGb($data['size_in_gb']);
-                unset($data['size_in_gb']);
-            }
-            if (\array_key_exists('wwn', $data)) {
-                $object->setWwn($data['wwn']);
-                unset($data['wwn']);
-            }
-            if (\array_key_exists('state', $data)) {
-                $object->setState($data['state']);
-                unset($data['state']);
-            }
-            if (\array_key_exists('created_at', $data)) {
-                $object->setCreatedAt($data['created_at']);
-                unset($data['created_at']);
-            }
-            if (\array_key_exists('storage_speed', $data)) {
-                $object->setStorageSpeed($data['storage_speed']);
-                unset($data['storage_speed']);
-            }
-            if (\array_key_exists('io_profile', $data) && $data['io_profile'] !== null) {
-                $object->setIoProfile($this->denormalizer->denormalize($data['io_profile'], \KatapultAPI\Core\Model\PatchDisk200ResponseDiskIoProfile::class, 'json', $context));
-                unset($data['io_profile']);
-            } elseif (\array_key_exists('io_profile', $data) && $data['io_profile'] === null) {
-                $object->setIoProfile(null);
-            }
-            if (\array_key_exists('bus_type', $data) && $data['bus_type'] !== null) {
-                $object->setBusType($data['bus_type']);
-                unset($data['bus_type']);
-            } elseif (\array_key_exists('bus_type', $data) && $data['bus_type'] === null) {
-                $object->setBusType(null);
-            }
-            if (\array_key_exists('data_center', $data)) {
-                $object->setDataCenter($this->denormalizer->denormalize($data['data_center'], \KatapultAPI\Core\Model\PatchDiskPartDataCenter::class, 'json', $context));
-                unset($data['data_center']);
-            }
-            if (\array_key_exists('virtual_machine_disk', $data) && $data['virtual_machine_disk'] !== null) {
-                $object->setVirtualMachineDisk($this->denormalizer->denormalize($data['virtual_machine_disk'], \KatapultAPI\Core\Model\PatchDisk200ResponseDiskVirtualMachineDisk::class, 'json', $context));
-                unset($data['virtual_machine_disk']);
-            } elseif (\array_key_exists('virtual_machine_disk', $data) && $data['virtual_machine_disk'] === null) {
-                $object->setVirtualMachineDisk(null);
-            }
-            if (\array_key_exists('installation', $data) && $data['installation'] !== null) {
-                $object->setInstallation($this->denormalizer->denormalize($data['installation'], \KatapultAPI\Core\Model\PatchDisk200ResponseDiskInstallation::class, 'json', $context));
-                unset($data['installation']);
-            } elseif (\array_key_exists('installation', $data) && $data['installation'] === null) {
-                $object->setInstallation(null);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('sizeInGb') && null !== $object->getSizeInGb()) {
-                $data['size_in_gb'] = $object->getSizeInGb();
-            }
-            if ($object->isInitialized('wwn') && null !== $object->getWwn()) {
-                $data['wwn'] = $object->getWwn();
-            }
-            if ($object->isInitialized('state') && null !== $object->getState()) {
-                $data['state'] = $object->getState();
-            }
-            if ($object->isInitialized('createdAt') && null !== $object->getCreatedAt()) {
-                $data['created_at'] = $object->getCreatedAt();
-            }
-            if ($object->isInitialized('storageSpeed') && null !== $object->getStorageSpeed()) {
-                $data['storage_speed'] = $object->getStorageSpeed();
-            }
-            if ($object->isInitialized('ioProfile') && null !== $object->getIoProfile()) {
-                $data['io_profile'] = $this->normalizer->normalize($object->getIoProfile(), 'json', $context);
-            }
-            if ($object->isInitialized('busType') && null !== $object->getBusType()) {
-                $data['bus_type'] = $object->getBusType();
-            }
-            if ($object->isInitialized('dataCenter') && null !== $object->getDataCenter()) {
-                $data['data_center'] = $this->normalizer->normalize($object->getDataCenter(), 'json', $context);
-            }
-            if ($object->isInitialized('virtualMachineDisk') && null !== $object->getVirtualMachineDisk()) {
-                $data['virtual_machine_disk'] = $this->normalizer->normalize($object->getVirtualMachineDisk(), 'json', $context);
-            }
-            if ($object->isInitialized('installation') && null !== $object->getInstallation()) {
-                $data['installation'] = $this->normalizer->normalize($object->getInstallation(), 'json', $context);
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class;
     }
-} else {
-    class PatchDisk200ResponseDiskNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\PatchDisk200ResponseDisk();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\PatchDisk200ResponseDisk();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
+            unset($data['id']);
+        }
+        if (\array_key_exists('name', $data)) {
+            $object->name = $data['name'];
+            unset($data['name']);
+        }
+        if (\array_key_exists('size_in_gb', $data)) {
+            $object->sizeInGb = $data['size_in_gb'];
+            unset($data['size_in_gb']);
+        }
+        if (\array_key_exists('wwn', $data)) {
+            $object->wwn = $data['wwn'];
+            unset($data['wwn']);
+        }
+        if (\array_key_exists('state', $data)) {
+            $object->state = $data['state'];
+            unset($data['state']);
+        }
+        if (\array_key_exists('created_at', $data)) {
+            $object->createdAt = $data['created_at'];
+            unset($data['created_at']);
+        }
+        if (\array_key_exists('storage_speed', $data)) {
+            $object->storageSpeed = $data['storage_speed'];
+            unset($data['storage_speed']);
+        }
+        if (\array_key_exists('io_profile', $data) && $data['io_profile'] !== null) {
+            $object->ioProfile = $this->denormalizer->denormalize($data['io_profile'], \KatapultAPI\Core\Model\DiskIOProfile::class, 'json', $context);
+            unset($data['io_profile']);
+        } elseif (\array_key_exists('io_profile', $data)) {
+            $object->ioProfile = null;
+            unset($data['io_profile']);
+        }
+        if (\array_key_exists('bus_type', $data) && $data['bus_type'] !== null) {
+            $object->busType = $data['bus_type'];
+            unset($data['bus_type']);
+        } elseif (\array_key_exists('bus_type', $data)) {
+            $object->busType = null;
+            unset($data['bus_type']);
+        }
+        if (\array_key_exists('data_center', $data)) {
+            $object->dataCenter = $this->denormalizer->denormalize($data['data_center'], \KatapultAPI\Core\Model\PatchDiskPartDataCenter::class, 'json', $context);
+            unset($data['data_center']);
+        }
+        if (\array_key_exists('virtual_machine_disk', $data) && $data['virtual_machine_disk'] !== null) {
+            $object->virtualMachineDisk = $this->denormalizer->denormalize($data['virtual_machine_disk'], \KatapultAPI\Core\Model\PatchDiskPartVirtualMachineDisk::class, 'json', $context);
+            unset($data['virtual_machine_disk']);
+        } elseif (\array_key_exists('virtual_machine_disk', $data)) {
+            $object->virtualMachineDisk = null;
+            unset($data['virtual_machine_disk']);
+        }
+        if (\array_key_exists('installation', $data) && $data['installation'] !== null) {
+            $object->installation = $this->denormalizer->denormalize($data['installation'], \KatapultAPI\Core\Model\DiskInstallation::class, 'json', $context);
+            unset($data['installation']);
+        } elseif (\array_key_exists('installation', $data)) {
+            $object->installation = null;
+            unset($data['installation']);
+        }
+        foreach ($data as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value;
             }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('size_in_gb', $data)) {
-                $object->setSizeInGb($data['size_in_gb']);
-                unset($data['size_in_gb']);
-            }
-            if (\array_key_exists('wwn', $data)) {
-                $object->setWwn($data['wwn']);
-                unset($data['wwn']);
-            }
-            if (\array_key_exists('state', $data)) {
-                $object->setState($data['state']);
-                unset($data['state']);
-            }
-            if (\array_key_exists('created_at', $data)) {
-                $object->setCreatedAt($data['created_at']);
-                unset($data['created_at']);
-            }
-            if (\array_key_exists('storage_speed', $data)) {
-                $object->setStorageSpeed($data['storage_speed']);
-                unset($data['storage_speed']);
-            }
-            if (\array_key_exists('io_profile', $data) && $data['io_profile'] !== null) {
-                $object->setIoProfile($this->denormalizer->denormalize($data['io_profile'], \KatapultAPI\Core\Model\PatchDisk200ResponseDiskIoProfile::class, 'json', $context));
-                unset($data['io_profile']);
-            } elseif (\array_key_exists('io_profile', $data) && $data['io_profile'] === null) {
-                $object->setIoProfile(null);
-            }
-            if (\array_key_exists('bus_type', $data) && $data['bus_type'] !== null) {
-                $object->setBusType($data['bus_type']);
-                unset($data['bus_type']);
-            } elseif (\array_key_exists('bus_type', $data) && $data['bus_type'] === null) {
-                $object->setBusType(null);
-            }
-            if (\array_key_exists('data_center', $data)) {
-                $object->setDataCenter($this->denormalizer->denormalize($data['data_center'], \KatapultAPI\Core\Model\PatchDiskPartDataCenter::class, 'json', $context));
-                unset($data['data_center']);
-            }
-            if (\array_key_exists('virtual_machine_disk', $data) && $data['virtual_machine_disk'] !== null) {
-                $object->setVirtualMachineDisk($this->denormalizer->denormalize($data['virtual_machine_disk'], \KatapultAPI\Core\Model\PatchDisk200ResponseDiskVirtualMachineDisk::class, 'json', $context));
-                unset($data['virtual_machine_disk']);
-            } elseif (\array_key_exists('virtual_machine_disk', $data) && $data['virtual_machine_disk'] === null) {
-                $object->setVirtualMachineDisk(null);
-            }
-            if (\array_key_exists('installation', $data) && $data['installation'] !== null) {
-                $object->setInstallation($this->denormalizer->denormalize($data['installation'], \KatapultAPI\Core\Model\PatchDisk200ResponseDiskInstallation::class, 'json', $context));
-                unset($data['installation']);
-            } elseif (\array_key_exists('installation', $data) && $data['installation'] === null) {
-                $object->setInstallation(null);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('sizeInGb') && null !== $object->getSizeInGb()) {
-                $data['size_in_gb'] = $object->getSizeInGb();
-            }
-            if ($object->isInitialized('wwn') && null !== $object->getWwn()) {
-                $data['wwn'] = $object->getWwn();
-            }
-            if ($object->isInitialized('state') && null !== $object->getState()) {
-                $data['state'] = $object->getState();
-            }
-            if ($object->isInitialized('createdAt') && null !== $object->getCreatedAt()) {
-                $data['created_at'] = $object->getCreatedAt();
-            }
-            if ($object->isInitialized('storageSpeed') && null !== $object->getStorageSpeed()) {
-                $data['storage_speed'] = $object->getStorageSpeed();
-            }
-            if ($object->isInitialized('ioProfile') && null !== $object->getIoProfile()) {
-                $data['io_profile'] = $this->normalizer->normalize($object->getIoProfile(), 'json', $context);
-            }
-            if ($object->isInitialized('busType') && null !== $object->getBusType()) {
-                $data['bus_type'] = $object->getBusType();
-            }
-            if ($object->isInitialized('dataCenter') && null !== $object->getDataCenter()) {
-                $data['data_center'] = $this->normalizer->normalize($object->getDataCenter(), 'json', $context);
-            }
-            if ($object->isInitialized('virtualMachineDisk') && null !== $object->getVirtualMachineDisk()) {
-                $data['virtual_machine_disk'] = $this->normalizer->normalize($object->getVirtualMachineDisk(), 'json', $context);
-            }
-            if ($object->isInitialized('installation') && null !== $object->getInstallation()) {
-                $data['installation'] = $this->normalizer->normalize($object->getInstallation(), 'json', $context);
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
+            $dataArray['id'] = $data->id;
+        }
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['name'] = $data->name;
+        }
+        if (array_key_exists('sizeInGb', get_object_vars($data)) && null !== ($data->sizeInGb ?? null)) {
+            $dataArray['size_in_gb'] = $data->sizeInGb;
+        }
+        if (array_key_exists('wwn', get_object_vars($data)) && null !== ($data->wwn ?? null)) {
+            $dataArray['wwn'] = $data->wwn;
+        }
+        if (array_key_exists('state', get_object_vars($data)) && null !== ($data->state ?? null)) {
+            $dataArray['state'] = $data->state;
+        }
+        if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
+            $dataArray['created_at'] = $data->createdAt;
+        }
+        if (array_key_exists('storageSpeed', get_object_vars($data)) && null !== ($data->storageSpeed ?? null)) {
+            $dataArray['storage_speed'] = $data->storageSpeed;
+        }
+        if (array_key_exists('ioProfile', get_object_vars($data)) && null !== ($data->ioProfile ?? null)) {
+            $normalized = $this->normalizer->normalize($data->ioProfile, 'json', $context);
+            $dataArray['io_profile'] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+        }
+        if (array_key_exists('busType', get_object_vars($data)) && null !== ($data->busType ?? null)) {
+            $dataArray['bus_type'] = $data->busType;
+        }
+        if (array_key_exists('dataCenter', get_object_vars($data)) && null !== ($data->dataCenter ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->dataCenter, 'json', $context);
+            $dataArray['data_center'] = \is_iterable($normalized_1) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        if (array_key_exists('virtualMachineDisk', get_object_vars($data)) && null !== ($data->virtualMachineDisk ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->virtualMachineDisk, 'json', $context);
+            $dataArray['virtual_machine_disk'] = \is_iterable($normalized_2) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        if (array_key_exists('installation', get_object_vars($data)) && null !== ($data->installation ?? null)) {
+            $normalized_3 = $this->normalizer->normalize($data->installation, 'json', $context);
+            $dataArray['installation'] = \is_iterable($normalized_3) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_3) : $normalized_3;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\PatchDisk200ResponseDisk::class => false];
     }
 }

@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationTagsPostResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationsOrganizationTagsPostResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The newly created tag.
-     *
-     * @var OrganizationsOrganizationTagsPostResponse200Tag
-     */
-    protected $tag;
-
+    use AdditionalAndPatternProperties;
     /**
      * The newly created tag.
      */
-    public function getTag(): OrganizationsOrganizationTagsPostResponse200Tag
-    {
-        return $this->tag;
-    }
+    public Tag $tag;
 
-    /**
-     * The newly created tag.
-     */
-    public function setTag(OrganizationsOrganizationTagsPostResponse200Tag $tag): self
+    public function definedProperties(): array
     {
-        $this->initialized['tag'] = true;
-        $this->tag = $tag;
-
-        return $this;
+        return ['tag' => 'tag'];
     }
 }

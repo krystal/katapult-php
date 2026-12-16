@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class IpAddressesIpAddressUnallocatePostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class IpAddressesIpAddressUnallocatePostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'ip_address[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var IPAddressLookup
-     */
-    protected $ipAddress;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'ip_address[]' params are mutually exclusive, only one can be provided.
      */
-    public function getIpAddress(): IPAddressLookup
-    {
-        return $this->ipAddress;
-    }
+    public IPAddressLookup $ipAddress;
 
-    /**
-     * All 'ip_address[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setIpAddress(IPAddressLookup $ipAddress): self
+    public function definedProperties(): array
     {
-        $this->initialized['ipAddress'] = true;
-        $this->ipAddress = $ipAddress;
-
-        return $this;
+        return ['ipAddress' => 'ip_address'];
     }
 }

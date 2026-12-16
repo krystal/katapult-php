@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationSshKeysGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OrganizationsOrganizationSshKeysGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * @var list<AuthSSHKey>
      */
-    protected $sshKeys;
+    public array $sshKeys;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * @return list<AuthSSHKey>
-     */
-    public function getSshKeys(): array
-    {
-        return $this->sshKeys;
-    }
-
-    /**
-     * @param list<AuthSSHKey> $sshKeys
-     */
-    public function setSshKeys(array $sshKeys): self
-    {
-        $this->initialized['sshKeys'] = true;
-        $this->sshKeys = $sshKeys;
-
-        return $this;
+        return ['pagination' => 'pagination', 'sshKeys' => 'ssh_keys'];
     }
 }

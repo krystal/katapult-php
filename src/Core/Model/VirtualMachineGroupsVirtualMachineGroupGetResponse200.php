@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachineGroupsVirtualMachineGroupGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachineGroupsVirtualMachineGroupGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The virtual machine group details.
-     *
-     * @var VirtualMachineGroupsVirtualMachineGroupGetResponse200VirtualMachineGroup
-     */
-    protected $virtualMachineGroup;
-
+    use AdditionalAndPatternProperties;
     /**
      * The virtual machine group details.
      */
-    public function getVirtualMachineGroup(): VirtualMachineGroupsVirtualMachineGroupGetResponse200VirtualMachineGroup
-    {
-        return $this->virtualMachineGroup;
-    }
+    public VirtualMachineGroup $virtualMachineGroup;
 
-    /**
-     * The virtual machine group details.
-     */
-    public function setVirtualMachineGroup(VirtualMachineGroupsVirtualMachineGroupGetResponse200VirtualMachineGroup $virtualMachineGroup): self
+    public function definedProperties(): array
     {
-        $this->initialized['virtualMachineGroup'] = true;
-        $this->virtualMachineGroup = $virtualMachineGroup;
-
-        return $this;
+        return ['virtualMachineGroup' => 'virtual_machine_group'];
     }
 }

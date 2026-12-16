@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetOrganizationManagedBadRequestException extends BadRequestException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response
-     */
-    private $responseAPIAuthenticator400Response;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response $responseAPIAuthenticator400Response, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response $responseAPIAuthenticator400Response,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No API token was provided in the Authorization header. Ensure a token is provided prefixed with Bearer');
-        $this->responseAPIAuthenticator400Response = $responseAPIAuthenticator400Response;
-        $this->response = $response;
     }
 
     public function getResponseAPIAuthenticator400Response(): \KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response
@@ -33,7 +30,7 @@ class GetOrganizationManagedBadRequestException extends BadRequestException
         return $this->responseAPIAuthenticator400Response;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

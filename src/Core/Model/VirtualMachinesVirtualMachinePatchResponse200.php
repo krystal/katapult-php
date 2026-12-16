@@ -10,63 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinesVirtualMachinePatchResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class VirtualMachinesVirtualMachinePatchResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * The newly updated virtual machine.
-     *
-     * @var VirtualMachinesVirtualMachinePatchResponse200VirtualMachine
      */
-    protected $virtualMachine;
+    public PatchVirtualMachine200ResponseVirtualMachine $virtualMachine;
     /**
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    /**
-     * The newly updated virtual machine.
-     */
-    public function getVirtualMachine(): VirtualMachinesVirtualMachinePatchResponse200VirtualMachine
+    public function definedProperties(): array
     {
-        return $this->virtualMachine;
-    }
-
-    /**
-     * The newly updated virtual machine.
-     */
-    public function setVirtualMachine(VirtualMachinesVirtualMachinePatchResponse200VirtualMachine $virtualMachine): self
-    {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
-    }
-
-    /**
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['virtualMachine' => 'virtual_machine', 'annotations' => 'annotations'];
     }
 }

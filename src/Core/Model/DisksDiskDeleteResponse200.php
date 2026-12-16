@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DisksDiskDeleteResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DisksDiskDeleteResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The disk that has been move to the trash.
-     *
-     * @var DisksDiskDeleteResponse200Disk
-     */
-    protected $disk;
-    /**
-     * @var TrashObject
-     */
-    protected $trashObject;
-
+    use AdditionalAndPatternProperties;
     /**
      * The disk that has been move to the trash.
      */
-    public function getDisk(): DisksDiskDeleteResponse200Disk
+    public DeleteDisk200ResponseDisk $disk;
+    public TrashObject $trashObject;
+
+    public function definedProperties(): array
     {
-        return $this->disk;
-    }
-
-    /**
-     * The disk that has been move to the trash.
-     */
-    public function setDisk(DisksDiskDeleteResponse200Disk $disk): self
-    {
-        $this->initialized['disk'] = true;
-        $this->disk = $disk;
-
-        return $this;
-    }
-
-    public function getTrashObject(): TrashObject
-    {
-        return $this->trashObject;
-    }
-
-    public function setTrashObject(TrashObject $trashObject): self
-    {
-        $this->initialized['trashObject'] = true;
-        $this->trashObject = $trashObject;
-
-        return $this;
+        return ['disk' => 'disk', 'trashObject' => 'trash_object'];
     }
 }

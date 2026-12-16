@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class InvalidSpecXML extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class InvalidSpecXML implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * A textual description of the errors with the provided XML.
-     *
-     * @var string
-     */
-    protected $errors;
-
+    use AdditionalAndPatternProperties;
     /**
      * A textual description of the errors with the provided XML.
      */
-    public function getErrors(): string
-    {
-        return $this->errors;
-    }
+    public string $errors;
 
-    /**
-     * A textual description of the errors with the provided XML.
-     */
-    public function setErrors(string $errors): self
+    public function definedProperties(): array
     {
-        $this->initialized['errors'] = true;
-        $this->errors = $errors;
-
-        return $this;
+        return ['errors' => 'errors'];
     }
 }

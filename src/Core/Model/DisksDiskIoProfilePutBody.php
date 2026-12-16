@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DisksDiskIoProfilePutBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DisksDiskIoProfilePutBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var DiskLookup
-     */
-    protected $disk;
-    /**
-     * All 'io_profile[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var DiskIOProfileLookup
-     */
-    protected $ioProfile;
-
-    public function getDisk(): DiskLookup
-    {
-        return $this->disk;
-    }
-
-    public function setDisk(DiskLookup $disk): self
-    {
-        $this->initialized['disk'] = true;
-        $this->disk = $disk;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public DiskLookup $disk;
     /**
      * All 'io_profile[]' params are mutually exclusive, only one can be provided.
      */
-    public function getIoProfile(): DiskIOProfileLookup
-    {
-        return $this->ioProfile;
-    }
+    public DiskIOProfileLookup $ioProfile;
 
-    /**
-     * All 'io_profile[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setIoProfile(DiskIOProfileLookup $ioProfile): self
+    public function definedProperties(): array
     {
-        $this->initialized['ioProfile'] = true;
-        $this->ioProfile = $ioProfile;
-
-        return $this;
+        return ['disk' => 'disk', 'ioProfile' => 'io_profile'];
     }
 }

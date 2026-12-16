@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetVirtualMachinesBuildsVirtualMachineBuildNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseVirtualMachineBuildNotFoundResponse
-     */
-    private $responseVirtualMachineBuildNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseVirtualMachineBuildNotFoundResponse $responseVirtualMachineBuildNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseVirtualMachineBuildNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseVirtualMachineBuildNotFoundResponse $responseVirtualMachineBuildNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No build was found matching any of the criteria provided in the arguments');
-        $this->responseVirtualMachineBuildNotFoundResponse = $responseVirtualMachineBuildNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseVirtualMachineBuildNotFoundResponse(): \KatapultAPI\Core\Model\ResponseVirtualMachineBuildNotFoundResponse
@@ -33,7 +30,7 @@ class GetVirtualMachinesBuildsVirtualMachineBuildNotFoundException extends NotFo
         return $this->responseVirtualMachineBuildNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

@@ -15,31 +15,31 @@ class GetOrganizationApiTokens extends \KatapultAPI\Core\Runtime\Client\BaseEndp
     use \KatapultAPI\Core\Runtime\Client\EndpointTrait;
 
     /**
+     * List organization API tokens.
+     *
      * Returns a list of all API tokens for an organization
      * ## Scopes
      * - `api_tokens`
-     * - `api_tokens:read`.
-     *
+     * - `api_tokens:read`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      *
-     * @param array $queryParameters {
-     *
-     * @var string $organization[id] The organization to list API tokens for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     * @var string $organization[sub_domain] The organization to list API tokens for.
-     *
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     * @var array $annotations[][key] An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     * @var array $annotations[][value] An array of annotations to filter by.
-     *
-     * All `annotations[]` params should have the same amount of elements.
-     * @var int $page The page number to request. If not provided, the first page will be returned.
-     * @var int $per_page The number of items to return per page. If not provided, the default value will be used.
-     *          }
+     * @param array{
+     *    "organization[id]"?: string, //The organization to list API tokens for.
+     *                                 //
+     *                                 // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "organization[sub_domain]"?: string, //The organization to list API tokens for.
+     *                                         //
+     *                                         // All 'organization[]' params are mutually exclusive, only one can be provided.
+     *    "annotations[][key]"?: array, //An array of annotations to filter by.
+     *                                  //
+     *                                  // All `annotations[]` params should have the same amount of elements.
+     *    "annotations[][value]"?: array, //An array of annotations to filter by.
+     *                                    //
+     *                                    // All `annotations[]` params should have the same amount of elements.
+     *    "page"?: int, //The page number to request. If not provided, the first page will be returned.
+     *    "per_page"?: int, //The number of items to return per page. If not provided, the default value will be used.
+     * } $queryParameters
      */
     public function __construct(array $queryParameters = [])
     {
@@ -56,7 +56,7 @@ class GetOrganizationApiTokens extends \KatapultAPI\Core\Runtime\Client\BaseEndp
         return '/organizations/organization/api_tokens';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         return [[], null];
     }
@@ -82,41 +82,83 @@ class GetOrganizationApiTokens extends \KatapultAPI\Core\Runtime\Client\BaseEndp
         return $optionsResolver;
     }
 
+    protected function getQueryStyles(): array
+    {
+        return ['annotations[][ke' => ['style' => 'form', 'explode' => true, 'name' => 'annotations[][key]'], 'annotations[][valu' => ['style' => 'form', 'explode' => true, 'name' => 'annotations[][value]']];
+    }
+
     /**
-     * @return \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensGetResponse200|null
+     * @return \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensGetResponse200
      *
      * @throws \KatapultAPI\Core\Exception\GetOrganizationApiTokensBadRequestException
      * @throws \KatapultAPI\Core\Exception\GetOrganizationApiTokensForbiddenException
      * @throws \KatapultAPI\Core\Exception\GetOrganizationApiTokensNotFoundException
      * @throws \KatapultAPI\Core\Exception\GetOrganizationApiTokensTooManyRequestsException
      * @throws \KatapultAPI\Core\Exception\GetOrganizationApiTokensServiceUnavailableException
+     * @throws \KatapultAPI\Core\Exception\BadResponseException
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (200 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensGetResponse200', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (200 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensGetResponse200', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensBadRequestException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensBadRequestException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensForbiddenException($response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'unauthorized_network_for_api_token':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+                        case 'invalid_api_token':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidAPITokenSchema', 'json'), $response);
+                        case 'token_owner_suspended':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\TokenOwnerSuspendedSchema', 'json'), $response);
+                        case 'invalid_capabilities_token':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema', 'json'), $response);
+                        case 'scope_not_granted':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema', 'json'), $response);
+                        case 'organization_suspended':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationSuspendedSchema', 'json'), $response);
+                        case 'organization_not_activated':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationNotActivatedSchema', 'json'), $response);
+                        case 'permission_denied':
+                            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\PermissionDeniedSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (404 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensNotFoundException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse', 'json'), $response);
+        if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse', 'json'), $response);
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensTooManyRequestsException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensTooManyRequestsException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensServiceUnavailableException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\GetOrganizationApiTokensServiceUnavailableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
         }
+        throw new \KatapultAPI\Core\Exception\BadResponseException($status, $body, $response);
     }
 
     public function getAuthenticationScopes(): array
     {
-        return ['OAuth2', 'Authenticator'];
+        return [['OAuth2'], ['Authenticator']];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Lazy->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return \KatapultAPI\Core\Model\OrganizationsOrganizationApiTokensGetResponse200::class;
     }
 }

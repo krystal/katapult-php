@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class DeleteVirtualMachineNetworkInterfaceUnprocessableEntityException extends UnprocessableEntityException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseValidationErrorResponse
-     */
-    private $responseValidationErrorResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseValidationErrorResponse $responseValidationErrorResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseValidationErrorResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseValidationErrorResponse $responseValidationErrorResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('A validation error occurred with the object that was being created/updated/deleted');
-        $this->responseValidationErrorResponse = $responseValidationErrorResponse;
-        $this->response = $response;
     }
 
     public function getResponseValidationErrorResponse(): \KatapultAPI\Core\Model\ResponseValidationErrorResponse
@@ -33,7 +30,7 @@ class DeleteVirtualMachineNetworkInterfaceUnprocessableEntityException extends U
         return $this->responseValidationErrorResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

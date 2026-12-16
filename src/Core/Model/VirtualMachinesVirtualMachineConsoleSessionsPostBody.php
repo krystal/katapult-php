@@ -10,40 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinesVirtualMachineConsoleSessionsPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachinesVirtualMachineConsoleSessionsPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var VirtualMachineLookup
-     */
-    protected $virtualMachine;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
      */
-    public function getVirtualMachine(): VirtualMachineLookup
-    {
-        return $this->virtualMachine;
-    }
-
+    public VirtualMachineLookup $virtualMachine;
     /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
+     * The lowercase UUID of the Identity user the console session is for, when that is not the user creating it. The session is refused if Identity has no such user or the user is suspended, and any console opened from it closes if the user is later suspended or deleted.
      */
-    public function setVirtualMachine(VirtualMachineLookup $virtualMachine): self
-    {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
+    public string $userUuid;
 
-        return $this;
+    public function definedProperties(): array
+    {
+        return ['virtualMachine' => 'virtual_machine', 'userUuid' => 'user_uuid'];
     }
 }

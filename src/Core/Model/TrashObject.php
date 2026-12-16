@@ -10,83 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class TrashObject extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class TrashObject implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public int $keepUntil;
     /**
-     * @var array
+     * When the item becomes eligible for automatic purging under the current retention setting: the later of keep_until and the time it was trashed plus the retention period. Actual removal may be up to an hour later.
      */
-    protected $initialized = [];
+    public int $purgeAfter;
+    public string $objectId;
+    public string $objectType;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var int
-     */
-    protected $keepUntil;
-    /**
-     * @var string
-     */
-    protected $objectId;
-    /**
-     * @var string
-     */
-    protected $objectType;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getKeepUntil(): int
-    {
-        return $this->keepUntil;
-    }
-
-    public function setKeepUntil(int $keepUntil): self
-    {
-        $this->initialized['keepUntil'] = true;
-        $this->keepUntil = $keepUntil;
-
-        return $this;
-    }
-
-    public function getObjectId(): string
-    {
-        return $this->objectId;
-    }
-
-    public function setObjectId(string $objectId): self
-    {
-        $this->initialized['objectId'] = true;
-        $this->objectId = $objectId;
-
-        return $this;
-    }
-
-    public function getObjectType(): string
-    {
-        return $this->objectType;
-    }
-
-    public function setObjectType(string $objectType): self
-    {
-        $this->initialized['objectType'] = true;
-        $this->objectType = $objectType;
-
-        return $this;
+        return ['id' => 'id', 'keepUntil' => 'keep_until', 'purgeAfter' => 'purge_after', 'objectId' => 'object_id', 'objectType' => 'object_type'];
     }
 }

@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetDataCenterGpuTypesNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseDataCenterNotFoundResponse
-     */
-    private $responseDataCenterNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseDataCenterNotFoundResponse $responseDataCenterNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseDataCenterNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseDataCenterNotFoundResponse $responseDataCenterNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No data center was found matching any of the criteria provided in the arguments');
-        $this->responseDataCenterNotFoundResponse = $responseDataCenterNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseDataCenterNotFoundResponse(): \KatapultAPI\Core\Model\ResponseDataCenterNotFoundResponse
@@ -33,7 +30,7 @@ class GetDataCenterGpuTypesNotFoundException extends NotFoundException
         return $this->responseDataCenterNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

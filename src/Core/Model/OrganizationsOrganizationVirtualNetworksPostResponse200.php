@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationVirtualNetworksPostResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationsOrganizationVirtualNetworksPostResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The new virtual network details.
-     *
-     * @var OrganizationsOrganizationVirtualNetworksPostResponse200VirtualNetwork
-     */
-    protected $virtualNetwork;
-
+    use AdditionalAndPatternProperties;
     /**
      * The new virtual network details.
      */
-    public function getVirtualNetwork(): OrganizationsOrganizationVirtualNetworksPostResponse200VirtualNetwork
-    {
-        return $this->virtualNetwork;
-    }
+    public VirtualNetwork $virtualNetwork;
 
-    /**
-     * The new virtual network details.
-     */
-    public function setVirtualNetwork(OrganizationsOrganizationVirtualNetworksPostResponse200VirtualNetwork $virtualNetwork): self
+    public function definedProperties(): array
     {
-        $this->initialized['virtualNetwork'] = true;
-        $this->virtualNetwork = $virtualNetwork;
-
-        return $this;
+        return ['virtualNetwork' => 'virtual_network'];
     }
 }

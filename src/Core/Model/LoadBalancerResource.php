@@ -10,29 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class LoadBalancerResource extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class LoadBalancerResource implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * @var VirtualMachine|VirtualMachineGroup|Tag
      */
-    protected $initialized = [];
+    public $resources;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    protected $resources;
-
-    public function getResources()
-    {
-        return $this->resources;
-    }
-
-    public function setResources($resources): self
-    {
-        $this->initialized['resources'] = true;
-        $this->resources = $resources;
-
-        return $this;
+        return ['resources' => 'resources'];
     }
 }

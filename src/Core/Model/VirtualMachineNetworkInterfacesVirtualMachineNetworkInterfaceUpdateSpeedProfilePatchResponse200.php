@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The task responsible for updating the virtual machine network interface speed profile.
-     *
-     * @var VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200Task
-     */
-    protected $task;
-
+    use AdditionalAndPatternProperties;
     /**
      * The task responsible for updating the virtual machine network interface speed profile.
      */
-    public function getTask(): VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200Task
-    {
-        return $this->task;
-    }
+    public Task $task;
 
-    /**
-     * The task responsible for updating the virtual machine network interface speed profile.
-     */
-    public function setTask(VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchResponse200Task $task): self
+    public function definedProperties(): array
     {
-        $this->initialized['task'] = true;
-        $this->task = $task;
-
-        return $this;
+        return ['task' => 'task'];
     }
 }

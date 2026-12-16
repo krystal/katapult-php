@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationTrashObjectsGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OrganizationsOrganizationTrashObjectsGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The trash objects that belong to this organization.
      *
      * @var list<TrashObject>
      */
-    protected $trashObjects;
+    public array $trashObjects;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The trash objects that belong to this organization.
-     *
-     * @return list<TrashObject>
-     */
-    public function getTrashObjects(): array
-    {
-        return $this->trashObjects;
-    }
-
-    /**
-     * The trash objects that belong to this organization.
-     *
-     * @param list<TrashObject> $trashObjects
-     */
-    public function setTrashObjects(array $trashObjects): self
-    {
-        $this->initialized['trashObjects'] = true;
-        $this->trashObjects = $trashObjects;
-
-        return $this;
+        return ['pagination' => 'pagination', 'trashObjects' => 'trash_objects'];
     }
 }

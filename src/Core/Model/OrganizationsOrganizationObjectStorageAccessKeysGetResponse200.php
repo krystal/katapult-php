@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationObjectStorageAccessKeysGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OrganizationsOrganizationObjectStorageAccessKeysGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The object storage access keys for the organization.
      *
      * @var list<ObjectStorageAccessKey>
      */
-    protected $objectStorageAccessKeys;
+    public array $objectStorageAccessKeys;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The object storage access keys for the organization.
-     *
-     * @return list<ObjectStorageAccessKey>
-     */
-    public function getObjectStorageAccessKeys(): array
-    {
-        return $this->objectStorageAccessKeys;
-    }
-
-    /**
-     * The object storage access keys for the organization.
-     *
-     * @param list<ObjectStorageAccessKey> $objectStorageAccessKeys
-     */
-    public function setObjectStorageAccessKeys(array $objectStorageAccessKeys): self
-    {
-        $this->initialized['objectStorageAccessKeys'] = true;
-        $this->objectStorageAccessKeys = $objectStorageAccessKeys;
-
-        return $this;
+        return ['pagination' => 'pagination', 'objectStorageAccessKeys' => 'object_storage_access_keys'];
     }
 }

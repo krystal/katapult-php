@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OperatingSystemsGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OperatingSystemsGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The list of available operating systems.
      *
      * @var list<GetOperatingSystems200ResponseOperatingSystems>
      */
-    protected $operatingSystems;
+    public array $operatingSystems;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The list of available operating systems.
-     *
-     * @return list<GetOperatingSystems200ResponseOperatingSystems>
-     */
-    public function getOperatingSystems(): array
-    {
-        return $this->operatingSystems;
-    }
-
-    /**
-     * The list of available operating systems.
-     *
-     * @param list<GetOperatingSystems200ResponseOperatingSystems> $operatingSystems
-     */
-    public function setOperatingSystems(array $operatingSystems): self
-    {
-        $this->initialized['operatingSystems'] = true;
-        $this->operatingSystems = $operatingSystems;
-
-        return $this;
+        return ['pagination' => 'pagination', 'operatingSystems' => 'operating_systems'];
     }
 }

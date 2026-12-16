@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class FileStorageVolumesFileStorageVolumeDeleteBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class FileStorageVolumesFileStorageVolumeDeleteBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public FileStorageVolumeLookup $fileStorageVolume;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var FileStorageVolumeLookup
-     */
-    protected $fileStorageVolume;
-
-    public function getFileStorageVolume(): FileStorageVolumeLookup
-    {
-        return $this->fileStorageVolume;
-    }
-
-    public function setFileStorageVolume(FileStorageVolumeLookup $fileStorageVolume): self
-    {
-        $this->initialized['fileStorageVolume'] = true;
-        $this->fileStorageVolume = $fileStorageVolume;
-
-        return $this;
+        return ['fileStorageVolume' => 'file_storage_volume'];
     }
 }

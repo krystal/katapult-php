@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationIpAddressesPostResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationsOrganizationIpAddressesPostResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The newly allocated IP address.
-     *
-     * @var OrganizationsOrganizationIpAddressesPostResponse200IpAddress
-     */
-    protected $ipAddress;
-
+    use AdditionalAndPatternProperties;
     /**
      * The newly allocated IP address.
      */
-    public function getIpAddress(): OrganizationsOrganizationIpAddressesPostResponse200IpAddress
-    {
-        return $this->ipAddress;
-    }
+    public IPAddress $ipAddress;
 
-    /**
-     * The newly allocated IP address.
-     */
-    public function setIpAddress(OrganizationsOrganizationIpAddressesPostResponse200IpAddress $ipAddress): self
+    public function definedProperties(): array
     {
-        $this->initialized['ipAddress'] = true;
-        $this->ipAddress = $ipAddress;
-
-        return $this;
+        return ['ipAddress' => 'ip_address'];
     }
 }

@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class LoadBalancersLoadBalancerRulesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class LoadBalancersLoadBalancerRulesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The load balancer rules for this load balancer.
      *
      * @var list<GetLoadBalancerRules200ResponseLoadBalancerRules>
      */
-    protected $loadBalancerRules;
+    public array $loadBalancerRules;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The load balancer rules for this load balancer.
-     *
-     * @return list<GetLoadBalancerRules200ResponseLoadBalancerRules>
-     */
-    public function getLoadBalancerRules(): array
-    {
-        return $this->loadBalancerRules;
-    }
-
-    /**
-     * The load balancer rules for this load balancer.
-     *
-     * @param list<GetLoadBalancerRules200ResponseLoadBalancerRules> $loadBalancerRules
-     */
-    public function setLoadBalancerRules(array $loadBalancerRules): self
-    {
-        $this->initialized['loadBalancerRules'] = true;
-        $this->loadBalancerRules = $loadBalancerRules;
-
-        return $this;
+        return ['pagination' => 'pagination', 'loadBalancerRules' => 'load_balancer_rules'];
     }
 }

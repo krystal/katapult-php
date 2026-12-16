@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ObjectStorageObjectStorageClusterBucketsBucketRevokePresignedUrlsPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public ObjectStorageClusterLookup $objectStorageCluster;
+    public ObjectStorageBucketLookup $bucket;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var ObjectStorageClusterLookup
-     */
-    protected $objectStorageCluster;
-    /**
-     * @var ObjectStorageBucketLookup
-     */
-    protected $bucket;
-
-    public function getObjectStorageCluster(): ObjectStorageClusterLookup
-    {
-        return $this->objectStorageCluster;
-    }
-
-    public function setObjectStorageCluster(ObjectStorageClusterLookup $objectStorageCluster): self
-    {
-        $this->initialized['objectStorageCluster'] = true;
-        $this->objectStorageCluster = $objectStorageCluster;
-
-        return $this;
-    }
-
-    public function getBucket(): ObjectStorageBucketLookup
-    {
-        return $this->bucket;
-    }
-
-    public function setBucket(ObjectStorageBucketLookup $bucket): self
-    {
-        $this->initialized['bucket'] = true;
-        $this->bucket = $bucket;
-
-        return $this;
+        return ['objectStorageCluster' => 'object_storage_cluster', 'bucket' => 'bucket'];
     }
 }

@@ -10,15 +10,10 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class AddressListsAddressListEntriesBulkPostResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class AddressListsAddressListEntriesBulkPostResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
 }

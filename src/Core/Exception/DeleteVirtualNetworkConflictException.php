@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class DeleteVirtualNetworkConflictException extends ConflictException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseDeletionRestrictedResponse
-     */
-    private $responseDeletionRestrictedResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseDeletionRestrictedResponse $responseDeletionRestrictedResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseDeletionRestrictedResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseDeletionRestrictedResponse $responseDeletionRestrictedResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('Object cannot be deleted');
-        $this->responseDeletionRestrictedResponse = $responseDeletionRestrictedResponse;
-        $this->response = $response;
     }
 
     public function getResponseDeletionRestrictedResponse(): \KatapultAPI\Core\Model\ResponseDeletionRestrictedResponse
@@ -33,7 +30,7 @@ class DeleteVirtualNetworkConflictException extends ConflictException
         return $this->responseDeletionRestrictedResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

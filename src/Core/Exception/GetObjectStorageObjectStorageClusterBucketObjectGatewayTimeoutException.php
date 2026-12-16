@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetObjectStorageObjectStorageClusterBucketObjectGatewayTimeoutException extends GatewayTimeoutException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseNetworkErrorResponse
-     */
-    private $responseNetworkErrorResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseNetworkErrorResponse $responseNetworkErrorResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseNetworkErrorResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseNetworkErrorResponse $responseNetworkErrorResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('A network error occurred while performing the action. Please try again.');
-        $this->responseNetworkErrorResponse = $responseNetworkErrorResponse;
-        $this->response = $response;
     }
 
     public function getResponseNetworkErrorResponse(): \KatapultAPI\Core\Model\ResponseNetworkErrorResponse
@@ -33,7 +30,7 @@ class GetObjectStorageObjectStorageClusterBucketObjectGatewayTimeoutException ex
         return $this->responseNetworkErrorResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

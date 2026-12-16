@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PostDiskUnassignUnprocessableEntityException extends UnprocessableEntityException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseUnableToUnassignResponse
-     */
-    private $responseUnableToUnassignResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseUnableToUnassignResponse $responseUnableToUnassignResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseUnableToUnassignResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseUnableToUnassignResponse $responseUnableToUnassignResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('The disk can not be unassigned from the virtual machine.');
-        $this->responseUnableToUnassignResponse = $responseUnableToUnassignResponse;
-        $this->response = $response;
     }
 
     public function getResponseUnableToUnassignResponse(): \KatapultAPI\Core\Model\ResponseUnableToUnassignResponse
@@ -33,7 +30,7 @@ class PostDiskUnassignUnprocessableEntityException extends UnprocessableEntityEx
         return $this->responseUnableToUnassignResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

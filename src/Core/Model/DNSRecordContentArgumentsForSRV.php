@@ -10,66 +10,18 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DNSRecordContentArgumentsForSRV extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DNSRecordContentArgumentsForSRV implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $weight;
+    public string $port;
+    public string $target;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $weight;
-    /**
-     * @var string
-     */
-    protected $port;
-    /**
-     * @var string
-     */
-    protected $target;
-
-    public function getWeight(): string
-    {
-        return $this->weight;
-    }
-
-    public function setWeight(string $weight): self
-    {
-        $this->initialized['weight'] = true;
-        $this->weight = $weight;
-
-        return $this;
-    }
-
-    public function getPort(): string
-    {
-        return $this->port;
-    }
-
-    public function setPort(string $port): self
-    {
-        $this->initialized['port'] = true;
-        $this->port = $port;
-
-        return $this;
-    }
-
-    public function getTarget(): string
-    {
-        return $this->target;
-    }
-
-    public function setTarget(string $target): self
-    {
-        $this->initialized['target'] = true;
-        $this->target = $target;
-
-        return $this;
+        return ['weight' => 'weight', 'port' => 'port', 'target' => 'target'];
     }
 }

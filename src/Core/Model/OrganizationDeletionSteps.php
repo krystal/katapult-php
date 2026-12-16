@@ -10,270 +10,32 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationDeletionSteps extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationDeletionSteps implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public OrganizationDeletionStep $billingEventsProcessed;
+    public OrganizationDeletionStep $managedOrganizations;
+    public OrganizationDeletionStep $virtualMachines;
+    public OrganizationDeletionStep $disks;
+    public OrganizationDeletionStep $fileStorageVolumes;
+    public OrganizationDeletionStep $diskBackupPolicies;
+    public OrganizationDeletionStep $isos;
+    public OrganizationDeletionStep $diskTemplates;
+    public OrganizationDeletionStep $loadBalancers;
+    public OrganizationDeletionStep $dnsZones;
+    public OrganizationDeletionStep $emptyTrash;
+    public OrganizationDeletionStep $virtualNetworks;
+    public OrganizationDeletionStep $ipAddresses;
+    public OrganizationDeletionStep $objectStorage;
+    public OrganizationDeletionStep $containerRegistry;
+    public OrganizationDeletionStep $ensureZeroBalance;
+    public OrganizationDeletionStep $ensureNoOutstandingInvoices;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $managedOrganizations;
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $virtualMachines;
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $disks;
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $fileStorageVolumes;
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $diskBackupPolicies;
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $isos;
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $diskTemplates;
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $loadBalancers;
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $dnsZones;
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $emptyTrash;
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $virtualNetworks;
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $ipAddresses;
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $objectStorage;
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $ensureZeroBalance;
-    /**
-     * @var OrganizationDeletionStep
-     */
-    protected $ensureNoOutstandingInvoices;
-
-    public function getManagedOrganizations(): OrganizationDeletionStep
-    {
-        return $this->managedOrganizations;
-    }
-
-    public function setManagedOrganizations(OrganizationDeletionStep $managedOrganizations): self
-    {
-        $this->initialized['managedOrganizations'] = true;
-        $this->managedOrganizations = $managedOrganizations;
-
-        return $this;
-    }
-
-    public function getVirtualMachines(): OrganizationDeletionStep
-    {
-        return $this->virtualMachines;
-    }
-
-    public function setVirtualMachines(OrganizationDeletionStep $virtualMachines): self
-    {
-        $this->initialized['virtualMachines'] = true;
-        $this->virtualMachines = $virtualMachines;
-
-        return $this;
-    }
-
-    public function getDisks(): OrganizationDeletionStep
-    {
-        return $this->disks;
-    }
-
-    public function setDisks(OrganizationDeletionStep $disks): self
-    {
-        $this->initialized['disks'] = true;
-        $this->disks = $disks;
-
-        return $this;
-    }
-
-    public function getFileStorageVolumes(): OrganizationDeletionStep
-    {
-        return $this->fileStorageVolumes;
-    }
-
-    public function setFileStorageVolumes(OrganizationDeletionStep $fileStorageVolumes): self
-    {
-        $this->initialized['fileStorageVolumes'] = true;
-        $this->fileStorageVolumes = $fileStorageVolumes;
-
-        return $this;
-    }
-
-    public function getDiskBackupPolicies(): OrganizationDeletionStep
-    {
-        return $this->diskBackupPolicies;
-    }
-
-    public function setDiskBackupPolicies(OrganizationDeletionStep $diskBackupPolicies): self
-    {
-        $this->initialized['diskBackupPolicies'] = true;
-        $this->diskBackupPolicies = $diskBackupPolicies;
-
-        return $this;
-    }
-
-    public function getIsos(): OrganizationDeletionStep
-    {
-        return $this->isos;
-    }
-
-    public function setIsos(OrganizationDeletionStep $isos): self
-    {
-        $this->initialized['isos'] = true;
-        $this->isos = $isos;
-
-        return $this;
-    }
-
-    public function getDiskTemplates(): OrganizationDeletionStep
-    {
-        return $this->diskTemplates;
-    }
-
-    public function setDiskTemplates(OrganizationDeletionStep $diskTemplates): self
-    {
-        $this->initialized['diskTemplates'] = true;
-        $this->diskTemplates = $diskTemplates;
-
-        return $this;
-    }
-
-    public function getLoadBalancers(): OrganizationDeletionStep
-    {
-        return $this->loadBalancers;
-    }
-
-    public function setLoadBalancers(OrganizationDeletionStep $loadBalancers): self
-    {
-        $this->initialized['loadBalancers'] = true;
-        $this->loadBalancers = $loadBalancers;
-
-        return $this;
-    }
-
-    public function getDnsZones(): OrganizationDeletionStep
-    {
-        return $this->dnsZones;
-    }
-
-    public function setDnsZones(OrganizationDeletionStep $dnsZones): self
-    {
-        $this->initialized['dnsZones'] = true;
-        $this->dnsZones = $dnsZones;
-
-        return $this;
-    }
-
-    public function getEmptyTrash(): OrganizationDeletionStep
-    {
-        return $this->emptyTrash;
-    }
-
-    public function setEmptyTrash(OrganizationDeletionStep $emptyTrash): self
-    {
-        $this->initialized['emptyTrash'] = true;
-        $this->emptyTrash = $emptyTrash;
-
-        return $this;
-    }
-
-    public function getVirtualNetworks(): OrganizationDeletionStep
-    {
-        return $this->virtualNetworks;
-    }
-
-    public function setVirtualNetworks(OrganizationDeletionStep $virtualNetworks): self
-    {
-        $this->initialized['virtualNetworks'] = true;
-        $this->virtualNetworks = $virtualNetworks;
-
-        return $this;
-    }
-
-    public function getIpAddresses(): OrganizationDeletionStep
-    {
-        return $this->ipAddresses;
-    }
-
-    public function setIpAddresses(OrganizationDeletionStep $ipAddresses): self
-    {
-        $this->initialized['ipAddresses'] = true;
-        $this->ipAddresses = $ipAddresses;
-
-        return $this;
-    }
-
-    public function getObjectStorage(): OrganizationDeletionStep
-    {
-        return $this->objectStorage;
-    }
-
-    public function setObjectStorage(OrganizationDeletionStep $objectStorage): self
-    {
-        $this->initialized['objectStorage'] = true;
-        $this->objectStorage = $objectStorage;
-
-        return $this;
-    }
-
-    public function getEnsureZeroBalance(): OrganizationDeletionStep
-    {
-        return $this->ensureZeroBalance;
-    }
-
-    public function setEnsureZeroBalance(OrganizationDeletionStep $ensureZeroBalance): self
-    {
-        $this->initialized['ensureZeroBalance'] = true;
-        $this->ensureZeroBalance = $ensureZeroBalance;
-
-        return $this;
-    }
-
-    public function getEnsureNoOutstandingInvoices(): OrganizationDeletionStep
-    {
-        return $this->ensureNoOutstandingInvoices;
-    }
-
-    public function setEnsureNoOutstandingInvoices(OrganizationDeletionStep $ensureNoOutstandingInvoices): self
-    {
-        $this->initialized['ensureNoOutstandingInvoices'] = true;
-        $this->ensureNoOutstandingInvoices = $ensureNoOutstandingInvoices;
-
-        return $this;
+        return ['billingEventsProcessed' => 'billing_events_processed', 'managedOrganizations' => 'managed_organizations', 'virtualMachines' => 'virtual_machines', 'disks' => 'disks', 'fileStorageVolumes' => 'file_storage_volumes', 'diskBackupPolicies' => 'disk_backup_policies', 'isos' => 'isos', 'diskTemplates' => 'disk_templates', 'loadBalancers' => 'load_balancers', 'dnsZones' => 'dns_zones', 'emptyTrash' => 'empty_trash', 'virtualNetworks' => 'virtual_networks', 'ipAddresses' => 'ip_addresses', 'objectStorage' => 'object_storage', 'containerRegistry' => 'container_registry', 'ensureZeroBalance' => 'ensure_zero_balance', 'ensureNoOutstandingInvoices' => 'ensure_no_outstanding_invoices'];
     }
 }

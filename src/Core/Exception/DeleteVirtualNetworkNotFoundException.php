@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class DeleteVirtualNetworkNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseVirtualNetworkNotFoundResponse
-     */
-    private $responseVirtualNetworkNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseVirtualNetworkNotFoundResponse $responseVirtualNetworkNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseVirtualNetworkNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseVirtualNetworkNotFoundResponse $responseVirtualNetworkNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No virtual network was found matching any of the criteria provided in the arguments');
-        $this->responseVirtualNetworkNotFoundResponse = $responseVirtualNetworkNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseVirtualNetworkNotFoundResponse(): \KatapultAPI\Core\Model\ResponseVirtualNetworkNotFoundResponse
@@ -33,7 +30,7 @@ class DeleteVirtualNetworkNotFoundException extends NotFoundException
         return $this->responseVirtualNetworkNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

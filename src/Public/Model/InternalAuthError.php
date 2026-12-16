@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Public\Model;
 
-class InternalAuthError extends \ArrayObject
+use KatapultAPI\Public\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Public\Runtime\AdditionalPropertiesInterface;
+
+class InternalAuthError implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $details;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $details;
-
-    public function getDetails(): string
-    {
-        return $this->details;
-    }
-
-    public function setDetails(string $details): self
-    {
-        $this->initialized['details'] = true;
-        $this->details = $details;
-
-        return $this;
+        return ['details' => 'details'];
     }
 }

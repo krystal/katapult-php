@@ -10,106 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaces extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesNetwork|null
-     */
-    protected $network;
-    /**
-     * @var GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesVirtualNetwork|null
-     */
-    protected $virtualNetwork;
+class GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfaces implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
+    public ?GetVirtualMachineNetworkInterfacesPartNetwork $network;
+    public ?GetVirtualMachineNetworkInterfacesPartVirtualNetwork $virtualNetwork;
     /**
      * @var list<GetVirtualMachineNetworkInterfacesPartIPAddresses>
      */
-    protected $ipAddresses;
+    public array $ipAddresses;
 
-    public function getId(): string
+    public function definedProperties(): array
     {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getNetwork(): ?GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesNetwork
-    {
-        return $this->network;
-    }
-
-    public function setNetwork(?GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesNetwork $network): self
-    {
-        $this->initialized['network'] = true;
-        $this->network = $network;
-
-        return $this;
-    }
-
-    public function getVirtualNetwork(): ?GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesVirtualNetwork
-    {
-        return $this->virtualNetwork;
-    }
-
-    public function setVirtualNetwork(?GetVirtualMachineNetworkInterfaces200ResponseVirtualMachineNetworkInterfacesVirtualNetwork $virtualNetwork): self
-    {
-        $this->initialized['virtualNetwork'] = true;
-        $this->virtualNetwork = $virtualNetwork;
-
-        return $this;
-    }
-
-    /**
-     * @return list<GetVirtualMachineNetworkInterfacesPartIPAddresses>
-     */
-    public function getIpAddresses(): array
-    {
-        return $this->ipAddresses;
-    }
-
-    /**
-     * @param list<GetVirtualMachineNetworkInterfacesPartIPAddresses> $ipAddresses
-     */
-    public function setIpAddresses(array $ipAddresses): self
-    {
-        $this->initialized['ipAddresses'] = true;
-        $this->ipAddresses = $ipAddresses;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'network' => 'network', 'virtualNetwork' => 'virtual_network', 'ipAddresses' => 'ip_addresses'];
     }
 }

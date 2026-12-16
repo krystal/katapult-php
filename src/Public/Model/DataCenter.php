@@ -10,83 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Public\Model;
 
-class DataCenter extends \ArrayObject
+use KatapultAPI\Public\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Public\Runtime\AdditionalPropertiesInterface;
+
+class DataCenter implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
+    public string $permalink;
+    public string $country;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var string
-     */
-    protected $permalink;
-    /**
-     * @var string
-     */
-    protected $country;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getPermalink(): string
-    {
-        return $this->permalink;
-    }
-
-    public function setPermalink(string $permalink): self
-    {
-        $this->initialized['permalink'] = true;
-        $this->permalink = $permalink;
-
-        return $this;
-    }
-
-    public function getCountry(): string
-    {
-        return $this->country;
-    }
-
-    public function setCountry(string $country): self
-    {
-        $this->initialized['country'] = true;
-        $this->country = $country;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'permalink' => 'permalink', 'country' => 'country'];
     }
 }

@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class TagsTagDeleteBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class TagsTagDeleteBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public TagLookup $tag;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var TagLookup
-     */
-    protected $tag;
-
-    public function getTag(): TagLookup
-    {
-        return $this->tag;
-    }
-
-    public function setTag(TagLookup $tag): self
-    {
-        $this->initialized['tag'] = true;
-        $this->tag = $tag;
-
-        return $this;
+        return ['tag' => 'tag'];
     }
 }

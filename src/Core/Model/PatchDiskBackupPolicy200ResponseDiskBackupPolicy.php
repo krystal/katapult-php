@@ -10,89 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class PatchDiskBackupPolicy200ResponseDiskBackupPolicy extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class PatchDiskBackupPolicy200ResponseDiskBackupPolicy implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public ?string $description;
+    public int $retention;
+    public float $totalSize;
+    public bool $globalPolicy;
+    public ?DiskBackupPolicyTarget $target;
+    public Schedule $schedule;
+    public ?int $autoMoveToTrashAt;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var int
-     */
-    protected $retention;
-    /**
-     * @var DiskBackupPolicyTarget
-     */
-    protected $target;
-    /**
-     * @var array<string, mixed>
-     */
-    protected $schedule;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getRetention(): int
-    {
-        return $this->retention;
-    }
-
-    public function setRetention(int $retention): self
-    {
-        $this->initialized['retention'] = true;
-        $this->retention = $retention;
-
-        return $this;
-    }
-
-    public function getTarget(): DiskBackupPolicyTarget
-    {
-        return $this->target;
-    }
-
-    public function setTarget(DiskBackupPolicyTarget $target): self
-    {
-        $this->initialized['target'] = true;
-        $this->target = $target;
-
-        return $this;
-    }
-
-    /**
-     * @return array<string, mixed>
-     */
-    public function getSchedule(): iterable
-    {
-        return $this->schedule;
-    }
-
-    /**
-     * @param array<string, mixed> $schedule
-     */
-    public function setSchedule(iterable $schedule): self
-    {
-        $this->initialized['schedule'] = true;
-        $this->schedule = $schedule;
-
-        return $this;
+        return ['id' => 'id', 'description' => 'description', 'retention' => 'retention', 'totalSize' => 'total_size', 'globalPolicy' => 'global_policy', 'target' => 'target', 'schedule' => 'schedule', 'autoMoveToTrashAt' => 'auto_move_to_trash_at'];
     }
 }

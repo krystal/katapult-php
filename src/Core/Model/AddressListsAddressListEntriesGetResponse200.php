@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class AddressListsAddressListEntriesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class AddressListsAddressListEntriesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * A list of all address list entries for the given address list.
      *
      * @var list<AddressListEntry>
      */
-    protected $addressListEntries;
+    public array $addressListEntries;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * A list of all address list entries for the given address list.
-     *
-     * @return list<AddressListEntry>
-     */
-    public function getAddressListEntries(): array
-    {
-        return $this->addressListEntries;
-    }
-
-    /**
-     * A list of all address list entries for the given address list.
-     *
-     * @param list<AddressListEntry> $addressListEntries
-     */
-    public function setAddressListEntries(array $addressListEntries): self
-    {
-        $this->initialized['addressListEntries'] = true;
-        $this->addressListEntries = $addressListEntries;
-
-        return $this;
+        return ['pagination' => 'pagination', 'addressListEntries' => 'address_list_entries'];
     }
 }

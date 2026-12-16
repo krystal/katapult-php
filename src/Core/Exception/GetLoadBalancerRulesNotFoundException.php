@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetLoadBalancerRulesNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseLoadBalancerNotFoundResponse
-     */
-    private $responseLoadBalancerNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseLoadBalancerNotFoundResponse $responseLoadBalancerNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseLoadBalancerNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseLoadBalancerNotFoundResponse $responseLoadBalancerNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No load balancer was found matching any of the criteria provided in the arguments');
-        $this->responseLoadBalancerNotFoundResponse = $responseLoadBalancerNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseLoadBalancerNotFoundResponse(): \KatapultAPI\Core\Model\ResponseLoadBalancerNotFoundResponse
@@ -33,7 +30,7 @@ class GetLoadBalancerRulesNotFoundException extends NotFoundException
         return $this->responseLoadBalancerNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

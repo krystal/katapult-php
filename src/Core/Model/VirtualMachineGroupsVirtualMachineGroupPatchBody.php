@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachineGroupsVirtualMachineGroupPatchBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachineGroupsVirtualMachineGroupPatchBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public VirtualMachineGroupLookup $virtualMachineGroup;
+    public VirtualMachineGroupArguments $properties;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var VirtualMachineGroupLookup
-     */
-    protected $virtualMachineGroup;
-    /**
-     * @var VirtualMachineGroupArguments
-     */
-    protected $properties;
-
-    public function getVirtualMachineGroup(): VirtualMachineGroupLookup
-    {
-        return $this->virtualMachineGroup;
-    }
-
-    public function setVirtualMachineGroup(VirtualMachineGroupLookup $virtualMachineGroup): self
-    {
-        $this->initialized['virtualMachineGroup'] = true;
-        $this->virtualMachineGroup = $virtualMachineGroup;
-
-        return $this;
-    }
-
-    public function getProperties(): VirtualMachineGroupArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(VirtualMachineGroupArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
+        return ['virtualMachineGroup' => 'virtual_machine_group', 'properties' => 'properties'];
     }
 }

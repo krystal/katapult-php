@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OperatingSystemsOperatingSystemGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OperatingSystemsOperatingSystemGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The operating system details.
-     *
-     * @var OperatingSystemsOperatingSystemGetResponse200OperatingSystem
-     */
-    protected $operatingSystem;
-
+    use AdditionalAndPatternProperties;
     /**
      * The operating system details.
      */
-    public function getOperatingSystem(): OperatingSystemsOperatingSystemGetResponse200OperatingSystem
-    {
-        return $this->operatingSystem;
-    }
+    public OperatingSystem $operatingSystem;
 
-    /**
-     * The operating system details.
-     */
-    public function setOperatingSystem(OperatingSystemsOperatingSystemGetResponse200OperatingSystem $operatingSystem): self
+    public function definedProperties(): array
     {
-        $this->initialized['operatingSystem'] = true;
-        $this->operatingSystem = $operatingSystem;
-
-        return $this;
+        return ['operatingSystem' => 'operating_system'];
     }
 }

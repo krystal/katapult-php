@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationDiskIoProfilesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OrganizationsOrganizationDiskIoProfilesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The list of disk IO profiles.
      *
      * @var list<DiskIOProfile>
      */
-    protected $diskIoProfiles;
+    public array $diskIoProfiles;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The list of disk IO profiles.
-     *
-     * @return list<DiskIOProfile>
-     */
-    public function getDiskIoProfiles(): array
-    {
-        return $this->diskIoProfiles;
-    }
-
-    /**
-     * The list of disk IO profiles.
-     *
-     * @param list<DiskIOProfile> $diskIoProfiles
-     */
-    public function setDiskIoProfiles(array $diskIoProfiles): self
-    {
-        $this->initialized['diskIoProfiles'] = true;
-        $this->diskIoProfiles = $diskIoProfiles;
-
-        return $this;
+        return ['pagination' => 'pagination', 'diskIoProfiles' => 'disk_io_profiles'];
     }
 }

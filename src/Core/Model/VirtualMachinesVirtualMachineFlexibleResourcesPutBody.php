@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinesVirtualMachineFlexibleResourcesPutBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachinesVirtualMachineFlexibleResourcesPutBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var VirtualMachineLookup
-     */
-    protected $virtualMachine;
-    /**
-     * @var VirtualMachineFlexibleResources
-     */
-    protected $resources;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
      */
-    public function getVirtualMachine(): VirtualMachineLookup
+    public VirtualMachineLookup $virtualMachine;
+    public VirtualMachineFlexibleResources $resources;
+
+    public function definedProperties(): array
     {
-        return $this->virtualMachine;
-    }
-
-    /**
-     * All 'virtual_machine[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setVirtualMachine(VirtualMachineLookup $virtualMachine): self
-    {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
-    }
-
-    public function getResources(): VirtualMachineFlexibleResources
-    {
-        return $this->resources;
-    }
-
-    public function setResources(VirtualMachineFlexibleResources $resources): self
-    {
-        $this->initialized['resources'] = true;
-        $this->resources = $resources;
-
-        return $this;
+        return ['virtualMachine' => 'virtual_machine', 'resources' => 'resources'];
     }
 }

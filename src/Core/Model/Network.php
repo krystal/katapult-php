@@ -10,83 +10,27 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class Network extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class Network implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
+    public ?string $permalink;
     /**
-     * @var array
+     * Indicates if this network is the default network for the data center.
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    public bool $default;
+    public DataCenter $dataCenter;
     /**
-     * @var string
+     * The underlying VLAN ID given to this network. Internal use only.
      */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var string|null
-     */
-    protected $permalink;
-    /**
-     * @var DataCenter
-     */
-    protected $dataCenter;
+    public ?int $vlan;
 
-    public function getId(): string
+    public function definedProperties(): array
     {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getPermalink(): ?string
-    {
-        return $this->permalink;
-    }
-
-    public function setPermalink(?string $permalink): self
-    {
-        $this->initialized['permalink'] = true;
-        $this->permalink = $permalink;
-
-        return $this;
-    }
-
-    public function getDataCenter(): DataCenter
-    {
-        return $this->dataCenter;
-    }
-
-    public function setDataCenter(DataCenter $dataCenter): self
-    {
-        $this->initialized['dataCenter'] = true;
-        $this->dataCenter = $dataCenter;
-
-        return $this;
+        return ['id' => 'id', 'name' => 'name', 'permalink' => 'permalink', 'default' => 'default', 'dataCenter' => 'data_center', 'vlan' => 'vlan'];
     }
 }

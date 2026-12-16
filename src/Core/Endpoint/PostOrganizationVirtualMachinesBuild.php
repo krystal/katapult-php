@@ -15,10 +15,11 @@ class PostOrganizationVirtualMachinesBuild extends \KatapultAPI\Core\Runtime\Cli
     use \KatapultAPI\Core\Runtime\Client\EndpointTrait;
 
     /**
+     * Build virtual machine.
+     *
      * Builds a new virtual machine based on the arguments provided to this endpoint. Virtual machines will be built in the background. This task will return an task object that will allow you to monitor the build process using the appropriate API action. This action only offers a small subset of the full functionality needed when provisioning virtual machines - see the `build_from_spec` action for a full advanced virtual machine creation method.
      * ## Scopes
-     * - `virtual_machines`.
-     *
+     * - `virtual_machines`
      * ### OAuth2 Scopes
      * When using OAuth2 authentication, scopes are prefixed with `api.katapult.io/core/v1/`.
      */
@@ -37,10 +38,10 @@ class PostOrganizationVirtualMachinesBuild extends \KatapultAPI\Core\Runtime\Cli
         return '/organizations/organization/virtual_machines/build';
     }
 
-    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer, $streamFactory = null): array
+    public function getBody(\Symfony\Component\Serializer\SerializerInterface $serializer): array
     {
         if ($this->body instanceof \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody) {
-            return [['Content-Type' => ['application/json']], $serializer->serialize($this->body, 'json')];
+            return [['Content-Type' => ['application/json']], \KatapultAPI\Core\Runtime\Client\JsonPayload::encode($serializer, $this->body)];
         }
 
         return [[], null];
@@ -52,7 +53,7 @@ class PostOrganizationVirtualMachinesBuild extends \KatapultAPI\Core\Runtime\Cli
     }
 
     /**
-     * @return \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201|null
+     * @return \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201
      *
      * @throws \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildBadRequestException
      * @throws \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildForbiddenException
@@ -60,36 +61,111 @@ class PostOrganizationVirtualMachinesBuild extends \KatapultAPI\Core\Runtime\Cli
      * @throws \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildUnprocessableEntityException
      * @throws \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildTooManyRequestsException
      * @throws \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildServiceUnavailableException
+     * @throws \KatapultAPI\Core\Exception\BadResponseException
      */
-    protected function transformResponseBody(\Psr\Http\Message\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
+    protected function transformResponseBody(\Symfony\Contracts\HttpClient\ResponseInterface $response, \Symfony\Component\Serializer\SerializerInterface $serializer, ?string $contentType = null)
     {
         $status = $response->getStatusCode();
-        $body = (string) $response->getBody();
-        if (is_null($contentType) === false && (201 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            return $serializer->deserialize($body, 'KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201', 'json');
+        $body = $response->getContent(false);
+        if ($contentType !== null && (201 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            return $this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostResponse201', 'json');
         }
-        if (is_null($contentType) === false && (400 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildBadRequestException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
+        if ($contentType !== null && (400 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildBadRequestException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator400Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (403 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildForbiddenException($response);
+        if ($contentType !== null && (403 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'unauthorized_network_for_api_token':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+                        case 'invalid_api_token':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidAPITokenSchema', 'json'), $response);
+                        case 'token_owner_suspended':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\TokenOwnerSuspendedSchema', 'json'), $response);
+                        case 'invalid_capabilities_token':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\InvalidCapabilitiesTokenSchema', 'json'), $response);
+                        case 'scope_not_granted':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ScopeNotGrantedErrorSchema', 'json'), $response);
+                        case 'organization_suspended':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationSuspendedSchema', 'json'), $response);
+                        case 'organization_not_activated':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationNotActivatedSchema', 'json'), $response);
+                        case 'permission_denied':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\PermissionDeniedSchema', 'json'), $response);
+                        case 'resource_creation_restricted':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResourceCreationRestrictedSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildForbiddenException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\UnauthorizedNetworkForAPITokenSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (404 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildNotFoundException($response);
+        if ($contentType !== null && (404 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'organization_not_found':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationNotFoundSchema', 'json'), $response);
+                        case 'zone_not_found':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ZoneNotFoundSchema', 'json'), $response);
+                        case 'data_center_not_found':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\DataCenterNotFoundSchema', 'json'), $response);
+                        case 'package_not_found':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\VirtualMachinePackageNotFoundSchema', 'json'), $response);
+                        case 'disk_template_not_found':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\DiskTemplateNotFoundSchema', 'json'), $response);
+                        case 'network_not_found':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\NetworkNotFoundSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildNotFoundException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OrganizationNotFoundSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (422 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildUnprocessableEntityException($response);
+        if ($contentType !== null && (422 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            try {
+                $decodedBody = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+                if (is_object($decodedBody)) {
+                    switch ($decodedBody->code ?? null) {
+                        case 'validation_error':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ValidationErrorSchema', 'json'), $response);
+                        case 'location_required':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\LocationRequiredSchema', 'json'), $response);
+                        case 'one_system_disk_required':
+                            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\OneSystemDiskRequiredSchema', 'json'), $response);
+                    }
+                }
+                throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildUnprocessableEntityException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ValidationErrorSchema', 'json'), $response);
+            } catch (\JsonException $jsonException) {
+                throw new \Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException('Malformed JSON response body.', 0, $jsonException);
+            }
         }
-        if (is_null($contentType) === false && (429 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildTooManyRequestsException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
+        if ($contentType !== null && (429 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildTooManyRequestsException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator429Response', 'json'), $response);
         }
-        if (is_null($contentType) === false && (503 === $status && mb_strpos($contentType, 'application/json') !== false)) {
-            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildServiceUnavailableException($serializer->deserialize($body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
+        if ($contentType !== null && (503 === $status && stripos(strtolower($contentType), 'application/json') !== false)) {
+            throw new \KatapultAPI\Core\Exception\PostOrganizationVirtualMachinesBuildServiceUnavailableException($this->deserializeResponse($serializer, $body, 'KatapultAPI\Core\Model\ResponseAPIAuthenticator503Response', 'json'), $response);
         }
+        throw new \KatapultAPI\Core\Exception\BadResponseException($status, $body, $response);
     }
 
     public function getAuthenticationScopes(): array
     {
-        return ['OAuth2', 'Authenticator'];
+        return [['OAuth2'], ['Authenticator']];
+    }
+
+    public function getFetchMode(): string
+    {
+        return \Jane\Component\OpenApiRuntime\Client\FetchMode::Eager->value;
+    }
+
+    public function getTargetClass(): ?string
+    {
+        return null;
     }
 }

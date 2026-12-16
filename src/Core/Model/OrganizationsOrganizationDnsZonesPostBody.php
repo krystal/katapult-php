@@ -10,85 +10,25 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationDnsZonesPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationsOrganizationDnsZonesPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var OrganizationLookup
-     */
-    protected $organization;
-    /**
-     * @var DNSZoneArguments
-     */
-    protected $properties;
-    /**
-     * Creates a zone without requiring any verification to be performed. Internal use only (this
-     * requires the 'dns_zones:create:verified' capability).
-     *
-     * @var bool
-     */
-    protected $verified;
-
+    use AdditionalAndPatternProperties;
     /**
      * All 'organization[]' params are mutually exclusive, only one can be provided.
      */
-    public function getOrganization(): OrganizationLookup
-    {
-        return $this->organization;
-    }
-
-    /**
-     * All 'organization[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setOrganization(OrganizationLookup $organization): self
-    {
-        $this->initialized['organization'] = true;
-        $this->organization = $organization;
-
-        return $this;
-    }
-
-    public function getProperties(): DNSZoneArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(DNSZoneArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
-    }
-
+    public OrganizationLookup $organization;
+    public DNSZoneArguments $properties;
     /**
      * Creates a zone without requiring any verification to be performed. Internal use only (this
      * requires the 'dns_zones:create:verified' capability).
      */
-    public function getVerified(): bool
-    {
-        return $this->verified;
-    }
+    public bool $verified;
 
-    /**
-     * Creates a zone without requiring any verification to be performed. Internal use only (this
-     * requires the 'dns_zones:create:verified' capability).
-     */
-    public function setVerified(bool $verified): self
+    public function definedProperties(): array
     {
-        $this->initialized['verified'] = true;
-        $this->verified = $verified;
-
-        return $this;
+        return ['organization' => 'organization', 'properties' => 'properties', 'verified' => 'verified'];
     }
 }

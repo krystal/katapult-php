@@ -10,44 +10,21 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ZonesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class ZonesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * The zones available to the current identity.
      *
      * @var list<GetZones200ResponseZones>
      */
-    protected $zones;
+    public array $zones;
 
-    /**
-     * The zones available to the current identity.
-     *
-     * @return list<GetZones200ResponseZones>
-     */
-    public function getZones(): array
+    public function definedProperties(): array
     {
-        return $this->zones;
-    }
-
-    /**
-     * The zones available to the current identity.
-     *
-     * @param list<GetZones200ResponseZones> $zones
-     */
-    public function setZones(array $zones): self
-    {
-        $this->initialized['zones'] = true;
-        $this->zones = $zones;
-
-        return $this;
+        return ['zones' => 'zones'];
     }
 }

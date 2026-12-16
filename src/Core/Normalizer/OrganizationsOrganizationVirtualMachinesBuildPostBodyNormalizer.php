@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,299 +20,171 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class OrganizationsOrganizationVirtualMachinesBuildPostBodyNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class OrganizationsOrganizationVirtualMachinesBuildPostBodyNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('organization', $data)) {
-                $object->setOrganization($this->denormalizer->denormalize($data['organization'], \KatapultAPI\Core\Model\OrganizationLookup::class, 'json', $context));
-                unset($data['organization']);
-            }
-            if (\array_key_exists('zone', $data)) {
-                $object->setZone($this->denormalizer->denormalize($data['zone'], \KatapultAPI\Core\Model\ZoneLookup::class, 'json', $context));
-                unset($data['zone']);
-            }
-            if (\array_key_exists('data_center', $data)) {
-                $object->setDataCenter($this->denormalizer->denormalize($data['data_center'], \KatapultAPI\Core\Model\DataCenterLookup::class, 'json', $context));
-                unset($data['data_center']);
-            }
-            if (\array_key_exists('package', $data)) {
-                $object->setPackage($this->denormalizer->denormalize($data['package'], \KatapultAPI\Core\Model\VirtualMachinePackageLookup::class, 'json', $context));
-                unset($data['package']);
-            }
-            if (\array_key_exists('disk_template', $data)) {
-                $object->setDiskTemplate($this->denormalizer->denormalize($data['disk_template'], \KatapultAPI\Core\Model\DiskTemplateLookup::class, 'json', $context));
-                unset($data['disk_template']);
-            }
-            if (\array_key_exists('disk_template_options', $data)) {
-                $values = [];
-                foreach ($data['disk_template_options'] as $value) {
-                    $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\KeyValue::class, 'json', $context);
-                }
-                $object->setDiskTemplateOptions($values);
-                unset($data['disk_template_options']);
-            }
-            if (\array_key_exists('disks', $data)) {
-                $values_1 = [];
-                foreach ($data['disks'] as $value_1) {
-                    $values_1[] = $this->denormalizer->denormalize($value_1, \KatapultAPI\Core\Model\VirtualMachineBuildDiskArguments::class, 'json', $context);
-                }
-                $object->setDisks($values_1);
-                unset($data['disks']);
-            }
-            if (\array_key_exists('network', $data)) {
-                $object->setNetwork($this->denormalizer->denormalize($data['network'], \KatapultAPI\Core\Model\NetworkLookup::class, 'json', $context));
-                unset($data['network']);
-            }
-            if (\array_key_exists('hostname', $data)) {
-                $object->setHostname($data['hostname']);
-                unset($data['hostname']);
-            }
-            if (\array_key_exists('annotations', $data)) {
-                $values_2 = [];
-                foreach ($data['annotations'] as $value_2) {
-                    $values_2[] = $this->denormalizer->denormalize($value_2, \KatapultAPI\Core\Model\KeyValue::class, 'json', $context);
-                }
-                $object->setAnnotations($values_2);
-                unset($data['annotations']);
-            }
-            foreach ($data as $key => $value_3) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_3;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            $data['organization'] = $this->normalizer->normalize($object->getOrganization(), 'json', $context);
-            if ($object->isInitialized('zone') && null !== $object->getZone()) {
-                $data['zone'] = $this->normalizer->normalize($object->getZone(), 'json', $context);
-            }
-            if ($object->isInitialized('dataCenter') && null !== $object->getDataCenter()) {
-                $data['data_center'] = $this->normalizer->normalize($object->getDataCenter(), 'json', $context);
-            }
-            $data['package'] = $this->normalizer->normalize($object->getPackage(), 'json', $context);
-            if ($object->isInitialized('diskTemplate') && null !== $object->getDiskTemplate()) {
-                $data['disk_template'] = $this->normalizer->normalize($object->getDiskTemplate(), 'json', $context);
-            }
-            if ($object->isInitialized('diskTemplateOptions') && null !== $object->getDiskTemplateOptions()) {
-                $values = [];
-                foreach ($object->getDiskTemplateOptions() as $value) {
-                    $values[] = $this->normalizer->normalize($value, 'json', $context);
-                }
-                $data['disk_template_options'] = $values;
-            }
-            if ($object->isInitialized('disks') && null !== $object->getDisks()) {
-                $values_1 = [];
-                foreach ($object->getDisks() as $value_1) {
-                    $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
-                }
-                $data['disks'] = $values_1;
-            }
-            if ($object->isInitialized('network') && null !== $object->getNetwork()) {
-                $data['network'] = $this->normalizer->normalize($object->getNetwork(), 'json', $context);
-            }
-            if ($object->isInitialized('hostname') && null !== $object->getHostname()) {
-                $data['hostname'] = $object->getHostname();
-            }
-            if ($object->isInitialized('annotations') && null !== $object->getAnnotations()) {
-                $values_2 = [];
-                foreach ($object->getAnnotations() as $value_2) {
-                    $values_2[] = $this->normalizer->normalize($value_2, 'json', $context);
-                }
-                $data['annotations'] = $values_2;
-            }
-            foreach ($object as $key => $value_3) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_3;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class;
     }
-} else {
-    class OrganizationsOrganizationVirtualMachinesBuildPostBodyNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('organization', $data)) {
-                $object->setOrganization($this->denormalizer->denormalize($data['organization'], \KatapultAPI\Core\Model\OrganizationLookup::class, 'json', $context));
-                unset($data['organization']);
-            }
-            if (\array_key_exists('zone', $data)) {
-                $object->setZone($this->denormalizer->denormalize($data['zone'], \KatapultAPI\Core\Model\ZoneLookup::class, 'json', $context));
-                unset($data['zone']);
-            }
-            if (\array_key_exists('data_center', $data)) {
-                $object->setDataCenter($this->denormalizer->denormalize($data['data_center'], \KatapultAPI\Core\Model\DataCenterLookup::class, 'json', $context));
-                unset($data['data_center']);
-            }
-            if (\array_key_exists('package', $data)) {
-                $object->setPackage($this->denormalizer->denormalize($data['package'], \KatapultAPI\Core\Model\VirtualMachinePackageLookup::class, 'json', $context));
-                unset($data['package']);
-            }
-            if (\array_key_exists('disk_template', $data)) {
-                $object->setDiskTemplate($this->denormalizer->denormalize($data['disk_template'], \KatapultAPI\Core\Model\DiskTemplateLookup::class, 'json', $context));
-                unset($data['disk_template']);
-            }
-            if (\array_key_exists('disk_template_options', $data)) {
-                $values = [];
-                foreach ($data['disk_template_options'] as $value) {
-                    $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\KeyValue::class, 'json', $context);
-                }
-                $object->setDiskTemplateOptions($values);
-                unset($data['disk_template_options']);
-            }
-            if (\array_key_exists('disks', $data)) {
-                $values_1 = [];
-                foreach ($data['disks'] as $value_1) {
-                    $values_1[] = $this->denormalizer->denormalize($value_1, \KatapultAPI\Core\Model\VirtualMachineBuildDiskArguments::class, 'json', $context);
-                }
-                $object->setDisks($values_1);
-                unset($data['disks']);
-            }
-            if (\array_key_exists('network', $data)) {
-                $object->setNetwork($this->denormalizer->denormalize($data['network'], \KatapultAPI\Core\Model\NetworkLookup::class, 'json', $context));
-                unset($data['network']);
-            }
-            if (\array_key_exists('hostname', $data)) {
-                $object->setHostname($data['hostname']);
-                unset($data['hostname']);
-            }
-            if (\array_key_exists('annotations', $data)) {
-                $values_2 = [];
-                foreach ($data['annotations'] as $value_2) {
-                    $values_2[] = $this->denormalizer->denormalize($value_2, \KatapultAPI\Core\Model\KeyValue::class, 'json', $context);
-                }
-                $object->setAnnotations($values_2);
-                unset($data['annotations']);
-            }
-            foreach ($data as $key => $value_3) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value_3;
-                }
-            }
-
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody();
+        if (null === $data || false === \is_array($data)) {
             return $object;
         }
-
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            $data['organization'] = $this->normalizer->normalize($object->getOrganization(), 'json', $context);
-            if ($object->isInitialized('zone') && null !== $object->getZone()) {
-                $data['zone'] = $this->normalizer->normalize($object->getZone(), 'json', $context);
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('organization', $data)) {
+            $object->organization = $this->denormalizer->denormalize($data['organization'], \KatapultAPI\Core\Model\OrganizationLookup::class, 'json', $context);
+            unset($data['organization']);
+        }
+        if (\array_key_exists('zone', $data)) {
+            $object->zone = $this->denormalizer->denormalize($data['zone'], \KatapultAPI\Core\Model\ZoneLookup::class, 'json', $context);
+            unset($data['zone']);
+        }
+        if (\array_key_exists('data_center', $data)) {
+            $object->dataCenter = $this->denormalizer->denormalize($data['data_center'], \KatapultAPI\Core\Model\DataCenterLookup::class, 'json', $context);
+            unset($data['data_center']);
+        }
+        if (\array_key_exists('package', $data)) {
+            $object->package = $this->denormalizer->denormalize($data['package'], \KatapultAPI\Core\Model\VirtualMachinePackageLookup::class, 'json', $context);
+            unset($data['package']);
+        }
+        if (\array_key_exists('disk_template', $data)) {
+            $object->diskTemplate = $this->denormalizer->denormalize($data['disk_template'], \KatapultAPI\Core\Model\DiskTemplateLookup::class, 'json', $context);
+            unset($data['disk_template']);
+        }
+        if (\array_key_exists('disk_template_options', $data)) {
+            $values = [];
+            foreach ($data['disk_template_options'] as $value) {
+                $values[] = $this->denormalizer->denormalize($value, \KatapultAPI\Core\Model\KeyValue::class, 'json', $context);
             }
-            if ($object->isInitialized('dataCenter') && null !== $object->getDataCenter()) {
-                $data['data_center'] = $this->normalizer->normalize($object->getDataCenter(), 'json', $context);
+            $object->diskTemplateOptions = $values;
+            unset($data['disk_template_options']);
+        }
+        if (\array_key_exists('disks', $data)) {
+            $values_1 = [];
+            foreach ($data['disks'] as $value_1) {
+                $values_1[] = $this->denormalizer->denormalize($value_1, \KatapultAPI\Core\Model\VirtualMachineBuildDiskArguments::class, 'json', $context);
             }
-            $data['package'] = $this->normalizer->normalize($object->getPackage(), 'json', $context);
-            if ($object->isInitialized('diskTemplate') && null !== $object->getDiskTemplate()) {
-                $data['disk_template'] = $this->normalizer->normalize($object->getDiskTemplate(), 'json', $context);
+            $object->disks = $values_1;
+            unset($data['disks']);
+        }
+        if (\array_key_exists('network', $data)) {
+            $object->network = $this->denormalizer->denormalize($data['network'], \KatapultAPI\Core\Model\NetworkLookup::class, 'json', $context);
+            unset($data['network']);
+        }
+        if (\array_key_exists('hostname', $data)) {
+            $object->hostname = $data['hostname'];
+            unset($data['hostname']);
+        }
+        if (\array_key_exists('annotations', $data)) {
+            $values_2 = [];
+            foreach ($data['annotations'] as $value_2) {
+                $values_2[] = $this->denormalizer->denormalize($value_2, \KatapultAPI\Core\Model\KeyValue::class, 'json', $context);
             }
-            if ($object->isInitialized('diskTemplateOptions') && null !== $object->getDiskTemplateOptions()) {
-                $values = [];
-                foreach ($object->getDiskTemplateOptions() as $value) {
-                    $values[] = $this->normalizer->normalize($value, 'json', $context);
-                }
-                $data['disk_template_options'] = $values;
+            $object->annotations = $values_2;
+            unset($data['annotations']);
+        }
+        if (\array_key_exists('cloud_init', $data)) {
+            $object->cloudInit = $this->denormalizer->denormalize($data['cloud_init'], \KatapultAPI\Core\Model\CloudInitArguments::class, 'json', $context);
+            unset($data['cloud_init']);
+        }
+        foreach ($data as $key => $value_3) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_3;
             }
-            if ($object->isInitialized('disks') && null !== $object->getDisks()) {
-                $values_1 = [];
-                foreach ($object->getDisks() as $value_1) {
-                    $values_1[] = $this->normalizer->normalize($value_1, 'json', $context);
-                }
-                $data['disks'] = $values_1;
-            }
-            if ($object->isInitialized('network') && null !== $object->getNetwork()) {
-                $data['network'] = $this->normalizer->normalize($object->getNetwork(), 'json', $context);
-            }
-            if ($object->isInitialized('hostname') && null !== $object->getHostname()) {
-                $data['hostname'] = $object->getHostname();
-            }
-            if ($object->isInitialized('annotations') && null !== $object->getAnnotations()) {
-                $values_2 = [];
-                foreach ($object->getAnnotations() as $value_2) {
-                    $values_2[] = $this->normalizer->normalize($value_2, 'json', $context);
-                }
-                $data['annotations'] = $values_2;
-            }
-            foreach ($object as $key => $value_3) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value_3;
-                }
-            }
-
-            return $data;
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class => false];
+        return $object;
+    }
+
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (!array_key_exists('organization', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class, 'organization');
         }
+        $normalized = $data->organization === null ? null : $this->normalizer->normalize($data->organization, 'json', $context);
+        $dataArray['organization'] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+        if (array_key_exists('zone', get_object_vars($data)) && null !== ($data->zone ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->zone, 'json', $context);
+            $dataArray['zone'] = \is_iterable($normalized_1) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        if (array_key_exists('dataCenter', get_object_vars($data)) && null !== ($data->dataCenter ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->dataCenter, 'json', $context);
+            $dataArray['data_center'] = \is_iterable($normalized_2) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        if (!array_key_exists('package', get_object_vars($data))) {
+            throw new \Jane\Component\JsonSchemaRuntime\Exception\UninitializedPropertyException(\KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class, 'package');
+        }
+        $normalized_3 = $data->package === null ? null : $this->normalizer->normalize($data->package, 'json', $context);
+        $dataArray['package'] = \is_iterable($normalized_3) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_3) : $normalized_3;
+        if (array_key_exists('diskTemplate', get_object_vars($data)) && null !== ($data->diskTemplate ?? null)) {
+            $normalized_4 = $this->normalizer->normalize($data->diskTemplate, 'json', $context);
+            $dataArray['disk_template'] = \is_iterable($normalized_4) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_4) : $normalized_4;
+        }
+        if (array_key_exists('diskTemplateOptions', get_object_vars($data)) && null !== ($data->diskTemplateOptions ?? null)) {
+            $values = [];
+            foreach ($data->diskTemplateOptions as $value) {
+                $normalized_5 = $value === null ? null : $this->normalizer->normalize($value, 'json', $context);
+                $values[] = \is_iterable($normalized_5) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_5) : $normalized_5;
+            }
+            $dataArray['disk_template_options'] = $values;
+        }
+        if (array_key_exists('disks', get_object_vars($data)) && null !== ($data->disks ?? null)) {
+            $values_1 = [];
+            foreach ($data->disks as $value_1) {
+                $normalized_6 = $value_1 === null ? null : $this->normalizer->normalize($value_1, 'json', $context);
+                $values_1[] = \is_iterable($normalized_6) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_6) : $normalized_6;
+            }
+            $dataArray['disks'] = $values_1;
+        }
+        if (array_key_exists('network', get_object_vars($data)) && null !== ($data->network ?? null)) {
+            $normalized_7 = $this->normalizer->normalize($data->network, 'json', $context);
+            $dataArray['network'] = \is_iterable($normalized_7) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_7) : $normalized_7;
+        }
+        if (array_key_exists('hostname', get_object_vars($data)) && null !== ($data->hostname ?? null)) {
+            $dataArray['hostname'] = $data->hostname;
+        }
+        if (array_key_exists('annotations', get_object_vars($data)) && null !== ($data->annotations ?? null)) {
+            $values_2 = [];
+            foreach ($data->annotations as $value_2) {
+                $normalized_8 = $value_2 === null ? null : $this->normalizer->normalize($value_2, 'json', $context);
+                $values_2[] = \is_iterable($normalized_8) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_8) : $normalized_8;
+            }
+            $dataArray['annotations'] = $values_2;
+        }
+        if (array_key_exists('cloudInit', get_object_vars($data)) && null !== ($data->cloudInit ?? null)) {
+            $normalized_9 = $this->normalizer->normalize($data->cloudInit, 'json', $context);
+            $dataArray['cloud_init'] = \is_iterable($normalized_9) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_9) : $normalized_9;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_3) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_3;
+            }
+        }
+
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\OrganizationsOrganizationVirtualMachinesBuildPostBody::class => false];
     }
 }

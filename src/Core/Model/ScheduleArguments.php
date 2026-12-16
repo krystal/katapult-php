@@ -10,83 +10,28 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ScheduleArguments extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ScheduleArguments implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * How often the schedule repeats within the given interval (e.g. every 2 hours for hourly).
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    public int $frequency;
+    public string $interval;
     /**
-     * @var int
+     * The minute within the hour at which the schedule triggers (0–59). When omitted the server assigns a random value to spread load; read the value back from the response to avoid state drift.
      */
-    protected $frequency;
+    public int $minute;
     /**
-     * @var string
+     * The sub-interval offset whose meaning depends on the chosen interval: unused for hourly; hour of day (0–23) for daily; day of week (0 = Sunday, 6 = Saturday) for weekly; day of month (1–28) for monthly.
      */
-    protected $interval;
-    /**
-     * @var int
-     */
-    protected $minute;
-    /**
-     * @var int
-     */
-    protected $time;
+    public int $time;
 
-    public function getFrequency(): int
+    public function definedProperties(): array
     {
-        return $this->frequency;
-    }
-
-    public function setFrequency(int $frequency): self
-    {
-        $this->initialized['frequency'] = true;
-        $this->frequency = $frequency;
-
-        return $this;
-    }
-
-    public function getInterval(): string
-    {
-        return $this->interval;
-    }
-
-    public function setInterval(string $interval): self
-    {
-        $this->initialized['interval'] = true;
-        $this->interval = $interval;
-
-        return $this;
-    }
-
-    public function getMinute(): int
-    {
-        return $this->minute;
-    }
-
-    public function setMinute(int $minute): self
-    {
-        $this->initialized['minute'] = true;
-        $this->minute = $minute;
-
-        return $this;
-    }
-
-    public function getTime(): int
-    {
-        return $this->time;
-    }
-
-    public function setTime(int $time): self
-    {
-        $this->initialized['time'] = true;
-        $this->time = $time;
-
-        return $this;
+        return ['frequency' => 'frequency', 'interval' => 'interval', 'minute' => 'minute', 'time' => 'time'];
     }
 }

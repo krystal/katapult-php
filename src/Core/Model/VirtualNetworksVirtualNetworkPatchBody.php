@@ -10,49 +10,17 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualNetworksVirtualNetworkPatchBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualNetworksVirtualNetworkPatchBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public VirtualNetworkLookup $virtualNetwork;
+    public VirtualNetworkArguments $properties;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var VirtualNetworkLookup
-     */
-    protected $virtualNetwork;
-    /**
-     * @var VirtualNetworkArguments
-     */
-    protected $properties;
-
-    public function getVirtualNetwork(): VirtualNetworkLookup
-    {
-        return $this->virtualNetwork;
-    }
-
-    public function setVirtualNetwork(VirtualNetworkLookup $virtualNetwork): self
-    {
-        $this->initialized['virtualNetwork'] = true;
-        $this->virtualNetwork = $virtualNetwork;
-
-        return $this;
-    }
-
-    public function getProperties(): VirtualNetworkArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(VirtualNetworkArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
+        return ['virtualNetwork' => 'virtual_network', 'properties' => 'properties'];
     }
 }

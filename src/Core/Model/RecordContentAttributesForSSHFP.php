@@ -10,66 +10,18 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class RecordContentAttributesForSSHFP extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class RecordContentAttributesForSSHFP implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public ?string $algorithm;
+    public ?string $fingerprintType;
+    public ?string $fingerprint;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string|null
-     */
-    protected $algorithm;
-    /**
-     * @var string|null
-     */
-    protected $fingerprintType;
-    /**
-     * @var string|null
-     */
-    protected $fingerprint;
-
-    public function getAlgorithm(): ?string
-    {
-        return $this->algorithm;
-    }
-
-    public function setAlgorithm(?string $algorithm): self
-    {
-        $this->initialized['algorithm'] = true;
-        $this->algorithm = $algorithm;
-
-        return $this;
-    }
-
-    public function getFingerprintType(): ?string
-    {
-        return $this->fingerprintType;
-    }
-
-    public function setFingerprintType(?string $fingerprintType): self
-    {
-        $this->initialized['fingerprintType'] = true;
-        $this->fingerprintType = $fingerprintType;
-
-        return $this;
-    }
-
-    public function getFingerprint(): ?string
-    {
-        return $this->fingerprint;
-    }
-
-    public function setFingerprint(?string $fingerprint): self
-    {
-        $this->initialized['fingerprint'] = true;
-        $this->fingerprint = $fingerprint;
-
-        return $this;
+        return ['algorithm' => 'algorithm', 'fingerprintType' => 'fingerprint_type', 'fingerprint' => 'fingerprint'];
     }
 }

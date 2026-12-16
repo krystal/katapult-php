@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachinePackagesGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class VirtualMachinePackagesGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * @var list<VirtualMachinePackage>
      */
-    protected $virtualMachinePackages;
+    public array $virtualMachinePackages;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * @return list<VirtualMachinePackage>
-     */
-    public function getVirtualMachinePackages(): array
-    {
-        return $this->virtualMachinePackages;
-    }
-
-    /**
-     * @param list<VirtualMachinePackage> $virtualMachinePackages
-     */
-    public function setVirtualMachinePackages(array $virtualMachinePackages): self
-    {
-        $this->initialized['virtualMachinePackages'] = true;
-        $this->virtualMachinePackages = $virtualMachinePackages;
-
-        return $this;
+        return ['pagination' => 'pagination', 'virtualMachinePackages' => 'virtual_machine_packages'];
     }
 }

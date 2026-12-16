@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ObjectInTrash extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ObjectInTrash implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public ?TrashObject $trashObject;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var ObjectInTrashTrashObject|null
-     */
-    protected $trashObject;
-
-    public function getTrashObject(): ?ObjectInTrashTrashObject
-    {
-        return $this->trashObject;
-    }
-
-    public function setTrashObject(?ObjectInTrashTrashObject $trashObject): self
-    {
-        $this->initialized['trashObject'] = true;
-        $this->trashObject = $trashObject;
-
-        return $this;
+        return ['trashObject' => 'trash_object'];
     }
 }

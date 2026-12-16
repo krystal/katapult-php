@@ -10,55 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationApiTokensGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OrganizationsOrganizationApiTokensGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * @var list<APIToken>
      */
-    protected $apiTokens;
+    public array $apiTokens;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * @return list<APIToken>
-     */
-    public function getApiTokens(): array
-    {
-        return $this->apiTokens;
-    }
-
-    /**
-     * @param list<APIToken> $apiTokens
-     */
-    public function setApiTokens(array $apiTokens): self
-    {
-        $this->initialized['apiTokens'] = true;
-        $this->apiTokens = $apiTokens;
-
-        return $this;
+        return ['pagination' => 'pagination', 'apiTokens' => 'api_tokens'];
     }
 }

@@ -10,61 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationVirtualNetworksGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var PaginationObject
-     */
-    protected $pagination;
+class OrganizationsOrganizationVirtualNetworksGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public PaginationObject $pagination;
     /**
      * The virtual networks for the provided organization.
      *
      * @var list<VirtualNetwork>
      */
-    protected $virtualNetworks;
+    public array $virtualNetworks;
 
-    public function getPagination(): PaginationObject
+    public function definedProperties(): array
     {
-        return $this->pagination;
-    }
-
-    public function setPagination(PaginationObject $pagination): self
-    {
-        $this->initialized['pagination'] = true;
-        $this->pagination = $pagination;
-
-        return $this;
-    }
-
-    /**
-     * The virtual networks for the provided organization.
-     *
-     * @return list<VirtualNetwork>
-     */
-    public function getVirtualNetworks(): array
-    {
-        return $this->virtualNetworks;
-    }
-
-    /**
-     * The virtual networks for the provided organization.
-     *
-     * @param list<VirtualNetwork> $virtualNetworks
-     */
-    public function setVirtualNetworks(array $virtualNetworks): self
-    {
-        $this->initialized['virtualNetworks'] = true;
-        $this->virtualNetworks = $virtualNetworks;
-
-        return $this;
+        return ['pagination' => 'pagination', 'virtualNetworks' => 'virtual_networks'];
     }
 }

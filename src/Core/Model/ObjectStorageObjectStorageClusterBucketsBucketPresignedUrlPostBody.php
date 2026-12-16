@@ -10,91 +10,22 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ObjectStorageObjectStorageClusterBucketsBucketPresignedUrlPostBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var ObjectStorageClusterLookup
-     */
-    protected $objectStorageCluster;
-    /**
-     * @var ObjectStorageBucketLookup
-     */
-    protected $bucket;
-    /**
-     * The name or path for the object.
-     *
-     * @var string
-     */
-    protected $path;
-    /**
-     * @var ObjectStorageObjectPresignedURLArguments
-     */
-    protected $properties;
-
-    public function getObjectStorageCluster(): ObjectStorageClusterLookup
-    {
-        return $this->objectStorageCluster;
-    }
-
-    public function setObjectStorageCluster(ObjectStorageClusterLookup $objectStorageCluster): self
-    {
-        $this->initialized['objectStorageCluster'] = true;
-        $this->objectStorageCluster = $objectStorageCluster;
-
-        return $this;
-    }
-
-    public function getBucket(): ObjectStorageBucketLookup
-    {
-        return $this->bucket;
-    }
-
-    public function setBucket(ObjectStorageBucketLookup $bucket): self
-    {
-        $this->initialized['bucket'] = true;
-        $this->bucket = $bucket;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public ObjectStorageClusterLookup $objectStorageCluster;
+    public ObjectStorageBucketLookup $bucket;
     /**
      * The name or path for the object.
      */
-    public function getPath(): string
+    public string $path;
+    public ObjectStorageObjectPresignedURLArguments $properties;
+
+    public function definedProperties(): array
     {
-        return $this->path;
-    }
-
-    /**
-     * The name or path for the object.
-     */
-    public function setPath(string $path): self
-    {
-        $this->initialized['path'] = true;
-        $this->path = $path;
-
-        return $this;
-    }
-
-    public function getProperties(): ObjectStorageObjectPresignedURLArguments
-    {
-        return $this->properties;
-    }
-
-    public function setProperties(ObjectStorageObjectPresignedURLArguments $properties): self
-    {
-        $this->initialized['properties'] = true;
-        $this->properties = $properties;
-
-        return $this;
+        return ['objectStorageCluster' => 'object_storage_cluster', 'bucket' => 'bucket', 'path' => 'path', 'properties' => 'properties'];
     }
 }

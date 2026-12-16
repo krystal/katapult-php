@@ -10,40 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationDnsZonesPostResponse201 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class OrganizationsOrganizationDnsZonesPostResponse201 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The new DNS zone that has been created.
-     *
-     * @var OrganizationsOrganizationDnsZonesPostResponse201DnsZone
-     */
-    protected $dnsZone;
-
+    use AdditionalAndPatternProperties;
     /**
      * The new DNS zone that has been created.
      */
-    public function getDnsZone(): OrganizationsOrganizationDnsZonesPostResponse201DnsZone
-    {
-        return $this->dnsZone;
-    }
+    public DNSZone $dnsZone;
 
-    /**
-     * The new DNS zone that has been created.
-     */
-    public function setDnsZone(OrganizationsOrganizationDnsZonesPostResponse201DnsZone $dnsZone): self
+    public function definedProperties(): array
     {
-        $this->initialized['dnsZone'] = true;
-        $this->dnsZone = $dnsZone;
-
-        return $this;
+        return ['dnsZone' => 'dns_zone'];
     }
 }

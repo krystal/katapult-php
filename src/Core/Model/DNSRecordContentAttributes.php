@@ -10,259 +10,33 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DNSRecordContentAttributes extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DNSRecordContentAttributes implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
+    public ?RecordContentAttributesForA $a;
+    public ?RecordContentAttributesForAAAA $aAAA;
+    public ?RecordContentAttributesForALIAS $aLIAS;
+    public ?RecordContentAttributesForCAA $cAA;
+    public ?RecordContentAttributesForCNAME $cNAME;
+    public ?RecordContentAttributesForHTTPRedirect $hTTPRedirect;
+    public ?RecordContentAttributesForIPS $iPS;
+    public ?RecordContentAttributesForMX $mX;
+    public ?RecordContentAttributesForNS $nS;
+    public ?RecordContentAttributesForPTR $pTR;
     /**
-     * @var array
+     * @var iterable<string, mixed>|null
      */
-    protected $initialized = [];
+    public ?iterable $sOA;
+    public ?RecordContentAttributesForSRV $sRV;
+    public ?RecordContentAttributesForSSHFP $sSHFP;
+    public ?RecordContentAttributesForTXT $tXT;
+    public ?RecordContentAttributesForVirtualMachine $virtualMachine;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var DNSRecordContentAttributesA|null
-     */
-    protected $a;
-    /**
-     * @var DNSRecordContentAttributesAAAA|null
-     */
-    protected $aAAA;
-    /**
-     * @var DNSRecordContentAttributesALIAS|null
-     */
-    protected $aLIAS;
-    /**
-     * @var DNSRecordContentAttributesCAA|null
-     */
-    protected $cAA;
-    /**
-     * @var DNSRecordContentAttributesCNAME|null
-     */
-    protected $cNAME;
-    /**
-     * @var DNSRecordContentAttributesIPS|null
-     */
-    protected $iPS;
-    /**
-     * @var DNSRecordContentAttributesMX|null
-     */
-    protected $mX;
-    /**
-     * @var DNSRecordContentAttributesNS|null
-     */
-    protected $nS;
-    /**
-     * @var DNSRecordContentAttributesPTR|null
-     */
-    protected $pTR;
-    /**
-     * @var array<string, mixed>|null
-     */
-    protected $sOA;
-    /**
-     * @var DNSRecordContentAttributesSRV|null
-     */
-    protected $sRV;
-    /**
-     * @var DNSRecordContentAttributesSSHFP|null
-     */
-    protected $sSHFP;
-    /**
-     * @var DNSRecordContentAttributesTXT|null
-     */
-    protected $tXT;
-    /**
-     * @var DNSRecordContentAttributesVirtualMachine|null
-     */
-    protected $virtualMachine;
-
-    public function getA(): ?DNSRecordContentAttributesA
-    {
-        return $this->a;
-    }
-
-    public function setA(?DNSRecordContentAttributesA $a): self
-    {
-        $this->initialized['a'] = true;
-        $this->a = $a;
-
-        return $this;
-    }
-
-    public function getAAAA(): ?DNSRecordContentAttributesAAAA
-    {
-        return $this->aAAA;
-    }
-
-    public function setAAAA(?DNSRecordContentAttributesAAAA $aAAA): self
-    {
-        $this->initialized['aAAA'] = true;
-        $this->aAAA = $aAAA;
-
-        return $this;
-    }
-
-    public function getALIAS(): ?DNSRecordContentAttributesALIAS
-    {
-        return $this->aLIAS;
-    }
-
-    public function setALIAS(?DNSRecordContentAttributesALIAS $aLIAS): self
-    {
-        $this->initialized['aLIAS'] = true;
-        $this->aLIAS = $aLIAS;
-
-        return $this;
-    }
-
-    public function getCAA(): ?DNSRecordContentAttributesCAA
-    {
-        return $this->cAA;
-    }
-
-    public function setCAA(?DNSRecordContentAttributesCAA $cAA): self
-    {
-        $this->initialized['cAA'] = true;
-        $this->cAA = $cAA;
-
-        return $this;
-    }
-
-    public function getCNAME(): ?DNSRecordContentAttributesCNAME
-    {
-        return $this->cNAME;
-    }
-
-    public function setCNAME(?DNSRecordContentAttributesCNAME $cNAME): self
-    {
-        $this->initialized['cNAME'] = true;
-        $this->cNAME = $cNAME;
-
-        return $this;
-    }
-
-    public function getIPS(): ?DNSRecordContentAttributesIPS
-    {
-        return $this->iPS;
-    }
-
-    public function setIPS(?DNSRecordContentAttributesIPS $iPS): self
-    {
-        $this->initialized['iPS'] = true;
-        $this->iPS = $iPS;
-
-        return $this;
-    }
-
-    public function getMX(): ?DNSRecordContentAttributesMX
-    {
-        return $this->mX;
-    }
-
-    public function setMX(?DNSRecordContentAttributesMX $mX): self
-    {
-        $this->initialized['mX'] = true;
-        $this->mX = $mX;
-
-        return $this;
-    }
-
-    public function getNS(): ?DNSRecordContentAttributesNS
-    {
-        return $this->nS;
-    }
-
-    public function setNS(?DNSRecordContentAttributesNS $nS): self
-    {
-        $this->initialized['nS'] = true;
-        $this->nS = $nS;
-
-        return $this;
-    }
-
-    public function getPTR(): ?DNSRecordContentAttributesPTR
-    {
-        return $this->pTR;
-    }
-
-    public function setPTR(?DNSRecordContentAttributesPTR $pTR): self
-    {
-        $this->initialized['pTR'] = true;
-        $this->pTR = $pTR;
-
-        return $this;
-    }
-
-    /**
-     * @return array<string, mixed>|null
-     */
-    public function getSOA(): ?iterable
-    {
-        return $this->sOA;
-    }
-
-    /**
-     * @param array<string, mixed>|null $sOA
-     */
-    public function setSOA(?iterable $sOA): self
-    {
-        $this->initialized['sOA'] = true;
-        $this->sOA = $sOA;
-
-        return $this;
-    }
-
-    public function getSRV(): ?DNSRecordContentAttributesSRV
-    {
-        return $this->sRV;
-    }
-
-    public function setSRV(?DNSRecordContentAttributesSRV $sRV): self
-    {
-        $this->initialized['sRV'] = true;
-        $this->sRV = $sRV;
-
-        return $this;
-    }
-
-    public function getSSHFP(): ?DNSRecordContentAttributesSSHFP
-    {
-        return $this->sSHFP;
-    }
-
-    public function setSSHFP(?DNSRecordContentAttributesSSHFP $sSHFP): self
-    {
-        $this->initialized['sSHFP'] = true;
-        $this->sSHFP = $sSHFP;
-
-        return $this;
-    }
-
-    public function getTXT(): ?DNSRecordContentAttributesTXT
-    {
-        return $this->tXT;
-    }
-
-    public function setTXT(?DNSRecordContentAttributesTXT $tXT): self
-    {
-        $this->initialized['tXT'] = true;
-        $this->tXT = $tXT;
-
-        return $this;
-    }
-
-    public function getVirtualMachine(): ?DNSRecordContentAttributesVirtualMachine
-    {
-        return $this->virtualMachine;
-    }
-
-    public function setVirtualMachine(?DNSRecordContentAttributesVirtualMachine $virtualMachine): self
-    {
-        $this->initialized['virtualMachine'] = true;
-        $this->virtualMachine = $virtualMachine;
-
-        return $this;
+        return ['a' => 'A', 'aAAA' => 'AAAA', 'aLIAS' => 'ALIAS', 'cAA' => 'CAA', 'cNAME' => 'CNAME', 'hTTPRedirect' => 'HTTPRedirect', 'iPS' => 'IPS', 'mX' => 'MX', 'nS' => 'NS', 'pTR' => 'PTR', 'sOA' => 'SOA', 'sRV' => 'SRV', 'sSHFP' => 'SSHFP', 'tXT' => 'TXT', 'virtualMachine' => 'VirtualMachine'];
     }
 }

@@ -10,129 +10,27 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ObjectStorageBucketAccessControlList extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ObjectStorageBucketAccessControlList implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var bool
-     */
-    protected $publicRead;
-    /**
-     * @var bool
-     */
-    protected $publicList;
-    /**
-     * @var bool
-     */
-    protected $allKeysRead;
-    /**
-     * @var bool
-     */
-    protected $allKeysWrite;
+    use AdditionalAndPatternProperties;
+    public bool $publicRead;
+    public bool $publicList;
+    public bool $allKeysRead;
+    public bool $allKeysWrite;
     /**
      * @var list<string>
      */
-    protected $readKeyIds;
+    public array $readKeyIds;
     /**
      * @var list<string>
      */
-    protected $writeKeyIds;
+    public array $writeKeyIds;
 
-    public function getPublicRead(): bool
+    public function definedProperties(): array
     {
-        return $this->publicRead;
-    }
-
-    public function setPublicRead(bool $publicRead): self
-    {
-        $this->initialized['publicRead'] = true;
-        $this->publicRead = $publicRead;
-
-        return $this;
-    }
-
-    public function getPublicList(): bool
-    {
-        return $this->publicList;
-    }
-
-    public function setPublicList(bool $publicList): self
-    {
-        $this->initialized['publicList'] = true;
-        $this->publicList = $publicList;
-
-        return $this;
-    }
-
-    public function getAllKeysRead(): bool
-    {
-        return $this->allKeysRead;
-    }
-
-    public function setAllKeysRead(bool $allKeysRead): self
-    {
-        $this->initialized['allKeysRead'] = true;
-        $this->allKeysRead = $allKeysRead;
-
-        return $this;
-    }
-
-    public function getAllKeysWrite(): bool
-    {
-        return $this->allKeysWrite;
-    }
-
-    public function setAllKeysWrite(bool $allKeysWrite): self
-    {
-        $this->initialized['allKeysWrite'] = true;
-        $this->allKeysWrite = $allKeysWrite;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getReadKeyIds(): array
-    {
-        return $this->readKeyIds;
-    }
-
-    /**
-     * @param list<string> $readKeyIds
-     */
-    public function setReadKeyIds(array $readKeyIds): self
-    {
-        $this->initialized['readKeyIds'] = true;
-        $this->readKeyIds = $readKeyIds;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getWriteKeyIds(): array
-    {
-        return $this->writeKeyIds;
-    }
-
-    /**
-     * @param list<string> $writeKeyIds
-     */
-    public function setWriteKeyIds(array $writeKeyIds): self
-    {
-        $this->initialized['writeKeyIds'] = true;
-        $this->writeKeyIds = $writeKeyIds;
-
-        return $this;
+        return ['publicRead' => 'public_read', 'publicList' => 'public_list', 'allKeysRead' => 'all_keys_read', 'allKeysWrite' => 'all_keys_write', 'readKeyIds' => 'read_key_ids', 'writeKeyIds' => 'write_key_ids'];
     }
 }

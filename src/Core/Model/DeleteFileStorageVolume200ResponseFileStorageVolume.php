@@ -10,156 +10,55 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DeleteFileStorageVolume200ResponseFileStorageVolume extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $name;
-    /**
-     * @var DeleteFileStorageVolumePartDataCenter
-     */
-    protected $dataCenter;
+class DeleteFileStorageVolume200ResponseFileStorageVolume implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
+    public string $id;
+    public string $name;
+    public DeleteFileStorageVolumePartDataCenter $dataCenter;
     /**
      * @var list<string>
      */
-    protected $associations;
-    /**
-     * @var string
-     */
-    protected $state;
-    /**
-     * The NFS location of where to mount the volume from.
-     *
-     * @var string|null
-     */
-    protected $nfsLocation;
-    /**
-     * The size of the volume in bytes.
-     *
-     * @var int|null
-     */
-    protected $size;
-
-    public function getId(): string
-    {
-        return $this->id;
-    }
-
-    public function setId(string $id): self
-    {
-        $this->initialized['id'] = true;
-        $this->id = $id;
-
-        return $this;
-    }
-
-    public function getName(): string
-    {
-        return $this->name;
-    }
-
-    public function setName(string $name): self
-    {
-        $this->initialized['name'] = true;
-        $this->name = $name;
-
-        return $this;
-    }
-
-    public function getDataCenter(): DeleteFileStorageVolumePartDataCenter
-    {
-        return $this->dataCenter;
-    }
-
-    public function setDataCenter(DeleteFileStorageVolumePartDataCenter $dataCenter): self
-    {
-        $this->initialized['dataCenter'] = true;
-        $this->dataCenter = $dataCenter;
-
-        return $this;
-    }
-
-    /**
-     * @return list<string>
-     */
-    public function getAssociations(): array
-    {
-        return $this->associations;
-    }
-
-    /**
-     * @param list<string> $associations
-     */
-    public function setAssociations(array $associations): self
-    {
-        $this->initialized['associations'] = true;
-        $this->associations = $associations;
-
-        return $this;
-    }
-
-    public function getState(): string
-    {
-        return $this->state;
-    }
-
-    public function setState(string $state): self
-    {
-        $this->initialized['state'] = true;
-        $this->state = $state;
-
-        return $this;
-    }
-
+    public array $associations;
+    public string $state;
     /**
      * The NFS location of where to mount the volume from.
      */
-    public function getNfsLocation(): ?string
-    {
-        return $this->nfsLocation;
-    }
-
-    /**
-     * The NFS location of where to mount the volume from.
-     */
-    public function setNfsLocation(?string $nfsLocation): self
-    {
-        $this->initialized['nfsLocation'] = true;
-        $this->nfsLocation = $nfsLocation;
-
-        return $this;
-    }
-
+    public ?string $nfsLocation;
     /**
      * The size of the volume in bytes.
      */
-    public function getSize(): ?int
-    {
-        return $this->size;
-    }
-
+    public ?int $size;
     /**
-     * The size of the volume in bytes.
+     * The file storage technology generation.
      */
-    public function setSize(?int $size): self
-    {
-        $this->initialized['size'] = true;
-        $this->size = $size;
+    public int $technologyGeneration;
+    /**
+     * Only available on Generation 2 file storage volumes. Whether file access times are updated.
+     */
+    public ?bool $atimeUpdate;
+    /**
+     * Only available on Generation 2 file storage volumes. Whether NFS root users are mapped to anonymous users.
+     */
+    public ?bool $nfsRootSquash;
+    /**
+     * Only available on Generation 2 file storage volumes. Whether all NFS users are mapped to anonymous users.
+     */
+    public ?bool $nfsAllSquash;
+    /**
+     * Only available on Generation 2 file storage volumes. The anonymous NFS user ID.
+     */
+    public ?int $nfsAnonUid;
+    /**
+     * Only available on Generation 2 file storage volumes. The anonymous NFS group ID.
+     */
+    public ?int $nfsAnonGid;
 
-        return $this;
+    public function definedProperties(): array
+    {
+        return ['id' => 'id', 'name' => 'name', 'dataCenter' => 'data_center', 'associations' => 'associations', 'state' => 'state', 'nfsLocation' => 'nfs_location', 'size' => 'size', 'technologyGeneration' => 'technology_generation', 'atimeUpdate' => 'atime_update', 'nfsRootSquash' => 'nfs_root_squash', 'nfsAllSquash' => 'nfs_all_squash', 'nfsAnonUid' => 'nfs_anon_uid', 'nfsAnonGid' => 'nfs_anon_gid'];
     }
 }

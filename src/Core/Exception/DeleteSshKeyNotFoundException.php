@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class DeleteSshKeyNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseSSHKeyNotFoundResponse
-     */
-    private $responseSSHKeyNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseSSHKeyNotFoundResponse $responseSSHKeyNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseSSHKeyNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseSSHKeyNotFoundResponse $responseSSHKeyNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No SSH key was found matching any of the criteria provided in the arguments');
-        $this->responseSSHKeyNotFoundResponse = $responseSSHKeyNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseSSHKeyNotFoundResponse(): \KatapultAPI\Core\Model\ResponseSSHKeyNotFoundResponse
@@ -33,7 +30,7 @@ class DeleteSshKeyNotFoundException extends NotFoundException
         return $this->responseSSHKeyNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

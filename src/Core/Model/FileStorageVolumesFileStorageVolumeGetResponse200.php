@@ -10,63 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class FileStorageVolumesFileStorageVolumeGetResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class FileStorageVolumesFileStorageVolumeGetResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * The file storage volume.
-     *
-     * @var FileStorageVolumesFileStorageVolumeGetResponse200FileStorageVolume
      */
-    protected $fileStorageVolume;
+    public GetFileStorageVolume200ResponseFileStorageVolume $fileStorageVolume;
     /**
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    /**
-     * The file storage volume.
-     */
-    public function getFileStorageVolume(): FileStorageVolumesFileStorageVolumeGetResponse200FileStorageVolume
+    public function definedProperties(): array
     {
-        return $this->fileStorageVolume;
-    }
-
-    /**
-     * The file storage volume.
-     */
-    public function setFileStorageVolume(FileStorageVolumesFileStorageVolumeGetResponse200FileStorageVolume $fileStorageVolume): self
-    {
-        $this->initialized['fileStorageVolume'] = true;
-        $this->fileStorageVolume = $fileStorageVolume;
-
-        return $this;
-    }
-
-    /**
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['fileStorageVolume' => 'file_storage_volume', 'annotations' => 'annotations'];
     }
 }

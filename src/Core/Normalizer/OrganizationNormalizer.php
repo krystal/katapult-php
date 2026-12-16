@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,429 +20,243 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class OrganizationNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class OrganizationNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\Organization::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\Organization::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\Organization();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
-            }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('sub_domain', $data)) {
-                $object->setSubDomain($data['sub_domain']);
-                unset($data['sub_domain']);
-            }
-            if (\array_key_exists('infrastructure_domain', $data)) {
-                $object->setInfrastructureDomain($data['infrastructure_domain']);
-                unset($data['infrastructure_domain']);
-            }
-            if (\array_key_exists('created_at', $data)) {
-                $object->setCreatedAt($data['created_at']);
-                unset($data['created_at']);
-            }
-            if (\array_key_exists('activated_at', $data) && $data['activated_at'] !== null) {
-                $object->setActivatedAt($data['activated_at']);
-                unset($data['activated_at']);
-            } elseif (\array_key_exists('activated_at', $data) && $data['activated_at'] === null) {
-                $object->setActivatedAt(null);
-            }
-            if (\array_key_exists('suspended', $data)) {
-                $object->setSuspended($data['suspended']);
-                unset($data['suspended']);
-            }
-            if (\array_key_exists('managed', $data)) {
-                $object->setManaged($data['managed']);
-                unset($data['managed']);
-            }
-            if (\array_key_exists('billing_name', $data) && $data['billing_name'] !== null) {
-                $object->setBillingName($data['billing_name']);
-                unset($data['billing_name']);
-            } elseif (\array_key_exists('billing_name', $data) && $data['billing_name'] === null) {
-                $object->setBillingName(null);
-            }
-            if (\array_key_exists('address1', $data) && $data['address1'] !== null) {
-                $object->setAddress1($data['address1']);
-                unset($data['address1']);
-            } elseif (\array_key_exists('address1', $data) && $data['address1'] === null) {
-                $object->setAddress1(null);
-            }
-            if (\array_key_exists('address2', $data) && $data['address2'] !== null) {
-                $object->setAddress2($data['address2']);
-                unset($data['address2']);
-            } elseif (\array_key_exists('address2', $data) && $data['address2'] === null) {
-                $object->setAddress2(null);
-            }
-            if (\array_key_exists('address3', $data) && $data['address3'] !== null) {
-                $object->setAddress3($data['address3']);
-                unset($data['address3']);
-            } elseif (\array_key_exists('address3', $data) && $data['address3'] === null) {
-                $object->setAddress3(null);
-            }
-            if (\array_key_exists('address4', $data) && $data['address4'] !== null) {
-                $object->setAddress4($data['address4']);
-                unset($data['address4']);
-            } elseif (\array_key_exists('address4', $data) && $data['address4'] === null) {
-                $object->setAddress4(null);
-            }
-            if (\array_key_exists('postcode', $data) && $data['postcode'] !== null) {
-                $object->setPostcode($data['postcode']);
-                unset($data['postcode']);
-            } elseif (\array_key_exists('postcode', $data) && $data['postcode'] === null) {
-                $object->setPostcode(null);
-            }
-            if (\array_key_exists('vat_number', $data) && $data['vat_number'] !== null) {
-                $object->setVatNumber($data['vat_number']);
-                unset($data['vat_number']);
-            } elseif (\array_key_exists('vat_number', $data) && $data['vat_number'] === null) {
-                $object->setVatNumber(null);
-            }
-            if (\array_key_exists('phone_number', $data) && $data['phone_number'] !== null) {
-                $object->setPhoneNumber($data['phone_number']);
-                unset($data['phone_number']);
-            } elseif (\array_key_exists('phone_number', $data) && $data['phone_number'] === null) {
-                $object->setPhoneNumber(null);
-            }
-            if (\array_key_exists('currency', $data)) {
-                $object->setCurrency($this->denormalizer->denormalize($data['currency'], \KatapultAPI\Core\Model\Currency::class, 'json', $context));
-                unset($data['currency']);
-            }
-            if (\array_key_exists('country', $data) && $data['country'] !== null) {
-                $object->setCountry($this->denormalizer->denormalize($data['country'], \KatapultAPI\Core\Model\OrganizationCountry::class, 'json', $context));
-                unset($data['country']);
-            } elseif (\array_key_exists('country', $data) && $data['country'] === null) {
-                $object->setCountry(null);
-            }
-            if (\array_key_exists('country_state', $data) && $data['country_state'] !== null) {
-                $object->setCountryState($this->denormalizer->denormalize($data['country_state'], \KatapultAPI\Core\Model\OrganizationCountryState::class, 'json', $context));
-                unset($data['country_state']);
-            } elseif (\array_key_exists('country_state', $data) && $data['country_state'] === null) {
-                $object->setCountryState(null);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('subDomain') && null !== $object->getSubDomain()) {
-                $data['sub_domain'] = $object->getSubDomain();
-            }
-            if ($object->isInitialized('infrastructureDomain') && null !== $object->getInfrastructureDomain()) {
-                $data['infrastructure_domain'] = $object->getInfrastructureDomain();
-            }
-            if ($object->isInitialized('createdAt') && null !== $object->getCreatedAt()) {
-                $data['created_at'] = $object->getCreatedAt();
-            }
-            if ($object->isInitialized('activatedAt') && null !== $object->getActivatedAt()) {
-                $data['activated_at'] = $object->getActivatedAt();
-            }
-            if ($object->isInitialized('suspended') && null !== $object->getSuspended()) {
-                $data['suspended'] = $object->getSuspended();
-            }
-            if ($object->isInitialized('managed') && null !== $object->getManaged()) {
-                $data['managed'] = $object->getManaged();
-            }
-            if ($object->isInitialized('billingName') && null !== $object->getBillingName()) {
-                $data['billing_name'] = $object->getBillingName();
-            }
-            if ($object->isInitialized('address1') && null !== $object->getAddress1()) {
-                $data['address1'] = $object->getAddress1();
-            }
-            if ($object->isInitialized('address2') && null !== $object->getAddress2()) {
-                $data['address2'] = $object->getAddress2();
-            }
-            if ($object->isInitialized('address3') && null !== $object->getAddress3()) {
-                $data['address3'] = $object->getAddress3();
-            }
-            if ($object->isInitialized('address4') && null !== $object->getAddress4()) {
-                $data['address4'] = $object->getAddress4();
-            }
-            if ($object->isInitialized('postcode') && null !== $object->getPostcode()) {
-                $data['postcode'] = $object->getPostcode();
-            }
-            if ($object->isInitialized('vatNumber') && null !== $object->getVatNumber()) {
-                $data['vat_number'] = $object->getVatNumber();
-            }
-            if ($object->isInitialized('phoneNumber') && null !== $object->getPhoneNumber()) {
-                $data['phone_number'] = $object->getPhoneNumber();
-            }
-            if ($object->isInitialized('currency') && null !== $object->getCurrency()) {
-                $data['currency'] = $this->normalizer->normalize($object->getCurrency(), 'json', $context);
-            }
-            if ($object->isInitialized('country') && null !== $object->getCountry()) {
-                $data['country'] = $this->normalizer->normalize($object->getCountry(), 'json', $context);
-            }
-            if ($object->isInitialized('countryState') && null !== $object->getCountryState()) {
-                $data['country_state'] = $this->normalizer->normalize($object->getCountryState(), 'json', $context);
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\Organization::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\Organization::class;
     }
-} else {
-    class OrganizationNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\Organization::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\Organization::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\Organization::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\Organization();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\Organization();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('id', $data)) {
-                $object->setId($data['id']);
-                unset($data['id']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\Organization::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('suspended', $data) && \is_int($data['suspended'])) {
+            $data['suspended'] = (bool) $data['suspended'];
+        }
+        if (\array_key_exists('managed', $data) && \is_int($data['managed'])) {
+            $data['managed'] = (bool) $data['managed'];
+        }
+        if (\array_key_exists('id', $data)) {
+            $object->id = $data['id'];
+            unset($data['id']);
+        }
+        if (\array_key_exists('uuid', $data)) {
+            $object->uuid = $data['uuid'];
+            unset($data['uuid']);
+        }
+        if (\array_key_exists('name', $data)) {
+            $object->name = $data['name'];
+            unset($data['name']);
+        }
+        if (\array_key_exists('sub_domain', $data)) {
+            $object->subDomain = $data['sub_domain'];
+            unset($data['sub_domain']);
+        }
+        if (\array_key_exists('infrastructure_domain', $data)) {
+            $object->infrastructureDomain = $data['infrastructure_domain'];
+            unset($data['infrastructure_domain']);
+        }
+        if (\array_key_exists('created_at', $data)) {
+            $object->createdAt = $data['created_at'];
+            unset($data['created_at']);
+        }
+        if (\array_key_exists('activated_at', $data) && $data['activated_at'] !== null) {
+            $object->activatedAt = $data['activated_at'];
+            unset($data['activated_at']);
+        } elseif (\array_key_exists('activated_at', $data)) {
+            $object->activatedAt = null;
+            unset($data['activated_at']);
+        }
+        if (\array_key_exists('suspended', $data)) {
+            $object->suspended = $data['suspended'];
+            unset($data['suspended']);
+        }
+        if (\array_key_exists('managed', $data)) {
+            $object->managed = $data['managed'];
+            unset($data['managed']);
+        }
+        if (\array_key_exists('billing_name', $data) && $data['billing_name'] !== null) {
+            $object->billingName = $data['billing_name'];
+            unset($data['billing_name']);
+        } elseif (\array_key_exists('billing_name', $data)) {
+            $object->billingName = null;
+            unset($data['billing_name']);
+        }
+        if (\array_key_exists('address1', $data) && $data['address1'] !== null) {
+            $object->address1 = $data['address1'];
+            unset($data['address1']);
+        } elseif (\array_key_exists('address1', $data)) {
+            $object->address1 = null;
+            unset($data['address1']);
+        }
+        if (\array_key_exists('address2', $data) && $data['address2'] !== null) {
+            $object->address2 = $data['address2'];
+            unset($data['address2']);
+        } elseif (\array_key_exists('address2', $data)) {
+            $object->address2 = null;
+            unset($data['address2']);
+        }
+        if (\array_key_exists('address3', $data) && $data['address3'] !== null) {
+            $object->address3 = $data['address3'];
+            unset($data['address3']);
+        } elseif (\array_key_exists('address3', $data)) {
+            $object->address3 = null;
+            unset($data['address3']);
+        }
+        if (\array_key_exists('address4', $data) && $data['address4'] !== null) {
+            $object->address4 = $data['address4'];
+            unset($data['address4']);
+        } elseif (\array_key_exists('address4', $data)) {
+            $object->address4 = null;
+            unset($data['address4']);
+        }
+        if (\array_key_exists('postcode', $data) && $data['postcode'] !== null) {
+            $object->postcode = $data['postcode'];
+            unset($data['postcode']);
+        } elseif (\array_key_exists('postcode', $data)) {
+            $object->postcode = null;
+            unset($data['postcode']);
+        }
+        if (\array_key_exists('vat_number', $data) && $data['vat_number'] !== null) {
+            $object->vatNumber = $data['vat_number'];
+            unset($data['vat_number']);
+        } elseif (\array_key_exists('vat_number', $data)) {
+            $object->vatNumber = null;
+            unset($data['vat_number']);
+        }
+        if (\array_key_exists('phone_number', $data) && $data['phone_number'] !== null) {
+            $object->phoneNumber = $data['phone_number'];
+            unset($data['phone_number']);
+        } elseif (\array_key_exists('phone_number', $data)) {
+            $object->phoneNumber = null;
+            unset($data['phone_number']);
+        }
+        if (\array_key_exists('currency', $data)) {
+            $object->currency = $this->denormalizer->denormalize($data['currency'], \KatapultAPI\Core\Model\Currency::class, 'json', $context);
+            unset($data['currency']);
+        }
+        if (\array_key_exists('country', $data) && $data['country'] !== null) {
+            $object->country = $this->denormalizer->denormalize($data['country'], \KatapultAPI\Core\Model\Country::class, 'json', $context);
+            unset($data['country']);
+        } elseif (\array_key_exists('country', $data)) {
+            $object->country = null;
+            unset($data['country']);
+        }
+        if (\array_key_exists('country_state', $data) && $data['country_state'] !== null) {
+            $object->countryState = $this->denormalizer->denormalize($data['country_state'], \KatapultAPI\Core\Model\CountryState::class, 'json', $context);
+            unset($data['country_state']);
+        } elseif (\array_key_exists('country_state', $data)) {
+            $object->countryState = null;
+            unset($data['country_state']);
+        }
+        foreach ($data as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value;
             }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('sub_domain', $data)) {
-                $object->setSubDomain($data['sub_domain']);
-                unset($data['sub_domain']);
-            }
-            if (\array_key_exists('infrastructure_domain', $data)) {
-                $object->setInfrastructureDomain($data['infrastructure_domain']);
-                unset($data['infrastructure_domain']);
-            }
-            if (\array_key_exists('created_at', $data)) {
-                $object->setCreatedAt($data['created_at']);
-                unset($data['created_at']);
-            }
-            if (\array_key_exists('activated_at', $data) && $data['activated_at'] !== null) {
-                $object->setActivatedAt($data['activated_at']);
-                unset($data['activated_at']);
-            } elseif (\array_key_exists('activated_at', $data) && $data['activated_at'] === null) {
-                $object->setActivatedAt(null);
-            }
-            if (\array_key_exists('suspended', $data)) {
-                $object->setSuspended($data['suspended']);
-                unset($data['suspended']);
-            }
-            if (\array_key_exists('managed', $data)) {
-                $object->setManaged($data['managed']);
-                unset($data['managed']);
-            }
-            if (\array_key_exists('billing_name', $data) && $data['billing_name'] !== null) {
-                $object->setBillingName($data['billing_name']);
-                unset($data['billing_name']);
-            } elseif (\array_key_exists('billing_name', $data) && $data['billing_name'] === null) {
-                $object->setBillingName(null);
-            }
-            if (\array_key_exists('address1', $data) && $data['address1'] !== null) {
-                $object->setAddress1($data['address1']);
-                unset($data['address1']);
-            } elseif (\array_key_exists('address1', $data) && $data['address1'] === null) {
-                $object->setAddress1(null);
-            }
-            if (\array_key_exists('address2', $data) && $data['address2'] !== null) {
-                $object->setAddress2($data['address2']);
-                unset($data['address2']);
-            } elseif (\array_key_exists('address2', $data) && $data['address2'] === null) {
-                $object->setAddress2(null);
-            }
-            if (\array_key_exists('address3', $data) && $data['address3'] !== null) {
-                $object->setAddress3($data['address3']);
-                unset($data['address3']);
-            } elseif (\array_key_exists('address3', $data) && $data['address3'] === null) {
-                $object->setAddress3(null);
-            }
-            if (\array_key_exists('address4', $data) && $data['address4'] !== null) {
-                $object->setAddress4($data['address4']);
-                unset($data['address4']);
-            } elseif (\array_key_exists('address4', $data) && $data['address4'] === null) {
-                $object->setAddress4(null);
-            }
-            if (\array_key_exists('postcode', $data) && $data['postcode'] !== null) {
-                $object->setPostcode($data['postcode']);
-                unset($data['postcode']);
-            } elseif (\array_key_exists('postcode', $data) && $data['postcode'] === null) {
-                $object->setPostcode(null);
-            }
-            if (\array_key_exists('vat_number', $data) && $data['vat_number'] !== null) {
-                $object->setVatNumber($data['vat_number']);
-                unset($data['vat_number']);
-            } elseif (\array_key_exists('vat_number', $data) && $data['vat_number'] === null) {
-                $object->setVatNumber(null);
-            }
-            if (\array_key_exists('phone_number', $data) && $data['phone_number'] !== null) {
-                $object->setPhoneNumber($data['phone_number']);
-                unset($data['phone_number']);
-            } elseif (\array_key_exists('phone_number', $data) && $data['phone_number'] === null) {
-                $object->setPhoneNumber(null);
-            }
-            if (\array_key_exists('currency', $data)) {
-                $object->setCurrency($this->denormalizer->denormalize($data['currency'], \KatapultAPI\Core\Model\Currency::class, 'json', $context));
-                unset($data['currency']);
-            }
-            if (\array_key_exists('country', $data) && $data['country'] !== null) {
-                $object->setCountry($this->denormalizer->denormalize($data['country'], \KatapultAPI\Core\Model\OrganizationCountry::class, 'json', $context));
-                unset($data['country']);
-            } elseif (\array_key_exists('country', $data) && $data['country'] === null) {
-                $object->setCountry(null);
-            }
-            if (\array_key_exists('country_state', $data) && $data['country_state'] !== null) {
-                $object->setCountryState($this->denormalizer->denormalize($data['country_state'], \KatapultAPI\Core\Model\OrganizationCountryState::class, 'json', $context));
-                unset($data['country_state']);
-            } elseif (\array_key_exists('country_state', $data) && $data['country_state'] === null) {
-                $object->setCountryState(null);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('id') && null !== $object->getId()) {
-                $data['id'] = $object->getId();
-            }
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('subDomain') && null !== $object->getSubDomain()) {
-                $data['sub_domain'] = $object->getSubDomain();
-            }
-            if ($object->isInitialized('infrastructureDomain') && null !== $object->getInfrastructureDomain()) {
-                $data['infrastructure_domain'] = $object->getInfrastructureDomain();
-            }
-            if ($object->isInitialized('createdAt') && null !== $object->getCreatedAt()) {
-                $data['created_at'] = $object->getCreatedAt();
-            }
-            if ($object->isInitialized('activatedAt') && null !== $object->getActivatedAt()) {
-                $data['activated_at'] = $object->getActivatedAt();
-            }
-            if ($object->isInitialized('suspended') && null !== $object->getSuspended()) {
-                $data['suspended'] = $object->getSuspended();
-            }
-            if ($object->isInitialized('managed') && null !== $object->getManaged()) {
-                $data['managed'] = $object->getManaged();
-            }
-            if ($object->isInitialized('billingName') && null !== $object->getBillingName()) {
-                $data['billing_name'] = $object->getBillingName();
-            }
-            if ($object->isInitialized('address1') && null !== $object->getAddress1()) {
-                $data['address1'] = $object->getAddress1();
-            }
-            if ($object->isInitialized('address2') && null !== $object->getAddress2()) {
-                $data['address2'] = $object->getAddress2();
-            }
-            if ($object->isInitialized('address3') && null !== $object->getAddress3()) {
-                $data['address3'] = $object->getAddress3();
-            }
-            if ($object->isInitialized('address4') && null !== $object->getAddress4()) {
-                $data['address4'] = $object->getAddress4();
-            }
-            if ($object->isInitialized('postcode') && null !== $object->getPostcode()) {
-                $data['postcode'] = $object->getPostcode();
-            }
-            if ($object->isInitialized('vatNumber') && null !== $object->getVatNumber()) {
-                $data['vat_number'] = $object->getVatNumber();
-            }
-            if ($object->isInitialized('phoneNumber') && null !== $object->getPhoneNumber()) {
-                $data['phone_number'] = $object->getPhoneNumber();
-            }
-            if ($object->isInitialized('currency') && null !== $object->getCurrency()) {
-                $data['currency'] = $this->normalizer->normalize($object->getCurrency(), 'json', $context);
-            }
-            if ($object->isInitialized('country') && null !== $object->getCountry()) {
-                $data['country'] = $this->normalizer->normalize($object->getCountry(), 'json', $context);
-            }
-            if ($object->isInitialized('countryState') && null !== $object->getCountryState()) {
-                $data['country_state'] = $this->normalizer->normalize($object->getCountryState(), 'json', $context);
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('id', get_object_vars($data)) && null !== ($data->id ?? null)) {
+            $dataArray['id'] = $data->id;
+        }
+        if (array_key_exists('uuid', get_object_vars($data)) && null !== ($data->uuid ?? null)) {
+            $dataArray['uuid'] = $data->uuid;
+        }
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['name'] = $data->name;
+        }
+        if (array_key_exists('subDomain', get_object_vars($data)) && null !== ($data->subDomain ?? null)) {
+            $dataArray['sub_domain'] = $data->subDomain;
+        }
+        if (array_key_exists('infrastructureDomain', get_object_vars($data)) && null !== ($data->infrastructureDomain ?? null)) {
+            $dataArray['infrastructure_domain'] = $data->infrastructureDomain;
+        }
+        if (array_key_exists('createdAt', get_object_vars($data)) && null !== ($data->createdAt ?? null)) {
+            $dataArray['created_at'] = $data->createdAt;
+        }
+        if (array_key_exists('activatedAt', get_object_vars($data)) && null !== ($data->activatedAt ?? null)) {
+            $dataArray['activated_at'] = $data->activatedAt;
+        }
+        if (array_key_exists('suspended', get_object_vars($data)) && null !== ($data->suspended ?? null)) {
+            $dataArray['suspended'] = $data->suspended;
+        }
+        if (array_key_exists('managed', get_object_vars($data)) && null !== ($data->managed ?? null)) {
+            $dataArray['managed'] = $data->managed;
+        }
+        if (array_key_exists('billingName', get_object_vars($data)) && null !== ($data->billingName ?? null)) {
+            $dataArray['billing_name'] = $data->billingName;
+        }
+        if (array_key_exists('address1', get_object_vars($data)) && null !== ($data->address1 ?? null)) {
+            $dataArray['address1'] = $data->address1;
+        }
+        if (array_key_exists('address2', get_object_vars($data)) && null !== ($data->address2 ?? null)) {
+            $dataArray['address2'] = $data->address2;
+        }
+        if (array_key_exists('address3', get_object_vars($data)) && null !== ($data->address3 ?? null)) {
+            $dataArray['address3'] = $data->address3;
+        }
+        if (array_key_exists('address4', get_object_vars($data)) && null !== ($data->address4 ?? null)) {
+            $dataArray['address4'] = $data->address4;
+        }
+        if (array_key_exists('postcode', get_object_vars($data)) && null !== ($data->postcode ?? null)) {
+            $dataArray['postcode'] = $data->postcode;
+        }
+        if (array_key_exists('vatNumber', get_object_vars($data)) && null !== ($data->vatNumber ?? null)) {
+            $dataArray['vat_number'] = $data->vatNumber;
+        }
+        if (array_key_exists('phoneNumber', get_object_vars($data)) && null !== ($data->phoneNumber ?? null)) {
+            $dataArray['phone_number'] = $data->phoneNumber;
+        }
+        if (array_key_exists('currency', get_object_vars($data)) && null !== ($data->currency ?? null)) {
+            $normalized = $this->normalizer->normalize($data->currency, 'json', $context);
+            $dataArray['currency'] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+        }
+        if (array_key_exists('country', get_object_vars($data)) && null !== ($data->country ?? null)) {
+            $normalized_1 = $this->normalizer->normalize($data->country, 'json', $context);
+            $dataArray['country'] = \is_iterable($normalized_1) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_1) : $normalized_1;
+        }
+        if (array_key_exists('countryState', get_object_vars($data)) && null !== ($data->countryState ?? null)) {
+            $normalized_2 = $this->normalizer->normalize($data->countryState, 'json', $context);
+            $dataArray['country_state'] = \is_iterable($normalized_2) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized_2) : $normalized_2;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\Organization::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\Organization::class => false];
     }
 }

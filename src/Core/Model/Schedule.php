@@ -10,100 +10,32 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class Schedule extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class Schedule implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * How often the schedule repeats within the given interval.
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    public int $frequency;
+    public string $interval;
     /**
-     * @var int
+     * The minute within the hour at which the schedule triggers (0–59). This value is server-assigned when not provided at creation time.
      */
-    protected $frequency;
+    public int $minute;
     /**
-     * @var string
+     * When this schedule will next fire.
      */
-    protected $interval;
+    public int $nextInvocationAt;
     /**
-     * @var int
+     * The sub-interval offset whose meaning depends on the interval: unused for hourly; hour of day (0–23) for daily; day of week (0 = Sunday, 6 = Saturday) for weekly; day of month (1–28) for monthly.
      */
-    protected $minute;
-    /**
-     * @var int
-     */
-    protected $nextInvocationAt;
-    /**
-     * @var int
-     */
-    protected $time;
+    public int $time;
 
-    public function getFrequency(): int
+    public function definedProperties(): array
     {
-        return $this->frequency;
-    }
-
-    public function setFrequency(int $frequency): self
-    {
-        $this->initialized['frequency'] = true;
-        $this->frequency = $frequency;
-
-        return $this;
-    }
-
-    public function getInterval(): string
-    {
-        return $this->interval;
-    }
-
-    public function setInterval(string $interval): self
-    {
-        $this->initialized['interval'] = true;
-        $this->interval = $interval;
-
-        return $this;
-    }
-
-    public function getMinute(): int
-    {
-        return $this->minute;
-    }
-
-    public function setMinute(int $minute): self
-    {
-        $this->initialized['minute'] = true;
-        $this->minute = $minute;
-
-        return $this;
-    }
-
-    public function getNextInvocationAt(): int
-    {
-        return $this->nextInvocationAt;
-    }
-
-    public function setNextInvocationAt(int $nextInvocationAt): self
-    {
-        $this->initialized['nextInvocationAt'] = true;
-        $this->nextInvocationAt = $nextInvocationAt;
-
-        return $this;
-    }
-
-    public function getTime(): int
-    {
-        return $this->time;
-    }
-
-    public function setTime(int $time): self
-    {
-        $this->initialized['time'] = true;
-        $this->time = $time;
-
-        return $this;
+        return ['frequency' => 'frequency', 'interval' => 'interval', 'minute' => 'minute', 'nextInvocationAt' => 'next_invocation_at', 'time' => 'time'];
     }
 }

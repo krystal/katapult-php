@@ -10,125 +10,24 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ObjectStorageAccount extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ObjectStorageAccount implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var string
-     */
-    protected $region;
-    /**
-     * @var int
-     */
-    protected $createdAt;
-    /**
-     * @var string
-     */
-    protected $provisioningState;
-    /**
-     * The total storage used in bytes (updated periodically).
-     *
-     * @var int
-     */
-    protected $size;
-    /**
-     * @var int
-     */
-    protected $bucketCount;
-    /**
-     * @var DataCenter
-     */
-    protected $dataCenter;
-
-    public function getRegion(): string
-    {
-        return $this->region;
-    }
-
-    public function setRegion(string $region): self
-    {
-        $this->initialized['region'] = true;
-        $this->region = $region;
-
-        return $this;
-    }
-
-    public function getCreatedAt(): int
-    {
-        return $this->createdAt;
-    }
-
-    public function setCreatedAt(int $createdAt): self
-    {
-        $this->initialized['createdAt'] = true;
-        $this->createdAt = $createdAt;
-
-        return $this;
-    }
-
-    public function getProvisioningState(): string
-    {
-        return $this->provisioningState;
-    }
-
-    public function setProvisioningState(string $provisioningState): self
-    {
-        $this->initialized['provisioningState'] = true;
-        $this->provisioningState = $provisioningState;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public string $region;
+    public int $createdAt;
+    public string $provisioningState;
     /**
      * The total storage used in bytes (updated periodically).
      */
-    public function getSize(): int
+    public int $size;
+    public int $bucketCount;
+    public DataCenter $dataCenter;
+
+    public function definedProperties(): array
     {
-        return $this->size;
-    }
-
-    /**
-     * The total storage used in bytes (updated periodically).
-     */
-    public function setSize(int $size): self
-    {
-        $this->initialized['size'] = true;
-        $this->size = $size;
-
-        return $this;
-    }
-
-    public function getBucketCount(): int
-    {
-        return $this->bucketCount;
-    }
-
-    public function setBucketCount(int $bucketCount): self
-    {
-        $this->initialized['bucketCount'] = true;
-        $this->bucketCount = $bucketCount;
-
-        return $this;
-    }
-
-    public function getDataCenter(): DataCenter
-    {
-        return $this->dataCenter;
-    }
-
-    public function setDataCenter(DataCenter $dataCenter): self
-    {
-        $this->initialized['dataCenter'] = true;
-        $this->dataCenter = $dataCenter;
-
-        return $this;
+        return ['region' => 'region', 'createdAt' => 'created_at', 'provisioningState' => 'provisioning_state', 'size' => 'size', 'bucketCount' => 'bucket_count', 'dataCenter' => 'data_center'];
     }
 }

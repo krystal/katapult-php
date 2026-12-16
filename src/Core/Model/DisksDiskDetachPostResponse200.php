@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DisksDiskDetachPostResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DisksDiskDetachPostResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The disk that will be detached from its virtual machine.
-     *
-     * @var DisksDiskDetachPostResponse200Disk
-     */
-    protected $disk;
-    /**
-     * @var Task
-     */
-    protected $task;
-
+    use AdditionalAndPatternProperties;
     /**
      * The disk that will be detached from its virtual machine.
      */
-    public function getDisk(): DisksDiskDetachPostResponse200Disk
+    public PostDiskDetach200ResponseDisk $disk;
+    public Task $task;
+
+    public function definedProperties(): array
     {
-        return $this->disk;
-    }
-
-    /**
-     * The disk that will be detached from its virtual machine.
-     */
-    public function setDisk(DisksDiskDetachPostResponse200Disk $disk): self
-    {
-        $this->initialized['disk'] = true;
-        $this->disk = $disk;
-
-        return $this;
-    }
-
-    public function getTask(): Task
-    {
-        return $this->task;
-    }
-
-    public function setTask(Task $task): self
-    {
-        $this->initialized['task'] = true;
-        $this->task = $task;
-
-        return $this;
+        return ['disk' => 'disk', 'task' => 'task'];
     }
 }

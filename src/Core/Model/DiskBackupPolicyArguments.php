@@ -10,49 +10,25 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DiskBackupPolicyArguments extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DiskBackupPolicyArguments implements AdditionalPropertiesInterface
 {
+    use AdditionalAndPatternProperties;
     /**
-     * @var array
+     * Optional description to help identify the backup policy.
      */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+    public string $description;
     /**
-     * @var int
+     * When true the policy applies to all disks in the organisation. The target argument becomes optional when this is set.
      */
-    protected $retention;
-    /**
-     * @var ScheduleArguments
-     */
-    protected $schedule;
+    public bool $globalPolicy;
+    public int $retention;
+    public ScheduleArguments $schedule;
 
-    public function getRetention(): int
+    public function definedProperties(): array
     {
-        return $this->retention;
-    }
-
-    public function setRetention(int $retention): self
-    {
-        $this->initialized['retention'] = true;
-        $this->retention = $retention;
-
-        return $this;
-    }
-
-    public function getSchedule(): ScheduleArguments
-    {
-        return $this->schedule;
-    }
-
-    public function setSchedule(ScheduleArguments $schedule): self
-    {
-        $this->initialized['schedule'] = true;
-        $this->schedule = $schedule;
-
-        return $this;
+        return ['description' => 'description', 'globalPolicy' => 'global_policy', 'retention' => 'retention', 'schedule' => 'schedule'];
     }
 }

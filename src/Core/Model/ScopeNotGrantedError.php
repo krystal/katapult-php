@@ -10,38 +10,19 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ScopeNotGrantedError extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class ScopeNotGrantedError implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * @var list<string>
      */
-    protected $scopes;
+    public array $scopes;
 
-    /**
-     * @return list<string>
-     */
-    public function getScopes(): array
+    public function definedProperties(): array
     {
-        return $this->scopes;
-    }
-
-    /**
-     * @param list<string> $scopes
-     */
-    public function setScopes(array $scopes): self
-    {
-        $this->initialized['scopes'] = true;
-        $this->scopes = $scopes;
-
-        return $this;
+        return ['scopes' => 'scopes'];
     }
 }

@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachineNetworkInterfacesVirtualMachineNetworkInterfaceUpdateSpeedProfilePatchBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var VirtualMachineNetworkInterfaceLookup
-     */
-    protected $virtualMachineNetworkInterface;
-    /**
-     * All 'speed_profile[]' params are mutually exclusive, only one can be provided.
-     *
-     * @var NetworkSpeedProfileLookup
-     */
-    protected $speedProfile;
-
-    public function getVirtualMachineNetworkInterface(): VirtualMachineNetworkInterfaceLookup
-    {
-        return $this->virtualMachineNetworkInterface;
-    }
-
-    public function setVirtualMachineNetworkInterface(VirtualMachineNetworkInterfaceLookup $virtualMachineNetworkInterface): self
-    {
-        $this->initialized['virtualMachineNetworkInterface'] = true;
-        $this->virtualMachineNetworkInterface = $virtualMachineNetworkInterface;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public VirtualMachineNetworkInterfaceLookup $virtualMachineNetworkInterface;
     /**
      * All 'speed_profile[]' params are mutually exclusive, only one can be provided.
      */
-    public function getSpeedProfile(): NetworkSpeedProfileLookup
-    {
-        return $this->speedProfile;
-    }
+    public NetworkSpeedProfileLookup $speedProfile;
 
-    /**
-     * All 'speed_profile[]' params are mutually exclusive, only one can be provided.
-     */
-    public function setSpeedProfile(NetworkSpeedProfileLookup $speedProfile): self
+    public function definedProperties(): array
     {
-        $this->initialized['speedProfile'] = true;
-        $this->speedProfile = $speedProfile;
-
-        return $this;
+        return ['virtualMachineNetworkInterface' => 'virtual_machine_network_interface', 'speedProfile' => 'speed_profile'];
     }
 }

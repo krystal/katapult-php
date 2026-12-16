@@ -13,7 +13,6 @@ namespace KatapultAPI\Core\Normalizer;
 use Jane\Component\JsonSchemaRuntime\Reference;
 use KatapultAPI\Core\Runtime\Normalizer\CheckArray;
 use KatapultAPI\Core\Runtime\Normalizer\ValidatorTrait;
-use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
@@ -21,203 +20,122 @@ use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
-if (!class_exists(Kernel::class) or (Kernel::MAJOR_VERSION >= 7 or Kernel::MAJOR_VERSION === 6 and Kernel::MINOR_VERSION === 4)) {
-    class ObjectStorageBucketArgumentsNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+class ObjectStorageBucketArgumentsNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+{
+    use DenormalizerAwareTrait;
+    use NormalizerAwareTrait;
+    use CheckArray;
+    use ValidatorTrait;
+
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
-
-        public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\ObjectStorageBucketArguments::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\ObjectStorageBucketArguments::class;
-        }
-
-        public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\ObjectStorageBucketArguments();
-            if (null === $data || false === \is_array($data)) {
-                return $object;
-            }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
-            }
-            if (\array_key_exists('label', $data)) {
-                $object->setLabel($data['label']);
-                unset($data['label']);
-            }
-            if (\array_key_exists('serve_static_site', $data)) {
-                $object->setServeStaticSite($data['serve_static_site']);
-                unset($data['serve_static_site']);
-            }
-            if (\array_key_exists('static_site_index', $data)) {
-                $object->setStaticSiteIndex($data['static_site_index']);
-                unset($data['static_site_index']);
-            }
-            if (\array_key_exists('static_site_error', $data)) {
-                $object->setStaticSiteError($data['static_site_error']);
-                unset($data['static_site_error']);
-            }
-            if (\array_key_exists('access_control_list', $data)) {
-                $object->setAccessControlList($this->denormalizer->denormalize($data['access_control_list'], \KatapultAPI\Core\Model\ObjectStorageBucketACLArguments::class, 'json', $context));
-                unset($data['access_control_list']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
-        }
-
-        public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
-        {
-            $data = [];
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('label') && null !== $object->getLabel()) {
-                $data['label'] = $object->getLabel();
-            }
-            if ($object->isInitialized('serveStaticSite') && null !== $object->getServeStaticSite()) {
-                $data['serve_static_site'] = $object->getServeStaticSite();
-            }
-            if ($object->isInitialized('staticSiteIndex') && null !== $object->getStaticSiteIndex()) {
-                $data['static_site_index'] = $object->getStaticSiteIndex();
-            }
-            if ($object->isInitialized('staticSiteError') && null !== $object->getStaticSiteError()) {
-                $data['static_site_error'] = $object->getStaticSiteError();
-            }
-            if ($object->isInitialized('accessControlList') && null !== $object->getAccessControlList()) {
-                $data['access_control_list'] = $this->normalizer->normalize($object->getAccessControlList(), 'json', $context);
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
-
-            return $data;
-        }
-
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\ObjectStorageBucketArguments::class => false];
-        }
+        return $type === \KatapultAPI\Core\Model\ObjectStorageBucketArguments::class;
     }
-} else {
-    class ObjectStorageBucketArgumentsNormalizer implements DenormalizerInterface, NormalizerInterface, DenormalizerAwareInterface, NormalizerAwareInterface
+
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
-        use DenormalizerAwareTrait;
-        use NormalizerAwareTrait;
-        use CheckArray;
-        use ValidatorTrait;
+        return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\ObjectStorageBucketArguments::class;
+    }
 
-        public function supportsDenormalization($data, $type, ?string $format = null, array $context = []): bool
-        {
-            return $type === \KatapultAPI\Core\Model\ObjectStorageBucketArguments::class;
-        }
-
-        public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
-        {
-            return is_object($data) && get_class($data) === \KatapultAPI\Core\Model\ObjectStorageBucketArguments::class;
-        }
-
-        public function denormalize($data, $type, $format = null, array $context = [])
-        {
-            if (isset($data['$ref'])) {
-                return new Reference($data['$ref'], $context['document-origin']);
-            }
-            if (isset($data['$recursiveRef'])) {
-                return new Reference($data['$recursiveRef'], $context['document-origin']);
-            }
-            $object = new \KatapultAPI\Core\Model\ObjectStorageBucketArguments();
-            if (null === $data || false === \is_array($data)) {
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
+    {
+        $object = new \KatapultAPI\Core\Model\ObjectStorageBucketArguments();
+        if (null === $data || false === \is_array($data)) {
+            if (null === $data) {
                 return $object;
             }
-            if (\array_key_exists('name', $data)) {
-                $object->setName($data['name']);
-                unset($data['name']);
+            throw \Symfony\Component\Serializer\Exception\NotNormalizableValueException::createForUnexpectedDataType(\sprintf('The data should be an object to be denormalized into "%s", "%s" given.', \KatapultAPI\Core\Model\ObjectStorageBucketArguments::class, \get_debug_type($data)), $data, ['array'], $context['deserialization_path'] ?? null);
+        }
+        if (isset($data['$ref']) && \is_string($data['$ref']) && isset($context['document-origin']) && !isset($data['type']) && !isset($data['properties']) && !isset($data['allOf'])) {
+            return new Reference($data['$ref'], $context['document-origin']);
+        }
+        if (isset($data['$recursiveRef']) && \is_string($data['$recursiveRef']) && isset($context['document-origin'])) {
+            return new Reference($data['$recursiveRef'], $context['document-origin']);
+        }
+        if (\array_key_exists('serve_static_site', $data) && \is_int($data['serve_static_site'])) {
+            $data['serve_static_site'] = (bool) $data['serve_static_site'];
+        }
+        if (\array_key_exists('name', $data)) {
+            $object->name = $data['name'];
+            unset($data['name']);
+        }
+        if (\array_key_exists('label', $data)) {
+            $object->label = $data['label'];
+            unset($data['label']);
+        }
+        if (\array_key_exists('serve_static_site', $data)) {
+            $object->serveStaticSite = $data['serve_static_site'];
+            unset($data['serve_static_site']);
+        }
+        if (\array_key_exists('static_site_index', $data)) {
+            $object->staticSiteIndex = $data['static_site_index'];
+            unset($data['static_site_index']);
+        }
+        if (\array_key_exists('static_site_error', $data)) {
+            $object->staticSiteError = $data['static_site_error'];
+            unset($data['static_site_error']);
+        }
+        if (\array_key_exists('cors_origins', $data)) {
+            $values = [];
+            foreach ($data['cors_origins'] as $value) {
+                $values[] = $value;
             }
-            if (\array_key_exists('label', $data)) {
-                $object->setLabel($data['label']);
-                unset($data['label']);
+            $object->corsOrigins = $values;
+            unset($data['cors_origins']);
+        }
+        if (\array_key_exists('access_control_list', $data)) {
+            $object->accessControlList = $this->denormalizer->denormalize($data['access_control_list'], \KatapultAPI\Core\Model\ObjectStorageBucketACLArguments::class, 'json', $context);
+            unset($data['access_control_list']);
+        }
+        foreach ($data as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $object[$key] = $value_1;
             }
-            if (\array_key_exists('serve_static_site', $data)) {
-                $object->setServeStaticSite($data['serve_static_site']);
-                unset($data['serve_static_site']);
-            }
-            if (\array_key_exists('static_site_index', $data)) {
-                $object->setStaticSiteIndex($data['static_site_index']);
-                unset($data['static_site_index']);
-            }
-            if (\array_key_exists('static_site_error', $data)) {
-                $object->setStaticSiteError($data['static_site_error']);
-                unset($data['static_site_error']);
-            }
-            if (\array_key_exists('access_control_list', $data)) {
-                $object->setAccessControlList($this->denormalizer->denormalize($data['access_control_list'], \KatapultAPI\Core\Model\ObjectStorageBucketACLArguments::class, 'json', $context));
-                unset($data['access_control_list']);
-            }
-            foreach ($data as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $object[$key] = $value;
-                }
-            }
-
-            return $object;
         }
 
-        /**
-         * @return array|string|int|float|bool|\ArrayObject|null
-         */
-        public function normalize($object, $format = null, array $context = [])
-        {
-            $data = [];
-            if ($object->isInitialized('name') && null !== $object->getName()) {
-                $data['name'] = $object->getName();
-            }
-            if ($object->isInitialized('label') && null !== $object->getLabel()) {
-                $data['label'] = $object->getLabel();
-            }
-            if ($object->isInitialized('serveStaticSite') && null !== $object->getServeStaticSite()) {
-                $data['serve_static_site'] = $object->getServeStaticSite();
-            }
-            if ($object->isInitialized('staticSiteIndex') && null !== $object->getStaticSiteIndex()) {
-                $data['static_site_index'] = $object->getStaticSiteIndex();
-            }
-            if ($object->isInitialized('staticSiteError') && null !== $object->getStaticSiteError()) {
-                $data['static_site_error'] = $object->getStaticSiteError();
-            }
-            if ($object->isInitialized('accessControlList') && null !== $object->getAccessControlList()) {
-                $data['access_control_list'] = $this->normalizer->normalize($object->getAccessControlList(), 'json', $context);
-            }
-            foreach ($object as $key => $value) {
-                if (preg_match('/.*/', (string) $key)) {
-                    $data[$key] = $value;
-                }
-            }
+        return $object;
+    }
 
-            return $data;
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
+    {
+        $dataArray = [];
+        if (array_key_exists('name', get_object_vars($data)) && null !== ($data->name ?? null)) {
+            $dataArray['name'] = $data->name;
+        }
+        if (array_key_exists('label', get_object_vars($data)) && null !== ($data->label ?? null)) {
+            $dataArray['label'] = $data->label;
+        }
+        if (array_key_exists('serveStaticSite', get_object_vars($data)) && null !== ($data->serveStaticSite ?? null)) {
+            $dataArray['serve_static_site'] = $data->serveStaticSite;
+        }
+        if (array_key_exists('staticSiteIndex', get_object_vars($data)) && null !== ($data->staticSiteIndex ?? null)) {
+            $dataArray['static_site_index'] = $data->staticSiteIndex;
+        }
+        if (array_key_exists('staticSiteError', get_object_vars($data)) && null !== ($data->staticSiteError ?? null)) {
+            $dataArray['static_site_error'] = $data->staticSiteError;
+        }
+        if (array_key_exists('corsOrigins', get_object_vars($data)) && null !== ($data->corsOrigins ?? null)) {
+            $values = [];
+            foreach ($data->corsOrigins as $value) {
+                $values[] = $value;
+            }
+            $dataArray['cors_origins'] = $values;
+        }
+        if (array_key_exists('accessControlList', get_object_vars($data)) && null !== ($data->accessControlList ?? null)) {
+            $normalized = $this->normalizer->normalize($data->accessControlList, 'json', $context);
+            $dataArray['access_control_list'] = \is_iterable($normalized) ? new \KatapultAPI\Core\Runtime\JsonObject($normalized) : $normalized;
+        }
+        foreach ($data->additionalPropertyEntries() as $key => $value_1) {
+            if (preg_match('/.*/', (string) $key)) {
+                $dataArray[$key] = $value_1;
+            }
         }
 
-        public function getSupportedTypes(?string $format = null): array
-        {
-            return [\KatapultAPI\Core\Model\ObjectStorageBucketArguments::class => false];
-        }
+        return $dataArray;
+    }
+
+    public function getSupportedTypes(?string $format = null): array
+    {
+        return [\KatapultAPI\Core\Model\ObjectStorageBucketArguments::class => false];
     }
 }

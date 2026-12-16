@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class PolicyFeature extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class PolicyFeature implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public bool $permitted;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var bool
-     */
-    protected $permitted;
-
-    public function getPermitted(): bool
-    {
-        return $this->permitted;
-    }
-
-    public function setPermitted(bool $permitted): self
-    {
-        $this->initialized['permitted'] = true;
-        $this->permitted = $permitted;
-
-        return $this;
+        return ['permitted' => 'permitted'];
     }
 }

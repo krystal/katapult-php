@@ -10,57 +10,20 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class DiskBackupPoliciesDiskBackupPolicyScheduleDeleteBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class DiskBackupPoliciesDiskBackupPolicyScheduleDeleteBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var DiskBackupPolicyLookup
-     */
-    protected $diskBackupPolicy;
-    /**
-     * The time the disk backup policy will be moved to the trash automatically.
-     *
-     * @var int
-     */
-    protected $timestamp;
-
-    public function getDiskBackupPolicy(): DiskBackupPolicyLookup
-    {
-        return $this->diskBackupPolicy;
-    }
-
-    public function setDiskBackupPolicy(DiskBackupPolicyLookup $diskBackupPolicy): self
-    {
-        $this->initialized['diskBackupPolicy'] = true;
-        $this->diskBackupPolicy = $diskBackupPolicy;
-
-        return $this;
-    }
-
+    use AdditionalAndPatternProperties;
+    public DiskBackupPolicyLookup $diskBackupPolicy;
     /**
      * The time the disk backup policy will be moved to the trash automatically.
      */
-    public function getTimestamp(): int
-    {
-        return $this->timestamp;
-    }
+    public int $timestamp;
 
-    /**
-     * The time the disk backup policy will be moved to the trash automatically.
-     */
-    public function setTimestamp(int $timestamp): self
+    public function definedProperties(): array
     {
-        $this->initialized['timestamp'] = true;
-        $this->timestamp = $timestamp;
-
-        return $this;
+        return ['diskBackupPolicy' => 'disk_backup_policy', 'timestamp' => 'timestamp'];
     }
 }

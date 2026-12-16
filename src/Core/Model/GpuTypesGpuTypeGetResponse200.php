@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class GpuTypesGpuTypeGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class GpuTypesGpuTypeGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public GetGPUType200ResponseGPUType $gpuType;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var GetGPUType200ResponseGPUType
-     */
-    protected $gpuType;
-
-    public function getGpuType(): GetGPUType200ResponseGPUType
-    {
-        return $this->gpuType;
-    }
-
-    public function setGpuType(GetGPUType200ResponseGPUType $gpuType): self
-    {
-        $this->initialized['gpuType'] = true;
-        $this->gpuType = $gpuType;
-
-        return $this;
+        return ['gpuType' => 'gpu_type'];
     }
 }

@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class AddressListsAddressListDeleteBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class AddressListsAddressListDeleteBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public AddressListLookup $addressList;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var AddressListLookup
-     */
-    protected $addressList;
-
-    public function getAddressList(): AddressListLookup
-    {
-        return $this->addressList;
-    }
-
-    public function setAddressList(AddressListLookup $addressList): self
-    {
-        $this->initialized['addressList'] = true;
-        $this->addressList = $addressList;
-
-        return $this;
+        return ['addressList' => 'address_list'];
     }
 }

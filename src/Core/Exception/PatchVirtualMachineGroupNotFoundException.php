@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class PatchVirtualMachineGroupNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseVirtualMachineGroupNotFoundResponse
-     */
-    private $responseVirtualMachineGroupNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseVirtualMachineGroupNotFoundResponse $responseVirtualMachineGroupNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseVirtualMachineGroupNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseVirtualMachineGroupNotFoundResponse $responseVirtualMachineGroupNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No virtual machine group was found matching any of the criteria provided in the arguments');
-        $this->responseVirtualMachineGroupNotFoundResponse = $responseVirtualMachineGroupNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseVirtualMachineGroupNotFoundResponse(): \KatapultAPI\Core\Model\ResponseVirtualMachineGroupNotFoundResponse
@@ -33,7 +30,7 @@ class PatchVirtualMachineGroupNotFoundException extends NotFoundException
         return $this->responseVirtualMachineGroupNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

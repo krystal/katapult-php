@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class VirtualMachineGroupsVirtualMachineGroupDeleteBody extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class VirtualMachineGroupsVirtualMachineGroupDeleteBody implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public VirtualMachineGroupLookup $virtualMachineGroup;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var VirtualMachineGroupLookup
-     */
-    protected $virtualMachineGroup;
-
-    public function getVirtualMachineGroup(): VirtualMachineGroupLookup
-    {
-        return $this->virtualMachineGroup;
-    }
-
-    public function setVirtualMachineGroup(VirtualMachineGroupLookup $virtualMachineGroup): self
-    {
-        $this->initialized['virtualMachineGroup'] = true;
-        $this->virtualMachineGroup = $virtualMachineGroup;
-
-        return $this;
+        return ['virtualMachineGroup' => 'virtual_machine_group'];
     }
 }

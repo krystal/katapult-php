@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetOrganizationLoadBalancersNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse
-     */
-    private $responseOrganizationNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse $responseOrganizationNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse $responseOrganizationNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No organization was found matching any of the criteria provided in the arguments');
-        $this->responseOrganizationNotFoundResponse = $responseOrganizationNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseOrganizationNotFoundResponse(): \KatapultAPI\Core\Model\ResponseOrganizationNotFoundResponse
@@ -33,7 +30,7 @@ class GetOrganizationLoadBalancersNotFoundException extends NotFoundException
         return $this->responseOrganizationNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

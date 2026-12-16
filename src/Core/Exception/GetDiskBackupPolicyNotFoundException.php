@@ -12,20 +12,17 @@ namespace KatapultAPI\Core\Exception;
 
 class GetDiskBackupPolicyNotFoundException extends NotFoundException
 {
-    /**
-     * @var \KatapultAPI\Core\Model\ResponseDiskBackupPolicyNotFoundResponse
-     */
-    private $responseDiskBackupPolicyNotFoundResponse;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
-
-    public function __construct(\KatapultAPI\Core\Model\ResponseDiskBackupPolicyNotFoundResponse $responseDiskBackupPolicyNotFoundResponse, \Psr\Http\Message\ResponseInterface $response)
-    {
+    public function __construct(
+        /**
+         * @var \KatapultAPI\Core\Model\ResponseDiskBackupPolicyNotFoundResponse
+         */
+        private readonly \KatapultAPI\Core\Model\ResponseDiskBackupPolicyNotFoundResponse $responseDiskBackupPolicyNotFoundResponse,
+        /**
+         * @var \Symfony\Contracts\HttpClient\ResponseInterface
+         */
+        private readonly \Symfony\Contracts\HttpClient\ResponseInterface $response,
+    ) {
         parent::__construct('No disk backup policy was found matching any of the criteria provided in the arguments');
-        $this->responseDiskBackupPolicyNotFoundResponse = $responseDiskBackupPolicyNotFoundResponse;
-        $this->response = $response;
     }
 
     public function getResponseDiskBackupPolicyNotFoundResponse(): \KatapultAPI\Core\Model\ResponseDiskBackupPolicyNotFoundResponse
@@ -33,7 +30,7 @@ class GetDiskBackupPolicyNotFoundException extends NotFoundException
         return $this->responseDiskBackupPolicyNotFoundResponse;
     }
 
-    public function getResponse(): \Psr\Http\Message\ResponseInterface
+    public function getResponse(): \Symfony\Contracts\HttpClient\ResponseInterface
     {
         return $this->response;
     }

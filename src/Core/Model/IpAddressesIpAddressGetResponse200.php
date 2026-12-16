@@ -10,65 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class IpAddressesIpAddressGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class IpAddressesIpAddressGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
-
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * The IP address that has been located.
-     *
-     * @var IpAddressesIpAddressGetResponse200IpAddress
-     */
-    protected $ipAddress;
-    /**
-     * The resource this address is allocated to.
-     *
-     * @var IpAddressesIpAddressGetResponse200Allocation|null
-     */
-    protected $allocation;
-
+    use AdditionalAndPatternProperties;
     /**
      * The IP address that has been located.
      */
-    public function getIpAddress(): IpAddressesIpAddressGetResponse200IpAddress
-    {
-        return $this->ipAddress;
-    }
-
-    /**
-     * The IP address that has been located.
-     */
-    public function setIpAddress(IpAddressesIpAddressGetResponse200IpAddress $ipAddress): self
-    {
-        $this->initialized['ipAddress'] = true;
-        $this->ipAddress = $ipAddress;
-
-        return $this;
-    }
-
+    public IPAddress $ipAddress;
     /**
      * The resource this address is allocated to.
      */
-    public function getAllocation(): ?IpAddressesIpAddressGetResponse200Allocation
-    {
-        return $this->allocation;
-    }
+    public ?GetIPAddress200ResponseAllocation $allocation;
 
-    /**
-     * The resource this address is allocated to.
-     */
-    public function setAllocation(?IpAddressesIpAddressGetResponse200Allocation $allocation): self
+    public function definedProperties(): array
     {
-        $this->initialized['allocation'] = true;
-        $this->allocation = $allocation;
-
-        return $this;
+        return ['ipAddress' => 'ip_address', 'allocation' => 'allocation'];
     }
 }

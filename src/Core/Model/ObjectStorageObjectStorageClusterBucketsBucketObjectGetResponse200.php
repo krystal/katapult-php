@@ -10,32 +10,16 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class ObjectStorageObjectStorageClusterBucketsBucketObjectGetResponse200 extends \ArrayObject
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
+
+class ObjectStorageObjectStorageClusterBucketsBucketObjectGetResponse200 implements AdditionalPropertiesInterface
 {
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+    use AdditionalAndPatternProperties;
+    public ObjectStorageObject $objectDetails;
 
-    public function isInitialized($property): bool
+    public function definedProperties(): array
     {
-        return array_key_exists($property, $this->initialized);
-    }
-    /**
-     * @var ObjectStorageObject
-     */
-    protected $objectDetails;
-
-    public function getObjectDetails(): ObjectStorageObject
-    {
-        return $this->objectDetails;
-    }
-
-    public function setObjectDetails(ObjectStorageObject $objectDetails): self
-    {
-        $this->initialized['objectDetails'] = true;
-        $this->objectDetails = $objectDetails;
-
-        return $this;
+        return ['objectDetails' => 'object_details'];
     }
 }

@@ -10,63 +10,23 @@ declare(strict_types=1);
 
 namespace KatapultAPI\Core\Model;
 
-class OrganizationsOrganizationSecurityGroupsPostResponse200 extends \ArrayObject
-{
-    /**
-     * @var array
-     */
-    protected $initialized = [];
+use KatapultAPI\Core\Runtime\AdditionalAndPatternProperties;
+use KatapultAPI\Core\Runtime\AdditionalPropertiesInterface;
 
-    public function isInitialized($property): bool
-    {
-        return array_key_exists($property, $this->initialized);
-    }
+class OrganizationsOrganizationSecurityGroupsPostResponse200 implements AdditionalPropertiesInterface
+{
+    use AdditionalAndPatternProperties;
     /**
      * The security group that has been created.
-     *
-     * @var OrganizationsOrganizationSecurityGroupsPostResponse200SecurityGroup
      */
-    protected $securityGroup;
+    public SecurityGroup $securityGroup;
     /**
      * @var list<KeyValue>
      */
-    protected $annotations;
+    public array $annotations;
 
-    /**
-     * The security group that has been created.
-     */
-    public function getSecurityGroup(): OrganizationsOrganizationSecurityGroupsPostResponse200SecurityGroup
+    public function definedProperties(): array
     {
-        return $this->securityGroup;
-    }
-
-    /**
-     * The security group that has been created.
-     */
-    public function setSecurityGroup(OrganizationsOrganizationSecurityGroupsPostResponse200SecurityGroup $securityGroup): self
-    {
-        $this->initialized['securityGroup'] = true;
-        $this->securityGroup = $securityGroup;
-
-        return $this;
-    }
-
-    /**
-     * @return list<KeyValue>
-     */
-    public function getAnnotations(): array
-    {
-        return $this->annotations;
-    }
-
-    /**
-     * @param list<KeyValue> $annotations
-     */
-    public function setAnnotations(array $annotations): self
-    {
-        $this->initialized['annotations'] = true;
-        $this->annotations = $annotations;
-
-        return $this;
+        return ['securityGroup' => 'security_group', 'annotations' => 'annotations'];
     }
 }
